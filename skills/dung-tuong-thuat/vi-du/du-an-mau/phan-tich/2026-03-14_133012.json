@@ -1,0 +1,33 @@
+{
+  "clip": "2026-03-14_133012",
+  "thoi_luong": 11.6,
+  "so_anh_luoi_da_xem": 1,
+  "doan": [
+    {
+      "tu": 0,
+      "den": 6,
+      "canh": "Cảnh mẫu tổng hợp: nền xanh dương, thanh trắng chạy ngang, nhãn CANH A, đoạn nói đầu.",
+      "goc_may": "tu-quay",
+      "chuyen_dong": "di-bo",
+      "do_sang": "vua",
+      "co_nguoi": false,
+      "co_mat": false,
+      "dung_duoc": true,
+      "cu_chi_tay": false,
+      "ly_do_loai": []
+    },
+    {
+      "tu": 6,
+      "den": 11.6,
+      "canh": "Cảnh mẫu tổng hợp: nền xanh dương, thanh trắng chạy ngang, nhãn CANH A, đoạn nói tiếp.",
+      "goc_may": "tu-quay",
+      "chuyen_dong": "di-bo",
+      "do_sang": "vua",
+      "co_nguoi": false,
+      "co_mat": false,
+      "dung_duoc": true,
+      "cu_chi_tay": false,
+      "ly_do_loai": []
+    }
+  ]
+}

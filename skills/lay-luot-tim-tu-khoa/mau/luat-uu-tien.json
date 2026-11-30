@@ -1,0 +1,19 @@
+{
+  "he_so_y_dinh": {
+    "mua-ngay": 1.5,
+    "so-sanh-danh-gia": 1.2,
+    "tim-hieu": 1.0,
+    "khac": 0.6,
+    "_mac_dinh": 1.0
+  },
+  "loai_bai": {
+    "mua-ngay": "Trang danh mục hoặc trang sản phẩm (có giá, nút mua, liên hệ)",
+    "so-sanh-danh-gia": "Bài so sánh, top danh sách hoặc bài đánh giá",
+    "tim-hieu": "Bài hướng dẫn hoặc bài giải thích",
+    "khac": "Chưa rõ ý định: người xem lại từ khoá rồi chọn loại bài",
+    "_mac_dinh": "Nhãn ý định chưa có trong luật loai_bai: người chọn loại bài"
+  },
+  "toi_thieu_tu_chinh": 2,
+  "toi_da_tu_phu_hien": 8,
+  "cum_lon_tu": 20
+}

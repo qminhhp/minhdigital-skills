@@ -1,0 +1,3 @@
+Tiếng nói trong dữ liệu mẫu là giọng máy tổng hợp bằng Piper, giọng vi_VN-vais1000-medium
+(kho rhasspy/piper-voices, giấy phép MIT; bộ dữ liệu VAIS-1000, giấy phép CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/). Không phải giọng người thật nào.

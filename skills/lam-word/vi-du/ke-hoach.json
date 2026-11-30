@@ -1,0 +1,55 @@
+{
+  "mau": "ke-hoach",
+  "co_quan": "Công ty TNHH Nội thất Sao Mai",
+  "so": "18",
+  "ky_hieu": "KH-SM",
+  "dia_danh": "Hà Nội",
+  "ngay": "2026-11-05",
+  "trich_yeu": "Về việc tổ chức chương trình khuyến mại cuối năm 2026",
+  "can_cu": [
+    "Căn cứ kế hoạch kinh doanh năm 2026 của Công ty;"
+  ],
+  "muc_tieu": [
+    "Tăng doanh thu quý IV năm 2026 thêm 10% so với quý III.",
+    "Thu hút ít nhất 60 khách hàng mới trong thời gian khuyến mại.",
+    "Giải phóng hàng tồn kho các mẫu cũ."
+  ],
+  "hang_muc": [
+    {
+      "cong_viec": "Chốt nội dung và thể lệ chương trình",
+      "nguoi_phu_trach": "Phạm Thị Lan",
+      "bat_dau": "2026-11-06",
+      "ket_thuc": "2026-11-10"
+    },
+    {
+      "cong_viec": "Thiết kế ấn phẩm và bài đăng",
+      "nguoi_phu_trach": "Ngô Thanh Sơn",
+      "bat_dau": "2026-11-09",
+      "ket_thuc": "2026-11-15"
+    },
+    {
+      "cong_viec": "Làm mới khu trưng bày tại showroom",
+      "nguoi_phu_trach": "Lê Quốc Hùng",
+      "bat_dau": "2026-11-10",
+      "ket_thuc": "2026-11-20"
+    },
+    {
+      "cong_viec": "Chạy chương trình khuyến mại",
+      "nguoi_phu_trach": "Phạm Thị Lan",
+      "bat_dau": "2026-11-21",
+      "ket_thuc": "2026-12-31"
+    }
+  ],
+  "kinh_phi": "Tổng kinh phí dự kiến 60.000.000 đồng, lấy từ ngân sách marketing quý IV năm 2026.",
+  "to_chuc_thuc_hien": [
+    "Phòng Kinh doanh là đầu mối triển khai.",
+    "Phòng Kế toán theo dõi kinh phí.",
+    "Báo cáo kết quả vào ngày 05/01/2027."
+  ],
+  "noi_nhan": [
+    "Các phòng ban;",
+    "Lưu: VT."
+  ],
+  "chuc_vu_ky": "Giám đốc",
+  "nguoi_ky": "Nguyễn Văn An"
+}

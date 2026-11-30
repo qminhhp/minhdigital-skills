@@ -1,0 +1,266 @@
+{
+ "hop_dong": "dich-vu-khach-sua-2.docx",
+ "loai": "dich-vu",
+ "ben_minh": "Bên B (công ty làm dịch vụ)",
+ "ngay_soat": "16/11/2026",
+ "tom_tat": [
+  "Bản lần 2 đã lùi một phần so với lần 1 (khôi phục tạm ứng 50%, câu không cam kết kết quả, mục 4.2 và bỏ cam kết top 3), nhưng vẫn còn nghiêng về Bên A.",
+  "Ba điểm mức Cao cần xử lý trước khi ký: quyền sở hữu sản phẩm từ lúc tạo ra (Điều 7), quyền chấm dứt tùy ý chỉ của Bên A (Điều 6.2), mức phạt một chiều 10% (Điều 4.1).",
+  "Tám điểm mức Trung bình: hạn nghiệm thu 10 ngày, 05 lần sửa mỗi bài, việc phát sinh, giá giảm 1.200.000 đồng mỗi tháng, thầu phụ, bảo mật một chiều, hồ sơ năng lực, nơi giải quyết tranh chấp.",
+  "Có 9 chỗ khách sửa rồi sửa lại; nên hỏi khách vì sao đổi qua đổi lại ở các Điều 2, 3, 4, 5 và 6."
+ ],
+ "muc": {
+  "dich-vu.pham-vi-cong-viec": {
+   "muc": "Thấp",
+   "hop_dong_ghi": "Điều 1.1 liệt kê 12 bài nội dung, 20 bài mạng xã hội mỗi tháng và báo cáo tháng. Điều 1.2 loại trừ chụp ảnh, quay video, quảng cáo trả tiền. Không đổi qua ba bản.",
+   "vi_sao": "Phạm vi rõ, có cả phần loại trừ.",
+   "de_xuat": "Giữ nguyên.",
+   "cau_hoi": []
+  },
+  "dich-vu.san-pham-ban-giao": {
+   "muc": "Trung bình",
+   "hop_dong_ghi": "Điều 2.1 bàn giao trước ngày 25 hằng tháng. Điều 2.2 Bên A có 10 ngày làm việc để phản hồi, quá hạn coi là đã nghiệm thu. Qua ba bản: gốc 05 ngày, lần 1 đổi 30 ngày và chỉ nghiệm thu khi có biên bản ký, lần 2 trả cơ chế mặc nhiên nghiệm thu nhưng hạn 10 ngày (số 16).",
+   "vi_sao": "Lần 2 đã tốt hơn lần 1 vì có lại cơ chế mặc nhiên nghiệm thu, nhưng hạn phản hồi vẫn gấp đôi bản gốc nên tiền về chậm hơn.",
+   "de_xuat": "Đề nghị về 05 ngày làm việc như bản gốc, hoặc chấp nhận 10 ngày nếu giữ nguyên cơ chế mặc nhiên nghiệm thu và ghi phản hồi bằng email là hợp lệ.",
+   "cau_hoi": []
+  },
+  "dich-vu.so-lan-sua": {
+   "muc": "Trung bình",
+   "hop_dong_ghi": "Điều 2.3 mỗi bài chỉnh sửa tối đa 05 lần miễn phí. Qua ba bản: gốc 02 lần, lần 1 không giới hạn, lần 2 còn 05 lần (số 17).",
+   "vi_sao": "Khách đã lùi khỏi mức không giới hạn nhưng 05 lần cho mỗi bài, với 32 bài mỗi tháng, vẫn nhiều hơn gấp đôi bản gốc và câu 'các lần sau tính phí' đã bị bỏ.",
+   "de_xuat": "Đề nghị 03 lần, và khôi phục câu các lần sau tính phí theo báo giá.",
+   "cau_hoi": [
+    "Số lần chỉnh sửa miễn phí mỗi bài nên đặt là bao nhiêu để không biến thành làm không công?"
+   ]
+  },
+  "dich-vu.viec-phat-sinh": {
+   "muc": "Trung bình",
+   "hop_dong_ghi": "Chỉ có Điều 1.2: việc ngoài phạm vi thì lập phụ lục riêng. Không thấy quy trình báo giá, ai duyệt, ảnh hưởng thời hạn.",
+   "vi_sao": "Có nhắc phụ lục nhưng chưa nói ai duyệt, bằng hình thức nào, nên việc phát sinh dễ bị làm trước, bàn giá sau.",
+   "de_xuat": "Thêm: việc phát sinh chỉ làm sau khi Bên A xác nhận báo giá bằng văn bản hoặc email.",
+   "cau_hoi": []
+  },
+  "dich-vu.tien-moc-thanh-toan": {
+   "muc": "Trung bình",
+   "hop_dong_ghi": "Điều 3.2 Bên A tạm ứng 50% giá trị tháng đầu trong 03 ngày, phần còn lại trong 10 ngày kể từ nghiệm thu. Bảng giá mỗi tháng còn 7.600.000 đồng chưa VAT (gốc 8.800.000: bài viết 400.000 giảm 350.000, bài mạng xã hội 150.000 giảm 120.000). Điều 3.2 từng bị đổi thành trả một lần sau 45 ngày không tạm ứng rồi trả về như bản gốc (số 25).",
+   "vi_sao": "Cách trả tiền đã về như bản gốc, nhưng giá giảm 1.200.000 đồng mỗi tháng so với bản gốc và hợp đồng chưa có lãi khi trả chậm.",
+   "de_xuat": "Chấp nhận giá mới hay không là quyết định kinh doanh; nếu chấp nhận thì đề nghị giảm khối lượng tương ứng và thêm lãi chậm trả.",
+   "cau_hoi": [
+    "Mức lãi khi trả chậm nên ghi thế nào để hợp lệ?"
+   ]
+  },
+  "dich-vu.so-huu-san-pham": {
+   "muc": "Cao",
+   "hop_dong_ghi": "Điều 7: quyền sở hữu thuộc Bên A kể từ khi sản phẩm được tạo ra; Bên B không được dùng lại hoặc giới thiệu sản phẩm này. Bản gốc: thuộc Bên A sau khi thanh toán đủ phần tương ứng, Bên B được giới thiệu dự án. Khách sửa ở lần 1 và giữ nguyên ở lần 2 (số 37).",
+   "vi_sao": "Bên A sở hữu cả phần chưa trả tiền; nếu hợp đồng chấm dứt giữa chừng Bên B mất cả sản phẩm lẫn tiền, và không dùng được dự án làm hồ sơ năng lực.",
+   "de_xuat": "Quay về bản gốc: quyền sở hữu chuyển sau khi thanh toán đủ phần tương ứng; Bên B được giới thiệu dự án trong hồ sơ năng lực.",
+   "cau_hoi": [],
+   "giu_cau_mau": true
+  },
+  "dich-vu.cam-ket-ket-qua": {
+   "muc": "Thấp",
+   "hop_dong_ghi": "Điều 5.1 không cam kết kết quả cụ thể về thứ hạng và lưu lượng đã được khôi phục; Điều 5.2 số kỳ vọng nằm ở kế hoạch. Qua ba bản: lần 1 bỏ 5.1 và thêm 5.3 cam kết top 3 và tăng 50% (số 30, 32); lần 2 khôi phục 5.1 và bỏ 5.3.",
+   "vi_sao": "Hiện ổn, nhưng khách đã thử đưa cam kết vào một lần nên cần soát kỹ bản cuối.",
+   "de_xuat": "Giữ nguyên; trước khi ký kiểm lại 5.3 không xuất hiện lại.",
+   "cau_hoi": []
+  },
+  "dich-vu.tai-lieu-khach-cung-cap": {
+   "muc": "Không có điều khoản",
+   "hop_dong_ghi": "Không thấy điều khoản bắt Bên A cung cấp tài liệu, quyền truy cập, thông tin đúng hạn. Chỉ có hạn phản hồi ở Điều 2.2.",
+   "vi_sao": "Bên A chậm cung cấp tài liệu thì Bên B vẫn phải bàn giao trước ngày 25 và có thể bị coi là chậm.",
+   "de_xuat": "Thêm: Bên A cung cấp tài liệu trong 03 ngày làm việc; nếu chậm thì thời hạn của Bên B lùi tương ứng.",
+   "cau_hoi": []
+  },
+  "dich-vu.nhan-su-canh-tranh": {
+   "muc": "Trung bình",
+   "hop_dong_ghi": "Điều 11 (mới ở lần 2, số 44 và 45): Bên B không được giao việc cho thầu phụ nếu chưa được Bên A đồng ý bằng văn bản.",
+   "vi_sao": "Bên B phải xin phép khi dùng cộng tác viên viết bài, dễ làm trễ tiến độ.",
+   "de_xuat": "Chỉ cần xin phép khi giao thầu phụ cả một hạng mục; cộng tác viên viết bài do Bên B chịu trách nhiệm thì không cần.",
+   "cau_hoi": []
+  },
+  "dich-vu.cham-dut-dich-vu": {
+   "muc": "Cao",
+   "hop_dong_ghi": "Điều 6.2: Bên A được đơn phương chấm dứt bất kỳ lúc nào, không phải bồi thường. Điều 6.1 tự động gia hạn thêm 3 tháng nếu Bên A không thông báo khác. Bản gốc: mỗi bên được chấm dứt khi bên kia vi phạm nghiêm trọng, báo trước 15 ngày. Sửa ở lần 1, giữ nguyên ở lần 2 (số 35).",
+   "vi_sao": "Chỉ Bên A có quyền chấm dứt tùy ý; Bên B làm xong bài mà Bên A chấm dứt thì không có cơ chế được trả tiền phần đã làm.",
+   "de_xuat": "Quyền chấm dứt hai chiều, báo trước 15 ngày, thanh toán phần đã làm; bỏ hoặc làm rõ tự động gia hạn.",
+   "cau_hoi": [
+    "Điều khoản chỉ cho một bên chấm dứt tùy ý có hợp lệ không?"
+   ]
+  },
+  "dich-vu.phat-boi-thuong": {
+   "muc": "Cao",
+   "hop_dong_ghi": "Điều 4.1: Bên B chịu phạt 10% giá trị phần nghĩa vụ chậm và bồi thường thiệt hại thực tế có chứng cứ cho Bên A; chỉ Bên B bị phạt. Bản gốc: hai chiều, 0,05% mỗi ngày, tối đa 8%. Lần 1 đổi thành 20% cả hợp đồng cộng bồi thường toàn bộ; lần 2 hạ còn 10% (số 27). Điều 4.2 bị bỏ ở lần 1 và khôi phục ở lần 2 (số 28).",
+   "vi_sao": "Phạt một chiều, không tính theo ngày chậm, không có trần theo từng đợt; 10% cho một nghĩa vụ chậm một ngày vẫn là mức rất cao.",
+   "de_xuat": "Đề nghị phạt hai chiều, tính theo ngày chậm, có mức tối đa như bản gốc (0,05% mỗi ngày, tối đa 8%).",
+   "cau_hoi": [
+    "Mức phạt 10% một lần cho nghĩa vụ chậm có nằm trong giới hạn cho phép không?"
+   ]
+  },
+  "dich-vu.bao-mat-du-lieu": {
+   "muc": "Trung bình",
+   "hop_dong_ghi": "Điều 8: Bên B giữ bí mật thông tin của Bên A, không giới hạn thời gian. Bản gốc hai chiều, 02 năm sau khi kết thúc. Sửa ở lần 1, giữ nguyên ở lần 2 (số 39).",
+   "vi_sao": "Chỉ Bên B có nghĩa vụ, kéo dài vô hạn; thông tin Bên B chia sẻ không được bảo vệ.",
+   "de_xuat": "Bảo mật hai chiều, thời hạn 02 năm sau khi kết thúc như bản gốc.",
+   "cau_hoi": []
+  },
+  "dich-vu.ho-so-nang-luc": {
+   "muc": "Trung bình",
+   "hop_dong_ghi": "Điều 7: Bên B không được dùng lại hoặc giới thiệu sản phẩm này. Bản gốc cho phép giới thiệu dự án trong hồ sơ năng lực.",
+   "vi_sao": "Bên B không dùng được dự án làm bằng chứng năng lực khi tìm khách mới.",
+   "de_xuat": "Khôi phục câu cho phép giới thiệu dự án trong hồ sơ năng lực (đi cùng đề xuất ở điểm quyền sở hữu).",
+   "cau_hoi": []
+  },
+  "dich-vu.giam-tru-tien": {
+   "khong_ap_dung": true,
+   "ly_do": "hợp đồng trọn gói theo tháng, không có cơ chế trừ tiền theo từng đầu việc"
+  },
+  "chung.cac-ben": {
+   "muc": "Thấp",
+   "hop_dong_ghi": "Phần đầu ghi tên công ty, địa chỉ, mã số thuế và người đại diện (Giám đốc) của cả hai bên.",
+   "vi_sao": "Thông tin đủ; chưa có giấy tờ chứng minh người ký đúng thẩm quyền.",
+   "de_xuat": "Xin bản sao giấy chứng nhận đăng ký doanh nghiệp của Bên A trước khi ký.",
+   "cau_hoi": []
+  },
+  "chung.tranh-chap": {
+   "muc": "Trung bình",
+   "hop_dong_ghi": "Điều 9: mọi tranh chấp do Tòa án nơi Bên A có trụ sở giải quyết. Bản gốc: thương lượng 30 ngày rồi Tòa án nơi bị đơn có trụ sở. Sửa ở lần 1, giữ nguyên ở lần 2 (số 41).",
+   "vi_sao": "Bên B phải kiện ở nơi của Bên A, và không còn bước thương lượng trước.",
+   "de_xuat": "Khôi phục bước thương lượng 30 ngày và nơi bị đơn có trụ sở.",
+   "cau_hoi": []
+  },
+  "chung.bat-kha-khang": {
+   "muc": "Không có điều khoản",
+   "hop_dong_ghi": "Không thấy điều khoản bất khả kháng.",
+   "vi_sao": "Khi gặp sự cố ngoài tầm kiểm soát, bên bị ảnh hưởng vẫn có thể bị coi là vi phạm.",
+   "de_xuat": "Thêm điều khoản bất khả kháng hai chiều, có hạn báo và hậu quả.",
+   "cau_hoi": []
+  },
+  "chung.thong-bao": {
+   "muc": "Không có điều khoản",
+   "hop_dong_ghi": "Không thấy cách gửi thông báo giữa hai bên (địa chỉ, email, khi nào coi là đã nhận).",
+   "vi_sao": "Thông báo chấm dứt hoặc nghiệm thu gửi sai cách có thể bị coi là chưa gửi.",
+   "de_xuat": "Thêm một đoạn nêu email và địa chỉ nhận thông báo của mỗi bên.",
+   "cau_hoi": []
+  },
+  "chung.sua-doi-phu-luc": {
+   "muc": "Thấp",
+   "hop_dong_ghi": "Điều 1.2 nhắc lập phụ lục riêng cho việc ngoài phạm vi, chưa quy định hình thức sửa đổi và hiệu lực của phụ lục.",
+   "vi_sao": "Phụ lục có nhắc nhưng chưa nói cần hai bên ký.",
+   "de_xuat": "Thêm: sửa đổi và phụ lục chỉ có hiệu lực khi hai bên ký.",
+   "cau_hoi": []
+  },
+  "chung.chuyen-nhuong": {
+   "khong_ap_dung": true,
+   "ly_do": "hai bên là pháp nhân cố định, không dự kiến chuyển nhượng hợp đồng"
+  }
+ },
+ "cau_hoi_them": [
+  {
+   "cau_hoi": "Hợp đồng dùng cả hai cách gọi 'ngày' và 'ngày làm việc'; cần định nghĩa để không tranh cãi khi tính hạn.",
+   "ai_hoi": "luật sư",
+   "lien_quan": "Điều 2 và Điều 3"
+  },
+  {
+   "cau_hoi": "Giá ghi chưa gồm VAT: khi xuất hóa đơn hằng tháng, kế toán cần ghi gì vào hợp đồng để khớp?",
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "lien_quan": "Điều 3"
+  }
+ ],
+ "dieu": {
+  "2": {
+   "muc": "Trung bình",
+   "nhan_xet": "Khách đổi hạn phản hồi 05 ngày thành 30 ngày rồi lùi về 10 ngày, và đổi số lần sửa từ 02 thành không giới hạn rồi 05 lần. Lần 2 đã khôi phục cơ chế mặc nhiên nghiệm thu nhưng hạn và số lần sửa vẫn rộng hơn bản gốc, tiền về chậm và việc nhiều hơn cho Bên B.",
+   "de_xuat": "Đề nghị 05 ngày làm việc và 03 lần sửa miễn phí, các lần sau tính phí theo báo giá.",
+   "cau_hoi": [
+    "Điều 2: hạn phản hồi 05 ngày thành 10 ngày và chỉnh sửa tối đa 02 thành 05 lần miễn phí, nên chốt ở mức nào để không biến thành làm không công?"
+   ],
+   "diem_checklist": [
+    "dich-vu.san-pham-ban-giao",
+    "dich-vu.so-lan-sua"
+   ]
+  },
+  "3": {
+   "muc": "Trung bình",
+   "nhan_xet": "Giá bài nội dung giảm từ 400.000 xuống 350.000 và giá bài mạng xã hội giảm từ 150.000 xuống 120.000, tổng mỗi tháng giảm từ 8.800.000 xuống 7.600.000 đồng chưa gồm VAT. Lần 2 trả lại tạm ứng 50% như bản gốc.",
+   "de_xuat": "Giữ giá bản gốc hoặc nếu chấp nhận giảm thì đổi lại bằng cam kết số tháng tối thiểu.",
+   "cau_hoi": [
+    "Điều 3: giá giảm từ 8.800.000 xuống 7.600.000 đồng mỗi tháng chưa gồm VAT, nếu chấp nhận thì nên đổi lấy cam kết tối thiểu bao nhiêu tháng?"
+   ],
+   "diem_checklist": [
+    "dich-vu.tien-moc-thanh-toan"
+   ]
+  },
+  "4": {
+   "muc": "Cao",
+   "nhan_xet": "Mức phạt đổi từ hai chiều 0,05% mỗi ngày tối đa 8% sang một chiều chỉ Bên B chịu 20% rồi 10% giá trị phần nghĩa vụ chậm. Lần 2 không còn trần và chỉ Bên B bị phạt; mục bồi thường thực tế có chứng cứ được khôi phục.",
+   "de_xuat": "Đề nghị phạt hai chiều, tính theo ngày chậm và có trần tối đa, như bản gốc.",
+   "cau_hoi": [
+    "Điều 4: mức phạt 10% giá trị phần nghĩa vụ chậm chỉ Bên B chịu, so với 0,05% mỗi ngày tối đa 8% hai chiều ở bản gốc, có hợp lý không?"
+   ],
+   "diem_checklist": [
+    "dich-vu.phat-boi-thuong"
+   ]
+  },
+  "5": {
+   "muc": "Thấp",
+   "nhan_xet": "Khách bỏ câu không cam kết kết quả và thêm cam kết top 3 trong 3 tháng ở lần 1, đến lần 2 đã trả về đúng như bản gốc.",
+   "de_xuat": "Giữ nguyên như hiện tại.",
+   "cau_hoi": [],
+   "diem_checklist": [
+    "dich-vu.cam-ket-ket-qua"
+   ]
+  },
+  "6": {
+   "muc": "Cao",
+   "nhan_xet": "Khách thêm tự động gia hạn (6 tháng rồi 3 tháng nếu Bên A không thông báo khác) và cho riêng Bên A được chấm dứt bất kỳ lúc nào không phải bồi thường. Bên B bị ràng buộc còn Bên A thoát được bất kỳ lúc nào.",
+   "de_xuat": "Đề nghị chấm dứt hai chiều, báo trước 15 ngày, bỏ gia hạn tự động hoặc cho Bên B quyền từ chối gia hạn.",
+   "cau_hoi": [
+    "Điều 6: Bên A được chấm dứt bất kỳ lúc nào không bồi thường còn thời hạn tự gia hạn 3 tháng, khoản đã làm mà chưa thanh toán xử lý ra sao?"
+   ],
+   "diem_checklist": [
+    "dich-vu.cham-dut-dich-vu"
+   ]
+  },
+  "7": {
+   "muc": "Cao",
+   "nhan_xet": "Quyền sở hữu sản phẩm chuyển cho Bên A từ lúc tạo ra, không cần thanh toán, và Bên B không được dùng lại hay giới thiệu sản phẩm.",
+   "de_xuat": "Đề nghị quyền sở hữu chuyển sau khi thanh toán đủ, và cho Bên B giới thiệu dự án trong hồ sơ năng lực.",
+   "cau_hoi": [
+    "Điều 7: quyền sở hữu chuyển từ lúc tạo ra thay vì sau khi thanh toán đủ, Bên B có thể bị mất quyền với phần chưa được trả tiền không?"
+   ],
+   "diem_checklist": [
+    "dich-vu.so-huu-san-pham",
+    "dich-vu.ho-so-nang-luc"
+   ]
+  },
+  "8": {
+   "muc": "Trung bình",
+   "nhan_xet": "Bảo mật đổi từ hai chiều có thời hạn 02 năm sang chỉ Bên B giữ bí mật, không giới hạn thời gian.",
+   "de_xuat": "Đề nghị bảo mật hai chiều, thời hạn 02 năm sau khi kết thúc.",
+   "cau_hoi": [
+    "Điều 8: bảo mật chỉ Bên B giữ và không giới hạn thời gian, thay cho hai chiều 02 năm, có nên đề nghị trả về hai chiều không?"
+   ],
+   "diem_checklist": [
+    "dich-vu.bao-mat-du-lieu"
+   ]
+  },
+  "9": {
+   "muc": "Trung bình",
+   "nhan_xet": "Bỏ bước thương lượng 30 ngày; tòa án nơi bị đơn thành tòa án nơi Bên A có trụ sở, bất lợi cho Bên B khi phải đi xa.",
+   "de_xuat": "Đề nghị lại thương lượng 30 ngày trước, tòa án nơi bị đơn có trụ sở.",
+   "cau_hoi": [
+    "Điều 9: bỏ thương lượng 30 ngày và chuyển tòa án về nơi Bên A có trụ sở, chi phí đi lại và luật sư ngoài tỉnh ước tính ra sao?"
+   ],
+   "diem_checklist": [
+    "chung.tranh-chap"
+   ]
+  },
+  "11": {
+   "muc": "Thấp",
+   "nhan_xet": "Khách thêm ở lần 2 điều cấm giao việc cho thầu phụ nếu chưa được Bên A đồng ý bằng văn bản, chỉ ảnh hưởng nếu Bên B có dùng cộng tác viên.",
+   "de_xuat": "Chấp nhận nếu Bên B không dùng thầu phụ; nếu có thì xin đồng ý một lần cho danh sách cộng tác viên.",
+   "cau_hoi": [],
+   "diem_checklist": []
+  }
+ }
+}

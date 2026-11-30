@@ -1,0 +1,134 @@
+{
+ "video": "mau-co-san.mp4",
+ "khung_hinh": "1080x1920",
+ "thoi_luong": 20.0,
+ "da_doc_den_giay": 20.0,
+ "nhip": {
+  "so_diem_cat": 4,
+  "cat_moi_phut": 12.0,
+  "dai_canh_trung_binh": 4.0
+ },
+ "diem_cat": [
+  4.0,
+  9.0,
+  12.5,
+  17.0
+ ],
+ "canh": [
+  {
+   "stt": 1,
+   "tu": 0.0,
+   "den": 4.0,
+   "dai": 4.0,
+   "cu_may": "đứng yên",
+   "do_chuyen_dong": 1.2,
+   "co_mat_nhin_thang": true,
+   "khung": [
+    "f00000.jpg"
+   ],
+   "mo_ta_ai": {
+    "mo_ta": "Người bán hàng đứng trước kệ gỗ và mỉm cười.",
+    "co_canh": "trung",
+    "doi_tuong": [
+     "người",
+     "kệ gỗ"
+    ],
+    "co_nguoi": true
+   }
+  },
+  {
+   "stt": 2,
+   "tu": 4.0,
+   "den": 9.0,
+   "dai": 5.0,
+   "cu_may": "dịch ngang",
+   "do_chuyen_dong": 1.2,
+   "co_mat_nhin_thang": false,
+   "khung": [
+    "f00040.jpg"
+   ],
+   "mo_ta_ai": {
+    "mo_ta": "Cận cảnh bộ bàn ghế gỗ sồi trong phòng khách.",
+    "co_canh": "can",
+    "doi_tuong": [
+     "bàn",
+     "ghế"
+    ],
+    "co_nguoi": false
+   }
+  },
+  {
+   "stt": 3,
+   "tu": 9.0,
+   "den": 12.5,
+   "dai": 3.5,
+   "cu_may": "rung hoặc cầm tay",
+   "do_chuyen_dong": 1.2,
+   "co_mat_nhin_thang": false,
+   "khung": [
+    "f00090.jpg"
+   ]
+  },
+  {
+   "stt": 4,
+   "tu": 12.5,
+   "den": 17.0,
+   "dai": 4.5,
+   "cu_may": "đứng yên",
+   "do_chuyen_dong": 1.2,
+   "co_mat_nhin_thang": true,
+   "khung": [
+    "f00125.jpg"
+   ],
+   "mo_ta_ai": {
+    "mo_ta": "Hai người ngồi nói chuyện bên bàn trà.",
+    "co_canh": "trung",
+    "doi_tuong": [
+     "hai người",
+     "bàn trà"
+    ],
+    "co_nguoi": true
+   }
+  },
+  {
+   "stt": 5,
+   "tu": 17.0,
+   "den": 20.0,
+   "dai": 3.0,
+   "cu_may": "đứng yên",
+   "do_chuyen_dong": 1.2,
+   "co_mat_nhin_thang": false,
+   "khung": [
+    "f00170.jpg"
+   ],
+   "mo_ta_ai": {
+    "mo_ta": "Màn hình cuối có logo và dòng chữ cảm ơn.",
+    "co_canh": "toan",
+    "doi_tuong": [
+     "logo",
+     "chữ"
+    ],
+    "co_nguoi": false
+   }
+  }
+ ],
+ "chu_tren_hinh": [
+  {
+   "tu": 0.5,
+   "den": 3.5,
+   "chu": "Nội thất Sao Mai"
+  },
+  {
+   "tu": 8.0,
+   "den": 10.0,
+   "chu": "Mẹo chọn bàn ghế"
+  },
+  {
+   "tu": 18.0,
+   "den": 20.0,
+   "chu": "Cảm ơn bạn"
+  }
+ ],
+ "bang_anh": [],
+ "ghi_chu": []
+}

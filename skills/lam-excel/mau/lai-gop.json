@@ -1,0 +1,88 @@
+{
+ "ten": "lai-gop",
+ "bang_phu": [],
+ "tieu_de": "Báo cáo lãi gộp theo sản phẩm",
+ "mo_ta": "Doanh thu, giá vốn, lãi gộp, biên lãi gộp từng sản phẩm; đánh giá biên thấp hoặc tốt theo ngưỡng.",
+ "cot": [
+  {
+   "ten": "Ngày",
+   "kieu": "ngay",
+   "mo_ta": "ngày bán",
+   "dong_nghia": [
+    "ngày bán",
+    "ngày chứng từ",
+    "ngày ct",
+    "ngày hđ",
+    "date"
+   ]
+  },
+  {
+   "ten": "Sản phẩm",
+   "kieu": "chu",
+   "mo_ta": "tên sản phẩm",
+   "dong_nghia": [
+    "tên hàng",
+    "hàng hoá",
+    "mặt hàng",
+    "tên sp",
+    "sp",
+    "tên sản phẩm",
+    "tên hàng hoá"
+   ]
+  },
+  {
+   "ten": "Số lượng bán",
+   "kieu": "so",
+   "mo_ta": "số lượng bán",
+   "dong_nghia": [
+    "số lượng",
+    "sl",
+    "sl bán",
+    "số lg",
+    "qty"
+   ]
+  },
+  {
+   "ten": "Giá bán",
+   "kieu": "tien",
+   "mo_ta": "giá bán một đơn vị",
+   "dong_nghia": [
+    "đơn giá",
+    "giá",
+    "đg",
+    "đg bán",
+    "đơn giá bán",
+    "giá bán lẻ",
+    "price"
+   ]
+  },
+  {
+   "ten": "Giá vốn",
+   "kieu": "tien",
+   "mo_ta": "giá vốn một đơn vị",
+   "dong_nghia": [
+    "giá nhập",
+    "giá gốc",
+    "đg vốn",
+    "đơn giá vốn",
+    "đg nhập",
+    "giá nhập kho"
+   ]
+  }
+ ],
+ "cot_tinh": [
+  "Doanh thu = Số lượng bán x Giá bán",
+  "Giá vốn hàng bán = Số lượng bán x Giá vốn",
+  "Lãi gộp = Doanh thu - Giá vốn hàng bán",
+  "Biên lãi gộp = Lãi gộp / Doanh thu"
+ ],
+ "bang_tong_hop": [
+  "Chỉ tiêu chính",
+  "Theo sản phẩm: số lượng, doanh thu, giá vốn, lãi gộp, biên, tỷ trọng lãi, đánh giá"
+ ],
+ "bieu_do": [
+  "Cột chồng: giá vốn hàng bán và lãi gộp theo sản phẩm"
+ ],
+ "vi_du": "lai-gop.csv",
+ "co_ngay_chot": false
+}

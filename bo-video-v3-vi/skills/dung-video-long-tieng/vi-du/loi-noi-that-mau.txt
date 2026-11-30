@@ -1,0 +1,8 @@
+# mỗi dòng một câu đọc; sau dấu | là nhãn gợi ý cảnh (tuỳ chọn); *từ* tô vàng trong phụ đề
+Chiếc sofa da màu be này làm từ da bò mềm, bề mặt mịn và ấm tay. | chat-lieu
+Khung gỗ chắc, đệm ngồi dày vừa đủ để lưng được nâng đỡ. | lung-ghe
+Ngồi xuống là thấy dễ chịu ngay, đọc sách hay xem phim đều thoải mái. | toan-canh
+Màu be dịu nên hợp với phòng khách có nhiều ánh sáng tự nhiên. | phong
+Tay vịn bo tròn, nằm nghiêng cũng không bị cấn. | tay-vin
+Đặt cạnh bàn trà gỗ, cả góc phòng trông gọn và ấm hơn. | ban-tra
+Bạn sẽ muốn ngồi lại lâu hơn một chút. | toan-canh

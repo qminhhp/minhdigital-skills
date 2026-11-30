@@ -1,0 +1,30 @@
+{
+  "ten": "bao-cao-tuan",
+  "cac_site": [
+    {
+      "ten": "Cửa hàng cây Lá Xanh",
+      "site": "sc-domain:la-xanh.example",
+      "du_lieu": "la-xanh",
+      "theo_doi": "theo-doi/la-xanh.csv"
+    },
+    {
+      "ten": "Quán cà phê Hạt Nâu",
+      "site": "https://hat-nau.example/",
+      "du_lieu": "hat-nau",
+      "theo_doi": "theo-doi/hat-nau.csv"
+    },
+    {
+      "ten": "Studio ảnh Góc Phố",
+      "site": "sc-domain:goc-pho.example",
+      "du_lieu": "goc-pho",
+      "theo_doi": "theo-doi/goc-pho.csv"
+    }
+  ],
+  "ra": {
+    "thu_muc": "ket-qua"
+  },
+  "telegram": {
+    "gui": true
+  },
+  "keo_truoc": false
+}

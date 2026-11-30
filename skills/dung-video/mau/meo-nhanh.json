@@ -1,0 +1,129 @@
+{
+ "ma": "meo-nhanh",
+ "ten": "Mẹo nhanh",
+ "mo_ta": "Video 14 đến 26 giây chỉ một mẹo: nêu vấn đề ngay giây đầu, làm từng bước, cho thấy kết quả, rồi nhắc lưu lại.",
+ "tong_giay_goi_y": [
+  14,
+  26
+ ],
+ "nhac": {
+  "che_do": "nho",
+  "am_luong": 0.08,
+  "ghi_chu": "Nhạc nhỏ để không át tiếng người nói. Mẹo có lời thì hạ nhạc xuống nữa hoặc bỏ."
+ },
+ "toi_thieu_clip": 3,
+ "toi_da_canh": 8,
+ "cach_xep": "Cảnh hook và cảnh kết luôn được giữ. Thừa clip thì thêm cảnh Bước làm (tối đa 4 bước). Thiếu clip thì bỏ trước cảnh Kết quả rồi cảnh Vấn đề.",
+ "vai": [
+  {
+   "id": "hook",
+   "ten": "Hook: câu hỏi mở",
+   "mo_ta": "Giây đầu phải khiến người xem dừng lại.",
+   "giay": [
+    2,
+    3
+   ],
+   "uu_tien": 1,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Câu hỏi hoặc vấn đề người xem hay gặp, dưới 8 từ.",
+    "toi_da_ky_tu": 40
+   },
+   "chu_phu": {
+    "che_do": "khong",
+    "goi_y": "Không dùng chữ phụ ở hook.",
+    "toi_da_ky_tu": 0
+   },
+   "hinh_nen_quay": "cảnh cho thấy vấn đề"
+  },
+  {
+   "id": "van-de",
+   "ten": "Vấn đề",
+   "mo_ta": "Cảnh cho thấy rõ cái gì đang sai hoặc bất tiện.",
+   "giay": [
+    3,
+    4
+   ],
+   "uu_tien": 4,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "tuy-chon",
+    "goi_y": "Vấn đề nói gọn.",
+    "toi_da_ky_tu": 35
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Vì sao nó phiền.",
+    "toi_da_ky_tu": 45
+   },
+   "hinh_nen_quay": "cảnh vấn đề"
+  },
+  {
+   "id": "buoc",
+   "ten": "Bước làm",
+   "mo_ta": "Mỗi clip một bước, làm chậm đủ để thấy.",
+   "giay": [
+    3,
+    4
+   ],
+   "uu_tien": 3,
+   "nhan_them": 3,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Ghi số bước và việc cần làm.",
+    "toi_da_ky_tu": 35
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Chú ý nhỏ cho bước đó.",
+    "toi_da_ky_tu": 45
+   },
+   "hinh_nen_quay": "tay đang làm từng bước"
+  },
+  {
+   "id": "ket-qua",
+   "ten": "Kết quả",
+   "mo_ta": "Cảnh sau khi làm xong.",
+   "giay": [
+    3,
+    4
+   ],
+   "uu_tien": 5,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "tuy-chon",
+    "goi_y": "Kết quả nhìn thấy được.",
+    "toi_da_ky_tu": 35
+   },
+   "chu_phu": {
+    "che_do": "khong",
+    "goi_y": "Không cần chữ phụ.",
+    "toi_da_ky_tu": 0
+   },
+   "hinh_nen_quay": "cảnh kết quả"
+  },
+  {
+   "id": "ket",
+   "ten": "Kết: nhắc lưu lại",
+   "mo_ta": "Cảnh chốt, kêu gọi lưu hoặc theo dõi.",
+   "giay": [
+    3,
+    5
+   ],
+   "uu_tien": 2,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Lời nhắc: lưu lại, chia sẻ, theo dõi.",
+    "toi_da_ky_tu": 35
+   },
+   "chu_phu": {
+    "che_do": "khong",
+    "goi_y": "Không dùng chữ phụ ở cảnh kết.",
+    "toi_da_ky_tu": 0
+   },
+   "hinh_nen_quay": "cảnh kết"
+  }
+ ]
+}

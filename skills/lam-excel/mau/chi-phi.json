@@ -1,0 +1,82 @@
+{
+ "ten": "chi-phi",
+ "bang_phu": [],
+ "tieu_de": "Báo cáo chi phí",
+ "mo_ta": "Chi phí theo hạng mục (xếp từ lớn đến nhỏ, lũy kế, nhóm A/B/C), theo bộ phận và theo tháng.",
+ "cot": [
+  {
+   "ten": "Ngày",
+   "kieu": "ngay",
+   "mo_ta": "ngày chi",
+   "dong_nghia": [
+    "ngày chi",
+    "ngày chi tiền",
+    "ngày chứng từ",
+    "ngày ct",
+    "ngày hạch toán",
+    "ngày phát sinh",
+    "date"
+   ]
+  },
+  {
+   "ten": "Hạng mục",
+   "kieu": "chu",
+   "mo_ta": "khoản mục chi phí",
+   "dong_nghia": [
+    "khoản mục",
+    "loại chi phí",
+    "nội dung",
+    "nội dung chi",
+    "khoản chi",
+    "loại chi",
+    "mục chi",
+    "diễn giải",
+    "hạng mục chi phí",
+    "khoản mục chi phí"
+   ]
+  },
+  {
+   "ten": "Bộ phận",
+   "kieu": "chu",
+   "mo_ta": "bộ phận hoặc phòng ban chi",
+   "dong_nghia": [
+    "phòng ban",
+    "đơn vị",
+    "phòng",
+    "bp",
+    "bộ phận chi",
+    "trung tâm chi phí"
+   ]
+  },
+  {
+   "ten": "Số tiền",
+   "kieu": "tien",
+   "mo_ta": "số tiền chi",
+   "dong_nghia": [
+    "giá trị",
+    "thành tiền",
+    "chi phí",
+    "số tiền chi",
+    "tiền",
+    "st",
+    "tổng tiền",
+    "số chi"
+   ]
+  }
+ ],
+ "cot_tinh": [
+  "Tháng = ngày đầu tháng của ngày chi"
+ ],
+ "bang_tong_hop": [
+  "Chỉ tiêu chính",
+  "Theo hạng mục: tổng chi, tỷ trọng, lũy kế, nhóm A/B/C",
+  "Theo bộ phận",
+  "Theo tháng"
+ ],
+ "bieu_do": [
+  "Pareto: cột tổng chi + đường lũy kế theo hạng mục",
+  "Tròn: tỷ trọng chi theo bộ phận"
+ ],
+ "vi_du": "chi-phi.csv",
+ "co_ngay_chot": false
+}

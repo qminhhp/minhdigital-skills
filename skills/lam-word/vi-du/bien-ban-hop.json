@@ -1,0 +1,70 @@
+{
+  "mau": "bien-ban-hop",
+  "co_quan": "Công ty TNHH Nội thất Sao Mai",
+  "so": "07",
+  "ky_hieu": "BB-SM",
+  "dia_danh": "Hà Nội",
+  "ngay": "2026-11-05",
+  "chu_de": "Họp giao ban kế hoạch làm mới showroom cuối năm",
+  "ngay_hop": "2026-11-05",
+  "gio_bat_dau": "9 giờ",
+  "gio_ket_thuc": "10 giờ 15",
+  "dia_diem": "Phòng họp tầng 2, trụ sở Công ty",
+  "chu_toa": {
+    "ten": "Nguyễn Văn An",
+    "chuc_vu": "Giám đốc"
+  },
+  "thu_ky": {
+    "ten": "Trần Thị Mai",
+    "chuc_vu": "Trợ lý hành chính"
+  },
+  "thanh_phan": [
+    {
+      "ten": "Nguyễn Văn An",
+      "chuc_vu": "Giám đốc"
+    },
+    {
+      "ten": "Phạm Thị Lan",
+      "chuc_vu": "Trưởng phòng Kinh doanh"
+    },
+    {
+      "ten": "Lê Quốc Hùng",
+      "chuc_vu": "Trưởng phòng Thiết kế"
+    },
+    {
+      "ten": "Trần Thị Mai",
+      "chuc_vu": "Trợ lý hành chính"
+    }
+  ],
+  "vang_mat": [
+    "Đỗ Minh Khoa (Trưởng phòng Kế toán, đi công tác)"
+  ],
+  "dien_bien": [
+    {
+      "nguoi": "Phạm Thị Lan",
+      "noi_dung": "Báo cáo doanh số tháng 10 đạt 820.000.000 đồng, tăng 12% so với tháng 9. Showroom cần làm mới khu trưng bày trước dịp cuối năm."
+    },
+    {
+      "nguoi": "Lê Quốc Hùng",
+      "noi_dung": "Đề xuất bố trí lại 3 khu trưng bày, dự toán chi phí 45.000.000 đồng, thời gian thi công 7 ngày."
+    },
+    "Giám đốc Nguyễn Văn An đồng ý với phương án và yêu cầu hoàn thành trước ngày 20/11/2026."
+  ],
+  "ket_luan": [
+    "Thống nhất làm mới 3 khu trưng bày với kinh phí không quá 45.000.000 đồng.",
+    "Hoàn thành trước ngày 20/11/2026.",
+    "Giao ông Lê Quốc Hùng chịu trách nhiệm thi công, bà Phạm Thị Lan phụ trách nội dung trưng bày."
+  ],
+  "cong_viec": [
+    {
+      "viec": "Chốt bản vẽ bố trí 3 khu trưng bày",
+      "nguoi_phu_trach": "Lê Quốc Hùng",
+      "han": "2026-11-10"
+    },
+    {
+      "viec": "Chuẩn bị hàng mẫu và bảng giá trưng bày",
+      "nguoi_phu_trach": "Phạm Thị Lan",
+      "han": "2026-11-15"
+    }
+  ]
+}

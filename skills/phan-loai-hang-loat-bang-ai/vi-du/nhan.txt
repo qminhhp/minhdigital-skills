@@ -1,0 +1,5 @@
+# mỗi dòng: nhãn: mô tả ngắn (ranh giới giữa các nhãn)
+khen: bình luận tỏ ý hài lòng, khen chất lượng hoặc dịch vụ
+che: bình luận phàn nàn, thất vọng, chê, kể cả khi có khen một phần nhưng kết luận là không hài lòng
+hoi-gia: bình luận hỏi giá, xin báo giá, hỏi mua sỉ
+khac: câu hỏi hoặc bình luận khác (địa chỉ, giờ mở cửa, giao hàng, bảo hành, rủ bạn bè, cảm ơn)

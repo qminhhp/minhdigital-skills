@@ -1,0 +1,69 @@
+[
+ {
+  "viet": "CEO",
+  "doc": "xi i ô"
+ },
+ {
+  "viet": "KPI",
+  "doc": "ca pê i"
+ },
+ {
+  "viet": "OKR",
+  "doc": "ô ca e rờ"
+ },
+ {
+  "viet": "SOP",
+  "doc": "ét ô pê"
+ },
+ {
+  "viet": "CRM",
+  "doc": "xi a em"
+ },
+ {
+  "viet": "ERP",
+  "doc": "i a pi"
+ },
+ {
+  "viet": "B2B",
+  "doc": "bi tu bi"
+ },
+ {
+  "viet": "VAT",
+  "doc": "vê a tê"
+ },
+ {
+  "viet": "TNHH",
+  "doc": "trách nhiệm hữu hạn"
+ },
+ {
+  "viet": "CP",
+  "doc": "cổ phần"
+ },
+ {
+  "viet": "TP.HCM",
+  "doc": "thành phố Hồ Chí Minh"
+ },
+ {
+  "viet": "v.v.",
+  "doc": "vân vân",
+  "kieu": "chinh-xac"
+ },
+ {
+  "viet": "STT",
+  "doc": "số thứ tự"
+ },
+ {
+  "viet": "Zoom",
+  "doc": "zum"
+ },
+ {
+  "viet": "Slack",
+  "doc": "slách"
+ },
+ {
+  "viet": "\\bQ\\.?(\\d{1,2})\\b",
+  "doc": "quận \\1",
+  "kieu": "mau",
+  "ghi_chu": "Q1, Q.7"
+ }
+]

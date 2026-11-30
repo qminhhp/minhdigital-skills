@@ -1,0 +1,2 @@
+# Mỗi dòng một URL. Dòng bắt đầu bằng # là chú thích.
+https://example.com/

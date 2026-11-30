@@ -1,0 +1,17 @@
+[
+ {
+  "viet": "ffmpeg",
+  "doc": "ép ép em pếch",
+  "ghi_chu": "tên công cụ"
+ },
+ {
+  "viet": "Wi-Fi",
+  "doc": "oai phai"
+ },
+ {
+  "viet": "(\\d+)x(\\d+)",
+  "doc": "\\1 nhân \\2",
+  "kieu": "mau",
+  "ghi_chu": "kích thước ảnh 1920x1080"
+ }
+]

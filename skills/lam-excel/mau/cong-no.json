@@ -1,0 +1,114 @@
+{
+ "ten": "cong-no",
+ "bang_phu": [],
+ "tieu_de": "Báo cáo công nợ phải thu và tuổi nợ",
+ "mo_ta": "Công nợ theo khách hàng, chia theo nhóm ngày quá hạn (1-30, 31-60, 61-90, trên 90 ngày) tính đến ngày chốt.",
+ "cot": [
+  {
+   "ten": "Khách hàng",
+   "kieu": "chu",
+   "mo_ta": "tên khách hàng",
+   "dong_nghia": [
+    "tên khách",
+    "tên khách hàng",
+    "khách",
+    "kh",
+    "tên kh",
+    "đối tượng",
+    "tên đối tượng",
+    "customer"
+   ]
+  },
+  {
+   "ten": "Số hoá đơn",
+   "kieu": "chu",
+   "mo_ta": "số hoặc mã hoá đơn",
+   "dong_nghia": [
+    "số hđ",
+    "số hóa đơn",
+    "mã hđ",
+    "hđ",
+    "số hđ gtgt",
+    "số chứng từ",
+    "số ct",
+    "số phiếu",
+    "invoice"
+   ]
+  },
+  {
+   "ten": "Ngày hoá đơn",
+   "kieu": "ngay",
+   "mo_ta": "ngày xuất hoá đơn",
+   "dong_nghia": [
+    "ngày hđ",
+    "ngày hóa đơn",
+    "ngày lập hđ",
+    "ngày lập",
+    "ngày xuất hđ",
+    "ngày chứng từ",
+    "ngày ct"
+   ]
+  },
+  {
+   "ten": "Hạn thanh toán",
+   "kieu": "ngay",
+   "mo_ta": "ngày đến hạn phải trả",
+   "dong_nghia": [
+    "hạn tt",
+    "hạn trả",
+    "hạn thanh toán",
+    "ngày đến hạn",
+    "ngày hết hạn",
+    "hạn",
+    "hạn nợ",
+    "due date"
+   ]
+  },
+  {
+   "ten": "Giá trị hoá đơn",
+   "kieu": "tien",
+   "mo_ta": "tổng tiền của hoá đơn",
+   "dong_nghia": [
+    "số tiền",
+    "giá trị hđ",
+    "giá trị hóa đơn",
+    "tổng tiền",
+    "tổng tiền hđ",
+    "tiền hđ",
+    "thành tiền",
+    "phải thu",
+    "tổng giá trị",
+    "giá trị"
+   ]
+  },
+  {
+   "ten": "Đã thanh toán",
+   "kieu": "tien",
+   "mo_ta": "số tiền khách đã trả",
+   "dong_nghia": [
+    "đã tt",
+    "đã thu",
+    "đã trả",
+    "đã thanh toán",
+    "số tiền đã thu",
+    "số đã thu",
+    "đã nhận",
+    "thanh toán"
+   ]
+  }
+ ],
+ "cot_tinh": [
+  "Còn nợ = Giá trị hoá đơn - Đã thanh toán",
+  "Số ngày quá hạn = Ngày chốt - Hạn thanh toán (không âm)",
+  "Nhóm tuổi nợ (Chưa quá hạn, 1-30, 31-60, 61-90, Trên 90 ngày)"
+ ],
+ "bang_tong_hop": [
+  "Chỉ tiêu chính",
+  "Ma trận khách hàng x nhóm tuổi nợ, tổng còn nợ, tỷ lệ quá hạn"
+ ],
+ "bieu_do": [
+  "Cột chồng: tuổi nợ theo khách hàng"
+ ],
+ "vi_du": "cong-no.csv",
+ "co_ngay_chot": true
+}

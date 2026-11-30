@@ -1,0 +1,92 @@
+{
+ "ten": "doanh-so",
+ "bang_phu": [],
+ "tieu_de": "Báo cáo doanh số",
+ "mo_ta": "Doanh số theo khu vực và theo sản phẩm, có tỷ trọng, cột và biểu đồ tròn.",
+ "cot": [
+  {
+   "ten": "Ngày",
+   "kieu": "ngay",
+   "mo_ta": "ngày bán hàng",
+   "dong_nghia": [
+    "ngày bán",
+    "ngày chứng từ",
+    "ngày ct",
+    "ngày hđ",
+    "ngày lập",
+    "ngày bán hàng",
+    "date"
+   ]
+  },
+  {
+   "ten": "Sản phẩm",
+   "kieu": "chu",
+   "mo_ta": "tên sản phẩm hoặc tên hàng",
+   "dong_nghia": [
+    "tên hàng",
+    "hàng hoá",
+    "mặt hàng",
+    "tên sp",
+    "sp",
+    "tên sản phẩm",
+    "tên hàng hoá",
+    "product",
+    "item"
+   ]
+  },
+  {
+   "ten": "Khu vực",
+   "kieu": "chu",
+   "mo_ta": "khu vực, tỉnh, chi nhánh bán hàng",
+   "dong_nghia": [
+    "tỉnh",
+    "tỉnh thành",
+    "chi nhánh",
+    "vùng",
+    "kv",
+    "thị trường",
+    "region"
+   ]
+  },
+  {
+   "ten": "Số lượng",
+   "kieu": "so",
+   "mo_ta": "số lượng bán",
+   "dong_nghia": [
+    "sl",
+    "số lg",
+    "sl bán",
+    "số lượng bán",
+    "qty",
+    "quantity"
+   ]
+  },
+  {
+   "ten": "Đơn giá",
+   "kieu": "tien",
+   "mo_ta": "giá bán một đơn vị",
+   "dong_nghia": [
+    "đg",
+    "đ giá",
+    "giá bán",
+    "đơn giá bán",
+    "giá",
+    "price"
+   ]
+  }
+ ],
+ "cot_tinh": [
+  "Thành tiền = Số lượng x Đơn giá"
+ ],
+ "bang_tong_hop": [
+  "Chỉ tiêu chính",
+  "Theo khu vực (doanh số, số dòng, trung bình, tỷ trọng)",
+  "Theo sản phẩm (số lượng, doanh số, tỷ trọng)"
+ ],
+ "bieu_do": [
+  "Cột: doanh số theo sản phẩm",
+  "Tròn: tỷ trọng doanh số theo khu vực"
+ ],
+ "vi_du": "doanh-so.csv",
+ "co_ngay_chot": false
+}

@@ -1,0 +1,21 @@
+{
+  "ghi_chu": "Mốc CTR kỳ vọng (phần trăm) theo TỪNG vị trí trên trang kết quả, dùng khi tieu_de.py chon chưa đủ số liệu riêng của site. Đây là mốc ước lệ để xếp thứ tự, KHÔNG phải số của Google và không dự báo. Sửa tự do cho hợp ngành của bạn; chạy chon với --muc-ctr <tệp> để dùng tệp khác. Trang ở vị trí lẻ (ví dụ 3,4) được so với điểm nội suy giữa hai mốc liền nhau.",
+  "ctr_pct": {
+    "1": 28.0,
+    "2": 15.0,
+    "3": 10.0,
+    "4": 7.0,
+    "5": 5.0,
+    "6": 4.0,
+    "7": 3.2,
+    "8": 2.6,
+    "9": 2.2,
+    "10": 1.9,
+    "11-20": 0.8
+  },
+  "do_tren_site": {
+    "ghi_chu": "Một vị trí (làm tròn) dùng số đo của chính site khi có từ chừng này dòng từ khoá x trang VÀ từ chừng này lượt hiển thị trong vị trí đó; chưa đủ thì dùng mốc ước lệ ở trên.",
+    "toi_thieu_dong": 20,
+    "toi_thieu_hien_thi": 2000
+  }
+}

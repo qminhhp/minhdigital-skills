@@ -1,0 +1,40 @@
+﻿Mã SP,Tên hàng,Nhóm,ĐVT,Đơn giá (VNĐ),Ghi chú
+MA-GH01,Ghế xoay lưới có tựa đầu,Ghế văn phòng,cái,1750000,"Lưng lưới, tựa đầu, chân nhựa, piston loại 1"
+MA-GH02,Ghế xoay lưới không tựa đầu,Ghế văn phòng,cái,1320000,"Lưng lưới, tay cố định"
+MA-GH03,Ghế giám đốc da PU,Ghế văn phòng,cái,4040000,"Da PU, chân inox, ngả lưng"
+MA-GH04,Ghế họp chân quỳ,Ghế văn phòng,cái,1.250.000 đ,"Khung thép mạ, đệm nỉ"
+MA-GH05,Ghế chờ 3 chỗ băng inox,Ghế văn phòng,cái,2830000,"Băng inox, đệm PU"
+MA-GH06,Ghế đôn tiếp khách,Ghế văn phòng,cái,660000,Đôn tròn bọc vải
+MA-BL01,Bàn làm việc 1m2,Bàn làm việc,cái,1890000,"MFC chống ẩm 25mm, chân sắt sơn tĩnh điện"
+MA-BL02,Bàn làm việc 1m4,Bàn làm việc,cái,2230000,"MFC chống ẩm 25mm, chân sắt sơn tĩnh điện"
+MA-BL03,Bàn làm việc 1m6,Bàn làm việc,cái,2650000,"MFC chống ẩm 25mm, chân sắt sơn tĩnh điện"
+MA-BL04,Bàn giám đốc 1m8,Bàn làm việc,cái,7080000,"Veneer sồi, hộc tủ phụ bên phải"
+MA-BL05,Bàn họp 10 người,Bàn làm việc,cái,11210000,"Mặt 3m2 x 1m2, chân gỗ đặc"
+MA-BL06,Bàn họp 6 người,Bàn làm việc,cái,6560000,"Mặt 2m x 1m, chân sắt"
+MA-BL07,Bàn chữ L 1m6,Bàn làm việc,cái,4160000,"MFC 25mm, kèm hộc di động"
+MA-BL08,Vách ngăn bàn làm việc,Bàn làm việc,m,460000,"Khung nhôm, bọc nỉ, cao 40cm"
+MA-TU01,Tủ hồ sơ gỗ 3 buồng,Tủ,cái,3090000,"MFC 18mm, 3 cánh mở, khoá chung"
+MA-TU01-C,Tủ hồ sơ gỗ 3 buồng,Tủ,cái,2750000,giá cũ 2025
+MA-TU02,Tủ hồ sơ cánh kính,Tủ,cái,3940000,"Cánh kính cường lực, 4 tầng"
+MA-TU03,Tủ locker 6 ngăn,Tủ,cái,5320000,"Thép sơn tĩnh điện, khoá riêng"
+MA-TU04,Tủ tài liệu thấp 1m2,Tủ,cái,2330000,"MFC 18mm, 2 cánh"
+MA-TU05,Tủ quần áo 3 cánh 1m6,Tủ,cái,8220000,Gỗ công nghiệp phủ melamine
+MA-SF01,Sofa văng 2m vải bố,Sofa,bộ,9310000,"Khung gỗ tự nhiên, vải bố"
+MA-SF02,Sofa góc L vải nỉ,Sofa,bộ,16060000,"Khung gỗ sồi, đệm mút D40"
+MA-SF03,Sofa băng 3 chỗ da công nghiệp,Sofa,bộ,13490000,"Da công nghiệp, chân gỗ"
+MA-SF04,Sofa đơn thư giãn,Sofa,cái,5080000,"Vải nỉ, chân gỗ"
+MA-SF05,Sofa văn phòng 2 chỗ,Sofa,bộ,6440000,"Da PU, kích thước 1m6"
+MA-SF06,Bàn trà mặt đá,Sofa,cái,2520000,"Mặt đá nhân tạo, chân sắt"
+MA-GI01,Giường ngủ gỗ sồi 1m6,Giường,cái,11300000,"Gỗ sồi, đầu giường bọc nỉ"
+MA-GI02,Giường ngủ gỗ sồi 1m8,Giường,cái,13020000,"Gỗ sồi, đầu giường bọc nỉ"
+MA-GI03,Giường bọc nỉ đầu cao 1m8,Giường,cái,14680000,"Khung gỗ, bọc nỉ, đầu cao 1m2"
+MA-GI04,Giường tầng trẻ em,Giường,cái,8880000,"Gỗ thông, kèm thang"
+MA-GI05,Tab đầu giường,Giường,cái,1120000,2 ngăn kéo
+MA-BA01,Bàn ăn 4 người,Bàn ăn,cái,5940000,Mặt gỗ sồi 1m2 x 0m7
+MA-BA02,Bàn ăn 6 người mặt đá,Bàn ăn,cái,11730000,"Mặt đá 1m6 x 0m8, chân sắt"
+MA-BA03,Bàn ăn 8 người gỗ óc chó,Bàn ăn,cái,17670000,"Gỗ óc chó nhập khẩu, 2m2 x 1m"
+MA-BA04,Ghế ăn bọc nỉ,Bàn ăn,cái,1380000,"Khung gỗ, bọc nỉ"
+MA-BA05,Ghế ăn gỗ sồi,Bàn ăn,cái,1220000,Gỗ sồi tự nhiên
+MA-BA06,Bàn console,Bàn ăn,cái,3150000,"Gỗ sồi, 1m2 x 0m35"
+MA-PK01,Công lắp đặt tại nhà khách,Dịch vụ,công,330000,Tính theo ngày công
+MA-PK02,Kệ trang trí văn phòng,Phụ kiện,cái,1880000,"Khung sắt, 5 tầng"

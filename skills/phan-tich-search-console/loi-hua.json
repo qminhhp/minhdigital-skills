@@ -1,0 +1,16 @@
+{
+  "ghi_chu": "Danh sách cụm bị coi là LỜI HỨA khi tiêu đề mới có mà tiêu đề cũ và các truy vấn của trang không có. tieu_de.py kiem chỉ dò theo danh sách này (so khớp chữ, bỏ dấu, không phân biệt hoa thường), KHÔNG hiểu nội dung trang. Thêm bớt tự do; chạy kiem với --loi-hua <tệp> để dùng tệp khác.",
+  "cum": [
+    "giao hàng", "giao tận nơi", "giao tận nhà", "giao tận", "tận nơi", "tận nhà", "giao nhanh", "giao ngay", "giao trong ngày", "giao hoả tốc", "ship",
+    "miễn phí", "free", "freeship", "tặng", "quà tặng", "khuyến mãi", "khuyến mại", "ưu đãi", "giảm giá", "giảm", "sale", "giá rẻ", "giá tốt", "giá sốc", "giá gốc", "giá tận gốc", "rẻ nhất", "giá rẻ nhất",
+    "bảo hành", "trả góp", "trả chậm", "đổi trả", "hoàn tiền", "cam kết", "đảm bảo", "uy tín", "uy tín nhất",
+    "trong ngày", "trong 24h", "trong 1 giờ", "24/7", "24h", "cả ngày", "mọi lúc",
+    "số 1", "số một", "hàng đầu", "tốt nhất", "đẹp nhất", "chất lượng nhất", "nhất việt nam", "lớn nhất", "đầu tiên",
+    "chính hãng", "chính gốc", "nhập khẩu", "hàng thật", "đặc sản", "độc quyền", "duy nhất",
+    "đặt online", "đặt hàng", "đặt ngay", "đặt trước", "mua ngay", "mua online", "nhanh chóng", "lấy ngay"
+  ],
+  "so_cu_the": true,
+  "dia_diem": true,
+  "ghi_chu_so_cu_the": "so_cu_the: con số trong tiêu đề mới (trừ năm 19xx, 20xx) mà tiêu đề cũ và truy vấn không có, ví dụ 100%, 5 sao, 10 năm, 199.000.",
+  "ghi_chu_dia_diem": "dia_diem: cụm 'tại <Tên Riêng>' (chữ ngay sau 'tại' viết hoa, hoặc là số nhà) mà nơi đó không có trong tiêu đề cũ và truy vấn, ví dụ 'tại Đà Lạt'. 'tại nhà', 'tại chỗ', 'tại sao', 'tại đây' không bị bắt (kể cả khi tiêu đề viết hoa từng chữ); nếu với trang của bạn đó là lời hứa (ví dụ dịch vụ sửa tại nhà) thì thêm vào danh sách cum."
+}

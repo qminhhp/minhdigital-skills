@@ -1,0 +1,213 @@
+{
+ "loai": "thi-cong",
+ "ten": "Thi công",
+ "mo_ta": "Thi công xây dựng, cải tạo, lắp đặt nội thất, hệ thống. Soát từ góc chủ nhà hoặc nhà thầu.",
+ "muc": [
+  {
+   "ma": "pham-vi-ban-ve",
+   "nhom": "Phạm vi và vật liệu",
+   "diem": "Phạm vi thi công, bản vẽ và bảng khối lượng đính kèm, vật liệu quy định (hãng, mã, quy cách), thứ gì không gồm.",
+   "vi_sao": "Không có bản vẽ và bảng khối lượng thì mỗi hạng mục đều có thể bị hiểu khác nhau, và nhà thầu thay vật liệu rẻ hơn.",
+   "tu_khoa": "bản vẽ|khối lượng|vật tư|vật liệu|hạng mục|phạm vi",
+   "thieu_la": "cao",
+   "hoi": [
+    "Bản vẽ, bảng khối lượng và quy định vật liệu đính kèm đã đủ chi tiết để làm căn cứ nghiệm thu chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "gia-tron-goi-khoi-luong",
+   "nhom": "Cách tính giá",
+   "diem": "Giá trọn gói hay theo khối lượng thực tế, cách đo khối lượng, đơn giá cho việc bổ sung, quyết toán thế nào.",
+   "vi_sao": "Trọn gói mà không rõ gồm gì thì phần thiếu bị tính thêm; theo khối lượng mà không có trần thì giá cuối vượt dự kiến.",
+   "tu_khoa": "trọn gói|đơn giá|khối lượng thực tế|quyết toán|giá trị hợp đồng",
+   "thieu_la": "cao",
+   "hoi": [
+    "Cách tính giá (trọn gói hoặc theo khối lượng) trong hợp đồng có rủi ro vượt chi phí không?"
+   ],
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "co_do": []
+  },
+  {
+   "ma": "phat-sinh-thay-doi",
+   "nhom": "Phát sinh và thay đổi",
+   "diem": "Việc phát sinh: ai duyệt bằng văn bản, đơn giá, thời hạn báo; thay đổi thiết kế giữa chừng.",
+   "vi_sao": "Phát sinh miệng, không chữ ký là nguồn tranh chấp lớn nhất lúc quyết toán.",
+   "tu_khoa": "phát sinh|thay đổi thiết kế|phụ lục|duyệt bằng văn bản|bổ sung khối lượng",
+   "thieu_la": "cao",
+   "hoi": [
+    "Quy trình duyệt việc phát sinh bằng văn bản có đủ chặt để tránh tranh chấp khi quyết toán không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "phát sinh[^.]{0,60}(nhà thầu chịu|không tính|miễn phí|tự chịu)",
+     "ghi_chu": "Nhà thầu phải chịu việc phát sinh",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "tien-do-moc",
+   "nhom": "Tiến độ",
+   "diem": "Ngày bắt đầu phụ thuộc điều kiện nào (mặt bằng, tạm ứng), mốc bàn giao, gia hạn khi gặp thời tiết hoặc do chủ nhà chậm.",
+   "vi_sao": "Tiến độ cố định mà không nêu điều kiện bắt đầu thì nhà thầu vẫn bị phạt dù chủ nhà chậm giao mặt bằng.",
+   "tu_khoa": "tiến độ|thời gian thi công|bắt đầu|hoàn thành|mặt bằng|bàn giao",
+   "thieu_la": "cao",
+   "hoi": [
+    "Tiến độ và điều kiện bắt đầu, gia hạn trong hợp đồng có hợp lý với thực tế thi công không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "tam-ung-giu-lai",
+   "nhom": "Tạm ứng và thanh toán",
+   "diem": "Tạm ứng, đợt thanh toán theo tiến độ, tiền giữ lại để bảo hành (bao nhiêu phần trăm, bao lâu), hạn trả.",
+   "vi_sao": "Tạm ứng quá cao làm chủ nhà rủi ro nếu nhà thầu bỏ dở; giữ lại quá lâu làm nhà thầu thiếu vốn.",
+   "tu_khoa": "tạm ứng|thanh toán|giữ lại|bảo lãnh|đợt\\s*\\d",
+   "thieu_la": "cao",
+   "hoi": [
+    "Cách chia đợt thanh toán và phần tiền giữ lại có cân bằng rủi ro giữa hai bên không?"
+   ],
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "co_do": [
+    {
+     "re": "(giữ lại|bảo lãnh)[^.]{0,60}\\d+([.,]\\d+)?\\s*%",
+     "ghi_chu": "Có giữ lại tiền hoặc bảo lãnh theo phần trăm: kiểm tra thời hạn giữ",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "nghiem-thu",
+   "nhom": "Nghiệm thu",
+   "diem": "Nghiệm thu từng hạng mục hay cuối cùng, tiêu chí, thời hạn chủ nhà phản hồi, im lặng có coi là chấp nhận không.",
+   "vi_sao": "Nghiệm thu vô thời hạn làm chậm thanh toán; mặc nhiên chấp nhận làm chủ nhà mất quyền khi chưa kịp kiểm.",
+   "tu_khoa": "nghiệm thu|biên bản|tiêu chuẩn|kiểm tra",
+   "thieu_la": "cao",
+   "hoi": [
+    "Quy trình nghiệm thu có tiêu chí, hạn phản hồi và cách xử lý hạng mục chưa đạt không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "(coi như|xem như|mặc nhiên)[^.]{0,40}(nghiệm thu|chấp nhận)",
+     "ghi_chu": "Mặc nhiên nghiệm thu khi im lặng",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "phat-cham-tien-do",
+   "nhom": "Phạt chậm tiến độ",
+   "diem": "Mức phạt, trần tối đa, miễn phạt khi lỗi do chủ nhà hoặc bất khả kháng.",
+   "vi_sao": "Phạt theo phần trăm mỗi ngày chạy nhanh và có thể ăn hết lợi nhuận hoặc vượt giá trị hạng mục.",
+   "tu_khoa": "phạt|chậm tiến độ|bồi thường|chậm bàn giao",
+   "thieu_la": "cao",
+   "hoi": [
+    "Mức phạt chậm tiến độ có trần, có miễn khi chậm do chủ nhà và có hợp lệ không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "\\d+([.,]\\d+)?\\s*%[^.]{0,50}(mỗi|một|/)\\s*ngày|(mỗi|một)\\s*ngày[^.]{0,50}\\d+([.,]\\d+)?\\s*%",
+     "ghi_chu": "Phạt phần trăm cho mỗi ngày chậm",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "bao-hanh-bao-tri",
+   "nhom": "Bảo hành",
+   "diem": "Thời hạn bảo hành từng phần, điều kiện loại trừ (tự sửa, dùng sai), thời hạn nhà thầu phải đến khắc phục.",
+   "vi_sao": "Bảo hành chung chung hoặc loại trừ quá rộng làm chủ nhà không đòi được khi lỗi xuất hiện.",
+   "tu_khoa": "bảo hành|bảo trì|khắc phục|thời hạn bảo hành",
+   "thieu_la": "cao",
+   "hoi": [
+    "Phạm vi, thời hạn và điều kiện loại trừ bảo hành có hợp lý với từng hạng mục không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "an-toan-lao-dong",
+   "nhom": "An toàn công trường",
+   "diem": "An toàn lao động, vệ sinh, bảo hiểm công trình, ai chịu khi có tai nạn hoặc làm hỏng đồ của người khác.",
+   "vi_sao": "Chủ nhà có thể bị kéo vào trách nhiệm khi thợ gặp tai nạn tại nhà mình nếu hợp đồng không phân chia.",
+   "tu_khoa": "an toàn|tai nạn|bảo hiểm|vệ sinh|an ninh",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Trách nhiệm khi có tai nạn lao động hoặc hư hại tài sản liền kề được chia thế nào và có cần bảo hiểm không?"
+   ],
+   "ai_hoi": "tư vấn bảo hiểm",
+   "co_do": []
+  },
+  {
+   "ma": "thau-phu-nhan-cong",
+   "nhom": "Thầu phụ và nhân công",
+   "diem": "Có được giao thầu phụ không, ai chịu trách nhiệm về thầu phụ và thợ.",
+   "vi_sao": "Chủ nhà làm việc với một nhà thầu nhưng thực tế người làm là thầu phụ không rõ danh tính.",
+   "tu_khoa": "thầu phụ|nhà thầu phụ|nhân công|thợ|đội thi công",
+   "thieu_la": "thap",
+   "hoi": [
+    "Việc giao thầu phụ có cần chủ nhà đồng ý, và nhà thầu chính còn chịu trách nhiệm không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "cap-vat-tu",
+   "nhom": "Vật tư do ai cấp",
+   "diem": "Vật tư do ai cấp; vật tư chủ nhà cấp bị hỏng hoặc hao hụt thì sao; có được thay thế vật liệu tương đương không.",
+   "vi_sao": "Vật tư chủ nhà tự mua bị lỗi thì nhà thầu và chủ nhà đổ lỗi cho nhau; thay vật liệu tương đương là chỗ hay hạ cấp.",
+   "tu_khoa": "vật tư|khách cung cấp|chủ đầu tư cung cấp|thay thế tương đương|hao hụt",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Việc cấp và thay thế vật tư có điều kiện và ai chịu hao hụt đã rõ chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "giay-phep-dieu-kien",
+   "nhom": "Giấy phép và điều kiện nơi làm",
+   "diem": "Giấy phép, xin phép ban quản lý tòa nhà, điều kiện điện nước, giờ thi công: ai lo.",
+   "vi_sao": "Công trình bị dừng vì thiếu giấy phép hoặc bị ban quản lý nhắc nhở mà chưa rõ ai chịu thì tiến độ trễ.",
+   "tu_khoa": "giấy phép|ban quản lý|điện nước|mặt bằng thi công|xin phép|giờ thi công",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Công trình cần giấy phép hoặc xin phép nào, và hợp đồng đã giao đúng người lo chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "don-dep-hoan-cong",
+   "nhom": "Dọn dẹp và hồ sơ hoàn công",
+   "diem": "Dọn dẹp khi xong, bàn giao hồ sơ, bản vẽ hoàn công, hướng dẫn sử dụng.",
+   "vi_sao": "Không có bản vẽ hoàn công thì lần sửa sau khó biết đường điện nước đi đâu.",
+   "tu_khoa": "dọn dẹp|vệ sinh công trình|hoàn công|bàn giao hồ sơ|hướng dẫn sử dụng",
+   "thieu_la": "thap",
+   "hoi": [
+    "Hồ sơ hoàn công và việc dọn dẹp có được ghi là điều kiện để thanh toán đợt cuối không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "quyet-toan-thanh-ly",
+   "nhom": "Quyết toán và thanh lý",
+   "diem": "Hạn lập quyết toán, hạn chủ nhà duyệt, chốt khối lượng, thanh lý hợp đồng.",
+   "vi_sao": "Quyết toán kéo dài làm tiền cuối bị giữ lâu, hoặc phần tiền giữ lại không có ngày trả.",
+   "tu_khoa": "quyết toán|thanh lý|chốt khối lượng|biên bản thanh lý",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Thời hạn quyết toán và thanh lý có rõ ràng và có hệ quả nếu chậm không?"
+   ],
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "co_do": []
+  }
+ ]
+}

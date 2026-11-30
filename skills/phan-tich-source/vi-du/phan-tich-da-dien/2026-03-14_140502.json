@@ -1,0 +1,23 @@
+{
+  "clip": "2026-03-14_140502",
+  "thoi_luong": 8.0,
+  "so_anh_luoi_da_xem": 1,
+  "doan": [
+    {
+      "tu": 0,
+      "den": 8,
+      "canh": "Cảnh mẫu tổng hợp dọc: nền cam, thanh trắng chạy ngang, nhãn CANH C, chỉ có tiếng gió.",
+      "goc_may": "canh-rong",
+      "chuyen_dong": "canh-tinh",
+      "do_sang": "vua",
+      "co_nguoi": false,
+      "co_mat": false,
+      "dung_duoc": false,
+      "cu_chi_tay": false,
+      "ly_do_loai": [
+        "khac"
+      ],
+      "ghi_chu": "Mẫu: clip dọc chỉ có gió, dùng để thử bảng loại cảnh."
+    }
+  ]
+}

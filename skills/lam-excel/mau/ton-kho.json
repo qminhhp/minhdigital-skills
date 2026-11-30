@@ -1,0 +1,115 @@
+{
+ "ten": "ton-kho",
+ "bang_phu": [],
+ "tieu_de": "Báo cáo tồn kho và cảnh báo dưới mức tối thiểu",
+ "mo_ta": "Tồn kho theo nhóm hàng, danh sách mã dưới mức tối thiểu cần nhập thêm, giá trị tồn.",
+ "cot": [
+  {
+   "ten": "Mã hàng",
+   "kieu": "chu",
+   "mo_ta": "mã hàng, mỗi mã một dòng",
+   "dong_nghia": [
+    "mã",
+    "mã sp",
+    "sku",
+    "mã vt",
+    "mã vật tư",
+    "mã hh",
+    "mã hàng hoá",
+    "mã sản phẩm"
+   ]
+  },
+  {
+   "ten": "Tên hàng",
+   "kieu": "chu",
+   "mo_ta": "tên hàng",
+   "dong_nghia": [
+    "tên sản phẩm",
+    "tên",
+    "tên sp",
+    "tên vt",
+    "tên vật tư",
+    "tên hh",
+    "tên hàng hoá",
+    "hàng hoá"
+   ]
+  },
+  {
+   "ten": "Nhóm hàng",
+   "kieu": "chu",
+   "mo_ta": "nhóm hoặc loại hàng",
+   "dong_nghia": [
+    "nhóm",
+    "loại hàng",
+    "danh mục",
+    "loại",
+    "nhóm vt",
+    "nhóm hh",
+    "ngành hàng",
+    "nhóm sp"
+   ]
+  },
+  {
+   "ten": "Tồn hiện tại",
+   "kieu": "so",
+   "mo_ta": "số lượng đang tồn",
+   "dong_nghia": [
+    "tồn",
+    "tồn kho",
+    "số lượng tồn",
+    "sl tồn",
+    "tồn cuối",
+    "tồn cuối kỳ",
+    "sl",
+    "số lượng",
+    "tồn hiện có"
+   ]
+  },
+  {
+   "ten": "Mức tối thiểu",
+   "kieu": "so",
+   "mo_ta": "mức tồn tối thiểu phải giữ",
+   "dong_nghia": [
+    "tồn tối thiểu",
+    "tối thiểu",
+    "min",
+    "định mức tối thiểu",
+    "mức tồn tối thiểu",
+    "tồn min",
+    "tồn an toàn",
+    "định mức"
+   ]
+  },
+  {
+   "ten": "Giá vốn",
+   "kieu": "tien",
+   "mo_ta": "giá vốn một đơn vị",
+   "dong_nghia": [
+    "giá nhập",
+    "giá gốc",
+    "đơn giá vốn",
+    "đg vốn",
+    "giá nhập kho",
+    "đơn giá nhập",
+    "đg nhập",
+    "đg"
+   ]
+  }
+ ],
+ "cot_tinh": [
+  "Giá trị tồn = Tồn hiện tại x Giá vốn",
+  "Cần nhập thêm = Mức tối thiểu - Tồn hiện tại (không âm)",
+  "Cảnh báo (Hết hàng, Dưới mức tối thiểu, Đủ hàng)",
+  "Thứ tự cảnh báo (để lập danh sách)"
+ ],
+ "bang_tong_hop": [
+  "Chỉ tiêu chính",
+  "Theo nhóm hàng (số mã, giá trị tồn, số mã cần nhập, tỷ lệ cảnh báo)",
+  "Danh sách mã cần nhập thêm (tự cập nhật)"
+ ],
+ "bieu_do": [
+  "Cột đôi: tồn hiện tại so với mức tối thiểu theo mã hàng"
+ ],
+ "vi_du": "ton-kho.csv",
+ "co_ngay_chot": false
+}

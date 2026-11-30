@@ -1,0 +1,32 @@
+{
+  "mau": "to-trinh",
+  "co_quan": "Công ty TNHH ABC",
+  "so": "45",
+  "ky_hieu": "TTr-ABC",
+  "dia_danh": "Hà Nội",
+  "ngay": "2026-11-05",
+  "trich_yeu": "Về việc mua sắm 12 máy tính xách tay cho Phòng Kinh doanh",
+  "kinh_gui": ["Ban Giám đốc Công ty TNHH ABC"],
+  "noi_dung": [
+    {"loai": "tieu-de", "cap": 1, "text": "Sự cần thiết"},
+    "Các máy tính xách tay của Phòng Kinh doanh đã sử dụng hơn 5 năm, thường xuyên treo máy khi mở nhiều tệp, làm chậm việc lập báo giá và chăm sóc khách hàng.",
+    {"loai": "tieu-de", "cap": 1, "text": "Phương án đề xuất"},
+    {"loai": "tieu-de", "cap": 2, "text": "Số lượng và kinh phí"},
+    "Mua 12 máy tính xách tay, đơn giá dự kiến 18.000.000 đồng/máy, tổng dự kiến 216.000.000 đồng, lấy từ ngân sách công nghệ thông tin quý IV năm 2026.",
+    {"loai": "tieu-de", "cap": 2, "text": "So sánh báo giá"},
+    {"loai": "bang", "cot": ["STT", "Nhà cung cấp", "Đơn giá (đồng)", "Bảo hành"],
+     "hang": [["1", "Công ty TNHH Thiết bị Số Hà Nội", "17.500.000", "24 tháng tại chỗ"],
+              ["2", "Công ty CP Máy tính Tân Phát", "18.200.000", "12 tháng"],
+              ["3", "Công ty TNHH Tin học Minh Đức", "18.900.000", "24 tháng"]],
+     "rong": [8, 42, 22, 28]},
+    {"loai": "tieu-de", "cap": 2, "text": "Đề xuất lựa chọn"},
+    "Đề nghị chọn Công ty TNHH Thiết bị Số Hà Nội vì giá thấp nhất và có bảo hành tại chỗ 24 tháng. Giao hàng trong 10 ngày làm việc kể từ ngày ký.",
+    {"loai": "tieu-de", "cap": 1, "text": "Tổ chức thực hiện"},
+    {"loai": "so", "muc": ["Phòng Hành chính (đầu mối: bà Trần Thị Hoa) ký hợp đồng và nhận hàng.", "Phòng Kế toán thanh toán sau khi nghiệm thu đủ số lượng.", "Phòng Kinh doanh nhận máy và bàn giao máy cũ."]},
+    "Kính trình Ban Giám đốc xem xét, phê duyệt."
+  ],
+  "noi_nhan": ["Như trên;", "Phòng Kế toán;", "Lưu: VT, HC."],
+  "quyen_han": "KT. GIÁM ĐỐC",
+  "chuc_vu_ky": "Phó Giám đốc",
+  "nguoi_ky": "Lê Văn Bình"
+}

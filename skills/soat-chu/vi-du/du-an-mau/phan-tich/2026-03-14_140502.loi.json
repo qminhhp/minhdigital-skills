@@ -1,0 +1,11 @@
+{
+  "clip": "2026-03-14_140502",
+  "model": "small",
+  "ngon_ngu": "vi",
+  "thoi_luong": 8.0,
+  "co_loi_noi": false,
+  "so_cau": 0,
+  "so_cau_nghi_bia": 0,
+  "cau": [],
+  "ghi_chu": "Whisper hay ghi sai từ lạ. Câu có nghi_bia=true KHÔNG được dùng. Từ trong tu_nghi_van phải hỏi người dùng xác nhận trước khi in lên hình."
+}

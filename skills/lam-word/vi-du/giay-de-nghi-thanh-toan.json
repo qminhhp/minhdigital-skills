@@ -1,0 +1,39 @@
+{
+  "mau": "giay-de-nghi-thanh-toan",
+  "co_quan": "Công ty TNHH Nội thất Sao Mai",
+  "dia_danh": "Hà Nội",
+  "ngay": "2026-11-10",
+  "kinh_gui": "Giám đốc, Phòng Kế toán Công ty TNHH Nội thất Sao Mai",
+  "nguoi_de_nghi": {
+    "ho_ten": "Ngô Thanh Sơn",
+    "bo_phan": "Phòng Thiết kế",
+    "chuc_vu": "Nhân viên thiết kế"
+  },
+  "ly_do": "Thanh toán chi phí làm mới khu trưng bày phòng ngủ tại showroom",
+  "khoan_muc": [
+    {
+      "noi_dung": "Vật liệu sơn và vách ốp",
+      "so_tien": "18.500.000"
+    },
+    {
+      "noi_dung": "Nhân công thi công 7 ngày",
+      "so_tien": "14.000.000"
+    },
+    {
+      "noi_dung": "Đèn trang trí khu trưng bày",
+      "so_tien": "9.250.000"
+    }
+  ],
+  "tong_tien": "41.750.000",
+  "so_tien_bang_chu": "Bốn mươi mốt triệu bảy trăm năm mươi nghìn đồng",
+  "hinh_thuc": "Chuyển khoản",
+  "thong_tin_nhan": {
+    "chu_tai_khoan": "Công ty TNHH Xây dựng Hoàng Long",
+    "so_tai_khoan": "1234567890",
+    "ngan_hang": "Ngân hàng TMCP Mẫu Việt"
+  },
+  "chung_tu_kem": "3 hóa đơn giá trị gia tăng và 1 biên bản nghiệm thu",
+  "truong_bo_phan": "Lê Quốc Hùng",
+  "ke_toan_truong": "Đỗ Minh Khoa",
+  "giam_doc": "Nguyễn Văn An"
+}

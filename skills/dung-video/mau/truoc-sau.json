@@ -1,0 +1,107 @@
+{
+ "ma": "truoc-sau",
+ "ten": "Trước và sau",
+ "mo_ta": "Video 12 đến 22 giây so sánh một thay đổi: cảnh trước, tuỳ chọn cảnh quá trình, cảnh sau, lời chốt. Ít cảnh nhất, mỗi cảnh dài.",
+ "tong_giay_goi_y": [
+  12,
+  22
+ ],
+ "nhac": {
+  "che_do": "nen",
+  "am_luong": 0.12,
+  "ghi_chu": "Nhạc nền vừa, đổi nhịp được ở cảnh Sau. Đưa nhạc bằng --nhac."
+ },
+ "toi_thieu_clip": 2,
+ "toi_da_canh": 5,
+ "cach_xep": "Cảnh Trước và cảnh Sau luôn được giữ (cần ít nhất 2 clip). Có clip thứ ba thì thêm cảnh Chốt, clip thứ tư là cảnh Quá trình. Thừa clip thì thêm một cảnh Quá trình nữa.",
+ "vai": [
+  {
+   "id": "truoc",
+   "ten": "Trước",
+   "mo_ta": "Cảnh trước khi thay đổi, cùng góc quay với cảnh Sau.",
+   "giay": [
+    4,
+    6
+   ],
+   "uu_tien": 1,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Nhãn ngắn cho cảnh này, 1 đến 2 từ.",
+    "toi_da_ky_tu": 20
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Tình trạng lúc đó.",
+    "toi_da_ky_tu": 45
+   },
+   "hinh_nen_quay": "cảnh trước, cố định góc"
+  },
+  {
+   "id": "qua-trinh",
+   "ten": "Quá trình",
+   "mo_ta": "Cảnh đang làm hoặc đang đổi.",
+   "giay": [
+    3,
+    5
+   ],
+   "uu_tien": 4,
+   "nhan_them": 1,
+   "chu_chinh": {
+    "che_do": "tuy-chon",
+    "goi_y": "Việc đã làm, dưới 6 từ.",
+    "toi_da_ky_tu": 35
+   },
+   "chu_phu": {
+    "che_do": "khong",
+    "goi_y": "Không cần chữ phụ.",
+    "toi_da_ky_tu": 0
+   },
+   "hinh_nen_quay": "cảnh đang thực hiện"
+  },
+  {
+   "id": "sau",
+   "ten": "Sau",
+   "mo_ta": "Cảnh sau thay đổi, cùng góc quay với cảnh Trước.",
+   "giay": [
+    4,
+    6
+   ],
+   "uu_tien": 2,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Nhãn ngắn cho cảnh này, 1 đến 2 từ.",
+    "toi_da_ky_tu": 20
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Kết quả nhìn thấy được.",
+    "toi_da_ky_tu": 45
+   },
+   "hinh_nen_quay": "cảnh sau, cùng góc với cảnh trước"
+  },
+  {
+   "id": "chot",
+   "ten": "Chốt",
+   "mo_ta": "Câu chốt hoặc lời kêu gọi.",
+   "giay": [
+    3,
+    5
+   ],
+   "uu_tien": 3,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "tuy-chon",
+    "goi_y": "Lời chốt hoặc kêu gọi.",
+    "toi_da_ky_tu": 35
+   },
+   "chu_phu": {
+    "che_do": "khong",
+    "goi_y": "Không cần chữ phụ.",
+    "toi_da_ky_tu": 0
+   },
+   "hinh_nen_quay": "cảnh toàn"
+  }
+ ]
+}

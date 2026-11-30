@@ -1,0 +1,24 @@
+{
+  "nhan-vat": {
+    "mo-ta": "Vietnamese woman about 27, round soft face, warm brown eyes, dark side-parted wavy bob",
+    "trang-phuc": "beige blazer over a floral dress"
+  },
+  "khung": "doc",
+  "canh": [
+    {
+      "ma": "mo",
+      "hanh-dong": "stands next to a dining table, opens one palm towards the table, smiles warmly",
+      "bo-cuc": "bright modern dining room"
+    },
+    {
+      "ma": "giua",
+      "hanh-dong": "sits on a dining chair, rests her hand on the table, nods",
+      "bo-cuc": "bright modern dining room"
+    },
+    {
+      "ma": "ket",
+      "hanh-dong": "stands by the table, gives a small welcoming wave, smiles",
+      "bo-cuc": "bright modern dining room"
+    }
+  ]
+}

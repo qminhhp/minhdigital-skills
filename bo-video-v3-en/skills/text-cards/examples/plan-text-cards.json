@@ -1,0 +1,30 @@
+{
+  "name": "morning-run",
+  "type": "text-cards",
+  "language": "en",
+  "formats": [
+    "vertical",
+    "horizontal"
+  ],
+  "music": "music/your-track.mp3",
+  "cards": [
+    {
+      "text": "MONDAY MORNING",
+      "dur": 2.5,
+      "scene": {
+        "clip": "chay-01",
+        "from": 0.0,
+        "to": 5.0
+      }
+    },
+    {
+      "text": "Run *slowly*",
+      "dur": 2.5,
+      "scene": {
+        "clip": "chay-02",
+        "from": 0.0,
+        "to": 9.0
+      }
+    }
+  ]
+}

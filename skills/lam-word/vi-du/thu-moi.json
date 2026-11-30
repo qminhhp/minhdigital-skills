@@ -1,0 +1,42 @@
+{
+  "mau": "thu-moi",
+  "co_quan": "Công ty TNHH Nội thất Sao Mai",
+  "so": "21",
+  "ky_hieu": "TM-SM",
+  "dia_danh": "Hà Nội",
+  "ngay": "2026-11-06",
+  "kinh_gui": "Ông Nguyễn Hữu Tài - Giám đốc Công ty CP Thực phẩm Bình An",
+  "ten_su_kien": "Hội nghị đối tác cuối năm 2026",
+  "ngay_to_chuc": "2026-11-20",
+  "gio": "14 giờ",
+  "dia_diem": "Hội trường tầng 5, Khách sạn Hồ Tây Xanh, Hà Nội",
+  "noi_dung": [
+    "Nhân dịp tổng kết một năm hợp tác, Công ty TNHH Nội thất Sao Mai trân trọng kính mời Quý vị đến dự hội nghị đối tác cuối năm."
+  ],
+  "chuong_trinh": [
+    {
+      "gio": "14 giờ",
+      "noi_dung": "Đón khách"
+    },
+    {
+      "gio": "14 giờ 30",
+      "noi_dung": "Tổng kết hợp tác năm 2026"
+    },
+    {
+      "gio": "16 giờ",
+      "noi_dung": "Giao lưu và tiệc nhẹ"
+    }
+  ],
+  "han_xac_nhan": "2026-11-15",
+  "lien_he": {
+    "ten": "Bà Đỗ Thu Hà",
+    "dien_thoai": "0900 000 001",
+    "email": "lienhe@example.com"
+  },
+  "noi_nhan": [
+    "Như trên;",
+    "Lưu: VT, HC."
+  ],
+  "chuc_vu_ky": "Giám đốc",
+  "nguoi_ky": "Nguyễn Văn An"
+}

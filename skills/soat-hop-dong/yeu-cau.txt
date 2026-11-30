@@ -1,0 +1,3 @@
+python-docx
+pypdfium2
+pillow

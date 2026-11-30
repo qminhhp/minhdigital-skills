@@ -1,0 +1,20 @@
+{
+  "clip": "2026-03-14_134540",
+  "thoi_luong": 9.6,
+  "so_anh_luoi_da_xem": 1,
+  "doan": [
+    {
+      "tu": 0,
+      "den": 9.6,
+      "canh": "Cảnh mẫu tổng hợp: nền xanh lá, thanh trắng chạy ngang, nhãn CANH B.",
+      "goc_may": "tu-quay",
+      "chuyen_dong": "di-bo",
+      "do_sang": "vua",
+      "co_nguoi": false,
+      "co_mat": false,
+      "dung_duoc": true,
+      "cu_chi_tay": false,
+      "ly_do_loai": []
+    }
+  ]
+}

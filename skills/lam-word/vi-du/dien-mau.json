@@ -1,0 +1,13 @@
+{
+  "truong": {
+    "ten_cong_ty": "Công ty TNHH Nội thất Sao Mai",
+    "tieu_de": "Thông báo lịch làm việc cuối năm",
+    "ngay": "05/11/2026",
+    "nguoi_ky": "Nguyễn Văn An"
+  },
+  "noi_dung": [
+    "Công ty thông báo lịch nghỉ Tết Dương lịch từ ngày 01/01/2027 đến hết ngày 03/01/2027.",
+    "Các phòng ban sắp xếp công việc để bàn giao trước ngày 31/12/2026.",
+    "Mọi thắc mắc xin liên hệ Phòng Hành chính qua email hanhchinh@example.com để được hướng dẫn chi tiết trong thời gian trước kỳ nghỉ."
+  ]
+}

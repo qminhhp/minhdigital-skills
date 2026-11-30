@@ -1,0 +1,704 @@
+# -*- coding: utf-8 -*-
+"""Shared library of the video skill pack v3 / Thư viện dùng chung của bộ skill dựng video v3.
+
+Only Python + ffmpeg + Pillow. Runs on Mac and Windows.
+Rules: ONE ffmpeg at a time (file lock), every ffmpeg has a hard timeout, nothing is installed system-wide.
+Messages are bilingual: language = scripts/lang.txt ("vi" or "en"), or env EDIT_AI_LANG.
+"""
+import functools
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import wave
+import array
+from pathlib import Path
+
+print = functools.partial(print, flush=True)
+for _l in (sys.stdout, sys.stderr):
+    try:
+        _l.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+HERE = Path(__file__).resolve().parent
+NHA = Path(os.environ.get("EDIT_AI_HOME") or (Path.home() / ".edit-ai"))
+FPS = 30
+VIDEO_EXT = {".mp4", ".mov", ".mkv", ".m4v", ".avi", ".mts", ".webm"}
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".heic"}
+AUDIO_EXT = {".mp3", ".m4a", ".wav", ".aac", ".flac", ".ogg"}
+VANG = (255, 225, 77)
+TRANG = (255, 255, 255)
+
+# ------------------------------------------------------------------ language
+def _lang():
+    v = os.environ.get("EDIT_AI_LANG")
+    if v:
+        return "en" if v.lower().startswith("en") else "vi"
+    try:
+        return "en" if (HERE / "lang.txt").read_text().strip().lower().startswith("en") else "vi"
+    except Exception:
+        return "vi"
+
+
+LANG = _lang()
+
+
+def _(vi, en):
+    """Pick the message in the pack language."""
+    return en if LANG == "en" else vi
+
+
+class Loi(Exception):
+    """Error with a clear message for the user / the AI to read and fix."""
+
+
+# Script names differ per language (build.py in the EN pack, dung.py in the VN pack)
+SCRIPT = {
+    "init": ("khoi-tao.py", "init.py"), "scan": ("quet.py", "scan.py"), "sheets": ("luoi.py", "sheets.py"),
+    "merge": ("gop.py", "merge.py"), "build": ("dung.py", "build.py"), "voice": ("giong.py", "voice.py"),
+    "checktext": ("soat-chu.py", "check-text.py"), "checkvideo": ("soat-video.py", "check-video.py"),
+    "hostprompts": ("kol-lenh.py", "host-prompts.py"), "hostcheck": ("kol-kiem.py", "host-check.py"),
+    "auto": ("kol-tu-dong.py", "auto-host.py"), "fix": ("sua.py", "fix.py"),
+}
+
+
+def S(key):
+    return SCRIPT[key][1 if LANG == "en" else 0]
+
+
+def PY():
+    return "python" if os.name == "nt" else "python3"
+
+
+# Plan keys: canonical (English) -> (vietnamese, english)
+KEY = {
+    "name": ("ten", "name"), "type": ("loai", "type"), "language": ("ngon-ngu", "language"), "formats": ("kho", "formats"),
+    "music": ("nhac", "music"), "voice": ("giong", "voice"), "cards": ("the", "cards"), "text": ("chu", "text"),
+    "say": ("loi", "say"), "scene": ("canh", "scene"), "clip": ("clip", "clip"), "image": ("anh", "image"),
+    "host": ("kol", "host"), "from": ("tu", "from"), "to": ("den", "to"), "dur": ("dai", "dur"),
+    "speed": ("toc-do", "speed"), "focus": ("tam", "focus"), "zoom": ("phong", "zoom"), "motion": ("chuyen-dong", "motion"),
+    "fit": ("khung", "fit"), "position": ("vi-tri", "position"), "rules": ("luat", "rules"), "mode": ("che-do", "mode"),
+    "db": ("db", "db"), "file": ("tep", "file"), "tag": ("nhan", "tag"), "style": ("kieu", "style"),
+    "segments": ("doan", "segments"), "usable": ("dung-duoc", "usable"), "auto": ("tu-dong", "auto"), "desc": ("mo-ta", "desc"),
+}
+_ALIAS = {}
+for _c, (_v, _e) in KEY.items():
+    _ALIAS[_v] = _c
+    _ALIAS[_e] = _c
+    _ALIAS[_c] = _c
+
+
+def K(canon):
+    """Key name as the user sees it in this pack."""
+    return KEY[canon][1 if LANG == "en" else 0]
+
+
+def norm(d):
+    """Return a dict with canonical keys (accepts Vietnamese and English key names, recursively for lists/dicts)."""
+    if isinstance(d, dict):
+        return {_ALIAS.get(k, k): norm(v) for k, v in d.items()}
+    if isinstance(d, list):
+        return [norm(x) for x in d]
+    return d
+
+
+TYPES = {"the-chu": "cards", "text-cards": "cards", "cards": "cards",
+         "long-tieng": "voice", "voiceover": "voice", "voice": "voice",
+         "kol": "host", "host": "host", "virtual-host": "host",
+         "kol-tu-dong": "auto", "auto-host": "auto", "auto": "auto"}
+FORMATS = {"doc": "9x16", "dọc": "9x16", "vertical": "9x16", "9x16": "9x16", "9:16": "9x16",
+           "ngang": "16x9", "horizontal": "16x9", "16x9": "16x9", "16:9": "16x9"}
+SIZE = {"9x16": (1080, 1920), "16x9": (1920, 1080)}
+
+
+# ------------------------------------------------------------------ environment
+def venv_python():
+    v = Path(os.environ.get("EDIT_AI_VENV") or (NHA / "venv"))
+    p = v / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    return p if p.exists() else None
+
+
+def vao_venv():
+    """Call at the top of each script: re-run it with the pack's own venv Python if that exists."""
+    if os.environ.get("EDIT_AI_TRONG_VENV"):
+        return
+    p = venv_python()
+    if not p:
+        return
+    try:
+        if Path(sys.prefix).resolve() == p.parent.parent.resolve():
+            return
+    except Exception:
+        pass
+    env = dict(os.environ, EDIT_AI_TRONG_VENV="1", PYTHONIOENCODING="utf-8")
+    sys.exit(subprocess.run([str(p)] + sys.argv, env=env).returncode)
+
+
+def can_thu_vien(*ten):
+    thieu = []
+    for t in ten:
+        try:
+            __import__(t)
+        except Exception:
+            thieu.append(t)
+    if thieu:
+        sys.exit(_("THIẾU thư viện Python: %s. Chạy cai-dat.py (ở thư mục gốc của bộ skill) rồi chạy lại.",
+                   "MISSING Python library: %s. Run cai-dat.py (in the pack's root folder) and try again.") % ", ".join(thieu))
+
+
+def exe(ten):
+    p = shutil.which(ten)
+    if p:
+        return p
+    if os.name == "nt":
+        goc = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local")) / "Programs" / "ffmpeg"
+        ung = sorted(goc.glob("**/bin/%s.exe" % ten))
+        if ung:
+            return str(ung[-1])
+    raise Loi(_("THIẾU %s. Cài ffmpeg: Mac `brew install ffmpeg`; Windows chạy `python cai-dat.py --cai-ffmpeg`.",
+                "MISSING %s. Install ffmpeg: Mac `brew install ffmpeg`; Windows run `python cai-dat.py --install-ffmpeg`.") % ten)
+
+
+class _Khoa:
+    """Machine-wide lock: only one ffmpeg of this pack runs at a time."""
+
+    def __init__(self, ten="ffmpeg"):
+        self.ten = ten
+        self.f = Path(tempfile.gettempdir()) / ("edit-ai-%s.lock" % ten)
+
+    def __enter__(self):
+        bat_dau = time.time()
+        while True:
+            try:
+                fd = os.open(str(self.f), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, str(os.getpid()).encode())
+                os.close(fd)
+                return self
+            except FileExistsError:
+                try:
+                    if time.time() - self.f.stat().st_mtime > 1800:
+                        self.f.unlink()
+                        continue
+                except Exception:
+                    pass
+                if time.time() - bat_dau > 900:
+                    raise Loi(_("Đợi quá 15 phút mà tiến trình khác vẫn giữ khoá %s.", "Waited 15 min and another process still holds lock %s.") % self.f)
+                time.sleep(0.5)
+
+    def __exit__(self, *a):
+        try:
+            self.f.unlink()
+        except Exception:
+            pass
+
+
+def ffmpeg(args, han=600, info=False):
+    """Run exactly ONE ffmpeg with a hard timeout (seconds). Returns stderr."""
+    lenh = [exe("ffmpeg"), "-nostdin", "-hide_banner", "-v", "info" if info else "error", "-y"] + [str(a) for a in args]
+    with _Khoa():
+        try:
+            r = subprocess.run(lenh, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=han)
+        except subprocess.TimeoutExpired:
+            raise Loi(_("ffmpeg quá hạn %d giây, đã dừng.", "ffmpeg exceeded %d s and was stopped.") % han)
+    if r.returncode != 0:
+        raise Loi(_("ffmpeg lỗi (mã %d): %s", "ffmpeg failed (code %d): %s") % (r.returncode, r.stderr.strip()[-1200:]))
+    return r.stderr
+
+
+def ffmpeg_raw(args, han=600):
+    """One ffmpeg writing raw bytes to stdout (read by Python). Returns bytes."""
+    lenh = [exe("ffmpeg"), "-nostdin", "-hide_banner", "-v", "error"] + [str(a) for a in args]
+    with _Khoa():
+        try:
+            r = subprocess.run(lenh, capture_output=True, timeout=han)
+        except subprocess.TimeoutExpired:
+            raise Loi(_("ffmpeg quá hạn %d giây.", "ffmpeg exceeded %d s.") % han)
+    if r.returncode != 0:
+        raise Loi(_("ffmpeg lỗi: %s", "ffmpeg failed: %s") % r.stderr.decode("utf-8", "replace")[-800:])
+    return r.stdout
+
+
+def thong_so(p):
+    """ffprobe: dai, w, h, fps, co_am, codec, tao_luc."""
+    r = subprocess.run([exe("ffprobe"), "-v", "error", "-print_format", "json", "-show_format", "-show_streams", str(p)],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+    if r.returncode:
+        raise Loi(_("ffprobe không đọc được %s", "ffprobe cannot read %s") % p)
+    j = json.loads(r.stdout or "{}")
+    vs = [s for s in j.get("streams", []) if s.get("codec_type") == "video" and s.get("width")
+          and s.get("codec_name") not in ("mjpeg", "png")] or \
+         [s for s in j.get("streams", []) if s.get("codec_type") == "video" and s.get("width")]
+    au = [s for s in j.get("streams", []) if s.get("codec_type") == "audio"]
+    v = vs[0] if vs else {}
+    w, h = int(v.get("width") or 0), int(v.get("height") or 0)
+    xoay = 0
+    try:
+        xoay = int(float((v.get("tags") or {}).get("rotate", 0)))
+    except Exception:
+        pass
+    for sd in v.get("side_data_list") or []:
+        if "rotation" in sd:
+            xoay = int(float(sd["rotation"]))
+    if abs(xoay) % 180 == 90:
+        w, h = h, w
+    fps = 0.0
+    for k in ("avg_frame_rate", "r_frame_rate"):
+        try:
+            a, b = str(v.get(k, "0/1")).split("/")
+            fps = float(a) / float(b) if float(b) else 0.0
+        except Exception:
+            fps = 0.0
+        if fps > 0:
+            break
+    fm = j.get("format", {})
+    try:
+        dai = float(fm.get("duration") or v.get("duration") or 0)
+    except Exception:
+        dai = 0.0
+    tao = (fm.get("tags") or {}).get("creation_time") or (v.get("tags") or {}).get("creation_time") or ""
+    return {"dai": dai, "w": w, "h": h, "fps": round(fps, 3), "co_am": bool(au), "codec": v.get("codec_name", ""),
+            "tao_luc": tao, "pix_fmt": v.get("pix_fmt", ""), "sample_rate": int(au[0].get("sample_rate") or 0) if au else 0}
+
+
+# ------------------------------------------------------------------ json, project
+def doc_json(p):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        raise Loi(_("Không thấy file %s", "File not found: %s") % p)
+    except json.JSONDecodeError as e:
+        raise Loi(_("File %s không phải JSON hợp lệ: %s (dòng %d, cột %d). Sửa dấu phẩy/ngoặc rồi chạy lại.",
+                    "File %s is not valid JSON: %s (line %d, column %d). Fix the comma/bracket and run again.") % (p, e.msg, e.lineno, e.colno))
+
+
+def ghi_json(p, d):
+    p = Path(p)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+PROJECT_DIRS = ("clip-goc", "source", "xem-nhe", "phan-tich", "nhac", "giong", "kol", "ke-hoach", "xuat", "soat", "tam")
+PROJECT_DIRS_EN = ("raw-clips", "source", "previews", "analysis", "music", "voice", "host", "plans", "export", "checks", "tmp")
+_DIRMAP = dict(zip(PROJECT_DIRS, PROJECT_DIRS_EN))
+
+
+def D(du_an, ten):
+    """Project sub-folder by canonical (Vietnamese) name, shown in the pack language."""
+    return Path(du_an) / (_DIRMAP[ten] if LANG == "en" else ten)
+
+
+def du_an_tu_dong(args_du_an=None, tao=True):
+    p = Path(args_du_an).expanduser().resolve() if args_du_an else Path.cwd().resolve()
+    if tao:
+        for t in PROJECT_DIRS:
+            if t in ("clip-goc",):
+                continue
+            D(p, t).mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def bao_loi(ds, ten="plan"):
+    if ds:
+        print(_("KẾ HOẠCH SAI (%d lỗi). Sửa file %s theo từng dòng rồi chạy lại, KHÔNG sửa script:",
+                "PLAN HAS %d ERROR(S). Fix the file %s line by line and run again, do NOT edit the scripts:") % (len(ds), ten))
+        for i, l in enumerate(ds, 1):
+            print("  %d. %s" % (i, l))
+        sys.exit(2)
+
+
+def run(fn):
+    """Run main() and turn Loi into a clean message + exit code 2."""
+    try:
+        fn()
+    except Loi as e:
+        print(_("LỖI: ", "ERROR: ") + str(e))
+        sys.exit(2)
+
+
+def tim_nguon(du_an, ten):
+    """Find a source file (video or image) by id in source/ (also raw clips folder, and a direct path)."""
+    ten = str(ten)
+    p = Path(ten)
+    if p.is_absolute() and p.exists():
+        return p
+    for d in (D(du_an, "source"), Path(du_an), D(du_an, "clip-goc"), D(du_an, "kol")):
+        q = d / ten
+        if q.exists() and q.is_file():
+            return q
+        for e in sorted(VIDEO_EXT | IMAGE_EXT):
+            q = d / (ten + e)
+            if q.exists():
+                return q
+    raise Loi(_("Không thấy clip/ảnh '%s' trong source/. Xem tên trong so-source.csv.", "Clip/image '%s' not found in source/. See the names in clip-log.csv.") % ten)
+
+
+def la_anh(p):
+    return Path(p).suffix.lower() in IMAGE_EXT
+
+
+# ------------------------------------------------------------------ geometry
+def vf_cover(w, h, W, H, cx=0.5, cy=0.5, z=1.0):
+    """Filter chain that crops a w×h source to the W×H aspect (around cx,cy) and scales to W×H."""
+    ti = W / H
+    if w / h >= ti:
+        ch = h / z
+        cw = ch * ti
+    else:
+        cw = w / z
+        ch = cw / ti
+    cw, ch = int(cw) // 2 * 2, int(ch) // 2 * 2
+    x0 = int(min(max(cx * w - cw / 2, 0), w - cw)) // 2 * 2
+    y0 = int(min(max(cy * h - ch / 2, 0), h - ch)) // 2 * 2
+    sc = "scale=%d:%d:flags=lanczos+accurate_rnd+full_chroma_int,setsar=1" % (W, H)
+    if (cw, ch) == (w, h):
+        return sc
+    return "crop=%d:%d:%d:%d,%s" % (cw, ch, x0, y0, sc)
+
+
+def fit_blur_graph(W, H, vf_in=""):
+    """filter_complex body: blurred cover background + sharp fitted foreground."""
+    pre = (vf_in + ",") if vf_in else ""
+    return ("[0:v]%ssplit=2[a][b];[a]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,boxblur=28:4,setsar=1[bg];"
+            "[b]scale=%d:%d:force_original_aspect_ratio=decrease:flags=lanczos,setsar=1[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]"
+            % (pre, W, H, W, H, W, H))
+
+
+# ------------------------------------------------------------------ text drawing
+def tim_font(dam="Black"):
+    ten = "BeVietnamPro-%s.ttf" % dam
+    for d in (HERE.parent.parent.parent / "font", HERE.parent / "font", NHA / "font",
+              HERE.parent.parent.parent.parent / "font"):
+        if (d / ten).exists():
+            return str(d / ten)
+    for f in ("/System/Library/Fonts/Supplemental/Arial Bold.ttf", "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/segoeuib.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+        if Path(f).exists():
+            print(_("CẢNH BÁO: chưa có font Be Vietnam Pro, tạm dùng %s.", "WARNING: Be Vietnam Pro font missing, using %s for now.") % f)
+            return f
+    raise Loi(_("Không có font. Chạy cai-dat.py.", "No font found. Run cai-dat.py."))
+
+
+def _pil():
+    can_thu_vien("PIL")
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    return Image, ImageDraw, ImageFilter, ImageFont
+
+
+def safe_rect(fmt, W, H):
+    """Safe zone for burned-in text (x0,y0,x1,y1). 9:16: clear of the top bar, the app buttons on the right and the caption/profile area below."""
+    if fmt == "9x16":
+        return (int(0.05 * W), int(0.10 * H), int(0.86 * W), int(0.635 * H))
+    return (int(0.06 * W), int(0.08 * H), int(0.94 * W), int(0.92 * H))
+
+
+def _strip(chu):
+    return re.sub(r"\*", "", chu or "")
+
+
+def _wrap(chu, font, rong, max_lines):
+    """Split into 1..max_lines balanced lines each <= rong px. None when it does not fit."""
+    tu = chu.split()
+    if not tu:
+        return None
+    if font.getlength(chu) <= rong:
+        return [chu]
+    best = None
+    if max_lines >= 2:
+        for i in range(1, len(tu)):
+            a, b = " ".join(tu[:i]), " ".join(tu[i:])
+            m = max(font.getlength(_strip(a)), font.getlength(_strip(b)))
+            if m <= rong and (best is None or m < best[0]):
+                best = (m, [a, b])
+    if best:
+        return best[1]
+    if max_lines >= 3:
+        for i in range(1, len(tu) - 1):
+            for j in range(i + 1, len(tu)):
+                ls = [" ".join(tu[:i]), " ".join(tu[i:j]), " ".join(tu[j:])]
+                m = max(font.getlength(_strip(x)) for x in ls)
+                if m <= rong and (best is None or m < best[0]):
+                    best = (m, ls)
+    return best[1] if best else None
+
+
+def draw_text(chu, fmt, ra_png, kieu="card", vi_tri=None):
+    """Draw burned-in text to a transparent full-frame PNG. kieu: 'card' (big yellow caps) or 'caption' (white, outline).
+    Returns dict(rect=(x0,y0,x1,y1), size=px, lines=[...]) with the real text bounds."""
+    Image, ImageDraw, ImageFilter, ImageFont = _pil()
+    W, H = SIZE[fmt]
+    s = min(W, H)
+    safe = safe_rect(fmt, W, H)
+    rong = int(((safe[2] - safe[0]) if fmt == "9x16" else 0.74 * W) * 0.96)
+    if kieu == "card":
+        txt = _strip(chu).upper()
+        fp = tim_font("Black")
+        co = int(0.105 * s)
+        co_min = int(0.062 * s)
+        max_lines = 2
+    else:
+        txt = _strip(chu)
+        fp = tim_font("Bold")
+        co = int(0.074 * s) if fmt == "9x16" else int(0.060 * s)
+        co_min = int(0.040 * s)
+        max_lines = 2
+    while True:
+        f = ImageFont.truetype(fp, co)
+        dong = _wrap(txt, f, rong, max_lines)
+        if dong or co <= co_min:
+            break
+        co = int(co * 0.93)
+    if not dong:
+        dong = _wrap(txt, f, rong, 3) or [txt]
+    # keep highlight markers: re-split the marked text with the same line breaks
+    marked = _chia_theo_dong(chu.upper() if kieu == "card" else chu, dong)
+    gian = int(co * 1.22)
+    cao = gian * len(dong)
+    vi_tri = vi_tri or ("tren" if kieu == "card" else "duoi")
+    vi_tri = {"top": "tren", "middle": "giua", "bottom": "duoi", "on": "tren", "tr\u00ean": "tren"}.get(str(vi_tri).lower(), str(vi_tri).lower())
+    if fmt == "9x16":
+        top = {"tren": 0.17 * H, "giua": 0.36 * H - cao / 2, "duoi": 0.62 * H - cao}.get(vi_tri, 0.17 * H)
+        top = min(max(top, safe[1]), safe[3] - cao)
+    else:
+        top = {"tren": 0.12 * H, "giua": 0.5 * H - cao / 2, "duoi": 0.88 * H - cao}.get(vi_tri, 0.8 * H)
+        top = min(max(top, safe[1]), safe[3] - cao)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ban = max(2, co // 14)
+    x0 = W
+    x1 = 0
+    cx = (safe[0] + safe[2]) / 2 if fmt == "9x16" else W / 2
+    bong = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(bong)
+    d = ImageDraw.Draw(im)
+    for i, (ln, ml) in enumerate(zip(dong, marked)):
+        w_ln = f.getlength(_strip(ln))
+        x = cx - w_ln / 2
+        y = top + i * gian
+        x0, x1 = min(x0, x), max(x1, x + w_ln)
+        # shadow + outline, then words (highlight words in yellow)
+        pos = x
+        for tok, hl in ml:
+            col = VANG if (hl or kieu == "card") else TRANG
+            for dx in range(-ban, ban + 1):
+                for dy in range(-ban, ban + 1):
+                    if dx * dx + dy * dy <= ban * ban + 1:
+                        bd.text((pos + dx, y + dy + ban), tok, font=f, fill=(0, 0, 0, 235))
+            pos += f.getlength(tok)
+        pos = x
+        for tok, hl in ml:
+            col = VANG if (hl or kieu == "card") else TRANG
+            d.text((pos, y), tok, font=f, fill=col + (255,))
+            pos += f.getlength(tok)
+    bong = bong.filter(ImageFilter.GaussianBlur(co / 40))
+    out = Image.alpha_composite(bong, im)
+    out.save(ra_png)
+    rect = (int(x0 - ban), int(top), int(x1 + ban), int(top + cao))
+    return {"rect": rect, "size": co, "lines": dong}
+
+
+def _chia_theo_dong(chu, dong):
+    """Return per line a list of (token_with_space, highlighted) following *marks* of the original text."""
+    toks = []
+    hl = False
+    for w in (chu or "").split():
+        bat = w.startswith("*")
+        ket = w.endswith("*") and len(w) > 1 or (w == "*")
+        w2 = w.strip("*")
+        if bat:
+            hl = True
+        toks.append([w2, hl])
+        if ket:
+            hl = False
+    ra = []
+    i = 0
+    for ln in dong:
+        n = len(ln.split())
+        seg = toks[i:i + n]
+        i += n
+        parts = []
+        for k, (w, h) in enumerate(seg):
+            parts.append((w + (" " if k < len(seg) - 1 else ""), h))
+        ra.append(parts)
+    return ra
+
+
+def chia_cum(text, toi_da=4):
+    """Split a sentence into caption chunks of at most `toi_da` words, preferring punctuation."""
+    words = text.split()
+    out = []
+    cur = []
+    for w in words:
+        cur.append(w)
+        if re.search(r"[,.;:!?…]$", w.strip("*")) and len(cur) >= 2 or len(cur) >= toi_da:
+            out.append(" ".join(cur))
+            cur = []
+    if cur:
+        if out and len(cur) == 1:
+            out[-1] += " " + cur[0]
+        else:
+            out.append(" ".join(cur))
+    return out
+
+
+# ------------------------------------------------------------------ audio
+def wav_info(p):
+    with wave.open(str(p), "rb") as w:
+        return w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes()
+
+
+def wav_dai(p):
+    sr, ch, sw, n = wav_info(p)
+    return n / float(sr)
+
+
+def to_wav48(src, dst, han=120):
+    ffmpeg(["-i", src, "-vn", "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", dst], han=han)
+
+
+def doc_pcm(p):
+    with wave.open(str(p), "rb") as w:
+        assert w.getsampwidth() == 2 and w.getnchannels() == 1, "wav must be mono 16-bit"
+        a = array.array("h")
+        a.frombytes(w.readframes(w.getnframes()))
+        return w.getframerate(), a
+
+
+def ghi_pcm(p, sr, a):
+    with wave.open(str(p), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(a.tobytes())
+
+
+def cat_lang(a, sr, nguong_db=-45.0, dau=0.08, cuoi=0.20):
+    """Trim leading/trailing silence of a 16-bit array, keep a small lead and a longer tail."""
+    nguong = int(32768 * (10 ** (nguong_db / 20.0)))
+    n = len(a)
+    i = 0
+    while i < n and abs(a[i]) < nguong:
+        i += 1
+    j = n - 1
+    while j > i and abs(a[j]) < nguong:
+        j -= 1
+    if i >= j:
+        return a
+    i = max(0, i - int(dau * sr))
+    j = min(n, j + int(cuoi * sr))
+    return a[i:j]
+
+
+def do_loudnorm(wav, I=-14.0, TP=-1.5, LRA=11.0):
+    """Measure integrated loudness with ffmpeg loudnorm (first pass). Returns dict or None."""
+    err = ffmpeg(["-i", wav, "-af", "loudnorm=I=%g:TP=%g:LRA=%g:print_format=json" % (I, TP, LRA), "-f", "null", "-"], han=300, info=True)
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", err, re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(0))
+    except Exception:
+        return None
+
+
+def loudnorm_cuoi(wav_vao, wav_ra, I=-14.0, TP=-1.5, LRA=11.0):
+    """Two-pass loudnorm to I LUFS (linear), output 48 kHz stereo PCM."""
+    m = do_loudnorm(wav_vao, I, TP, LRA)
+    if m:
+        af = ("loudnorm=I=%g:TP=%g:LRA=%g:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true"
+              % (I, TP, LRA, m["input_i"], m["input_tp"], m["input_lra"], m["input_thresh"], m["target_offset"]))
+    else:
+        af = "loudnorm=I=%g:TP=%g:LRA=%g" % (I, TP, LRA)
+    ffmpeg(["-i", wav_vao, "-af", af + ",aresample=48000", "-ac", "2", "-c:a", "pcm_s16le", wav_ra], han=300)
+
+
+def sha(*parts):
+    h = hashlib.sha1()
+    for p in parts:
+        h.update(str(p).encode("utf-8"))
+        h.update(b"|")
+    return h.hexdigest()[:14]
+
+
+def hms(sec):
+    sec = int(sec)
+    return "%d:%02d" % (sec // 60, sec % 60)
+
+
+class Dong:
+    """Tiny step timer: prints 'STEP name ... Ns' and records seconds."""
+
+    def __init__(self):
+        self.ds = []
+
+    def __call__(self, ten):
+        outer = self
+
+        class _C:
+            def __enter__(s):
+                s.t = time.time()
+                return s
+
+            def __exit__(s, *a):
+                x = round(time.time() - s.t, 1)
+                outer.ds.append((ten, x))
+                print("  [%s] %.1fs" % (ten, x))
+        return _C()
+
+
+def dem_gio():
+    return time.time()
+
+
+def show(x):
+    """Rename canonical plan keys to the names of this pack (before writing a plan for the user/AI to edit)."""
+    if isinstance(x, dict):
+        return {(K(k) if k in KEY else k): show(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [show(v) for v in x]
+    return x
+
+
+def faces_in(jpg):
+    """Face boxes of a picture as fractions (x0,y0,x1,y1), or None when OpenCV is not installed (the pack then uses fixed text positions)."""
+    try:
+        import cv2
+    except Exception:
+        return None
+    try:
+        import os as _os
+        cand = []
+        try:
+            cand.append(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        except Exception:
+            pass
+        cand.append(str(Path(cv2.__file__).parent / "data" / "haarcascade_frontalface_default.xml"))
+        xml = next((c for c in cand if _os.path.exists(c)), None)
+        if not xml:
+            return None
+        im = cv2.imread(str(jpg))
+        if im is None:
+            return None
+        g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+        h, w = g.shape
+        det = cv2.CascadeClassifier(xml).detectMultiScale(g, scaleFactor=1.1, minNeighbors=5, minSize=(int(0.07 * h), int(0.07 * h)))
+        return [(x / w, y / h, (x + fw) / w, (y + fh) / h) for (x, y, fw, fh) in det]
+    except Exception:
+        return None
+
+
+def overlap_frac(rect, faces, W, H, pad=0.12):
+    """Share (0..1+) of face area covered by the text rect (rect in pixels, faces as fractions), faces grown by pad."""
+    tot = 0.0
+    for fx0, fy0, fx1, fy1 in faces:
+        fw, fh = fx1 - fx0, fy1 - fy0
+        a = ((fx0 - pad * fw) * W, (fy0 - pad * fh) * H, (fx1 + pad * fw) * W, (fy1 + pad * fh) * H)
+        ix = max(0, min(rect[2], a[2]) - max(rect[0], a[0]))
+        iy = max(0, min(rect[3], a[3]) - max(rect[1], a[1]))
+        area = max(1.0, (a[2] - a[0]) * (a[3] - a[1]))
+        tot += ix * iy / area
+    return tot

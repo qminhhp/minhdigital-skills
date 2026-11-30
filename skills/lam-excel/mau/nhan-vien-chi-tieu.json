@@ -1,0 +1,100 @@
+{
+ "ten": "nhan-vien-chi-tieu",
+ "bang_phu": [
+  {
+   "ten_sheet": "Chỉ tiêu",
+   "mo_ta": "bảng chỉ tiêu: mỗi nhân viên một dòng",
+   "cot": [
+    {
+     "ten": "Nhân viên",
+     "kieu": "chu",
+     "mo_ta": "tên nhân viên, khớp với cột Nhân viên của dữ liệu",
+     "dong_nghia": [
+      "nv",
+      "tên nhân viên",
+      "tên nv",
+      "nhân viên bán",
+      "nvkd",
+      "sale"
+     ]
+    },
+    {
+     "ten": "Chỉ tiêu",
+     "kieu": "tien",
+     "mo_ta": "chỉ tiêu doanh số của kỳ",
+     "dong_nghia": [
+      "target",
+      "mục tiêu",
+      "kế hoạch",
+      "chỉ tiêu doanh số",
+      "chỉ tiêu tháng",
+      "kpi",
+      "ct"
+     ]
+    }
+   ]
+  }
+ ],
+ "tieu_de": "Báo cáo doanh số theo nhân viên so với chỉ tiêu",
+ "mo_ta": "Doanh số từng nhân viên so với chỉ tiêu, phần trăm đạt, còn thiếu, xếp loại và xếp hạng. Cần thêm một bảng phụ chỉ tiêu (--bang-phu).",
+ "cot": [
+  {
+   "ten": "Ngày",
+   "kieu": "ngay",
+   "mo_ta": "ngày bán",
+   "dong_nghia": [
+    "ngày bán",
+    "ngày ct",
+    "ngày chứng từ",
+    "ngày hđ",
+    "date"
+   ]
+  },
+  {
+   "ten": "Nhân viên",
+   "kieu": "chu",
+   "mo_ta": "tên nhân viên bán",
+   "dong_nghia": [
+    "nv",
+    "tên nhân viên",
+    "tên nv",
+    "nhân viên bán",
+    "nhân viên kinh doanh",
+    "nvkd",
+    "sale",
+    "người bán"
+   ]
+  },
+  {
+   "ten": "Doanh số",
+   "kieu": "tien",
+   "mo_ta": "doanh số của dòng đó",
+   "dong_nghia": [
+    "doanh thu",
+    "giá trị",
+    "số tiền",
+    "thành tiền",
+    "ds",
+    "doanh số bán",
+    "tổng tiền"
+   ]
+  }
+ ],
+ "cot_tinh": [
+  "Tháng",
+  "Chỉ tiêu NV (tra từ bảng chỉ tiêu)",
+  "Lũy kế NV (cộng dồn theo từng người)"
+ ],
+ "bang_tong_hop": [
+  "Chỉ tiêu chính",
+  "Theo nhân viên: doanh số, chỉ tiêu, % đạt, còn thiếu, xếp loại, xếp hạng"
+ ],
+ "bieu_do": [
+  "Cột đôi: doanh số so với chỉ tiêu từng nhân viên"
+ ],
+ "vi_du": "nhan-vien-chi-tieu.csv",
+ "vi_du_phu": [
+  "chi-tieu-nhan-vien.csv"
+ ],
+ "co_ngay_chot": false
+}

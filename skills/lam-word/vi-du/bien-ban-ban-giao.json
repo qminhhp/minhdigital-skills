@@ -1,0 +1,48 @@
+{
+  "mau": "bien-ban-ban-giao",
+  "co_quan": "Công ty TNHH Nội thất Sao Mai",
+  "so": "05",
+  "ky_hieu": "BBBG-SM",
+  "dia_danh": "Hà Nội",
+  "ngay": "2026-11-12",
+  "noi_dung_ban_giao": "Bàn giao thiết bị và hồ sơ khi điều chuyển nhân sự",
+  "ngay_ban_giao": "2026-11-12",
+  "dia_diem": "Phòng Hành chính, trụ sở Công ty",
+  "ben_giao": {
+    "don_vi": "Phòng Kinh doanh",
+    "dai_dien": "Võ Thị Hà",
+    "chuc_vu": "Nhân viên kinh doanh"
+  },
+  "ben_nhan": {
+    "don_vi": "Phòng Hành chính",
+    "dai_dien": "Trần Thị Mai",
+    "chuc_vu": "Trợ lý hành chính"
+  },
+  "danh_muc": [
+    {
+      "ten": "Máy tính xách tay (mã tài sản TS-0147)",
+      "don_vi_tinh": "Cái",
+      "so_luong": "1",
+      "tinh_trang": "Hoạt động tốt"
+    },
+    {
+      "ten": "Điện thoại bàn",
+      "don_vi_tinh": "Cái",
+      "so_luong": "1",
+      "tinh_trang": "Hoạt động tốt, có vết xước nhỏ"
+    },
+    {
+      "ten": "Hồ sơ khách hàng năm 2026",
+      "don_vi_tinh": "Bộ",
+      "so_luong": "3",
+      "tinh_trang": "Đầy đủ, đã kiểm đếm"
+    }
+  ],
+  "ghi_chu": [
+    "Mật khẩu máy tính đã được đặt lại và bàn giao riêng."
+  ],
+  "nguoi_chung_kien": {
+    "ten": "Nguyễn Văn An",
+    "chuc_vu": "Giám đốc"
+  }
+}

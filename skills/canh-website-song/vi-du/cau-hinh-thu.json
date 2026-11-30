@@ -1,0 +1,27 @@
+{
+  "_ghi_chu": "Mẫu cho bộ kiểm: __CONG_A__, __CONG_B__, __CONG_C__ được thay bằng cổng của ba website giả chạy ngay trên máy. Không dùng để canh website thật.",
+  "ten": "Nhóm thử",
+  "han_giay": 3,
+  "cho_lan_2_giay": 1,
+  "nhac_lai_phut": 60,
+  "du_lieu": "du-lieu",
+  "sites": [
+    {
+      "ten": "Cửa hàng Sao Mai",
+      "chu": "Cửa hàng Sao Mai",
+      "trang": ["http://127.0.0.1:__CONG_A__/", "http://127.0.0.1:__CONG_A__/san-pham/"],
+      "ssl": false
+    },
+    {
+      "ten": "Thực phẩm Bình An",
+      "chu": "Thực phẩm Bình An",
+      "trang": ["http://127.0.0.1:__CONG_B__/", "http://127.0.0.1:__CONG_B__/lien-he/"],
+      "ssl": false
+    },
+    {
+      "ten": "Nội thất Hoa Mai",
+      "trang": [{"url": "http://127.0.0.1:__CONG_C__/", "chu": "Nội thất Hoa Mai"}],
+      "ssl": false
+    }
+  ]
+}

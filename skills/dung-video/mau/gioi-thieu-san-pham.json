@@ -1,0 +1,129 @@
+{
+ "ma": "gioi-thieu-san-pham",
+ "ten": "Giới thiệu sản phẩm",
+ "mo_ta": "Video 15 đến 28 giây giới thiệu một sản phẩm hoặc dịch vụ: thấy sản phẩm, điểm nổi bật, dùng thật, chi tiết, rồi lời kêu gọi.",
+ "tong_giay_goi_y": [
+  15,
+  28
+ ],
+ "nhac": {
+  "che_do": "nen",
+  "am_luong": 0.15,
+  "ghi_chu": "Nên có nhạc nền vừa phải. Đưa nhạc bằng --nhac. Không đưa thì dựng không nhạc."
+ },
+ "toi_thieu_clip": 3,
+ "toi_da_canh": 8,
+ "cach_xep": "Cảnh mở và cảnh kết luôn được giữ. Thừa clip thì thêm cảnh Điểm nổi bật (tối đa 3 cảnh loại này). Thiếu clip thì bỏ lần lượt: Dùng thật, Chi tiết, Điểm nổi bật.",
+ "vai": [
+  {
+   "id": "mo",
+   "ten": "Mở đầu: thấy sản phẩm",
+   "mo_ta": "Cảnh toàn, sản phẩm nằm gọn trong khung, rõ ràng.",
+   "giay": [
+    3,
+    5
+   ],
+   "uu_tien": 1,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Viết TÊN sản phẩm, 2 đến 4 từ.",
+    "toi_da_ky_tu": 30
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Một câu nêu lợi ích lớn nhất, dưới 8 từ.",
+    "toi_da_ky_tu": 45
+   },
+   "hinh_nen_quay": "toàn cảnh sản phẩm"
+  },
+  {
+   "id": "noi-bat",
+   "ten": "Điểm nổi bật",
+   "mo_ta": "Cận cảnh một điểm khiến người xem muốn mua.",
+   "giay": [
+    3,
+    4
+   ],
+   "uu_tien": 3,
+   "nhan_them": 3,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Viết điểm nổi bật, 2 đến 5 từ.",
+    "toi_da_ky_tu": 30
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Giải thích ngắn cho điểm đó.",
+    "toi_da_ky_tu": 45
+   },
+   "hinh_nen_quay": "cận cảnh một đặc điểm"
+  },
+  {
+   "id": "su-dung",
+   "ten": "Dùng thật",
+   "mo_ta": "Cảnh sản phẩm đang được dùng.",
+   "giay": [
+    3,
+    4
+   ],
+   "uu_tien": 5,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "tuy-chon",
+    "goi_y": "Một việc sản phẩm làm được, dưới 6 từ.",
+    "toi_da_ky_tu": 30
+   },
+   "chu_phu": {
+    "che_do": "khong",
+    "goi_y": "Không cần chữ phụ ở cảnh này.",
+    "toi_da_ky_tu": 0
+   },
+   "hinh_nen_quay": "người hoặc tay đang dùng sản phẩm"
+  },
+  {
+   "id": "chi-tiet",
+   "ten": "Chi tiết, chất liệu",
+   "mo_ta": "Cận cảnh chất liệu, đường may, cổng kết nối.",
+   "giay": [
+    3,
+    4
+   ],
+   "uu_tien": 4,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "tuy-chon",
+    "goi_y": "Con số hoặc chất liệu có thật.",
+    "toi_da_ky_tu": 30
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Một dòng nói rõ hơn.",
+    "toi_da_ky_tu": 45
+   },
+   "hinh_nen_quay": "cận cảnh chi tiết"
+  },
+  {
+   "id": "ket",
+   "ten": "Chốt: lời kêu gọi",
+   "mo_ta": "Cảnh toàn, để dài hơn cho người xem kịp đọc.",
+   "giay": [
+    5,
+    7
+   ],
+   "uu_tien": 2,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Lời kêu gọi: nhắn tin, đặt hàng, ghé cửa hàng.",
+    "toi_da_ky_tu": 30
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Cách liên hệ (do bạn điền).",
+    "toi_da_ky_tu": 45
+   },
+   "hinh_nen_quay": "toàn cảnh, sản phẩm đẹp nhất"
+  }
+ ]
+}

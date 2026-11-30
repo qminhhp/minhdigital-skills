@@ -1,0 +1,37 @@
+{
+  "name": "small-dining-table",
+  "topic": "3 mistakes when choosing a dining table for a small apartment",
+  "language": "en",
+  "mode": "flow",
+  "rules": [
+    "noi-that"
+  ],
+  "music": "music/your-track.mp3",
+  "character": {
+    "desc": "Vietnamese woman about 27, round soft face, warm brown eyes, dark side-parted wavy bob",
+    "outfit": "beige blazer over a floral dress"
+  },
+  "shots": [
+    {
+      "id": "open",
+      "action": "stands in a small bright apartment, opens one palm, smiles"
+    },
+    {
+      "id": "middle",
+      "action": "rests a hand on a small dining table, nods"
+    },
+    {
+      "id": "close",
+      "action": "gives a small welcoming wave, smiles"
+    }
+  ],
+  "lines": [
+    "Choosing a dining table for a small apartment, many people make these three mistakes.",
+    "The first mistake is a table that is too big for the room.",
+    "A big table makes the walkway tight and the whole room heavy.",
+    "The second mistake is ignoring the height of the chairs.",
+    "Chairs that are too tall cannot slide neatly under the table.",
+    "The third mistake is a colour that is too dark for a room with little light.",
+    "A light colour makes a small apartment look much bigger."
+  ]
+}

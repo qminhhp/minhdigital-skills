@@ -1,0 +1,77 @@
+{
+  "loai": "tuong-thuat",
+  "ten": "di-bo-moi-ngay-mau",
+  "nhac": {
+    "file": "nhac/nhac-mau.mp3",
+    "tu_giay": 0,
+    "am_db": 0
+  },
+  "tieu_de": "Đi bộ mỗi ngày",
+  "cau": [
+    {
+      "id": "2026-03-14_133012#1",
+      "nhan_manh": [
+        "đi",
+        "dạo"
+      ]
+    },
+    {
+      "id": "2026-03-14_133012#2",
+      "nhan_manh": [
+        "đường",
+        "vắng"
+      ],
+      "sua_cau": {
+        "2": "mát"
+      }
+    },
+    {
+      "id": "2026-03-14_133012#3",
+      "nhan_manh": [
+        "nhịp",
+        "thở"
+      ]
+    },
+    {
+      "id": "2026-03-14_133012#4",
+      "nhan_manh": [
+        "ba",
+        "tuần"
+      ]
+    },
+    {
+      "id": "2026-03-14_134540#1",
+      "nhan_manh": [
+        "uống",
+        "nước"
+      ]
+    },
+    {
+      "id": "2026-03-14_134540#2",
+      "nhan_manh": [
+        "khỏe",
+        "hơn"
+      ]
+    },
+    {
+      "id": "2026-03-14_134540#3",
+      "nhan_manh": [
+        "kiên",
+        "nhẫn"
+      ],
+      "canh_phu": [
+        {
+          "o_giay": 0.8,
+          "d": 0.9,
+          "clip": "2026-11-16_164522",
+          "tu": 1.0
+        }
+      ]
+    }
+  ],
+  "tra_loi": {
+    "cảm": "giữ nguyên",
+    "nhẫn": "giữ nguyên"
+  },
+  "giu_nguyen_da_hoi_lai": true
+}

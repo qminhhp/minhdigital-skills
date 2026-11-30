@@ -1,0 +1,55 @@
+{
+  "mau": "bao-cao-thang",
+  "co_quan_chu_quan": "Công ty TNHH Nội thất Sao Mai",
+  "co_quan": "Phòng Kinh doanh",
+  "so": "11",
+  "ky_hieu": "BC-KD",
+  "dia_danh": "Hà Nội",
+  "ngay": "2026-11-03",
+  "thang": "10",
+  "nam": "2026",
+  "kinh_gui": [
+    "Ban Giám đốc Công ty TNHH Nội thất Sao Mai"
+  ],
+  "tinh_hinh_chung": [
+    "Doanh thu tháng 10 đạt 820 triệu đồng, vượt kế hoạch 2,5% và tăng 12% so với tháng 9.",
+    "Số khách hàng mới chưa đạt chỉ tiêu do giảm chi phí quảng cáo trong nửa đầu tháng."
+  ],
+  "chi_tieu": [
+    {
+      "chi_tieu": "Doanh thu (triệu đồng)",
+      "ke_hoach": "800",
+      "thuc_hien": "820",
+      "ty_le": "102,5%"
+    },
+    {
+      "chi_tieu": "Số đơn hàng mới",
+      "ke_hoach": "40",
+      "thuc_hien": "46",
+      "ty_le": "115%"
+    },
+    {
+      "chi_tieu": "Số khách hàng mới",
+      "ke_hoach": "25",
+      "thuc_hien": "21",
+      "ty_le": "84%"
+    }
+  ],
+  "nguyen_nhan": [
+    "Ngân sách quảng cáo tuần 1 và tuần 2 bị cắt giảm một nửa."
+  ],
+  "ke_hoach_thang_sau": [
+    "Doanh thu mục tiêu 850 triệu đồng.",
+    "Tăng ngân sách quảng cáo trở lại mức cũ.",
+    "Tổ chức hội nghị đối tác ngày 20/11/2026."
+  ],
+  "kien_nghi": [
+    "Đề nghị Ban Giám đốc duyệt lại ngân sách quảng cáo quý IV."
+  ],
+  "noi_nhan": [
+    "Như trên;",
+    "Lưu: VT."
+  ],
+  "chuc_vu_ky": "Trưởng phòng Kinh doanh",
+  "nguoi_ky": "Phạm Thị Lan"
+}

@@ -1,0 +1,37 @@
+{
+  "ten": "ban-an-nho",
+  "chu-de": "3 lỗi khi chọn bàn ăn cho căn hộ nhỏ",
+  "ngon-ngu": "vi",
+  "che-do": "flow",
+  "luat": [
+    "noi-that"
+  ],
+  "nhac": "nhac/ten-bai-nhac.mp3",
+  "nhan-vat": {
+    "mo-ta": "Vietnamese woman about 27, round soft face, warm brown eyes, dark side-parted wavy bob",
+    "trang-phuc": "beige blazer over a floral dress"
+  },
+  "canh": [
+    {
+      "ma": "mo",
+      "hanh-dong": "stands in a small bright apartment, opens one palm, smiles"
+    },
+    {
+      "ma": "giua",
+      "hanh-dong": "rests a hand on a small dining table, nods"
+    },
+    {
+      "ma": "ket",
+      "hanh-dong": "gives a small welcoming wave, smiles"
+    }
+  ],
+  "loi": [
+    "Chọn bàn ăn cho căn hộ nhỏ, nhiều người mắc ba lỗi này.",
+    "Lỗi đầu tiên là chọn bàn quá lớn so với phòng.",
+    "Bàn lớn làm lối đi chật và cả phòng nặng nề.",
+    "Lỗi thứ hai là bỏ qua chiều cao của ghế.",
+    "Ghế quá cao thì không đẩy gọn vào gầm bàn được.",
+    "Lỗi thứ ba là chọn màu quá tối cho phòng ít sáng.",
+    "Màu sáng làm căn hộ nhỏ trông rộng hơn hẳn."
+  ]
+}

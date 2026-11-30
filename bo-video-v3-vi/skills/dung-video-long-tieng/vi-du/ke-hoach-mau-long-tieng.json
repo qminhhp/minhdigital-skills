@@ -1,0 +1,37 @@
+{
+  "ten": "noi-that",
+  "loai": "long-tieng",
+  "ngon-ngu": "vi",
+  "kho": [
+    "doc",
+    "ngang"
+  ],
+  "luat": [
+    "noi-that"
+  ],
+  "nhac": "nhac/ten-bai-nhac.mp3",
+  "the": [
+    {
+      "loi": "Chiếc sofa da màu be này làm từ da bò mềm.",
+      "canh": {
+        "clip": "sofa-01",
+        "tu": 0.0,
+        "den": 9.0
+      }
+    },
+    {
+      "loi": "Khung gỗ chắc, đệm ngồi dày vừa đủ.",
+      "canh": [
+        {
+          "clip": "sofa-05",
+          "tu": 0.0,
+          "den": 6.0
+        },
+        {
+          "anh": "sofa-anh-01",
+          "chuyen-dong": "in"
+        }
+      ]
+    }
+  ]
+}

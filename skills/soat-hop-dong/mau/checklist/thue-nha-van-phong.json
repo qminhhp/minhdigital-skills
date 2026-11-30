@@ -1,0 +1,238 @@
+{
+ "loai": "thue-nha-van-phong",
+ "ten": "Thuê nhà hoặc văn phòng",
+ "mo_ta": "Thuê nhà ở, cửa hàng, văn phòng, kho. Soát từ góc người đi thuê; người cho thuê đọc ngược lại.",
+ "muc": [
+  {
+   "ma": "tai-san-hien-trang",
+   "nhom": "Tài sản thuê",
+   "diem": "Địa chỉ, diện tích, hiện trạng, đồ đạc kèm theo; có biên bản bàn giao kèm ảnh không.",
+   "vi_sao": "Không có biên bản hiện trạng lúc nhận thì lúc trả bị đòi sửa cả hỏng hóc có từ trước.",
+   "tu_khoa": "diện tích|hiện trạng|bàn giao|trang thiết bị|biên bản bàn giao|địa chỉ",
+   "thieu_la": "cao",
+   "hoi": [
+    "Biên bản bàn giao hiện trạng đã có chưa, và cần ghi gì để lúc trả nhà không bị đòi sửa lỗi có sẵn?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "gia-thue-tang-gia",
+   "nhom": "Giá thuê",
+   "diem": "Giá thuê, kỳ trả, có tăng giá giữa hợp đồng không và tăng theo cách nào.",
+   "vi_sao": "Cho phép chủ nhà tăng giá theo ý mình thì mức thuê ghi trên giấy không còn ý nghĩa.",
+   "tu_khoa": "giá thuê|tiền thuê|điều chỉnh giá|tăng giá|kỳ thanh toán|mỗi tháng",
+   "thieu_la": "cao",
+   "hoi": [
+    "Cơ chế tăng giá thuê trong hợp đồng có giới hạn và có thỏa thuận trước không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "(tăng|điều chỉnh)[^.]{0,50}(giá thuê|tiền thuê)[^.]{0,50}(bất kỳ|đơn phương|tùy)",
+     "ghi_chu": "Chủ nhà có thể tăng giá theo ý mình",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "tien-coc",
+   "nhom": "Tiền đặt cọc",
+   "diem": "Cọc bao nhiêu tháng, khi nào hoàn, được trừ những khoản nào, trường hợp nào mất cọc.",
+   "vi_sao": "Cọc là khoản dễ bị giữ nhất khi trả nhà; không ghi hạn hoàn và các khoản được trừ là chỗ hay tranh chấp.",
+   "tu_khoa": "đặt cọc|tiền cọc|ký quỹ|hoàn cọc",
+   "thieu_la": "cao",
+   "hoi": [
+    "Điều khoản tiền cọc đã nói rõ thời hạn hoàn và những khoản được trừ chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "cọc[^.]{0,60}không\\s+(được\\s+)?hoàn",
+     "ghi_chu": "Cọc không hoàn lại",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "chi-phi-khac",
+   "nhom": "Chi phí ngoài tiền thuê",
+   "diem": "Điện, nước, internet, phí quản lý, gửi xe, vệ sinh: ai trả, tính thế nào, chốt số khi nào.",
+   "vi_sao": "Phí ngoài tiền thuê có thể cộng thêm đáng kể mỗi tháng nếu không ghi rõ đơn giá và cách tính.",
+   "tu_khoa": "tiền điện|tiền nước|điện|nước|phí quản lý|phí dịch vụ|internet|gửi xe|vệ sinh",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Các khoản phí ngoài tiền thuê đã có đơn giá và cách tính rõ ràng chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "thoi-han-gia-han",
+   "nhom": "Thời hạn và gia hạn",
+   "diem": "Thời hạn thuê, quyền ưu tiên thuê tiếp, có tự động gia hạn không, giá gia hạn.",
+   "vi_sao": "Không có quyền ưu tiên thuê tiếp thì đầu tư sửa sang xong có thể bị đòi lại mặt bằng; tự động gia hạn mà khó thoát cũng bất lợi.",
+   "tu_khoa": "thời hạn thuê|gia hạn|ưu tiên thuê|tái ký|thuê tiếp",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Điều kiện và giá khi gia hạn hợp đồng thuê đã được thỏa thuận chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "tự động gia hạn",
+     "ghi_chu": "Tự động gia hạn: kiểm tra cách và hạn để từ chối gia hạn",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "tra-nha-som",
+   "nhom": "Trả nhà trước hạn",
+   "diem": "Báo trước bao lâu, có mất cọc không, chủ nhà có được đòi lại nhà trước hạn không và khi nào.",
+   "vi_sao": "Chủ nhà đòi nhà bất kỳ lúc nào mà người thuê trả sớm thì mất cọc là hai chuẩn khác nhau cho hai bên.",
+   "tu_khoa": "chấm dứt|trả lại nhà|đơn phương|báo trước|trả mặt bằng|thu hồi",
+   "thieu_la": "cao",
+   "hoi": [
+    "Quyền chấm dứt sớm của hai bên có ngang nhau không, và hậu quả với tiền cọc ra sao?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "đơn phương[^.]{0,80}(bất kỳ|bất cứ)",
+     "ghi_chu": "Được đơn phương chấm dứt bất kỳ lúc nào",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "sua-chua-bao-tri",
+   "nhom": "Sửa chữa và bảo trì",
+   "diem": "Ai sửa hỏng nhỏ, ai sửa hỏng lớn, báo ai, bao lâu phải xử lý.",
+   "vi_sao": "Hỏng điện nước, mái dột mà không rõ ai chịu thì người thuê vẫn trả tiền thuê cho chỗ không dùng được.",
+   "tu_khoa": "sửa chữa|bảo trì|hư hỏng|hao mòn",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Phân chia trách nhiệm sửa chữa giữa hai bên đã rõ và công bằng chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "cai-tao-bien-hieu",
+   "nhom": "Cải tạo và biển hiệu",
+   "diem": "Có được cải tạo, sơn, lắp biển hiệu, đục tường không; khi trả có phải hoàn trạng không.",
+   "vi_sao": "Đầu tư cải tạo mà không có thỏa thuận thì mất trắng khi trả nhà, hoặc bị đòi hoàn trạng tốn kém.",
+   "tu_khoa": "cải tạo|biển hiệu|hoàn trả hiện trạng|hoàn trạng|trang trí|lắp đặt",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Quy định cải tạo và hoàn trạng khi trả nhà có hợp lý và có ghi bằng văn bản không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "cho-thue-lai",
+   "nhom": "Cho thuê lại và đổi người dùng",
+   "diem": "Có được cho thuê lại, nhường chỗ cho công ty khác trong nhóm, đổi tên người sử dụng không.",
+   "vi_sao": "Không được cho thuê lại thì khi thu hẹp việc làm ăn vẫn phải trả đủ tiền cho chỗ thừa.",
+   "tu_khoa": "cho thuê lại|sang nhượng|chuyển nhượng|đồng sử dụng|nhường lại",
+   "thieu_la": "thap",
+   "hoi": [
+    "Có cách nào để chia sẻ hoặc nhường lại mặt bằng khi cần thu hẹp mà không vi phạm hợp đồng?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "quyen-vao-nha",
+   "nhom": "Quyền vào nhà",
+   "diem": "Chủ nhà được vào kiểm tra khi nào, báo trước bao lâu.",
+   "vi_sao": "Quyền vào bất kỳ lúc nào ảnh hưởng sinh hoạt và bí mật kinh doanh của người thuê.",
+   "tu_khoa": "vào kiểm tra|kiểm tra nhà|ra vào|báo trước|quyền vào",
+   "thieu_la": "thap",
+   "hoi": [
+    "Quyền vào kiểm tra của chủ nhà có điều kiện và thời gian báo trước hợp lý không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "(vào|kiểm tra)[^.]{0,60}(bất kỳ|bất cứ)\\s+lúc nào|(bất kỳ|bất cứ)\\s+lúc nào[^.]{0,40}(vào|kiểm tra)",
+     "ghi_chu": "Chủ nhà vào kiểm tra bất kỳ lúc nào",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "muc-dich-phap-ly",
+   "nhom": "Mục đích sử dụng và giấy tờ",
+   "diem": "Mục đích thuê (ở, bán hàng, văn phòng) có đúng với giấy tờ của nhà không; chủ nhà có quyền cho thuê không; địa chỉ có đăng ký kinh doanh được không.",
+   "vi_sao": "Thuê nhà của người không có quyền cho thuê, hoặc nhà không được dùng để kinh doanh, thì người thuê có thể bị buộc dọn đi giữa chừng.",
+   "tu_khoa": "mục đích sử dụng|giấy chứng nhận|quyền sử dụng|đăng ký kinh doanh|giấy tờ pháp lý|sổ đỏ|sổ hồng",
+   "thieu_la": "cao",
+   "hoi": [
+    "Chủ nhà có đủ quyền cho thuê không, và mục đích thuê có phù hợp để đăng ký kinh doanh tại địa chỉ này không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "phat-vi-pham",
+   "nhom": "Phạt khi vi phạm",
+   "diem": "Phạt khi trả tiền thuê chậm, trả nhà muộn hoặc vi phạm điều khoản: một chiều hay hai chiều, mức bao nhiêu, có trần không.",
+   "vi_sao": "Chủ nhà phạt người thuê mà người thuê không có quyền phạt lại khi chủ nhà vi phạm là điều khá phổ biến.",
+   "tu_khoa": "phạt|bồi thường|chậm trả|trả muộn|vi phạm",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Các khoản phạt trong hợp đồng thuê có hai chiều và có hợp lý so với tiền thuê không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "phạt\\s+\\d+([.,]\\d+)?\\s*%[^.]{0,60}(mỗi|một|/)\\s*ngày",
+     "ghi_chu": "Phạt phần trăm mỗi ngày",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "rui-ro-bao-hiem",
+   "nhom": "Cháy nổ, mất cắp, bảo hiểm",
+   "diem": "Ai chịu khi có cháy, ngập, mất cắp; ai mua bảo hiểm cho tài sản.",
+   "vi_sao": "Không phân chia rõ thì khi thiệt hại xảy ra cả hai bên đẩy cho nhau.",
+   "tu_khoa": "cháy|bảo hiểm|mất cắp|thiệt hại|ngập",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Trách nhiệm khi có cháy, ngập hoặc mất cắp và nghĩa vụ mua bảo hiểm đã được chia rõ chưa?"
+   ],
+   "ai_hoi": "tư vấn bảo hiểm",
+   "co_do": []
+  },
+  {
+   "ma": "chu-nha-ban-nha",
+   "nhom": "Chủ nhà bán nhà",
+   "diem": "Nếu chủ nhà bán nhà trong thời gian thuê, hợp đồng thuê còn hiệu lực với chủ mới không.",
+   "vi_sao": "Người thuê đã đầu tư sửa sang có thể bị đòi nhà khi chủ đổi người.",
+   "tu_khoa": "bán nhà|chuyển nhượng nhà|chủ sở hữu mới|thay đổi chủ sở hữu|bán tài sản",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Khi chủ nhà bán nhà trong thời hạn thuê, quyền của người thuê được bảo vệ ra sao?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "thue-hoa-don",
+   "nhom": "Thuế và hóa đơn",
+   "diem": "Thuế liên quan tới tiền thuê ai nộp; có xuất hóa đơn cho người thuê (công ty cần chứng từ) không.",
+   "vi_sao": "Văn phòng công ty không có hóa đơn tiền thuê thì khó hạch toán chi phí.",
+   "tu_khoa": "hóa đơn|thuế|vat|chứng từ",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Nghĩa vụ thuế và hóa đơn cho tiền thuê có phù hợp với cách công ty hạch toán chi phí không?"
+   ],
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "co_do": []
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+Kính gửi {{nguoi_lien_he}},
+
+Cảm ơn {{ten_khach}} đã quan tâm đến {{ban_ten}}.
+
+Chúng tôi gửi kèm báo giá số {{so_bao_gia}} ngày {{ngay}}. Tổng cộng thanh toán là {{tong_cong}} đồng. {{bang_chu}}
+Báo giá có hiệu lực đến {{han_hieu_luc}}.
+
+Nếu cần điều chỉnh số lượng hoặc điều kiện, xin gọi {{ban_dien_thoai}}.
+
+Trân trọng,
+{{ban_nguoi_lap}}
+{{ban_ten}}

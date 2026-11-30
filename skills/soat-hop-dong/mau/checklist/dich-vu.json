@@ -1,0 +1,246 @@
+{
+ "loai": "dich-vu",
+ "ten": "Dịch vụ",
+ "mo_ta": "Thuê làm một công việc có sản phẩm hoặc kết quả: marketing, thiết kế, phần mềm, tư vấn, vận hành.",
+ "muc": [
+  {
+   "ma": "pham-vi-cong-viec",
+   "nhom": "Phạm vi",
+   "diem": "Danh sách đầu việc, khối lượng từng việc, và thứ gì KHÔNG nằm trong phạm vi.",
+   "vi_sao": "Phạm vi mơ hồ khiến bên làm bị yêu cầu làm thêm không công; bên thuê thì không biết mình mua được gì.",
+   "tu_khoa": "phạm vi|hạng mục|khối lượng|công việc|không bao gồm|đầu việc",
+   "thieu_la": "cao",
+   "hoi": [
+    "Phạm vi công việc trong hợp đồng đã đủ rõ để tránh bị yêu cầu làm thêm ngoài thỏa thuận chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "san-pham-ban-giao",
+   "nhom": "Sản phẩm và nghiệm thu",
+   "diem": "Sản phẩm bàn giao (định dạng, số lượng), tiêu chí đạt, thời hạn bên thuê phản hồi, im lặng có coi là chấp nhận không.",
+   "vi_sao": "Không có tiêu chí và hạn phản hồi thì bên thuê có thể từ chối nghiệm thu vô thời hạn để trì hoãn trả tiền.",
+   "tu_khoa": "bàn giao|sản phẩm|tiêu chí|nghiệm thu|biên bản",
+   "thieu_la": "cao",
+   "hoi": [
+    "Tiêu chí và thời hạn nghiệm thu có đủ rõ để không bị kéo dài vô hạn không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "(chỉ\\s+)?nghiệm thu[^.]{0,60}(khi|sau khi)[^.]{0,40}(ký|biên bản)",
+     "ghi_chu": "Nghiệm thu chỉ khi bên thuê ký: kiểm tra có cơ chế mặc nhiên nghiệm thu không",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "so-lan-sua",
+   "nhom": "Chỉnh sửa",
+   "diem": "Số vòng chỉnh sửa miễn phí; sửa ngoài phạm vi thì tính thế nào.",
+   "vi_sao": "Không giới hạn số lần sửa thì công việc không bao giờ kết thúc và chi phí của bên làm cứ tăng.",
+   "tu_khoa": "chỉnh sửa|số lần sửa|vòng sửa|sửa đổi sản phẩm|điều chỉnh sản phẩm|làm lại",
+   "thieu_la": "cao",
+   "hoi": [
+    "Quy định chỉnh sửa trong hợp đồng có giới hạn số lần và có tính phí ngoài giới hạn không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "viec-phat-sinh",
+   "nhom": "Việc phát sinh",
+   "diem": "Thay đổi yêu cầu giữa chừng: ai duyệt, tính tiền ra sao, ảnh hưởng thời hạn thế nào.",
+   "vi_sao": "Không có quy trình duyệt thì việc phát sinh hoặc bị làm miễn phí, hoặc bị từ chối trả tiền sau khi đã làm.",
+   "tu_khoa": "phát sinh|thay đổi yêu cầu|bổ sung yêu cầu|báo giá bổ sung|ngoài phạm vi",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Quy trình báo giá và duyệt việc phát sinh trong hợp đồng có đủ chặt để được trả tiền cho phần làm thêm không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "tien-moc-thanh-toan",
+   "nhom": "Tiền",
+   "diem": "Phí, tạm ứng, mốc thanh toán theo tiến độ, hạn trả, lãi khi trả chậm.",
+   "vi_sao": "Trả hết sau khi xong và hạn dài làm bên làm ứng vốn cho bên thuê; trả hết trước thì bên thuê chịu rủi ro không nhận được sản phẩm.",
+   "tu_khoa": "phí dịch vụ|thanh toán|tạm ứng|đợt\\s*\\d|hóa đơn|giá trị hợp đồng",
+   "thieu_la": "cao",
+   "hoi": [
+    "Cách chia mốc thanh toán trong hợp đồng có cân bằng giữa rủi ro của hai bên không?"
+   ],
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "co_do": [
+    {
+     "re": "thanh toán[^.]{0,80}\\b(4[5-9]|[5-9]\\d|1\\d\\d)\\s*ngày",
+     "ghi_chu": "Hạn thanh toán từ 45 ngày trở lên",
+     "muc": "trung-binh"
+    },
+    {
+     "re": "(một lần|toàn bộ)[^.]{0,60}sau\\s+(khi\\s+)?nghiệm thu",
+     "ghi_chu": "Thanh toán một lần sau nghiệm thu, không có tạm ứng",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "so-huu-san-pham",
+   "nhom": "Quyền sở hữu sản phẩm",
+   "diem": "Sản phẩm thuộc ai, từ lúc nào (khi tạo ra hay sau khi trả đủ), bên làm có được dùng lại công cụ và thiết kế có sẵn của mình không.",
+   "vi_sao": "Nếu sản phẩm thuộc bên thuê ngay từ đầu mà họ chưa trả đủ, bên làm mất sản phẩm lẫn tiền; chấm dứt giữa chừng cũng gây tranh cãi phần đã làm.",
+   "tu_khoa": "sở hữu|bản quyền|quyền tác giả|quyền sử dụng|mã nguồn|sở hữu trí tuệ",
+   "thieu_la": "cao",
+   "hoi": [
+    "Điều khoản sở hữu sản phẩm đã bảo vệ quyền của mình khi hợp đồng chấm dứt giữa chừng hoặc chưa được trả đủ tiền chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "(thuộc\\s+(về\\s+)?bên\\s+[ab])[^.]{0,60}(kể từ|ngay khi|ngay từ)[^.]{0,40}(tạo ra|hình thành)",
+     "ghi_chu": "Sản phẩm thuộc bên thuê từ lúc tạo ra, chưa gắn với việc trả đủ tiền",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "cam-ket-ket-qua",
+   "nhom": "Cam kết kết quả",
+   "diem": "Số kỳ vọng (thứ hạng, lượng truy cập, doanh thu) có bị ghi thành cam kết bắt buộc không; có câu nói rõ không cam kết kết quả không.",
+   "vi_sao": "Kết quả phụ thuộc yếu tố ngoài tầm kiểm soát của bên làm mà bị ghi thành nghĩa vụ thì không đạt là vi phạm, bị phạt hoặc bị chấm dứt.",
+   "tu_khoa": "cam kết|kpi|đảm bảo|bảo đảm|top\\s*\\d|thứ hạng|tăng trưởng|doanh thu|không cam kết",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Các con số kỳ vọng trong hợp đồng có thể bị hiểu là cam kết bắt buộc không, và nên sửa câu chữ thế nào?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "cam kết[^.]{0,80}(top\\s*\\d|tăng\\s*(tối thiểu\\s*)?\\d|\\d+\\s*%)",
+     "ghi_chu": "Cam kết số kết quả cụ thể (thứ hạng, phần trăm tăng)",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "tai-lieu-khach-cung-cap",
+   "nhom": "Việc của bên thuê",
+   "diem": "Bên thuê phải cung cấp tài liệu, truy cập, phản hồi đúng hạn; trễ thì thời hạn của bên làm có lùi theo không.",
+   "vi_sao": "Bên thuê cung cấp chậm mà thời hạn không lùi thì bên làm vẫn bị phạt chậm do lỗi của người khác.",
+   "tu_khoa": "cung cấp[^.]{0,40}(tài liệu|thông tin|quyền truy cập)|phản hồi|chậm phản hồi|thông tin cần thiết",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Hợp đồng đã ghi nghĩa vụ phối hợp của bên thuê và hệ quả khi họ chậm chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "nhan-su-canh-tranh",
+   "nhom": "Nhân sự và cạnh tranh",
+   "diem": "Có được đổi người thực hiện hoặc thuê thầu phụ không; có điều khoản cấm làm cho đối thủ của bên thuê không.",
+   "vi_sao": "Cấm làm cho đối thủ có thể khóa cả một mảng khách của bên làm trong thời gian dài.",
+   "tu_khoa": "nhân sự|thầu phụ|nhân viên thực hiện|cạnh tranh|độc quyền|không được (làm|thực hiện) cho",
+   "thieu_la": "thap",
+   "hoi": [
+    "Điều khoản cấm cạnh tranh (nếu có) có hợp lệ và có phạm vi, thời gian hợp lý không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "cham-dut-dich-vu",
+   "nhom": "Chấm dứt giữa chừng",
+   "diem": "Ai được chấm dứt, báo trước bao lâu, thanh toán phần đã làm, xử lý tiền đã tạm ứng, bàn giao dở dang.",
+   "vi_sao": "Chỉ một bên được chấm dứt tùy ý mà không bồi thường thì bên kia làm ra sản phẩm rồi bị bỏ mà không được trả.",
+   "tu_khoa": "chấm dứt|đơn phương|thanh lý|phần đã thực hiện|hủy hợp đồng",
+   "thieu_la": "cao",
+   "hoi": [
+    "Quyền chấm dứt hợp đồng của hai bên có ngang nhau không, và phần việc đã làm được tính tiền thế nào?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "đơn phương[^.]{0,80}(bất kỳ lúc nào|bất cứ lúc nào)",
+     "ghi_chu": "Được đơn phương chấm dứt bất kỳ lúc nào",
+     "muc": "cao"
+    },
+    {
+     "re": "(chấm dứt|hủy)[^.]{0,80}không\\s+(phải\\s+)?(bồi thường|chịu)",
+     "ghi_chu": "Chấm dứt mà không bồi thường",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "phat-boi-thuong",
+   "nhom": "Phạt và bồi thường",
+   "diem": "Ai phạt ai: một chiều hay hai chiều; tính theo phần vi phạm hay cả hợp đồng; có mức tối đa không; bồi thường toàn bộ hay thiệt hại thực tế; phạt và bồi thường có cộng dồn không.",
+   "vi_sao": "Phạt một chiều, tính trên cả hợp đồng, không có trần có thể lớn hơn cả tiền công bên làm nhận được.",
+   "tu_khoa": "phạt|bồi thường|thiệt hại|vi phạm|lãi chậm",
+   "thieu_la": "cao",
+   "hoi": [
+    "Mức phạt và bồi thường trong hợp đồng có hai chiều, có trần và có nằm trong giới hạn cho phép không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "phạt\\s+\\d+([.,]\\d+)?\\s*%[^.]{0,60}giá trị\\s+hợp đồng",
+     "ghi_chu": "Phạt phần trăm trên cả giá trị hợp đồng",
+     "muc": "cao"
+    },
+    {
+     "re": "bồi thường\\s+toàn bộ",
+     "ghi_chu": "Bồi thường toàn bộ thiệt hại, không giới hạn",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "bao-mat-du-lieu",
+   "nhom": "Bảo mật",
+   "diem": "Bảo mật một chiều hay hai chiều, kéo dài bao lâu sau khi kết thúc, ngoại lệ; dữ liệu của bên thuê được giữ và xóa thế nào.",
+   "vi_sao": "Bảo mật một chiều làm bên làm gánh nghĩa vụ mà thông tin họ chia sẻ không được bảo vệ; thời hạn không ghi thì kéo dài vô hạn.",
+   "tu_khoa": "bảo mật|bí mật|thông tin mật|dữ liệu|không (được )?tiết lộ",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Nghĩa vụ bảo mật có hai chiều, có thời hạn và có ngoại lệ hợp lý chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "ho-so-nang-luc",
+   "nhom": "Giới thiệu dự án",
+   "diem": "Bên làm có được ghi dự án này vào hồ sơ năng lực, trang giới thiệu không.",
+   "vi_sao": "Bị cấm nhắc tới dự án thì bên làm không dùng được công việc đã làm để tìm khách mới.",
+   "tu_khoa": "hồ sơ năng lực|giới thiệu|portfolio|logo|tên thương hiệu",
+   "thieu_la": "thap",
+   "hoi": [
+    "Quyền nhắc tới dự án trong hồ sơ năng lực có bị hạn chế và có cần xin phép riêng không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "giam-tru-tien",
+   "nhom": "Giảm trừ tiền",
+   "diem": "Có trừ tiền khi một hạng mục chậm hoặc chưa đạt không; tiêu chí đo được không; có trần và có cho sửa trước khi trừ không.",
+   "vi_sao": "Giảm trừ theo ngày mà không có trần có thể ăn hết giá trị hạng mục, nhất là khi lỗi chậm do bên thuê phản hồi trễ.",
+   "tu_khoa": "giảm trừ|khấu trừ|trừ (vào|tiền|phí|thanh toán)|giảm\\s+\\d+\\s*%",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Cơ chế giảm trừ tiền có trần, có cho thời gian sửa trước khi trừ và có tách lỗi do bên thuê không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "(giảm trừ|khấu trừ)[^.]{0,80}\\d+([.,]\\d+)?\\s*%[^.]{0,50}(mỗi|một|/)\\s*ngày",
+     "ghi_chu": "Giảm trừ theo phần trăm mỗi ngày chậm",
+     "muc": "cao"
+    }
+   ]
+  }
+ ]
+}

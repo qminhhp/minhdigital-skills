@@ -1,0 +1,7 @@
+{
+  "ghi_chu": "Mức giới hạn do skill đặt theo hiểu biết lúc viết (16/11/2026), CHƯA đối chiếu với trang trợ giúp của từng nền tảng. Nền tảng đổi quy định theo thời gian: sửa số ở đây, hoặc đưa tệp riêng bằng --gioi-han. Số nào để quá chặt thì kiểm báo lỗi oan; quá rộng thì kiểm bỏ lọt.",
+  "youtube": {"ten": "YouTube Shorts", "min_giay": 1, "max_giay": 180, "max_mb": 500, "tieu_de_toi_thieu": 5, "tieu_de_max": 100, "mo_ta_toi_thieu": 10, "mo_ta_max": 5000},
+  "facebook": {"ten": "Facebook Reels", "min_giay": 3, "max_giay": 90, "max_mb": 1000, "tieu_de_toi_thieu": 5, "mo_ta_toi_thieu": 10, "loi_kem_max": 2200},
+  "zalo": {"ten": "Zalo", "min_giay": 1, "max_giay": 300, "max_mb": 100, "loi_kem_max": 2000},
+  "chung": {"so_ngay_toi_da": 7, "khoang_cach_phut": 15, "toi_da_moi_ngay_moi_nen_tang": 3, "tre_toi_da_phut": 180, "ti_le_doc": 0.5625, "sai_so_ti_le": 0.02}
+}

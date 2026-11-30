@@ -1,0 +1,5 @@
+{
+  "mua-ngay": ["\\b(giá|báo giá|mua|bán|đặt hàng|ở đâu|địa chỉ|cửa hàng|khuyến mãi)\\b"],
+  "so-sanh-danh-gia": ["\\b(tốt nhất|loại nào|so sánh|review|đánh giá|nên mua|top \\d+)\\b"],
+  "tim-hieu": ["\\b(là gì|cách|hướng dẫn|tại sao|có nên|bao lâu|thế nào)\\b"]
+}

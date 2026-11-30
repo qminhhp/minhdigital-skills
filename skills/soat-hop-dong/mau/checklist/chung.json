@@ -1,0 +1,91 @@
+{
+ "loai": "chung",
+ "ten": "Điểm chung của mọi loại hợp đồng",
+ "mo_ta": "Sáu điểm hợp đồng nào cũng cần có. Chạy kèm checklist riêng của từng loại.",
+ "muc": [
+  {
+   "ma": "cac-ben",
+   "nhom": "Các bên và người ký",
+   "diem": "Tên pháp nhân hoặc cá nhân, địa chỉ, mã số thuế, người đại diện ký có đúng thẩm quyền không (hoặc có giấy ủy quyền).",
+   "vi_sao": "Ký với người không có thẩm quyền thì sau này bên kia có thể chối bỏ hợp đồng, còn mình đã làm hoặc đã trả tiền.",
+   "tu_khoa": "người đại diện|đại diện theo|mã số thuế|giấy ủy quyền|ủy quyền|chức vụ",
+   "thieu_la": "cao",
+   "hoi": [
+    "Người ký bên kia có đủ thẩm quyền ký không, và cần xin giấy tờ gì để chứng minh điều đó?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "tranh-chap",
+   "nhom": "Tranh chấp",
+   "diem": "Cách giải quyết khi có tranh chấp: thương lượng trước, rồi hòa giải, trọng tài hay tòa án; nơi giải quyết nằm ở đâu và nghiêng về bên nào.",
+   "vi_sao": "Nơi giải quyết xa hoặc do bên kia chọn làm mình tốn kém khi kiện, nên nhiều người đành bỏ quyền của mình.",
+   "tu_khoa": "tranh chấp|tòa án|trọng tài|hòa giải|thương lượng",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Nơi giải quyết tranh chấp ghi trong hợp đồng có hợp lệ và có lợi cho mình không, hay nên chọn cách khác?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "tòa án[^.]{0,80}(trụ sở|nơi)[^.]{0,30}bên\\s+[abAB]\\b",
+     "ghi_chu": "Nơi giải quyết đặt ở trụ sở của một bên: xem có nghiêng về bên kia không",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "bat-kha-khang",
+   "nhom": "Rủi ro ngoài tầm kiểm soát",
+   "diem": "Sự kiện bất khả kháng: gồm những gì, phải báo trong bao lâu, hậu quả là hoãn hay chấm dứt, ai chịu chi phí đã bỏ ra.",
+   "vi_sao": "Không có điều này thì khi thiên tai, dịch bệnh hay lệnh cấm, bên bị ảnh hưởng vẫn có thể bị phạt như vi phạm bình thường.",
+   "tu_khoa": "bất khả kháng|thiên tai|dịch bệnh|hỏa hoạn",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Điều khoản bất khả kháng đã đủ để bảo vệ mình khi gặp sự cố ngoài ý muốn chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "thong-bao",
+   "nhom": "Liên lạc",
+   "diem": "Cách gửi thông báo giữa hai bên: địa chỉ, email, người nhận, khi nào coi là đã nhận được.",
+   "vi_sao": "Thông báo quan trọng (đòi tiền, báo chấm dứt) gửi sai chỗ hoặc sai cách có thể bị coi là chưa gửi.",
+   "tu_khoa": "thông báo|địa chỉ liên hệ|thư điện tử|email|người liên hệ",
+   "thieu_la": "thap",
+   "hoi": [
+    "Thông báo gửi bằng email hay tin nhắn có được coi là hợp lệ theo hợp đồng này không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "sua-doi-phu-luc",
+   "nhom": "Sửa đổi hợp đồng",
+   "diem": "Sửa đổi, bổ sung phải làm bằng văn bản có hai bên ký không; phụ lục, báo giá đính kèm có giá trị thế nào.",
+   "vi_sao": "Thỏa thuận miệng hoặc qua tin nhắn khó chứng minh; phụ lục mâu thuẫn với thân hợp đồng gây cãi nhau về cái nào đúng.",
+   "tu_khoa": "sửa đổi|bổ sung|phụ lục|đính kèm",
+   "thieu_la": "thap",
+   "hoi": [
+    "Khi phụ lục hoặc báo giá khác với thân hợp đồng thì cái nào được ưu tiên, và hợp đồng đã ghi rõ chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "chuyen-nhuong",
+   "nhom": "Chuyển giao cho người khác",
+   "diem": "Mỗi bên có được chuyển nhượng hợp đồng hoặc giao việc cho bên thứ ba (thầu phụ, công ty con) không, có cần bên kia đồng ý không.",
+   "vi_sao": "Bên kia có thể giao phần việc hoặc quyền đòi tiền cho người mình không quen biết mà không hỏi.",
+   "tu_khoa": "chuyển nhượng|chuyển giao quyền|bên thứ ba|thầu phụ|nhượng lại",
+   "thieu_la": "thap",
+   "hoi": [
+    "Việc chuyển hợp đồng hoặc giao thầu phụ cần điều kiện gì để không làm mình bị thiệt?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  }
+ ]
+}

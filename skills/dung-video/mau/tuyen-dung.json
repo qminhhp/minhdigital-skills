@@ -1,0 +1,151 @@
+{
+ "ma": "tuyen-dung",
+ "ten": "Tuyển dụng",
+ "mo_ta": "Video 24 đến 40 giây tìm người: vị trí đang tuyển, nơi làm việc, việc phải làm, quyền lợi, yêu cầu, cách ứng tuyển. Nhiều chữ phụ hơn các mẫu khác.",
+ "tong_giay_goi_y": [
+  24,
+  40
+ ],
+ "nhac": {
+  "che_do": "khong",
+  "am_luong": 0.0,
+  "ghi_chu": "Mẫu này không dùng nhạc: giữ tiếng gốc của nơi làm việc. Có đưa --nhac thì máy vẫn dùng nhưng sẽ nhắc."
+ },
+ "toi_thieu_clip": 3,
+ "toi_da_canh": 8,
+ "cach_xep": "Cảnh mở và cảnh ứng tuyển luôn được giữ. Thừa clip thì thêm cảnh Việc phải làm (tối đa 2). Thiếu clip thì bỏ lần lượt: Yêu cầu, Nơi làm việc, Quyền lợi.",
+ "vai": [
+  {
+   "id": "mo",
+   "ten": "Mở: vị trí đang tuyển",
+   "mo_ta": "Cảnh người hoặc nơi làm việc, nhìn là hiểu đây là nghề gì.",
+   "giay": [
+    3,
+    5
+   ],
+   "uu_tien": 1,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "ĐANG TUYỂN và tên vị trí.",
+    "toi_da_ky_tu": 30
+   },
+   "chu_phu": {
+    "che_do": "bat-buoc",
+    "goi_y": "Địa điểm hoặc hình thức làm việc.",
+    "toi_da_ky_tu": 45
+   },
+   "hinh_nen_quay": "cảnh nơi làm việc"
+  },
+  {
+   "id": "gioi-thieu",
+   "ten": "Nơi làm việc",
+   "mo_ta": "Giới thiệu nơi làm.",
+   "giay": [
+    4,
+    6
+   ],
+   "uu_tien": 5,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "khong",
+    "goi_y": "Không cần chữ chính.",
+    "toi_da_ky_tu": 0
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Một câu về nơi làm việc, chỉ ghi điều có thật.",
+    "toi_da_ky_tu": 60
+   },
+   "hinh_nen_quay": "cảnh nơi làm việc, đồng nghiệp"
+  },
+  {
+   "id": "cong-viec",
+   "ten": "Việc phải làm",
+   "mo_ta": "Công việc hằng ngày.",
+   "giay": [
+    4,
+    6
+   ],
+   "uu_tien": 3,
+   "nhan_them": 2,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Việc chính, 3 đến 6 từ.",
+    "toi_da_ky_tu": 40
+   },
+   "chu_phu": {
+    "che_do": "bat-buoc",
+    "goi_y": "Một dòng nói rõ việc đó.",
+    "toi_da_ky_tu": 60
+   },
+   "hinh_nen_quay": "cảnh làm việc thật"
+  },
+  {
+   "id": "quyen-loi",
+   "ten": "Quyền lợi",
+   "mo_ta": "Chỉ ghi quyền lợi có thật.",
+   "giay": [
+    4,
+    6
+   ],
+   "uu_tien": 4,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Quyền lợi chính (do bạn điền, không bịa).",
+    "toi_da_ky_tu": 40
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Chi tiết quyền lợi.",
+    "toi_da_ky_tu": 60
+   },
+   "hinh_nen_quay": "cảnh minh hoạ quyền lợi"
+  },
+  {
+   "id": "yeu-cau",
+   "ten": "Yêu cầu",
+   "mo_ta": "Người như thế nào thì hợp.",
+   "giay": [
+    3,
+    5
+   ],
+   "uu_tien": 6,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "tuy-chon",
+    "goi_y": "Yêu cầu chính.",
+    "toi_da_ky_tu": 40
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Yêu cầu thêm.",
+    "toi_da_ky_tu": 60
+   },
+   "hinh_nen_quay": "cảnh người làm việc"
+  },
+  {
+   "id": "ung-tuyen",
+   "ten": "Ứng tuyển",
+   "mo_ta": "Cảnh chốt, đọc được cách liên hệ.",
+   "giay": [
+    5,
+    7
+   ],
+   "uu_tien": 2,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Cách ứng tuyển (do bạn điền).",
+    "toi_da_ky_tu": 40
+   },
+   "chu_phu": {
+    "che_do": "bat-buoc",
+    "goi_y": "Hạn nộp hoặc nơi nhận hồ sơ (do bạn điền).",
+    "toi_da_ky_tu": 60
+   },
+   "hinh_nen_quay": "cảnh toàn, sạch sẽ để chữ đọc rõ"
+  }
+ ]
+}

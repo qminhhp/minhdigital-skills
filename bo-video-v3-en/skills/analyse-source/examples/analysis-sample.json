@@ -1,0 +1,28 @@
+{
+  "clip": "sofa-01",
+  "seconds": 9.0,
+  "desc": "Beige leather sofa seen from the front, panning left to right, small table beside it",
+  "segments": [
+    {
+      "from": 0.0,
+      "to": 2.0,
+      "auto": "ok",
+      "usable": true,
+      "tag": [
+        "wide"
+      ],
+      "luma": 150.0,
+      "motion": 9.0
+    },
+    {
+      "from": 2.0,
+      "to": 4.0,
+      "auto": "ok",
+      "usable": false,
+      "tag": [],
+      "desc": "a price tag shows in the corner",
+      "luma": 148.0,
+      "motion": 8.5
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+ "loai": "dai-ly-phan-phoi",
+ "ten": "Đại lý hoặc nhà phân phối",
+ "mo_ta": "Bên cung cấp giao hàng cho đại lý hoặc nhà phân phối bán lại trong một khu vực.",
+ "muc": [
+  {
+   "ma": "pham-vi-khu-vuc",
+   "nhom": "Phạm vi bán",
+   "diem": "Khu vực, kênh bán (cửa hàng, online, sàn), danh mục sản phẩm được bán.",
+   "vi_sao": "Không nói rõ kênh online thì hai bên cãi nhau về việc bán qua sàn có vi phạm khu vực không.",
+   "tu_khoa": "khu vực|địa bàn|kênh phân phối|danh mục sản phẩm|kênh bán|bán online|sàn thương mại",
+   "thieu_la": "cao",
+   "hoi": [
+    "Khu vực và kênh bán đã được định nghĩa đủ rõ, kể cả bán trực tuyến, chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "doc-quyen",
+   "nhom": "Độc quyền",
+   "diem": "Đại lý có độc quyền trong khu vực không; bên cung cấp có bán trực tiếp hoặc qua đại lý khác không; đại lý có bị cấm bán hàng cạnh tranh không.",
+   "vi_sao": "Độc quyền một chiều (đại lý bị cấm bán hàng khác mà bên cung cấp vẫn tự do bán) làm đại lý mất nguồn thu mà không được bảo vệ.",
+   "tu_khoa": "độc quyền|không độc quyền|duy nhất|hàng cạnh tranh|không được bán",
+   "thieu_la": "cao",
+   "hoi": [
+    "Quyền độc quyền hoặc cấm cạnh tranh trong hợp đồng có hai chiều và có hợp lệ không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "(không được|cấm)[^.]{0,60}(bán|kinh doanh)[^.]{0,40}(hàng|sản phẩm)[^.]{0,30}(khác|cạnh tranh)",
+     "ghi_chu": "Đại lý bị cấm bán hàng khác",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "chi-tieu-doanh-so",
+   "nhom": "Chỉ tiêu doanh số",
+   "diem": "Chỉ tiêu mua hoặc bán tối thiểu; không đạt thì mất độc quyền, bị phạt hay bị chấm dứt.",
+   "vi_sao": "Chỉ tiêu cao mà hậu quả nặng khiến đại lý đứng trước nguy cơ mất hợp đồng chỉ vì thị trường chậm.",
+   "tu_khoa": "chỉ tiêu|doanh số|sản lượng tối thiểu|mức tối thiểu|đạt",
+   "thieu_la": "cao",
+   "hoi": [
+    "Chỉ tiêu doanh số có thực tế và hậu quả khi không đạt có tương xứng không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "không đạt[^.]{0,80}(chấm dứt|phạt|thu hồi|mất)",
+     "ghi_chu": "Không đạt chỉ tiêu thì bị chấm dứt, phạt hoặc mất quyền",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "chiet-khau-hoa-hong",
+   "nhom": "Chiết khấu và hoa hồng",
+   "diem": "Giá nhập, chiết khấu, hoa hồng, thưởng theo bậc: tính trên cái gì, vào thời điểm nào, có đổi được một phía không.",
+   "vi_sao": "Bên cung cấp đổi chiết khấu một phía thì lợi nhuận của đại lý có thể biến mất sau khi đã đầu tư.",
+   "tu_khoa": "chiết khấu|hoa hồng|giá nhập|thưởng doanh số|bảng giá",
+   "thieu_la": "cao",
+   "hoi": [
+    "Cách tính và quyền thay đổi chiết khấu, hoa hồng có được ghi rõ và cần báo trước không?"
+   ],
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "co_do": [
+    {
+     "re": "(điều chỉnh|thay đổi)[^.]{0,50}(chiết khấu|hoa hồng|bảng giá)[^.]{0,50}(đơn phương|bất kỳ|không cần)",
+     "ghi_chu": "Bên cung cấp đổi chiết khấu hoặc giá một phía",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "gia-ban-le",
+   "nhom": "Giá bán ra",
+   "diem": "Ai quyết giá bán lẻ; có giá sàn hoặc giá cố định ép đại lý không.",
+   "vi_sao": "Ép giá bán ra có thể không hợp lệ và làm đại lý mất khả năng cạnh tranh.",
+   "tu_khoa": "giá bán lẻ|giá niêm yết|giá sàn|giá bán ra|giá đề xuất",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Việc ấn định giá bán lẻ trong hợp đồng có hợp lệ không, hay chỉ nên là giá đề xuất?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "ky-quy-cong-no",
+   "nhom": "Ký quỹ và công nợ",
+   "diem": "Ký quỹ, đặt cọc, hạn mức công nợ, bảo lãnh, lãi khi trả chậm.",
+   "vi_sao": "Ký quỹ lớn bị giữ lâu hoặc không có điều kiện hoàn khiến vốn của đại lý bị đóng băng.",
+   "tu_khoa": "ký quỹ|đặt cọc|công nợ|hạn mức|bảo lãnh",
+   "thieu_la": "cao",
+   "hoi": [
+    "Điều kiện nộp, giữ, hoàn ký quỹ và hạn mức công nợ có cân bằng và có ghi thời hạn hoàn không?"
+   ],
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "co_do": []
+  },
+  {
+   "ma": "hang-ton-doi-tra",
+   "nhom": "Hàng tồn và hàng lỗi",
+   "diem": "Hàng tồn, hàng lỗi, hàng hết hạn: ai nhận lại, thời hạn, ai chịu chi phí vận chuyển.",
+   "vi_sao": "Đại lý gánh hết hàng tồn thì rủi ro thị trường dồn lên một bên.",
+   "tu_khoa": "hàng tồn|trả hàng|hết hạn|đổi hàng|hàng lỗi|nhận lại hàng",
+   "thieu_la": "cao",
+   "hoi": [
+    "Cách xử lý hàng tồn, hàng lỗi và hàng hết hạn có công bằng và có thời hạn rõ không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "thuong-hieu-quang-cao",
+   "nhom": "Thương hiệu và quảng cáo",
+   "diem": "Quyền dùng nhãn hiệu, tài liệu; ai trả chi phí quảng cáo; nội dung quảng cáo có cần duyệt không.",
+   "vi_sao": "Dùng nhãn hiệu sai cách có thể bị coi là vi phạm; chi phí quảng cáo ghi mập mờ thì đại lý tự chịu.",
+   "tu_khoa": "nhãn hiệu|thương hiệu|logo|quảng cáo|tài liệu marketing",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Phạm vi quyền dùng nhãn hiệu và phân chia chi phí quảng cáo có đủ rõ không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "ho-tro-bao-hanh",
+   "nhom": "Hỗ trợ và bảo hành",
+   "diem": "Hỗ trợ kỹ thuật, đào tạo, bảo hành: bên nào làm, bên nào chịu chi phí.",
+   "vi_sao": "Đại lý bị khách hàng đòi bảo hành nhưng không được bên cung cấp hỗ trợ sẽ chịu tiếng xấu mà không có công cụ xử lý.",
+   "tu_khoa": "hỗ trợ|đào tạo|bảo hành|kỹ thuật",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Phân chia trách nhiệm hỗ trợ và bảo hành giữa bên cung cấp và đại lý đã rõ chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "phat-vi-pham",
+   "nhom": "Phạt và bồi thường",
+   "diem": "Phạt khi chậm thanh toán, bán sai khu vực, bán dưới giá sàn, vi phạm nhãn hiệu: một chiều hay hai chiều, mức bao nhiêu, có trần không.",
+   "vi_sao": "Phạt chỉ áp cho đại lý mà bên cung cấp giao hàng trễ hay hàng lỗi thì không bị phạt là mất cân bằng.",
+   "tu_khoa": "phạt|bồi thường|vi phạm|thiệt hại",
+   "thieu_la": "cao",
+   "hoi": [
+    "Các khoản phạt và bồi thường trong hợp đồng đại lý có hai chiều và có hợp lý không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "phạt\\s+\\d+([.,]\\d+)?\\s*%[^.]{0,60}giá trị",
+     "ghi_chu": "Phạt phần trăm theo giá trị: kiểm tra trần",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "du-lieu-khach-hang",
+   "nhom": "Dữ liệu khách hàng",
+   "diem": "Danh sách khách hàng của đại lý thuộc ai; bên cung cấp có được liên hệ trực tiếp khách không, kể cả sau khi chấm dứt.",
+   "vi_sao": "Đại lý gây dựng khách xong, bên cung cấp bán thẳng, thì công sức của đại lý mất.",
+   "tu_khoa": "dữ liệu khách hàng|danh sách khách hàng|khách hàng của đại lý|liên hệ trực tiếp",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Quyền sử dụng danh sách khách hàng của hai bên trong và sau hợp đồng có được thỏa thuận rõ không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "cham-dut-hang-ton",
+   "nhom": "Chấm dứt",
+   "diem": "Báo trước bao lâu, mua lại hàng tồn, bồi hoàn khoản đầu tư (kho, cửa hàng), cấm cạnh tranh sau khi chấm dứt.",
+   "vi_sao": "Chấm dứt dễ dàng mà không mua lại hàng tồn làm đại lý chịu thiệt hại lớn nhất.",
+   "tu_khoa": "chấm dứt|mua lại|hàng tồn|sau khi chấm dứt|đơn phương|thanh lý",
+   "thieu_la": "cao",
+   "hoi": [
+    "Hậu quả chấm dứt (hàng tồn, đầu tư, cấm cạnh tranh) có cân bằng không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "chấm dứt[^.]{0,100}không\\s+(phải\\s+|được\\s+)?(bồi thường|hoàn|mua lại)",
+     "ghi_chu": "Chấm dứt mà không bồi hoàn hoặc mua lại",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "trach-nhiem-san-pham",
+   "nhom": "Trách nhiệm với người dùng",
+   "diem": "Sản phẩm gây thiệt hại cho khách mua thì ai chịu; có bảo hiểm trách nhiệm không.",
+   "vi_sao": "Đại lý là người đứng bán trước mặt khách nên dễ bị kiện trước dù lỗi nằm ở nhà sản xuất.",
+   "tu_khoa": "trách nhiệm sản phẩm|thiệt hại cho người tiêu dùng|bảo hiểm|khiếu nại của khách|bồi thường cho khách",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Khi sản phẩm gây thiệt hại cho người mua, trách nhiệm giữa hai bên được chia ra sao?"
+   ],
+   "ai_hoi": "tư vấn bảo hiểm",
+   "co_do": []
+  },
+  {
+   "ma": "quan-he-doc-lap",
+   "nhom": "Tính độc lập",
+   "diem": "Đại lý có phải nhân viên của bên cung cấp không, ai chịu thuế, bảo hiểm cho người làm của đại lý.",
+   "vi_sao": "Quản lý quá chặt có thể biến quan hệ thương mại thành quan hệ gần như lao động, kéo theo nghĩa vụ ngoài ý muốn.",
+   "tu_khoa": "không phải là nhân viên|quan hệ|đại diện|bên độc lập|tự chịu trách nhiệm",
+   "thieu_la": "thap",
+   "hoi": [
+    "Hợp đồng đã khẳng định đúng quan hệ thương mại độc lập giữa hai bên chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  }
+ ]
+}

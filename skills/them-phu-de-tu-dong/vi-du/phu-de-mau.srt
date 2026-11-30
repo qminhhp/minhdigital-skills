@@ -1,0 +1,16 @@
+1
+00:00:00,300 --> 00:00:04,270
+Xin chào các bạn, hôm nay mình giới thiệu ưu đãi mới của cửa hàng.
+
+2
+00:00:04,470 --> 00:00:08,195
+Sản phẩm giảm đến 30 phần trăm, chỉ trong ba ngày.
+
+3
+00:00:08,395 --> 00:00:11,343
+Đặt hàng sớm để nhận quà tặng đặc biệt nhé.
+
+4
+00:00:11,543 --> 00:00:13,887
+Cảm ơn các bạn đã theo dõi.
+

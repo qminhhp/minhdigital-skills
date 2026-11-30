@@ -1,0 +1,50 @@
+{
+  "clip": "2026-01-15_063012",
+  "thoi_luong": 12.4,
+  "so_anh_luoi_da_xem": 1,
+  "doan": [
+    {
+      "tu": 0.0,
+      "den": 1.0,
+      "canh": "đường rộng buổi sáng, máy đang rung nhẹ khi bắt đầu quay",
+      "goc_may": "sau-lung",
+      "chuyen_dong": "di-bo",
+      "co_nguoi": true,
+      "co_mat": false,
+      "do_sang": "vua",
+      "dung_duoc": false,
+      "ly_do_loai": [
+        "rung"
+      ],
+      "cu_chi_tay": false
+    },
+    {
+      "tu": 1.0,
+      "den": 8.0,
+      "canh": "người mặc áo cam đi từ phía sau trên đường nhựa, hàng cây hai bên, nắng thấp",
+      "goc_may": "sau-lung",
+      "chuyen_dong": "di-bo",
+      "co_nguoi": true,
+      "co_mat": false,
+      "do_sang": "sang",
+      "dung_duoc": true,
+      "ly_do_loai": [],
+      "cu_chi_tay": false
+    },
+    {
+      "tu": 8.0,
+      "den": 12.4,
+      "canh": "người đi rẽ vào đường nhỏ, một bàn tay che một phần ống kính",
+      "goc_may": "ben-hong",
+      "chuyen_dong": "di-bo",
+      "co_nguoi": true,
+      "co_mat": false,
+      "do_sang": "sang",
+      "dung_duoc": false,
+      "ly_do_loai": [
+        "tay-che-may"
+      ],
+      "cu_chi_tay": false
+    }
+  ]
+}

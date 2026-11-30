@@ -1,0 +1,5 @@
+# Bảng ghi chú: một mục một dòng, dấu => ngăn chữ viết và chữ đọc
+# hoa: phân biệt chữ hoa chữ thường; chinh-xac: khớp cả khi dính chữ khác; mau: biểu thức chính quy
+hoa: SEO => ét e o
+chinh-xac: m/s => mét trên giây
+USB => u ét bê

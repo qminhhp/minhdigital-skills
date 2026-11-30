@@ -1,0 +1,5 @@
+@@ bom=1
+STT,Bắt đầu,Kết thúc,Giây bắt đầu,Giây kết thúc,Số từ,Nội dung
+{{#cau}}
+{{stt}},{{mmss}},{{mmss_ket}},{{giay_bat_dau}},{{giay_ket_thuc}},{{so_tu_cau}},{{csv_chu}}
+{{/cau}}

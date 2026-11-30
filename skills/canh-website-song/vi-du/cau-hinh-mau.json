@@ -1,0 +1,31 @@
+{
+  "_ghi_chu": "Khoá bắt đầu bằng dấu gạch dưới là ghi chú, máy bỏ qua. Token Telegram và mật khẩu email KHÔNG ghi ở đây.",
+  "ten": "Các website của tôi",
+  "han_giay": 20,
+  "cho_lan_2_giay": 20,
+  "nhac_lai_phut": 60,
+  "du_lieu": "du-lieu-canh",
+  "tep_bi_mat": "~/.canh-website-song/bi-mat.env",
+  "_email_mau": {
+    "_ghi_chu": "Muốn báo thêm qua email thì đổi tên khoá _email_mau thành email, điền máy chủ SMTP của bạn. Mật khẩu để trong biến môi trường hoặc tệp bí mật, tên biến ghi ở mat_khau_env.",
+    "may_chu": "smtp.example.com",
+    "cong": 587,
+    "bao_mat": "starttls",
+    "tai_khoan": "canh@example.com",
+    "mat_khau_env": "CANH_SMTP_MAT_KHAU",
+    "tu": "canh@example.com",
+    "den": ["ban@example.com"]
+  },
+  "sites": [
+    {
+      "ten": "Trang mẫu thứ nhất",
+      "chu": "Example Domain",
+      "trang": ["https://example.com/"],
+      "ten_mien": "example.com"
+    },
+    {
+      "ten": "Trang mẫu thứ hai",
+      "trang": [{"url": "https://example.org/", "chu": "Example Domain"}, "https://example.net/"]
+    }
+  ]
+}

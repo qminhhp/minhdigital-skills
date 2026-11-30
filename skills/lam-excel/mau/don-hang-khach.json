@@ -1,0 +1,80 @@
+{
+ "ten": "don-hang-khach",
+ "bang_phu": [],
+ "tieu_de": "Báo cáo đơn hàng theo khách",
+ "mo_ta": "Mỗi khách bao nhiêu đơn, tổng giá trị, đơn lớn nhất, đơn gần nhất, xếp hạng và phân hạng A/B/C.",
+ "cot": [
+  {
+   "ten": "Mã đơn",
+   "kieu": "chu",
+   "mo_ta": "mã đơn hàng, mỗi đơn một dòng",
+   "dong_nghia": [
+    "số đơn",
+    "đơn hàng",
+    "mã đh",
+    "số đh",
+    "đh",
+    "mã đơn hàng",
+    "số đơn hàng",
+    "order"
+   ]
+  },
+  {
+   "ten": "Khách hàng",
+   "kieu": "chu",
+   "mo_ta": "tên khách đặt",
+   "dong_nghia": [
+    "tên khách",
+    "tên khách hàng",
+    "khách",
+    "kh",
+    "tên kh",
+    "customer"
+   ]
+  },
+  {
+   "ten": "Ngày đặt",
+   "kieu": "ngay",
+   "mo_ta": "ngày đặt hàng",
+   "dong_nghia": [
+    "ngày đơn",
+    "ngày đh",
+    "ngày đặt hàng",
+    "ngày lập",
+    "ngày tạo",
+    "ngày",
+    "date"
+   ]
+  },
+  {
+   "ten": "Giá trị đơn",
+   "kieu": "tien",
+   "mo_ta": "tổng tiền của đơn",
+   "dong_nghia": [
+    "giá trị",
+    "tổng tiền",
+    "thành tiền",
+    "tổng giá trị",
+    "giá trị đh",
+    "giá trị đơn hàng",
+    "tiền đơn",
+    "số tiền",
+    "tổng đơn"
+   ]
+  }
+ ],
+ "cot_tinh": [
+  "Tháng đặt",
+  "Chênh so với trung bình đơn",
+  "Cỡ đơn (Lớn, Vừa, Nhỏ theo trung bình)"
+ ],
+ "bang_tong_hop": [
+  "Chỉ tiêu chính",
+  "Theo khách: số đơn, tổng, trung bình, đơn lớn nhất, đơn gần nhất, tỷ trọng, xếp hạng, phân hạng A/B/C, số đơn lớn"
+ ],
+ "bieu_do": [
+  "Thanh ngang: 10 khách có tổng giá trị lớn nhất"
+ ],
+ "vi_du": "don-hang-khach.csv",
+ "co_ngay_chot": false
+}

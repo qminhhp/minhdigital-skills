@@ -1,0 +1,8 @@
+# one spoken sentence per line; optional scene tag after |; *word* is highlighted in the caption
+This beige leather sofa is made from soft hide with a smooth, warm surface. | material
+The frame is solid, and the seat is deep enough to support your back. | backrest
+You feel comfortable the moment you sit down, whether you read or watch a film. | wide
+The soft beige suits a living room with plenty of daylight. | room
+Rounded armrests mean you can lie on your side without any pressure. | armrest
+Next to a wooden coffee table, the whole corner looks calmer and warmer. | table
+You will want to stay a little longer. | wide

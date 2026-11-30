@@ -1,0 +1,200 @@
+{
+ "loai": "lao-dong",
+ "ten": "Lao động",
+ "mo_ta": "Hợp đồng làm việc giữa công ty và người lao động. Soát từ góc người lao động hoặc công ty tùy bạn là bên nào.",
+ "muc": [
+  {
+   "ma": "cong-viec-dia-diem",
+   "nhom": "Công việc",
+   "diem": "Chức danh, nhiệm vụ chính, địa điểm làm việc, công ty có được đổi không.",
+   "vi_sao": "Nhiệm vụ ghi chung chung kiểu 'theo phân công' cho phép đổi công việc hoàn toàn khác so với lúc nhận việc.",
+   "tu_khoa": "công việc|chức danh|địa điểm làm việc|nhiệm vụ|vị trí",
+   "thieu_la": "cao",
+   "hoi": [
+    "Mô tả công việc và địa điểm trong hợp đồng có đủ cụ thể để hạn chế việc điều chuyển tùy ý không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "loai-thoi-han",
+   "nhom": "Loại hợp đồng và thời hạn",
+   "diem": "Hợp đồng có thời hạn hay không thời hạn, ngày bắt đầu, nối tiếp thế nào khi hết hạn.",
+   "vi_sao": "Loại hợp đồng quyết định cách chấm dứt và quyền lợi, nên ghi nhầm loại có hậu quả lâu dài.",
+   "tu_khoa": "thời hạn|xác định thời hạn|không xác định thời hạn|ngày bắt đầu|hiệu lực",
+   "thieu_la": "cao",
+   "hoi": [
+    "Loại hợp đồng và thời hạn ghi ở đây có đúng với thỏa thuận và quy định hiện hành không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "luong-phu-cap",
+   "nhom": "Lương và thưởng",
+   "diem": "Lương cố định hay có phần biến đổi, phụ cấp, thưởng, ngày trả, ghi lương tổng hay lương thực nhận.",
+   "vi_sao": "Thưởng ghi là tùy công ty quyết định thì không có quyền đòi; ghi nhầm tổng hay thực nhận làm lệch số tiền cầm về.",
+   "tu_khoa": "lương|phụ cấp|thưởng|kỳ trả lương|gross|net|thu nhập",
+   "thieu_la": "cao",
+   "hoi": [
+    "Cách ghi lương, phụ cấp và thưởng có rõ ràng và có đúng với cách tính thuế và bảo hiểm không?"
+   ],
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "co_do": [
+    {
+     "re": "thưởng[^.]{0,60}(tùy|do công ty quyết định|không bắt buộc)",
+     "ghi_chu": "Thưởng do công ty quyết định, không có tiêu chí",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "gio-lam-them",
+   "nhom": "Giờ làm và làm thêm",
+   "diem": "Giờ làm, ngày nghỉ, nghỉ phép, làm thêm giờ có được trả hay không và tính thế nào.",
+   "vi_sao": "Làm thêm không rõ cách trả thì người lao động làm thêm mà không có tiền hoặc ngày nghỉ bù.",
+   "tu_khoa": "giờ làm|làm thêm|ngày nghỉ|nghỉ phép|ca làm|tăng ca",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Quy định giờ làm và làm thêm trong hợp đồng có phù hợp quy định và đã nói rõ cách trả không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "bao-hiem-thue",
+   "nhom": "Bảo hiểm và thuế",
+   "diem": "Bảo hiểm đóng theo mức nào (lương ghi trong hợp đồng hay một phần), ai đóng phần nào, thuế thu nhập tính ra sao.",
+   "vi_sao": "Đóng bảo hiểm theo mức thấp hơn lương thật làm thiệt quyền lợi sau này của người lao động.",
+   "tu_khoa": "bảo hiểm|bhxh|bhyt|thuế thu nhập|đóng bảo hiểm",
+   "thieu_la": "cao",
+   "hoi": [
+    "Mức đóng bảo hiểm và cách tính thuế thu nhập ghi trong hợp đồng có đúng với lương thực tế không?"
+   ],
+   "ai_hoi": "tư vấn bảo hiểm",
+   "co_do": []
+  },
+  {
+   "ma": "thu-viec",
+   "nhom": "Thử việc",
+   "diem": "Thời gian thử việc, lương thử việc, điều kiện đạt, cách báo kết quả hoặc chấm dứt khi không đạt.",
+   "vi_sao": "Thử việc kéo dài hoặc không có tiêu chí đạt khiến người lao động bị giữ ở mức lương thấp lâu.",
+   "tu_khoa": "thử việc",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Điều khoản thử việc (thời gian, lương, tiêu chí) có hợp lệ không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "nghi-viec-bao-truoc",
+   "nhom": "Nghỉ việc và chấm dứt",
+   "diem": "Mỗi bên phải báo trước bao lâu, hai bên có ngang nhau không, nghỉ sai thủ tục thì bồi thường gì.",
+   "vi_sao": "Hai bên báo trước khác nhau hoặc người lao động bị phạt khi nghỉ còn công ty chấm dứt thì không là điều thường gặp.",
+   "tu_khoa": "chấm dứt|nghỉ việc|báo trước|đơn phương|thôi việc",
+   "thieu_la": "cao",
+   "hoi": [
+    "Quyền chấm dứt hợp đồng và thời hạn báo trước của hai bên có phù hợp quy định không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "người lao động[^.]{0,100}(bồi thường|hoàn trả)[^.]{0,60}(toàn bộ|tháng lương)",
+     "ghi_chu": "Người lao động phải bồi thường nhiều khi nghỉ",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "dao-tao-hoan-phi",
+   "nhom": "Đào tạo và hoàn phí",
+   "diem": "Cam kết làm việc sau đào tạo, phải hoàn chi phí đào tạo khi nghỉ sớm; mức hoàn, giảm dần không.",
+   "vi_sao": "Chi phí đào tạo ghi không rõ hoặc hoàn toàn bộ dù đã làm gần hết thời hạn cam kết là chỗ hay tranh chấp.",
+   "tu_khoa": "đào tạo|hoàn trả chi phí|hoàn lại chi phí|cam kết làm việc",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Điều khoản hoàn chi phí đào tạo có chứng từ chi phí và cách giảm dần hợp lý không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "hoàn (trả|lại)[^.]{0,50}(toàn bộ|chi phí đào tạo)",
+     "ghi_chu": "Hoàn toàn bộ chi phí đào tạo",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "bao-mat-canh-tranh",
+   "nhom": "Bảo mật và cấm cạnh tranh",
+   "diem": "Bảo mật gồm gì, kéo dài bao lâu; cấm làm cho đối thủ sau khi nghỉ thì phạm vi và thời gian bao nhiêu, có đền bù không.",
+   "vi_sao": "Cấm cạnh tranh rộng mà không đền bù khiến người lao động khó tìm việc sau khi nghỉ.",
+   "tu_khoa": "bảo mật|cạnh tranh|không làm việc cho|sau khi (nghỉ|chấm dứt)|bí mật kinh doanh",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Điều khoản bảo mật và cấm cạnh tranh có hợp lệ, có phạm vi và thời gian hợp lý không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "so-huu-san-pham-lao-dong",
+   "nhom": "Sản phẩm do người lao động tạo ra",
+   "diem": "Sản phẩm (mã, thiết kế, bài viết) thuộc ai, kể cả làm ngoài giờ; người lao động có được dùng lại kỹ năng không.",
+   "vi_sao": "Điều khoản quá rộng có thể chiếm cả sản phẩm làm ngoài giờ không liên quan công việc.",
+   "tu_khoa": "sở hữu trí tuệ|sản phẩm|tác phẩm|sáng chế|quyền tác giả",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Phạm vi quyền sở hữu sản phẩm của người lao động có giới hạn ở công việc được giao không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "ky-luat-boi-thuong",
+   "nhom": "Kỷ luật và bồi thường",
+   "diem": "Hình thức kỷ luật, bồi thường khi làm hỏng đồ, mức tối đa, ai quyết định, có trừ lương không.",
+   "vi_sao": "Trừ lương hay bồi thường không có trần có thể làm người lao động nợ ngược công ty.",
+   "tu_khoa": "kỷ luật|bồi thường|thiệt hại tài sản|khấu trừ lương|trừ lương",
+   "thieu_la": "cao",
+   "hoi": [
+    "Cách xử lý kỷ luật và bồi thường thiệt hại có đúng quy trình và có mức giới hạn không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "(khấu trừ|trừ)[^.]{0,30}lương",
+     "ghi_chu": "Có trừ lương: kiểm tra mức và điều kiện",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "noi-quy-quy-che",
+   "nhom": "Nội quy và quy chế",
+   "diem": "Nội quy, quy chế đính kèm: đã đưa người lao động xem chưa; công ty tự sửa sau được không.",
+   "vi_sao": "Quy chế sửa tùy ý sau khi ký làm hợp đồng bị đổi nội dung mà người lao động chưa đồng ý.",
+   "tu_khoa": "nội quy|quy chế|thỏa ước|quy định của công ty",
+   "thieu_la": "thap",
+   "hoi": [
+    "Quy chế công ty được viện dẫn trong hợp đồng có kèm theo và có thể bị đổi một phía không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "thay-doi-dieu-kien",
+   "nhom": "Thay đổi điều kiện",
+   "diem": "Công ty có đổi lương, chức danh, địa điểm giữa chừng mà không cần người lao động đồng ý không.",
+   "vi_sao": "Quyền đổi một phía làm hợp đồng ghi lúc ký không còn bảo đảm điều gì.",
+   "tu_khoa": "điều chuyển|thay đổi công việc|điều chỉnh lương|thay đổi địa điểm|bố trí lại",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Công ty có quyền điều chuyển hoặc đổi lương một phía theo hợp đồng này không, và giới hạn ở đâu?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  }
+ ]
+}

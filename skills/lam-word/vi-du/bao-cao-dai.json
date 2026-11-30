@@ -1,0 +1,25 @@
+{
+  "mau": "bao-cao-tu-do",
+  "co_quan": "Công ty TNHH ABC",
+  "dia_danh": "Hà Nội",
+  "ngay": "2026-11-05",
+  "trich_yeu": "Báo cáo kết quả kinh doanh quý III năm 2026",
+  "muc_luc": true,
+  "noi_dung": [
+    {"loai": "tieu-de", "cap": 1, "text": "Tóm tắt"},
+    "Quý III năm 2026, doanh thu toàn công ty đạt 12,4 tỷ đồng, tăng 8% so với quý II. Chi phí được kiểm soát trong kế hoạch.",
+    {"loai": "tieu-de", "cap": 1, "text": "Kết quả theo khu vực"},
+    {"loai": "tieu-de", "cap": 2, "text": "Số liệu chính"},
+    {"loai": "bang", "cot": ["Khu vực", "Doanh thu (triệu đồng)", "Tỷ trọng", "So với quý II"],
+     "hang": [["Hà Nội", "5.200", "41,9%", "+6%"], ["Đà Nẵng", "3.100", "25,0%", "+11%"], ["TP. Hồ Chí Minh", "4.100", "33,1%", "+9%"]]},
+    {"loai": "tieu-de", "cap": 2, "text": "Nhận xét"},
+    {"loai": "gach", "muc": ["Đà Nẵng tăng nhanh nhất nhờ hai hợp đồng lớn ký tháng 8.", "Hà Nội tăng chậm do chuyển văn phòng tháng 7.", "TP. Hồ Chí Minh ổn định, khách cũ quay lại mua thêm."]},
+    {"loai": "tieu-de", "cap": 1, "text": "Khó khăn và đề xuất"},
+    {"loai": "tieu-de", "cap": 2, "text": "Khó khăn"},
+    "Thời gian giao hàng một số mặt hàng kéo dài thêm 3 đến 5 ngày do nhà cung cấp thiếu hàng.",
+    {"loai": "tieu-de", "cap": 2, "text": "Đề xuất"},
+    {"loai": "so", "muc": ["Đặt hàng sớm hơn 10 ngày với nhóm hàng bán chạy.", "Bổ sung một nhà cung cấp dự phòng.", "Họp rà soát tồn kho vào đầu mỗi tháng."]},
+    {"loai": "tieu-de", "cap": 1, "text": "Kế hoạch quý IV"},
+    "Mục tiêu doanh thu quý IV là 13,5 tỷ đồng, tập trung vào nhóm khách cũ và chương trình cuối năm."
+  ]
+}

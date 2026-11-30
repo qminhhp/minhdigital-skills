@@ -1,0 +1,153 @@
+{
+  "video": "xuat/sang-som-5km.mp4",
+  "loai": "the-chu",
+  "so_anh_luoi_da_xem": 2,
+  "tieu_chi": {
+    "K1": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "K2": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "K3": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "K4": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "K5": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "K6": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "K7": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "K8": {
+      "diem": 8,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "C1": {
+      "diem": 10,
+      "ghi_chu": "Chữ tiếng Việt đủ dấu, đối chiếu với kế hoạch",
+      "loi": []
+    },
+    "C2": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "C3": {
+      "diem": 4,
+      "ghi_chu": "",
+      "loi": [
+        {
+          "giay": 14,
+          "mo_ta": "Chữ LÀM TIẾP đè lên đỉnh đầu người trong cảnh ở giây 14."
+        }
+      ]
+    },
+    "C4": {
+      "diem": 9,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "C5": {
+      "diem": 9,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "C6": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "N1": {
+      "diem": 9,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "N2": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "N3": {
+      "diem": 10,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "N4": {
+      "diem": 7,
+      "ghi_chu": "",
+      "loi": [
+        {
+          "giay": 10,
+          "mo_ta": "Bốn trên sáu cảnh đều quay từ phía sau lưng cùng khoảng cách, gần giống nhau."
+        }
+      ]
+    },
+    "N5": {
+      "diem": 9,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "N6": {
+      "diem": 8,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "M1": {
+      "diem": 8,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "M2": {
+      "diem": 8,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "T1": {
+      "diem": 9,
+      "ghi_chu": "",
+      "loi": []
+    },
+    "T2": {
+      "diem": 10,
+      "ghi_chu": "Chỉ có số 5 km do người dùng cho phép",
+      "loi": []
+    },
+    "T3": {
+      "diem": 8,
+      "ghi_chu": "",
+      "loi": []
+    }
+  },
+  "loai_thang": [
+    {
+      "ma": "L5",
+      "giay": 14,
+      "mo_ta": "Chữ LÀM TIẾP đè lên đỉnh đầu người trong cảnh ở giây 14."
+    }
+  ],
+  "viec_phai_sua": [
+    "Thẻ 6 (giây 13–16): đưa chữ lên cao hơn đầu người trong cảnh hoặc đổi cảnh.",
+    "Thẻ 4: đổi sang cảnh có góc máy khác thẻ 1."
+  ]
+}

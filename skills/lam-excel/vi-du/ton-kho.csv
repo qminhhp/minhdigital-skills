@@ -1,0 +1,21 @@
+﻿Mã hàng,Tên hàng,Nhóm hàng,Tồn hiện tại,Mức tối thiểu,Giá vốn
+GH01,Ghế xoay lưới,Ghế,19,20,1390000
+GH02,Ghế giám đốc da,Ghế,10,5,4250000
+GH03,Ghế họp chân quỳ,Ghế,30,30,980000
+GH04,Ghế chờ 3 chỗ,Ghế,27,30,2100000
+BN05,Bàn làm việc 1m4,Bàn,24,8,1650000
+BN06,Bàn làm việc 1m2,Bàn,16,8,1350000
+BN07,Bàn họp 10 người,Bàn,0,10,6900000
+BN08,Bàn trà mặt đá,Bàn,30,10,1900000
+TU09,Tủ hồ sơ 3 buồng,Tủ,29,30,2450000
+TU10,Tủ tài liệu thấp,Tủ,0,30,1850000
+TU11,Tủ locker 6 ngăn,Tủ,16,12,3300000
+TU12,Tủ quần áo 2 cánh,Tủ,24,8,3900000
+PK13,Kê chân tiện lợi,Phụ kiện,2,5,180000
+PK14,Đèn bàn LED,Phụ kiện,90,30,320000
+PK15,Thảm trải sàn,Phụ kiện,30,30,450000
+PK16,Bảng trắng 1m2,Phụ kiện,20,10,690000
+VP17,Giấy A4 (ram),Văn phòng phẩm,27,30,72000
+VP18,Bút bi (hộp),Văn phòng phẩm,2,5,58000
+VP19,Bìa còng,Văn phòng phẩm,9,12,24000
+VP20,Kẹp giấy (hộp),Văn phòng phẩm,0,20,9000

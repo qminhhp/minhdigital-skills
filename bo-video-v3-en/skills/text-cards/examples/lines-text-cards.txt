@@ -1,0 +1,7 @@
+# one text card per line; *word* turns yellow; an optional | tag after the line hints the scene
+MONDAY MORNING
+Run *slowly*
+Breathe evenly
+Every step is a *promise*
+The sun is not up yet
+See you at the *start line*

@@ -1,0 +1,24 @@
+{
+  "character": {
+    "desc": "Vietnamese woman about 27, round soft face, warm brown eyes, dark side-parted wavy bob",
+    "outfit": "beige blazer over a floral dress"
+  },
+  "aspect": "vertical",
+  "shots": [
+    {
+      "id": "open",
+      "action": "stands next to a dining table, opens one palm towards the table, smiles warmly",
+      "setting": "bright modern dining room"
+    },
+    {
+      "id": "middle",
+      "action": "sits on a dining chair, rests her hand on the table, nods",
+      "setting": "bright modern dining room"
+    },
+    {
+      "id": "close",
+      "action": "stands by the table, gives a small welcoming wave, smiles",
+      "setting": "bright modern dining room"
+    }
+  ]
+}

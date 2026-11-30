@@ -1,0 +1,3 @@
+Xin chào các bạn.
+Hôm nay mình thử tạo giọng đọc cho video.
+Tổng cộng có 25 clip, dài 1,5 phút.

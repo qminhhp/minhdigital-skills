@@ -1,0 +1,187 @@
+{
+ "loai": "mua-ban-hang-hoa",
+ "ten": "Mua bán hàng hóa",
+ "mo_ta": "Mua bán hàng có giao nhận: nhà phân phối, cửa hàng, công ty mua hàng về dùng hoặc bán lại.",
+ "muc": [
+  {
+   "ma": "mo-ta-hang",
+   "nhom": "Hàng hóa",
+   "diem": "Mô tả hàng: tên, quy cách, mã, chất lượng, xuất xứ, số lượng, mẫu chuẩn hoặc tiêu chuẩn để so khi nhận.",
+   "vi_sao": "Mô tả mơ hồ thì sau này không chứng minh được hàng giao sai; bên bán nào cũng có thể nói hàng đúng.",
+   "tu_khoa": "quy cách|chất lượng|xuất xứ|tiêu chuẩn|hàng mẫu|mẫu hàng|model|số lượng|mã hàng",
+   "thieu_la": "cao",
+   "hoi": [
+    "Mô tả hàng trong hợp đồng đã đủ cụ thể để làm căn cứ khi có hàng lỗi hoặc giao sai chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "gia-thanh-toan",
+   "nhom": "Tiền",
+   "diem": "Giá đã gồm thuế, vận chuyển, bao bì chưa; đồng tiền; hạn thanh toán, tạm ứng, phương thức trả.",
+   "vi_sao": "Giá chưa nói rõ gồm gì thì khoản thuế hay phí vận chuyển có thể bị tính thêm sau khi ký.",
+   "tu_khoa": "giá bán|đơn giá|thanh toán|đã bao gồm|chưa bao gồm|vat|thuế|chuyển khoản|tạm ứng",
+   "thieu_la": "cao",
+   "hoi": [
+    "Cách ghi giá và thuế trong hợp đồng có khớp với hóa đơn sẽ xuất không?"
+   ],
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "co_do": [
+    {
+     "re": "thanh toán[^.]{0,60}\\b(4[5-9]|[5-9]\\d|1\\d\\d)\\s*ngày",
+     "ghi_chu": "Hạn thanh toán từ 45 ngày trở lên: dòng tiền về chậm",
+     "muc": "trung-binh"
+    }
+   ]
+  },
+  {
+   "ma": "giao-hang",
+   "nhom": "Giao nhận",
+   "diem": "Địa điểm, thời hạn giao; ai chịu chi phí vận chuyển và bốc xếp; giao từng phần được không; ai chịu khi hàng hỏng trên đường.",
+   "vi_sao": "Giao nhận không rõ là chỗ phát sinh nhiều tranh cãi nhất: hàng đến trễ, hàng vỡ, người nhận vắng mặt.",
+   "tu_khoa": "giao hàng|địa điểm giao|vận chuyển|giao từng phần|bốc xếp|thời hạn giao|giao nhận",
+   "thieu_la": "cao",
+   "hoi": [
+    "Điều khoản giao nhận đã quy định rõ ai chịu rủi ro khi hàng hỏng trên đường chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "chuyen-rui-ro",
+   "nhom": "Quyền sở hữu và rủi ro",
+   "diem": "Quyền sở hữu hàng và rủi ro mất mát chuyển sang bên mua vào lúc nào: khi giao, khi nhận, hay khi trả đủ tiền.",
+   "vi_sao": "Nếu bên bán giữ quyền sở hữu tới khi trả đủ mà hàng đã giao, bên mua gánh rủi ro nhưng chưa là chủ hàng, và ngược lại.",
+   "tu_khoa": "quyền sở hữu|chuyển rủi ro|rủi ro|mất mát|hư hỏng",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Thời điểm chuyển quyền sở hữu và chuyển rủi ro ghi trong hợp đồng có hợp lý với cách giao hàng không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "kiem-hang-khieu-nai",
+   "nhom": "Kiểm hàng và khiếu nại",
+   "diem": "Thời hạn kiểm hàng khi nhận, thời hạn khiếu nại hàng lỗi, im lặng có bị coi là chấp nhận không.",
+   "vi_sao": "Thời hạn khiếu nại quá ngắn hoặc im lặng bị coi là đồng ý thì bên mua mất quyền đổi trả chỉ vì chưa kịp mở thùng.",
+   "tu_khoa": "kiểm tra hàng|kiểm hàng|khiếu nại|biên bản nhận hàng|biên bản giao nhận|nghiệm thu",
+   "thieu_la": "cao",
+   "hoi": [
+    "Thời hạn khiếu nại ghi trong hợp đồng có đủ dài để mình kiểm hàng không, và mất quyền như thế nào nếu quá hạn?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "(coi như|xem như|mặc nhiên)[^.]{0,40}(chấp nhận|đồng ý|đạt)",
+     "ghi_chu": "Im lặng bị coi là chấp nhận hàng",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "doi-tra-bao-hanh",
+   "nhom": "Đổi trả và bảo hành",
+   "diem": "Điều kiện và thời hạn đổi trả, bảo hành; bảo hành ở đâu; ai trả chi phí gửi hàng đi và về.",
+   "vi_sao": "Bảo hành không rõ thì hàng lỗi biến thành cuộc cãi nhau về lỗi do nhà sản xuất hay do người dùng.",
+   "tu_khoa": "bảo hành|đổi hàng|trả hàng|hoàn trả|hàng lỗi|đổi trả",
+   "thieu_la": "cao",
+   "hoi": [
+    "Quy định đổi trả và bảo hành trong hợp đồng có đầy đủ để xử lý hàng lỗi hàng loạt không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "phat-cham",
+   "nhom": "Phạt và bồi thường",
+   "diem": "Phạt chậm giao, chậm trả: hai bên có như nhau không, tính trên giá trị nào, có mức tối đa không, có cộng với bồi thường không.",
+   "vi_sao": "Mức phạt một chiều hoặc không có trần có thể lớn hơn cả giá trị đơn hàng.",
+   "tu_khoa": "phạt|lãi chậm|bồi thường|chậm giao|chậm thanh toán|vi phạm",
+   "thieu_la": "cao",
+   "hoi": [
+    "Mức phạt và bồi thường trong hợp đồng có nằm trong giới hạn cho phép và có hợp lý với giá trị đơn hàng không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "phạt\\s+\\d+([.,]\\d+)?\\s*%[^.]{0,50}giá trị",
+     "ghi_chu": "Phạt tính theo phần trăm giá trị cả hợp đồng: xem có trần và có hai chiều không",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "thay-doi-gia-so-luong",
+   "nhom": "Biến động giá và số lượng",
+   "diem": "Giá và số lượng có đổi được giữa chừng không (nguyên liệu tăng giá, đơn tối thiểu, hàng còn tồn).",
+   "vi_sao": "Giá cố định mà nguyên liệu tăng thì bên bán lỗ; ngược lại bên mua bị ép nhận số lượng tối thiểu dù bán không chạy.",
+   "tu_khoa": "điều chỉnh giá|thay đổi giá|biến động|số lượng tối thiểu|đơn hàng tối thiểu|tăng giá",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Cơ chế đổi giá hoặc số lượng trong hợp đồng có công bằng và có đủ điều kiện kích hoạt rõ ràng không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "huy-don-coc",
+   "nhom": "Hủy đơn và đặt cọc",
+   "diem": "Hủy đơn, hủy hợp đồng giữa chừng: có mất cọc không, mất bao nhiêu, ai được quyền hủy.",
+   "vi_sao": "Cọc không hoàn lại trong mọi trường hợp, kể cả lỗi do bên kia, là điều khoản hay gây tranh cãi.",
+   "tu_khoa": "hủy đơn|hủy hợp đồng|đặt cọc|tiền cọc|không hoàn lại",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Điều khoản đặt cọc và hủy đơn có cân bằng giữa hai bên và còn hiệu lực nếu lỗi thuộc về bên nhận cọc không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": [
+    {
+     "re": "cọc[^.]{0,50}không\\s+(được\\s+)?hoàn",
+     "ghi_chu": "Cọc không hoàn lại: kiểm tra có áp dụng cả khi lỗi do bên nhận cọc không",
+     "muc": "cao"
+    }
+   ]
+  },
+  {
+   "ma": "giay-to-hang",
+   "nhom": "Giấy tờ của hàng",
+   "diem": "Ai chịu trách nhiệm giấy tờ của hàng: giấy phép, công bố, kiểm định, nhãn mác, nguồn gốc nhập khẩu.",
+   "vi_sao": "Hàng thiếu giấy tờ có thể bị giữ hoặc phạt, mà người bán lại cho đi tiếp thì cả chuỗi đều chịu.",
+   "tu_khoa": "giấy phép|hợp quy|nhãn|công bố|kiểm định|nguồn gốc|chứng nhận",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Loại hàng này có cần giấy tờ hay điều kiện đặc biệt nào, và hợp đồng đã đẩy trách nhiệm đúng người chưa?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  },
+  {
+   "ma": "hoa-don-chung-tu",
+   "nhom": "Hóa đơn và chứng từ",
+   "diem": "Hóa đơn, biên bản giao nhận, chứng từ đi kèm; xuất khi nào; thanh toán có phụ thuộc đủ chứng từ không.",
+   "vi_sao": "Thiếu hóa đơn hợp lệ thì bên mua bị khó hạch toán, còn bên bán bị giữ tiền với lý do chứng từ chưa đủ.",
+   "tu_khoa": "hóa đơn|chứng từ|biên bản giao nhận|phiếu giao hàng",
+   "thieu_la": "trung-binh",
+   "hoi": [
+    "Quy định về hóa đơn và chứng từ có đủ để kế toán hạch toán và khai thuế không?"
+   ],
+   "ai_hoi": "kế toán hoặc tư vấn thuế",
+   "co_do": []
+  },
+  {
+   "ma": "doc-quyen-toi-thieu",
+   "nhom": "Ràng buộc mua bán",
+   "diem": "Có cam kết mua tối thiểu, độc quyền mua từ một bên hay cấm bán hàng cạnh tranh không.",
+   "vi_sao": "Cam kết mua tối thiểu hoặc độc quyền khóa mình vào một nguồn hàng dù giá thị trường đổi.",
+   "tu_khoa": "độc quyền|cam kết mua|cam kết tiêu thụ|tối thiểu|chỉ được mua",
+   "thieu_la": "thap",
+   "hoi": [
+    "Ràng buộc mua tối thiểu hoặc độc quyền (nếu có) có chấp nhận được và có cách thoát không?"
+   ],
+   "ai_hoi": "luật sư",
+   "co_do": []
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Kết quả chạy thử, không đưa vào kho
+ket-qua/
+.tam-dung/
+
+# Chỉ mục và khoá riêng tư
+.nho/
+*.env
+.env
+
+# Nội bộ, không đăng công khai
+/_luu/
+/pro/
+/ke-hoach/
+*.bak
+*.bak-*
+*.tmp
+*.log
+*.swp
+*.pyc
+ket-qua/
+.tam-dung/
+.nho/
+.edit-ai/
+.minhdigital-gsc/
+node_modules/

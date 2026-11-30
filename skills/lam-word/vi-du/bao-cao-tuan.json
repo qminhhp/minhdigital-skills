@@ -1,0 +1,54 @@
+{
+  "mau": "bao-cao-tuan",
+  "co_quan_chu_quan": "Công ty TNHH Nội thất Sao Mai",
+  "co_quan": "Phòng Kinh doanh",
+  "so": "09",
+  "ky_hieu": "BC-KD",
+  "dia_danh": "Hà Nội",
+  "ngay": "2026-11-09",
+  "tuan": "45",
+  "tu_ngay": "2026-11-02",
+  "den_ngay": "2026-11-08",
+  "kinh_gui": [
+    "Ban Giám đốc Công ty TNHH Nội thất Sao Mai"
+  ],
+  "cong_viec": [
+    {
+      "viec": "Chốt hợp đồng cung cấp nội thất cho khách sạn Hồ Tây Xanh",
+      "nguoi": "Phạm Thị Lan",
+      "tien_do": "Hoàn thành, đã ký ngày 04/11/2026"
+    },
+    {
+      "viec": "Gửi báo giá cho 6 khách hàng mới",
+      "nguoi": "Võ Thị Hà",
+      "tien_do": "Hoàn thành 6/6"
+    },
+    {
+      "viec": "Thu hồi công nợ khách hàng quý III",
+      "nguoi": "Ngô Thanh Sơn",
+      "tien_do": "Đạt 70%, còn 2 khách chưa thanh toán"
+    },
+    {
+      "viec": "Khảo sát mặt bằng giao hàng tại Hải Phòng",
+      "nguoi": "Ngô Thanh Sơn",
+      "tien_do": "Đang thực hiện"
+    }
+  ],
+  "kho_khan": [
+    "Hai đơn hàng giao chậm 2 ngày do nhà cung cấp thiếu gỗ."
+  ],
+  "de_xuat": [
+    "Đề nghị phòng Mua hàng đặt trước gỗ cho các đơn tháng 12."
+  ],
+  "ke_hoach_tuan_toi": [
+    "Hoàn tất khảo sát mặt bằng Hải Phòng.",
+    "Gửi báo giá cho 4 khách hàng tiềm năng.",
+    "Họp rà soát công nợ ngày 12/11/2026."
+  ],
+  "noi_nhan": [
+    "Như trên;",
+    "Lưu: VT."
+  ],
+  "chuc_vu_ky": "Trưởng phòng Kinh doanh",
+  "nguoi_ky": "Phạm Thị Lan"
+}

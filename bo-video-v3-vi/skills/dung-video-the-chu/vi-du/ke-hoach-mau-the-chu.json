@@ -1,0 +1,30 @@
+{
+  "ten": "chay-sang",
+  "loai": "the-chu",
+  "ngon-ngu": "vi",
+  "kho": [
+    "doc",
+    "ngang"
+  ],
+  "nhac": "nhac/ten-bai-nhac.mp3",
+  "the": [
+    {
+      "chu": "BUỔI SÁNG ĐẦU TUẦN",
+      "dai": 2.5,
+      "canh": {
+        "clip": "chay-01",
+        "tu": 0.0,
+        "den": 5.0
+      }
+    },
+    {
+      "chu": "Chạy *chậm* thôi",
+      "dai": 2.5,
+      "canh": {
+        "clip": "chay-02",
+        "tu": 0.0,
+        "den": 9.0
+      }
+    }
+  ]
+}

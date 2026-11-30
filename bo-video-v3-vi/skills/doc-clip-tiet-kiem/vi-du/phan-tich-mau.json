@@ -1,0 +1,28 @@
+{
+  "clip": "sofa-01",
+  "seconds": 9.0,
+  "desc": "Sofa da be nhìn chính diện từ trái sang, có bàn nhỏ bên cạnh",
+  "segments": [
+    {
+      "from": 0.0,
+      "to": 2.0,
+      "auto": "ok",
+      "usable": true,
+      "tag": [
+        "toan-canh"
+      ],
+      "luma": 150.0,
+      "motion": 9.0
+    },
+    {
+      "from": 2.0,
+      "to": 4.0,
+      "auto": "ok",
+      "usable": false,
+      "tag": [],
+      "desc": "tem giá lọt vào góc hình",
+      "luma": 148.0,
+      "motion": 8.5
+    }
+  ]
+}

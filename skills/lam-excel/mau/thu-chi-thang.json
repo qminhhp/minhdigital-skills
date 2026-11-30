@@ -1,0 +1,77 @@
+{
+ "ten": "thu-chi-thang",
+ "bang_phu": [],
+ "tieu_de": "Báo cáo thu chi theo tháng",
+ "mo_ta": "Thu, chi, chênh lệch và số dư lũy kế từng tháng; thu chi theo hạng mục.",
+ "cot": [
+  {
+   "ten": "Ngày",
+   "kieu": "ngay",
+   "mo_ta": "ngày phát sinh",
+   "dong_nghia": [
+    "ngày thu chi",
+    "ngày phát sinh",
+    "ngày chứng từ",
+    "ngày ct",
+    "ngày giao dịch",
+    "date"
+   ]
+  },
+  {
+   "ten": "Loại",
+   "kieu": "chu",
+   "mo_ta": "chỉ ghi Thu hoặc Chi",
+   "dong_nghia": [
+    "thu/chi",
+    "thu chi",
+    "phân loại",
+    "loại thu chi",
+    "loại phiếu",
+    "loại giao dịch",
+    "loại phát sinh"
+   ]
+  },
+  {
+   "ten": "Hạng mục",
+   "kieu": "chu",
+   "mo_ta": "nội dung khoản thu hoặc chi",
+   "dong_nghia": [
+    "khoản mục",
+    "nội dung",
+    "diễn giải",
+    "khoản thu chi",
+    "nội dung thu chi",
+    "danh mục"
+   ]
+  },
+  {
+   "ten": "Số tiền",
+   "kieu": "tien",
+   "mo_ta": "số tiền (số dương)",
+   "dong_nghia": [
+    "giá trị",
+    "thành tiền",
+    "số tiền thu chi",
+    "tiền",
+    "st",
+    "số phát sinh",
+    "tổng tiền"
+   ]
+  }
+ ],
+ "cot_tinh": [
+  "Tháng",
+  "Thu = Số tiền nếu Loại là Thu",
+  "Chi = Số tiền nếu Loại là Chi"
+ ],
+ "bang_tong_hop": [
+  "Chỉ tiêu chính",
+  "Theo tháng: thu, chi, chênh lệch, số dư lũy kế, tỷ lệ chi/thu",
+  "Theo hạng mục: thu, chi, chênh lệch"
+ ],
+ "bieu_do": [
+  "Cột đôi thu và chi từng tháng kèm đường số dư lũy kế"
+ ],
+ "vi_du": "thu-chi-thang.csv",
+ "co_ngay_chot": false
+}

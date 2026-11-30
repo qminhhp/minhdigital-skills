@@ -1,0 +1,136 @@
+{
+  "ten": "di-bo-moi-ngay-mau",
+  "loai": "tuong-thuat",
+  "cau_hash": "21032be357dd1b61",
+  "de_nghi_sua_tu": {},
+  "de_nghi_sua_cau": {
+    "6": {
+      "1": "Tạm"
+    },
+    "7": {
+      "9": "dẫn"
+    }
+  },
+  "phai_doi_cau": [],
+  "khac_do_dai": [
+    {
+      "cau": 6,
+      "id": "2026-03-14_134540#2",
+      "nho": "cảm giác khỏe hơn nhiều so với tháng trước",
+      "medium": "Tạm giác khỏe hơn nhiều so với tháng trước",
+      "loai": "khac",
+      "in": "cảm",
+      "nghe": "Tạm",
+      "vi_tri": 1,
+      "o_cuoi_cau": true,
+      "ly_do": "chữ in KHÁC lời nghe lại: in \"cảm\" / nghe \"Tạm\" (ở CUỐI/ĐẦU câu)"
+    },
+    {
+      "cau": 7,
+      "id": "2026-03-14_134540#3",
+      "nho": "Mọi người thử xem nhé chỉ cần kiên nhẫn là được",
+      "medium": "Mọi người thử xem nhé, chỉ cần kiên dẫn là được",
+      "loai": "khac",
+      "in": "nhẫn",
+      "nghe": "dẫn",
+      "vi_tri": 9,
+      "o_cuoi_cau": false,
+      "ly_do": "chữ in KHÁC lời nghe lại: in \"nhẫn\" / nghe \"dẫn\""
+    }
+  ],
+  "lech_loi": [
+    {
+      "loai": "khac",
+      "in": "cảm",
+      "nghe": "Tạm",
+      "vi_tri": 1,
+      "o_cuoi_cau": true,
+      "cau": 6
+    },
+    {
+      "loai": "khac",
+      "in": "nhẫn",
+      "nghe": "dẫn",
+      "vi_tri": 9,
+      "o_cuoi_cau": false,
+      "cau": 7
+    }
+  ],
+  "can_hoi_nguoi_dung": [],
+  "do_tin_thap": [],
+  "tung_cau": [
+    {
+      "cau": 1,
+      "id": "2026-03-14_133012#1",
+      "nho": "Chào mọi người, hôm nay mình đi dạo buổi sáng,",
+      "in": "Chào mọi người hôm nay mình đi dạo buổi sáng",
+      "medium": "Chào mọi người, hôm nay mình đi dạo buổi sáng.",
+      "giong": 1.0
+    },
+    {
+      "cau": 2,
+      "id": "2026-03-14_133012#2",
+      "nho": "trời mắt đường vắng đi rất dễ chịu.",
+      "in": "trời mát đường vắng đi rất dễ chịu",
+      "medium": "Trời mát, đường vắng, đi rất dễ chịu.",
+      "giong": 1.0
+    },
+    {
+      "cau": 3,
+      "id": "2026-03-14_133012#3",
+      "nho": "Mình đi đều chân và giữ nhịp thở thật nhẹ.",
+      "in": "Mình đi đều chân và giữ nhịp thở thật nhẹ",
+      "medium": "Mình đi đều chân và giữ nhịp thở thật nhẹ",
+      "giong": 1.0
+    },
+    {
+      "cau": 4,
+      "id": "2026-03-14_133012#4",
+      "nho": "Ba tuần nay mình đi bộ mỗi ngày.",
+      "in": "Ba tuần nay mình đi bộ mỗi ngày",
+      "medium": "Ba tuần nay mình đi bộ mỗi ngày",
+      "giong": 1.0
+    },
+    {
+      "cau": 5,
+      "id": "2026-03-14_134540#1",
+      "nho": "Sau buổi đi bộ mình uống nước và nghỉ một chút,",
+      "in": "Sau buổi đi bộ mình uống nước và nghỉ một chút",
+      "medium": "Sau buổi đi bộ mình uống nước và nghỉ một chút.",
+      "giong": 1.0
+    },
+    {
+      "cau": 6,
+      "id": "2026-03-14_134540#2",
+      "nho": "cảm giác khỏe hơn nhiều so với tháng trước.",
+      "in": "cảm giác khỏe hơn nhiều so với tháng trước",
+      "medium": "Tạm giác khỏe hơn nhiều so với tháng trước",
+      "giong": 0.89
+    },
+    {
+      "cau": 7,
+      "id": "2026-03-14_134540#3",
+      "nho": "Mọi người thử xem nhé chỉ cần kiên nhẫn là được.",
+      "in": "Mọi người thử xem nhé chỉ cần kiên nhẫn là được",
+      "medium": "Mọi người thử xem nhé, chỉ cần kiên dẫn là được",
+      "giong": 0.91
+    },
+    {
+      "lan_2": "Chào mọi người, hôm nay mình đi dạo buổi sáng, trời mát, đường vắng, đi rất dễ chịu. Mình đi đều chân và giữ nhịp thở thật nhẹ. Ba tuần nay mình đi bộ mỗi ngày. Sau buổi đi bộ mình uống nước và nghỉ một chút, cảm giác khỏe hơn nhiều so với tháng trước. Mọi người thử xem nhé, chỉ cần kiên nhẫn là được."
+    }
+  ],
+  "canh_bao_giu_nguyen": [
+    {
+      "cau": 6,
+      "in": "cảm",
+      "nghe": "Tạm",
+      "da_hoi_lai": true
+    },
+    {
+      "cau": 7,
+      "in": "nhẫn",
+      "nghe": "dẫn",
+      "da_hoi_lai": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "ra": "ket-qua/video.mp4",
+  "khung": [1080, 1920],
+  "fps": 30,
+  "kieu_nen": "mo",
+  "chinh_mau": {"sang": 0.0, "tuong_phan": 1.05, "dam_mau": 1.1},
+  "nhac": {"file": "nhac.mp3", "am_luong": 0.15},
+  "phu_de": "loi.srt",
+  "canh": [
+    {"file": "01-mo-dau.mp4", "tu": 0, "den": 5, "chu_chinh": "TIÊU ĐỀ CẢNH MỞ", "chu_phu": "Dòng phụ ngắn"},
+    {"file": "02-giua.mp4", "tu": 2, "den": 6, "xoay": "trai"},
+    {"file": "03-ket.mp4", "chu_chinh": "CẢNH CUỐI", "giu_tieng": false}
+  ]
+}

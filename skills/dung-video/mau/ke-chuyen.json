@@ -1,0 +1,151 @@
+{
+ "ma": "ke-chuyen",
+ "ten": "Kể chuyện",
+ "mo_ta": "Video 28 đến 45 giây kể một câu chuyện có đầu có cuối: gợi tò mò, bối cảnh, sự cố, diễn biến, cao trào, bài học.",
+ "tong_giay_goi_y": [
+  28,
+  45
+ ],
+ "nhac": {
+  "che_do": "rat-nho",
+  "am_luong": 0.05,
+  "ghi_chu": "Người kể là chính. Nhạc rất nhỏ hoặc không nhạc. Chữ ngắn, để lời kể mang nội dung."
+ },
+ "toi_thieu_clip": 3,
+ "toi_da_canh": 9,
+ "cach_xep": "Cảnh mở và cảnh bài học luôn được giữ. Thừa clip thì thêm cảnh Diễn biến (tối đa 3). Thiếu clip thì bỏ lần lượt: Diễn biến, Sự cố, Bối cảnh, Cao trào.",
+ "vai": [
+  {
+   "id": "mo-dau",
+   "ten": "Mở: gợi tò mò",
+   "mo_ta": "Một hình ảnh hoặc câu khiến người ta muốn biết chuyện gì xảy ra.",
+   "giay": [
+    4,
+    6
+   ],
+   "uu_tien": 1,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Một câu gợi tò mò, dưới 9 từ.",
+    "toi_da_ky_tu": 45
+   },
+   "chu_phu": {
+    "che_do": "khong",
+    "goi_y": "Không dùng chữ phụ ở cảnh mở.",
+    "toi_da_ky_tu": 0
+   },
+   "hinh_nen_quay": "nhân vật hoặc tình huống mở đầu"
+  },
+  {
+   "id": "boi-canh",
+   "ten": "Bối cảnh",
+   "mo_ta": "Ai, ở đâu, lúc nào.",
+   "giay": [
+    5,
+    7
+   ],
+   "uu_tien": 4,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "khong",
+    "goi_y": "Để người kể nói, không cần chữ chính.",
+    "toi_da_ky_tu": 0
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Một dòng bối cảnh.",
+    "toi_da_ky_tu": 60
+   },
+   "hinh_nen_quay": "cảnh nơi chuyện bắt đầu"
+  },
+  {
+   "id": "su-co",
+   "ten": "Sự cố",
+   "mo_ta": "Điều làm mọi thứ đổi hướng.",
+   "giay": [
+    5,
+    7
+   ],
+   "uu_tien": 5,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "tuy-chon",
+    "goi_y": "Điều bất ngờ, dưới 8 từ.",
+    "toi_da_ky_tu": 45
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Một dòng nói rõ.",
+    "toi_da_ky_tu": 60
+   },
+   "hinh_nen_quay": "cảnh xảy ra sự cố"
+  },
+  {
+   "id": "dien-bien",
+   "ten": "Diễn biến",
+   "mo_ta": "Mỗi clip là một bước nhân vật xử lý.",
+   "giay": [
+    4,
+    6
+   ],
+   "uu_tien": 6,
+   "nhan_them": 3,
+   "chu_chinh": {
+    "che_do": "khong",
+    "goi_y": "Không cần chữ chính.",
+    "toi_da_ky_tu": 0
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Một dòng tóm lời kể.",
+    "toi_da_ky_tu": 60
+   },
+   "hinh_nen_quay": "cảnh nhân vật hành động"
+  },
+  {
+   "id": "cao-trao",
+   "ten": "Cao trào",
+   "mo_ta": "Khoảnh khắc căng nhất hoặc cảm xúc nhất.",
+   "giay": [
+    4,
+    6
+   ],
+   "uu_tien": 3,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Câu ngắn nhất của cả video, dưới 7 từ.",
+    "toi_da_ky_tu": 40
+   },
+   "chu_phu": {
+    "che_do": "khong",
+    "goi_y": "Không dùng chữ phụ ở cao trào.",
+    "toi_da_ky_tu": 0
+   },
+   "hinh_nen_quay": "cảnh cao trào"
+  },
+  {
+   "id": "bai-hoc",
+   "ten": "Kết: bài học",
+   "mo_ta": "Cảnh chốt, để dài hơn.",
+   "giay": [
+    6,
+    9
+   ],
+   "uu_tien": 2,
+   "nhan_them": 0,
+   "chu_chinh": {
+    "che_do": "bat-buoc",
+    "goi_y": "Bài học hoặc câu chốt, dưới 10 từ.",
+    "toi_da_ky_tu": 50
+   },
+   "chu_phu": {
+    "che_do": "tuy-chon",
+    "goi_y": "Lời kêu gọi nhẹ nếu cần.",
+    "toi_da_ky_tu": 60
+   },
+   "hinh_nen_quay": "cảnh kết"
+  }
+ ]
+}

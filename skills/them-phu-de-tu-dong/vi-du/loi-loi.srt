@@ -1,0 +1,48 @@
+1
+00:00:00,300 --> 00:00:02,500
+Xin chào các bạn, hôm nay có ưu đãi lớn
+
+2
+00:00:02,700 --> 00:00:02,100
+Phụ đề này có mốc kết thúc trước mốc bắt đầu
+
+3
+00:00:02,600 --> 00:00:05,000
+Giá chỉ 1.250.000 đ, liên hệ an@example.com để đặt hàng
+
+4
+00:00:04,500 --> 00:00:07,000
+Chồng thời gian lên câu trước đó khá nhiều
+
+5
+00:00:07,100 --> 00:00:07,500
+Quá ngắn
+
+6
+00:00:07,600 --> 00:00:08,400
+Câu này rất dài nên người xem không thể đọc kịp trong chưa đầy một giây
+
+7
+00:00:08,500 --> 00:00:10,000
+Chữ bị vỡ mã hoá: HÃ  Ná»™i và ká»ƒ
+
+8
+00:00:10,100 --> 00:00:12,000
+Có ký tự lạ 漢字 trong câu
+
+9
+00:00:12,100 --> 00:00:13,500
+Các các bạn nhớ đăng ký nhé
+
+10
+00:00:13,600 --> 00:00:14,500
+Cua hang mo cua tu tam gio sang hom nay
+
+11
+00:00:14,600 --> 00:00:14,900
+Cửa hàng mở cửa từ tám giờ sáng
+
+12
+00:00:40,000 --> 00:00:42,000
+Phụ đề này nằm sau khi video đã hết
+

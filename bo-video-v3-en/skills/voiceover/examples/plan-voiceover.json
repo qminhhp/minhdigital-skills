@@ -1,0 +1,37 @@
+{
+  "name": "interior",
+  "type": "voiceover",
+  "language": "en",
+  "formats": [
+    "vertical",
+    "horizontal"
+  ],
+  "rules": [
+    "noi-that"
+  ],
+  "music": "music/your-track.mp3",
+  "cards": [
+    {
+      "say": "This beige leather sofa is made from soft hide.",
+      "scene": {
+        "clip": "sofa-01",
+        "from": 0.0,
+        "to": 9.0
+      }
+    },
+    {
+      "say": "The frame is solid and the seat is deep enough.",
+      "scene": [
+        {
+          "clip": "sofa-05",
+          "from": 0.0,
+          "to": 6.0
+        },
+        {
+          "image": "sofa-anh-01",
+          "motion": "in"
+        }
+      ]
+    }
+  ]
+}

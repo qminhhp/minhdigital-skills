@@ -1,0 +1,41 @@
+﻿binh_luan,ma_dong,nhan,do_chac,can_doc_lai,nhan_re,do_chac_re,nhan_xin,do_chac_xin,model_quyet,hai_model_dong_y
+"Quán này cà phê ngon, nhân viên dễ thương",1,khen,chac,0,khen,chac,,,re,
+"Giao hàng nhanh, đóng gói cẩn thận, sẽ ủng hộ tiếp",2,khen,chac,0,khen,chac,,,re,
+"Sản phẩm dùng rất tốt, đúng như mô tả",3,khen,chac,0,khen,chac,,,re,
+"Bánh mềm thơm, cả nhà đều thích",4,khen,chac,0,khen,chac,,,re,
+"Chất lượng vượt mong đợi, 10 điểm",5,khen,chac,0,khen,luong_chung,khen,chac,xin,co
+"Mua lần thứ ba rồi, vẫn hài lòng",6,khen,chac,0,khen,chac,,,re,
+"Phục vụ chu đáo, không gian đẹp",7,khen,kha_chac,0,khen,kha_chac,,,re,
+"Máy chạy êm, pin trâu, rất đáng tiền",8,khen,chac,0,khen,chac,,,re,
+"Hàng giao chậm hơn hẹn 5 ngày, gọi không ai nghe",9,che,chac,0,,loi,che,chac,xin,
+"Sản phẩm bị lỗi sau hai tuần, thất vọng",10,che,chac,0,che,chac,,,re,
+"Nhân viên thái độ khó chịu, không bao giờ quay lại",11,che,chac,0,che,chac,,,re,
+"Đóng gói ẩu, hộp móp hết",12,che,chac,1,hoi-gia,luong_chung,che,chac,xin,khong
+Màu thực tế khác hẳn ảnh quảng cáo,13,che,chac,0,che,chac,,,re,
+"Đồ ăn nguội, chờ cả tiếng mới có",14,che,kha_chac,0,che,kha_chac,,,re,
+"Dùng được ba hôm là hỏng, tiền mất tật mang",15,che,chac,0,che,chac,,,re,
+Cái này giá bao nhiêu vậy shop?,16,hoi-gia,chac,0,hoi-gia,chac,,,re,
+Cho mình xin báo giá 10 cái nhé,17,hoi-gia,chac,0,hoi-gia,chac,,,re,
+Combo này bao nhiêu tiền ạ,18,hoi-gia,luong_chung,1,hoi-gia,luong_chung,hoi-gia,luong_chung,xin,co
+Mua sỉ thì giá thế nào bạn?,19,hoi-gia,chac,0,hoi-gia,chac,,,re,
+Size L giá nhiêu vậy,20,hoi-gia,chac,0,hoi-gia,chac,,,re,
+Giá bên này có rẻ hơn chỗ khác không ạ,21,hoi-gia,kha_chac,0,hoi-gia,kha_chac,,,re,
+Bảng giá tháng này gửi mình với,22,hoi-gia,chac,0,hoi-gia,chac,,,re,
+Shop ở đâu vậy?,23,che,chac,1,khac,luong_chung,che,chac,xin,khong
+Mấy giờ mở cửa ạ,24,khac,chac,0,khac,chac,,,re,
+Có ship tỉnh không bạn,25,khac,chac,0,khac,chac,,,re,
+Mình tag bạn vào xem nè,26,khac,chac,0,khac,chac,,,re,
+Ai đi cùng mình cuối tuần không,27,khac,luong_chung,1,,loi,khac,luong_chung,xin,
+"Có bảo hành không shop, thời hạn bao lâu",28,khac,kha_chac,0,khac,kha_chac,,,re,
+Cảm ơn shop đã trả lời,29,khac,chac,0,khac,chac,,,re,
+"Video quay ở đâu vậy, cảnh đẹp quá",30,khac,kha_chac,0,khac,luong_chung,khac,kha_chac,xin,co
+Hàng ổn nhưng giao hơi lâu,31,khen,chac,0,khen,chac,,,re,
+"Giá hơi cao so với chất lượng, mình thấy không đáng",32,che,chac,0,che,chac,,,re,
+"Ngon nhưng đắt, mình chỉ ăn thử một lần",33,hoi-gia,chac,0,hoi-gia,chac,,,re,
+"Thấy ngon, giá bao nhiêu để mình mua tặng mẹ",34,hoi-gia,chac,0,hoi-gia,chac,,,re,
+"Rẻ mà chất lượng ổn, đáng mua",35,khen,kha_chac,0,khen,kha_chac,,,re,
+Chị ơi còn hàng không ạ,36,khac,chac,0,khac,luong_chung,khac,chac,xin,co
+"Không như quảng cáo, giá thì cao",37,che,chac,0,che,chac,,,re,
+"Nhà mình dùng cả năm, bền lắm",38,khen,chac,0,khen,chac,,,re,
+"Quán đông quá, chắc phải đặt bàn trước nhỉ",39,khac,chac,0,khac,chac,,,re,
+Tư vấn nhiệt tình nhưng sản phẩm không hợp với mình,40,che,chac,0,che,chac,,,re,

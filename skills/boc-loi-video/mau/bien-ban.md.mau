@@ -1,0 +1,21 @@
+# Biên bản: {{ten_clip}}
+
+- Ngày ghi: {{ngay_xuat}}
+- Tệp ghi âm hoặc video: {{tep_nguon}}
+- Lời kéo dài đến: {{thoi_luong}}
+- Số câu: {{so_cau}}
+- Người ghi biên bản: ________
+- Người dự: ________
+
+## Nội dung theo mốc thời gian
+{{#cau}}
+- [{{mmss}}] {{chu}}
+{{/cau}}
+
+## Quyết định (điền sau khi đọc lại)
+- 
+
+## Việc cần làm (ai làm, hạn nào)
+- 
+
+Lời trên được bóc tự động bằng máy. Người dự họp cần đọc lại, sửa tên riêng và số liệu trước khi lưu hồ sơ.

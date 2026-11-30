@@ -1,0 +1,9 @@
+# Kịch bản: {{ten_clip}}
+
+Mỗi dòng là một câu thoại theo mốc thời gian. Cột Ghi chú hình ảnh để trống cho người dựng điền.
+
+| Mốc | Lời | Ghi chú hình ảnh |
+|---|---|---|
+{{#cau}}
+| {{mmss}} | {{chu_md}} | |
+{{/cau}}

@@ -1,0 +1,9 @@
+ten_khach,ma_hang_muc,ten_hang,mo_ta,so_luong,don_gia,thue_suat
+Cửa hàng Hoa Tươi Mai An,HM01,Thiết kế giao diện,"5 trang mẫu, hiển thị tốt trên điện thoại",6,2500000,10
+Cửa hàng Hoa Tươi Mai An,HM02,Lập trình giỏ hàng,"Giỏ hàng, đặt hàng, quản lý đơn",12,2800000,10
+Cửa hàng Hoa Tươi Mai An,HM03,Kết nối cổng thanh toán,Tích hợp 2 cổng thanh toán,4,3000000,10
+Cửa hàng Hoa Tươi Mai An,HM04,Hướng dẫn sử dụng,"2 buổi, mỗi buổi 1 giờ",1,1500000,0
+Công ty CP Vận tải Sao Băng,HM01,Phân tích yêu cầu,Khảo sát quy trình điều xe,5,3200000,10
+Công ty CP Vận tải Sao Băng,HM02,Module quản lý xe và tài xế,Hồ sơ xe; lịch bảo dưỡng; tài xế,15,3000000,10
+Công ty CP Vận tải Sao Băng,HM03,Module điều xe và báo cáo,Phân lệnh; báo cáo chi phí theo xe,18,3000000,10
+Công ty CP Vận tải Sao Băng,HM04,Kiểm thử và triển khai,Chạy thử 2 tuần tại một chi nhánh,6,2800000,8
