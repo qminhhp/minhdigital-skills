@@ -35,6 +35,7 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 ```
 python3 "<S>/scripts/quet.py" --du-an "<DA>" --tien-to chay
 ```
+   **Nhiều chủ đề trong một dự án** (ví dụ clip sofa lẫn clip chạy bộ): bỏ mỗi chủ đề vào MỘT thư mục con của `clip-goc/` (`clip-goc/sofa/`, `clip-goc/chay/`). Tên mới lấy theo thư mục con (`sofa-01`, `chay-01`...) và sổ ghi cột `bo` (bộ). Mỗi video về sau chỉ dùng clip của MỘT bộ; máy dựng từ chối clip ngoài bộ.
 3. Đọc kết cục in ra: bao nhiêu clip, bao nhiêu ảnh, cột cảnh báo (clip quá ngắn dưới 1,5 giây, độ phân giải thấp).
 4. Báo người dùng bằng một câu: "Đã có N clip và M ảnh trong source/, sổ ở so-source.csv." Nhắc mở cuộc trò chuyện mới cho bước **doc-clip-tiet-kiem**.
 

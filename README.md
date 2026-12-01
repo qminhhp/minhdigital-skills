@@ -131,6 +131,17 @@ Hai bộ tự chứa, mỗi bộ có bộ cài riêng (`cai-dat.py`), font và m
 | [`tai-lieu-tap/du-lieu-thu/`](tai-lieu-tap/du-lieu-thu/) | Thư mục dữ liệu giả của một công ty nội thất, cố tình bừa bộn (file trùng, "FINAL-sửa-lần-2", ảnh hoá đơn, thư khiếu nại) để tập với các skill văn phòng. Mở `00-BAT-DAU-O-DAY.txt` trước. Mọi tên, số điện thoại, giá, hoá đơn đều là bịa. |
 | [`tai-lieu-tap/to-huong-dan/`](tai-lieu-tap/to-huong-dan/) | Năm tờ hướng dẫn: 13 câu lệnh ăn liền, bật chế độ để AI tự làm, dữ liệu gọn, 7 ngày mỗi ngày 15 phút, lên nấc 3 và nấc 4. |
 
+## Thay đổi
+
+- **01/12/2026, bộ dựng video v3 lên bản 5** (`bo-video-v3-vi/`, `bo-video-v3-en/`): sửa ba lỗi lặp lại thấy khi chạy thật và dạy máy soát bắt được cả ba.
+  - Dấu `*` thừa trên chữ in lên hình (như "RUN SLOWLY*,"): chữ được tách bằng bộ đọc ký hiệu riêng, markdown AI hay để lọt vào (`**đậm**`, `_nghiêng_`, `` `mã` ``, `#`) bị làm sạch ở mọi chữ in; soát video có mục C5 kiểm chữ máy thật sự vẽ.
+  - Clip lạc chủ đề (clip chạy bộ lọt vào video sofa): clip có "bộ", mỗi video khai `"bo"`, máy từ chối clip ngoài bộ; soát video mục C7.
+  - Cảnh lặp (cùng đoạn clip dùng hai lần gần nhau): giữ cách ít nhất 2 giây trong clip gốc, hết đoạn thì báo lỗi thay vì lặp ngầm; soát video mục C8 (theo dữ liệu cảnh) và C9 (so hình thật).
+  - Chữ trắng đè nền sáng khó đọc: tự vẽ dải nền tối sau chữ khi hình phía sau sáng; soát video mục C6 đo tương phản từ 3:1.
+  - Soát video nay có 18 mục (trước đây 13). Zip tải về: `-v5.zip`. Chi tiết trong mục "Thay đổi" của `README.md` mỗi bộ.
+- **01/12/2026, bản 4**: giọng đọc có ba cách (tự thu, OmniVoice, Gemini), bỏ giọng máy tính; sửa mức âm lượng khi giọng có đỉnh cao.
+- **30/11/2026**: mọi skill miễn phí, gộp bản đầy đủ thành một bản duy nhất, thêm bộ dựng video v3.
+
 ## Nguyên tắc dùng
 
 - **Kiểm lại kết quả của AI**: tiền, ngày tháng, tên người, điều khoản hợp đồng luôn phải tự đối chiếu với nguồn. Phần soát hợp đồng không phải tư vấn pháp lý và không thay luật sư.
@@ -156,3 +167,5 @@ Vietnamese-language skills for AI coding agents (Claude Code and any agent that 
 Install: copy a folder from `skills/` into `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`) or into your agent's skill directory, then restart the agent. Each `SKILL.md` lists its dependencies, what has been tested, and its warnings. Skills that automate web UIs may violate a service's terms and can get an account restricted; use them at your own risk. Not legal advice. License: free to use and modify for your own work; no resale (see LICENSE). Contact: minhdigital.com.
 
 Every skill in this repo is free and complete; there is no paid tier. The repo also holds two self-contained video packs (`bo-video-v3-vi/` in Vietnamese, `bo-video-v3-en/` in English). Each ships its own installer (`cai-dat.py`), fonts and ten skills for Antigravity, Claude Code and Codex; install with `python3 bo-video-v3-en/cai-dat.py --only claude`. The voice-over has three ways: record it yourself, OmniVoice (your own voice made on your computer, free, about 7 GB to download the first time) or Gemini (needs a Google AI Studio key from a project with no billing, about 10 requests a day).
+
+Changelog (1 Dec 2026): video pack v3 is now version 5. It fixes three repeated faults and the checker catches them: a stray `*` burned into on-screen text, clips from the wrong topic (set) slipping into a video, and the same piece of a clip used twice; white text over a bright picture now gets a dark band. The checker has 18 checks (13 before).

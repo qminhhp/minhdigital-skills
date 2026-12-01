@@ -30,6 +30,13 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 - Pick a low thinking level ("Low") for filling the plan if the app lets you.
 - **Fix at most one round.** If you catch yourself retrying a command more than three times: stop, read the last error, fix exactly one line, run once.
 
+## Three rules of the build machine: one set of clips, no repeated shots, clean text
+
+- **One video uses clips of ONE set (topic).** A set = clips about the same topic: the name prefix (`sofa-01`, `run-03`) or a sub-folder of `raw-clips/` (`raw-clips/sofa/` becomes `sofa-01`...); the log `clip-log.csv` has a `set` column. If `source/` holds several sets, **ask the user which set this video is about**, then write `"set": "sofa"` in the plan (or `--set sofa` when drafting). The machine refuses clips from outside the set (for example a running clip slipping into a sofa video). Only when the user really wants it, set `"allow-other-set": true`.
+- **No repeated shots.** Two scenes must not use the same clip if the two ranges overlap or sit less than 2 seconds apart in the source clip (a slow pan looks identical a few seconds later). The machine reports "Repeated shot" and stops; fix it by switching to another clip or range of the set. Out of unused footage: tell the user (add clips to the set, shorten the script); only if they agree set `"allow-repeat": true`. One long shot cut in two back to back does not count as a repeat.
+- **On-screen text uses only `*word*` to turn a word yellow.** No other markdown (`**bold**`, `_italic_`, `` `code` ``, `#`, bullets). The machine cleans it and prints a NOTE, but write it clean from the start.
+- **Text gets a dark band by itself when the picture behind it is bright** (white text over a white table is hard to read); check-video measures the contrast of the text against the picture behind it.
+
 ## Part A: write the Flow prompts, then STOP
 
 1. Ask the user about the character: age, hair, face, modest clothing, the setting. The character is invented; **never use a real person's face without permission**.
@@ -51,7 +58,7 @@ python3 "<S>/scripts/host-check.py" --project "<P>"
 2. **Open** `host/check-kol-1.jpg`... (one tile every half second) and look for: a finger pointing straight at the camera, strange text or logos in the scene, extra fingers, a distorted face. Leave a bad clip out of the later steps (or ask the user to make it again).
 3. Write the lines following skill **voiceover** (its steps 2, 3 and 4: 6-8 lines, the user approves, make the voice). Then draft the product video:
 ```
-python3 "<S>/scripts/build.py" draft --project "<P>" --name interior-host --type host --lang en --lines plans/lines.txt --music music/<track> --rules noi-that
+python3 "<S>/scripts/build.py" draft --project "<P>" --name interior-host --type host --lang en --lines plans/lines.txt --set <set-name> --music music/<track> --rules noi-that
 ```
 4. Put the host in (2 s at the start, 1.5 s in the middle, 2 s at the end; the voice-over keeps running whatever the picture does):
 ```

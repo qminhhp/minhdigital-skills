@@ -12,6 +12,10 @@ chung.vao_venv()
 from chung import _, K, S, Loi, D, ffmpeg, thong_so, doc_json, ghi_json, SIZE
 import kiemchu
 
+GFPS = 4             # frames per second sampled for the contrast and repeated-shot checks
+GSC = 3              # reduction factor of those frames (360x640 for a vertical video)
+DUP_BITS = 28        # two shots whose 16x16 gradient hashes differ in at most this many of 256 bits count as the SAME footage (same slow pan 3 s apart: 25-31; the same footage under another file name: under 10; merely similar close-ups of one sofa: 34+)
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
@@ -80,8 +84,80 @@ def main():
         asks = r["ask"]
     else:
         asks = []
-    # 4 contact sheets
+    asks = list(asks)
+    # 3b markdown / stray symbols, text contrast, off-topic clips, repeated shots
     Image, ImageDraw, ImageFilter, ImageFont = chung._pil()
+    schema = meta.get("schema")
+    if boxes:
+        if schema:
+            bad = [(b["t0"], chung.ky_hieu_thua(b.get("drawn"))) for b in boxes if chung.ky_hieu_thua(b.get("drawn"))]
+            add("C5", not bad, _("Chữ in lên hình không có ký hiệu thừa (*, _, `, #)", "No stray symbols (*, _, `, #) in the burned-in text"),
+                "; ".join("%.1fs %s" % (t, " ".join(x)) for t, x in bad[:6]))
+        else:
+            bad = [(i + 1, c.get(k)) for i, c in enumerate(meta.get("cards") or []) for k in ("text", "say") if c.get(k) and chung.sao_thua_cu(c[k])]
+            add("C5", not bad, _("Chữ in lên hình không có ký hiệu thừa (*, _, `, #)", "No stray symbols (*, _, `, #) in the burned-in text"),
+                "; ".join(_("thẻ %d «%s»: video dựng bằng bản cũ, dấu * lọt lên hình", "card %d «%s»: built by an old version, a * shows on screen") % x for x in bad[:4]))
+    frames = None
+    if (boxes and fmt) or meta.get("cards"):
+        gdir = out / "g"
+        gdir.mkdir(exist_ok=True)
+        for f in gdir.glob("*.jpg"):
+            f.unlink()
+        Wf, Hf = info["w"], info["h"]
+        ffmpeg(["-i", v, "-an", "-vf", "fps=%d,scale=%d:%d:flags=area" % (GFPS, Wf // GSC, Hf // GSC), "-q:v", "3", str(gdir / "g_%05d.jpg")], han=600)
+        frames = []
+        for k, f in enumerate(sorted(gdir.glob("g_*.jpg"))):
+            with Image.open(f) as im:
+                frames.append((k / float(GFPS), im.convert("L").copy()))
+        import shutil as _sh
+        _sh.rmtree(gdir, ignore_errors=True)
+    if boxes and fmt and frames:
+        low = []
+        for b in boxes:
+            fr = [g for t, g in frames if b["t0"] + 0.2 <= t <= b["t1"] - 0.2] or [min(frames, key=lambda x: abs(x[0] - (b["t0"] + b["t1"]) / 2))[1]]       # inside the box only: a frame sampled at its very edge may already show the next text
+            worst = None
+            for g in fr:
+                m = chung.trung_vi(chung.vung_nen(g, b["rect"], GSC))
+                if m is not None:
+                    L = chung.luma_l(m)
+                    worst = L if worst is None else max(worst, L)
+            if worst is None:
+                continue
+            lt = chung.TEXT_L["vang"] if (b.get("kind") == "card" or b.get("hl", True)) else chung.TEXT_L["trang"]
+            r = chung.tuong_phan(lt, worst)
+            if r < chung.NEN_TP:
+                low.append((b["t0"], r, b["text"]))
+        add("C6", not low, _("Chữ đủ tương phản với hình phía sau (≥ 3:1, có dải nền khi nền sáng)", "Text has enough contrast over the picture behind it (>= 3:1, dark band on a bright picture)"),
+            "; ".join("%.1fs %.1f:1 «%s»" % x for x in low[:5]))
+    rows = meta.get("scenes")
+    if meta_f.exists() and meta:
+        if rows is None:
+            add("C7", False, _("Clip thuộc đúng bộ (chủ đề) của video", "Clips belong to the video's set (topic)"), _("video dựng bằng bản cũ, không có dữ liệu cảnh: dựng lại bằng bản mới", "built by an old version, no scene data: rebuild with the new version"))
+            add("C8", False, _("Không dùng lại cùng đoạn clip (trùng nguồn + chồng hoặc sát giây)", "No piece of a clip used twice (same source, overlapping or too close in seconds)"), _("video dựng bằng bản cũ, không có dữ liệu cảnh: dựng lại bằng bản mới", "built by an old version, no scene data: rebuild with the new version"))
+        else:
+            e, w, used = chung.kiem_bo(du_an, rows, meta.get("set"), bool(meta.get("allow_other_set")))
+            add("C7", not e, _("Clip thuộc đúng bộ (chủ đề) của video", "Clips belong to the video's set (topic)"), "; ".join(e[:3]) or ("%s" % (used if used else "")))
+            cho_lap = bool(meta.get("allow_repeat"))
+            rep = [(a, b, d) for a, b, d in chung.trung_doan(rows) if not (cho_lap or a.get("allow_repeat") or b.get("allow_repeat"))]
+            add("C8", not rep, _("Không dùng lại cùng đoạn clip (trùng nguồn + chồng hoặc sát giây)", "No piece of a clip used twice (same source, overlapping or too close in seconds)"),
+                "; ".join(_("%s giây %.1f-%.1f (video %.1fs) và %.1f-%.1f (video %.1fs)", "%s s %.1f-%.1f (video %.1fs) and %.1f-%.1f (video %.1fs)") % (a["id"], a["frm"], a["to"], a["t0"], b["frm"], b["to"], b["t0"]) for a, b, d in rep[:4]))
+        if frames and not meta.get("allow_repeat"):
+            units = [(r["t0"], r["t1"], "%s@%.1fs" % (r["id"], r["t0"])) for r in (rows or []) if r.get("kind") == "clip"]
+            if not rows:
+                units = [(c["start"], c["start"] + c["dur"], "card %d" % (i + 1)) for i, c in enumerate(meta.get("cards") or [])]
+            hs = []
+            for t0, t1, lab in units:
+                fr = [g for t, g in frames if t0 + 0.3 <= t < t1 - 0.2] or [min(frames, key=lambda x: abs(x[0] - (t0 + t1) / 2))[1]]
+                hs.append((t0, t1, lab, [chung.dhash_anh(g) for g in fr]))
+            dup = []
+            for i in range(len(hs)):
+                for j in range(i + 1, len(hs)):
+                    dmin = min(chung.ham(x, y) for x in hs[i][3] for y in hs[j][3])
+                    if dmin <= DUP_BITS:
+                        dup.append((hs[i], hs[j], dmin))
+            add("C9", not dup, _("Không có hai cảnh trông giống hệt nhau (cảnh lặp)", "No two shots look identical (repeated shot)"),
+                "; ".join("%.1f-%.1fs giống %.1f-%.1fs (%d/256 bit lệch)" % (a[0], a[1], b[0], b[1], d) for a, b, d in dup[:4]))
+    # 4 contact sheets
     tdir = out / "t"
     tdir.mkdir(exist_ok=True)
     for f in tdir.glob("*.jpg"):

@@ -86,6 +86,7 @@ KEY = {
     "fit": ("khung", "fit"), "position": ("vi-tri", "position"), "rules": ("luat", "rules"), "mode": ("che-do", "mode"),
     "db": ("db", "db"), "file": ("tep", "file"), "tag": ("nhan", "tag"), "style": ("kieu", "style"),
     "segments": ("doan", "segments"), "usable": ("dung-duoc", "usable"), "auto": ("tu-dong", "auto"), "desc": ("mo-ta", "desc"),
+    "set": ("bo", "set"), "allow_repeat": ("cho-phep-lap", "allow-repeat"), "allow_other_set": ("cho-phep-ngoai-bo", "allow-other-set"),
 }
 _ALIAS = {}
 for _c, (_v, _e) in KEY.items():
@@ -397,8 +398,105 @@ def safe_rect(fmt, W, H):
     return (int(0.06 * W), int(0.08 * H), int(0.94 * W), int(0.92 * H))
 
 
+STARS = "*＊∗✻⁎✱✲✳﹡"       # every asterisk look-alike
+_RE_STAR_CHARS = re.compile("[%s]" % re.escape(STARS))
+
+
+def tach_nhan(s):
+    """Split text into [(word, highlighted)]. A run of one or more asterisks (any look-alike) toggles the highlight; NO asterisk ever
+    stays inside a word, whatever follows it (`*slowly*,` -> `slowly`, highlighted). Words never contain a space."""
+    s = _RE_STAR_CHARS.sub("*", str(s or ""))
+    out, cur, hl, on = [], "", False, False
+    for part in re.split(r"(\*+)", s):
+        if part and part[0] == "*":
+            on = not on
+            continue
+        for ch in part:
+            if ch.isspace():
+                if cur:
+                    out.append((cur, hl))
+                    cur, hl = "", False
+            else:
+                cur += ch
+                if on and ch.isalnum():
+                    hl = True
+    if cur:
+        out.append((cur, hl))
+    return out
+
+
+def _dung_nhan(ws):
+    """[(word, hl)] -> text with well-formed `*a b*` spans (trailing punctuation kept OUTSIDE the closing mark: `*slowly*,`)."""
+    res, i = [], 0
+    while i < len(ws):
+        if ws[i][1]:
+            j = i
+            while j + 1 < len(ws) and ws[j + 1][1]:
+                j += 1
+            seg = [w for w, _h in ws[i:j + 1]]
+            m = re.match(r"^(.*?[^\W_])([,.;:!?\u2026)\u201d\"']+)$", seg[-1])
+            tail = ""
+            if m:
+                seg[-1], tail = m.group(1), m.group(2)
+            res.append("*" + " ".join(seg) + "*" + tail)
+            i = j + 1
+        else:
+            res.append(ws[i][0])
+            i += 1
+    return " ".join(res)
+
+
+def lam_sach_md(s):
+    """Clean the markdown an AI tends to leave in a line: **bold**, _italic_, `code`, # headings, - bullets, [links](url), stray *.
+    Returns plain text where highlights are ONLY well-formed `*word*` pairs (the pack's own mark); an odd number of marks is dropped."""
+    t = _RE_STAR_CHARS.sub("*", str(s or ""))
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
+    t = t.replace("`", "").replace("~~", "")
+    t = re.sub(r"(?<![\w&])#(?!\d)", "", t)
+    t = re.sub(r"^\s*(?:#{1,6}|>+|[-+•·]|\d{1,2}[.)])\s+", "", t)
+    t = re.sub(r"(?<![\w*])_{1,2}(?=[^\s_])(.+?)(?<=[^\s_])_{1,2}(?![\w*])", r"*\1*", t)
+    t = t.replace("_", " ")
+    if (len(re.findall(r"\*+", t))) % 2:
+        t = re.sub(r"\*+", "", t)                  # unmatched mark: drop them all (safe)
+    return _dung_nhan(tach_nhan(t))
+
+
+def chu_tron(s):
+    """Plain text: markdown cleaned and highlight marks removed (what is really read out / shown)."""
+    return " ".join(w for w, _h in tach_nhan(lam_sach_md(s)))
+
+
+def md_loi(s):
+    """Problems with markdown / stray symbols in a text (the engine cleans them itself, but the author should know). Returns short messages."""
+    t = _RE_STAR_CHARS.sub("*", str(s or ""))
+    out = []
+    if re.search(r"\*\*", t):
+        out.append(_("có ** (chữ đậm kiểu markdown)", "has ** (markdown bold)"))
+    if len(re.findall(r"\*+", t)) % 2:
+        out.append(_("có dấu * chưa đóng cặp", "has an unmatched * mark"))
+    if re.search(r"\w\*\w", t):
+        out.append(_("có dấu * dính liền chữ hai phía", "has a * stuck between letters"))
+    if re.search(r"`|~~|^\s*#{1,6}\s|^\s*>|^\s*[-+•]\s|\[[^\]]+\]\([^)]*\)|(?<![\w])_[^\s_]", t):
+        out.append(_("có ký hiệu markdown (`, #, >, -, _, liên kết)", "has markdown symbols (`, #, >, -, _, links)"))
+    return out
+
+
+_RE_THUA = re.compile("[%s_`~\\\\|<>]|#(?!\\d)" % re.escape(STARS))
+
+
+def ky_hieu_thua(s):
+    """Stray markup characters that must never be BURNED INTO the picture (asterisks, _, `, ~, \\, |, <, >, # not before a digit)."""
+    return sorted(set(m.group(0) for m in _RE_THUA.finditer(str(s or ""))))
+
+
+def sao_thua_cu(s):
+    """True when the OLD (v4 and earlier) tokenizer would draw a stray * on screen for this text (used to catch videos built by old versions)."""
+    return any("*" in w.strip("*") for w in str(s or "").split())
+
+
 def _strip(chu):
-    return re.sub(r"\*", "", chu or "")
+    return " ".join(w for w, _h in tach_nhan(lam_sach_md(chu)))
 
 
 def _wrap(chu, font, rong, max_lines):
@@ -412,7 +510,7 @@ def _wrap(chu, font, rong, max_lines):
     if max_lines >= 2:
         for i in range(1, len(tu)):
             a, b = " ".join(tu[:i]), " ".join(tu[i:])
-            m = max(font.getlength(_strip(a)), font.getlength(_strip(b)))
+            m = max(font.getlength(a), font.getlength(b))
             if m <= rong and (best is None or m < best[0]):
                 best = (m, [a, b])
     if best:
@@ -421,32 +519,39 @@ def _wrap(chu, font, rong, max_lines):
         for i in range(1, len(tu) - 1):
             for j in range(i + 1, len(tu)):
                 ls = [" ".join(tu[:i]), " ".join(tu[i:j]), " ".join(tu[j:])]
-                m = max(font.getlength(_strip(x)) for x in ls)
+                m = max(font.getlength(x) for x in ls)
                 if m <= rong and (best is None or m < best[0]):
                     best = (m, ls)
     return best[1] if best else None
 
 
-def draw_text(chu, fmt, ra_png, kieu="card", vi_tri=None):
+NEN_ALPHA = 150          # dark band behind text where the picture is too bright (0-255)
+NEN_TP = 3.0             # smallest contrast ratio (WCAG large text) the text must have over what is behind it
+TEXT_L = {"trang": 1.0, "vang": 0.72}      # relative luminance (gamma 2.2 approximation) of the two text colours
+
+
+def draw_text(chu, fmt, ra_png, kieu="card", vi_tri=None, nen=False):
     """Draw burned-in text to a transparent full-frame PNG. kieu: 'card' (big yellow caps) or 'caption' (white, outline).
-    Returns dict(rect=(x0,y0,x1,y1), size=px, lines=[...]) with the real text bounds."""
+    nen=True adds a dark rounded band behind the text (for bright pictures).
+    Returns dict(rect=(x0,y0,x1,y1), size=px, lines=[...], drawn=<text exactly as drawn>, hl=<any highlighted word>, band=rect|None)."""
     Image, ImageDraw, ImageFilter, ImageFont = _pil()
     W, H = SIZE[fmt]
     s = min(W, H)
     safe = safe_rect(fmt, W, H)
     rong = int(((safe[2] - safe[0]) if fmt == "9x16" else 0.74 * W) * 0.96)
+    words = tach_nhan(lam_sach_md(chu))
     if kieu == "card":
-        txt = _strip(chu).upper()
+        words = [(w.upper(), h) for w, h in words]
         fp = tim_font("Black")
         co = int(0.105 * s)
         co_min = int(0.062 * s)
         max_lines = 2
     else:
-        txt = _strip(chu)
         fp = tim_font("Bold")
         co = int(0.074 * s) if fmt == "9x16" else int(0.060 * s)
         co_min = int(0.040 * s)
         max_lines = 2
+    txt = " ".join(w for w, _h in words)
     while True:
         f = ImageFont.truetype(fp, co)
         dong = _wrap(txt, f, rong, max_lines)
@@ -455,12 +560,11 @@ def draw_text(chu, fmt, ra_png, kieu="card", vi_tri=None):
         co = int(co * 0.93)
     if not dong:
         dong = _wrap(txt, f, rong, 3) or [txt]
-    # keep highlight markers: re-split the marked text with the same line breaks
-    marked = _chia_theo_dong(chu.upper() if kieu == "card" else chu, dong)
+    marked = _chia_theo_dong(words, dong)
     gian = int(co * 1.22)
     cao = gian * len(dong)
     vi_tri = vi_tri or ("tren" if kieu == "card" else "duoi")
-    vi_tri = {"top": "tren", "middle": "giua", "bottom": "duoi", "on": "tren", "tr\u00ean": "tren"}.get(str(vi_tri).lower(), str(vi_tri).lower())
+    vi_tri = {"top": "tren", "middle": "giua", "bottom": "duoi", "on": "tren", "trên": "tren"}.get(str(vi_tri).lower(), str(vi_tri).lower())
     if fmt == "9x16":
         top = {"tren": 0.17 * H, "giua": 0.36 * H - cao / 2, "duoi": 0.62 * H - cao}.get(vi_tri, 0.17 * H)
         top = min(max(top, safe[1]), safe[3] - cao)
@@ -475,15 +579,15 @@ def draw_text(chu, fmt, ra_png, kieu="card", vi_tri=None):
     bong = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     bd = ImageDraw.Draw(bong)
     d = ImageDraw.Draw(im)
+    drawn = []
     for i, (ln, ml) in enumerate(zip(dong, marked)):
-        w_ln = f.getlength(_strip(ln))
+        w_ln = f.getlength(ln)
         x = cx - w_ln / 2
         y = top + i * gian
         x0, x1 = min(x0, x), max(x1, x + w_ln)
         # shadow + outline, then words (highlight words in yellow)
         pos = x
         for tok, hl in ml:
-            col = VANG if (hl or kieu == "card") else TRANG
             for dx in range(-ban, ban + 1):
                 for dy in range(-ban, ban + 1):
                     if dx * dx + dy * dy <= ban * ban + 1:
@@ -494,31 +598,28 @@ def draw_text(chu, fmt, ra_png, kieu="card", vi_tri=None):
             col = VANG if (hl or kieu == "card") else TRANG
             d.text((pos, y), tok, font=f, fill=col + (255,))
             pos += f.getlength(tok)
+        drawn.append("".join(t for t, _h in ml))
     bong = bong.filter(ImageFilter.GaussianBlur(co / 40))
     out = Image.alpha_composite(bong, im)
+    band = None
+    if nen:
+        px, py = co * 0.5, co * 0.3
+        band = (int(max(0, x0 - px)), int(max(0, top - py)), int(min(W, x1 + px)), int(min(H, top + cao + py)))
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(lay).rounded_rectangle(band, radius=int(co * 0.4), fill=(0, 0, 0, NEN_ALPHA))
+        out = Image.alpha_composite(lay, out)
     out.save(ra_png)
     rect = (int(x0 - ban), int(top), int(x1 + ban), int(top + cao))
-    return {"rect": rect, "size": co, "lines": dong}
+    return {"rect": rect, "size": co, "lines": dong, "drawn": " / ".join(drawn), "hl": any(h for _w, h in words), "band": band}
 
 
-def _chia_theo_dong(chu, dong):
-    """Return per line a list of (token_with_space, highlighted) following *marks* of the original text."""
-    toks = []
-    hl = False
-    for w in (chu or "").split():
-        bat = w.startswith("*")
-        ket = w.endswith("*") and len(w) > 1 or (w == "*")
-        w2 = w.strip("*")
-        if bat:
-            hl = True
-        toks.append([w2, hl])
-        if ket:
-            hl = False
+def _chia_theo_dong(words, dong):
+    """Return per line a list of (token_with_space, highlighted); `words` = [(word, hl)] from tach_nhan, `dong` = the wrapped lines."""
     ra = []
     i = 0
     for ln in dong:
         n = len(ln.split())
-        seg = toks[i:i + n]
+        seg = words[i:i + n]
         i += n
         parts = []
         for k, (w, h) in enumerate(seg):
@@ -528,21 +629,175 @@ def _chia_theo_dong(chu, dong):
 
 
 def chia_cum(text, toi_da=4):
-    """Split a sentence into caption chunks of at most `toi_da` words, preferring punctuation."""
-    words = text.split()
-    out = []
-    cur = []
-    for w in words:
-        cur.append(w)
-        if re.search(r"[,.;:!?…]$", w.strip("*")) and len(cur) >= 2 or len(cur) >= toi_da:
-            out.append(" ".join(cur))
+    """Split a sentence into caption chunks of at most `toi_da` words, preferring punctuation. A highlight that runs over a chunk border
+    is closed at the end of one chunk and re-opened in the next, so every chunk has its own balanced marks."""
+    words = tach_nhan(lam_sach_md(text))
+    out, cur = [], []
+    for w, h in words:
+        cur.append((w, h))
+        if re.search(r"[,.;:!?…]$", w) and len(cur) >= 2 or len(cur) >= toi_da:
+            out.append(cur)
             cur = []
     if cur:
         if out and len(cur) == 1:
-            out[-1] += " " + cur[0]
+            out[-1] += cur
         else:
-            out.append(" ".join(cur))
+            out.append(cur)
+
+    return [_dung_nhan(c) for c in out]
+
+
+# ------------------------------------------------------------------ contrast of the text over the picture
+def luma_l(y):
+    """Gray level 0-255 -> relative luminance 0-1 (gamma 2.2 approximation)."""
+    return (max(0.0, min(255.0, float(y))) / 255.0) ** 2.2
+
+
+def tuong_phan(l_chu, l_nen):
+    return (l_chu + 0.05) / (l_nen + 0.05)
+
+
+def anh_xam(path_or_img):
+    Image = _pil()[0]
+    im = path_or_img if hasattr(path_or_img, "convert") else Image.open(path_or_img)
+    return im.convert("L")
+
+
+def vung_nen(g, rect, sc, pad_in=6, pad_out=16):
+    """Gray values (0-255) of the ring just OUTSIDE a text rect (rect in full-size pixels, g = gray image reduced by factor sc)."""
+    w, h = g.size
+    x0, y0, x1, y1 = [v / sc for v in rect]
+    a, b = pad_in / sc, pad_out / sc
+    boxes = [(x0 - b, y0 - b, x1 + b, y0 - a), (x0 - b, y1 + a, x1 + b, y1 + b), (x0 - b, y0 - a, x0 - a, y1 + a), (x1 + a, y0 - a, x1 + b, y1 + a)]
+    vals = []
+    for bx in boxes:
+        bx = (max(0, int(bx[0])), max(0, int(bx[1])), min(w, int(bx[2] + 0.999)), min(h, int(bx[3] + 0.999)))
+        if bx[2] - bx[0] > 0 and bx[3] - bx[1] > 0:
+            vals += list(g.crop(bx).tobytes())
+    return vals
+
+
+def trung_vi(v):
+    v = sorted(v)
+    return v[len(v) // 2] if v else None
+
+
+# ------------------------------------------------------------------ source sets (one video uses ONE set of clips)
+def _so_clip(du_an):
+    out = {}
+    for nm in ("so-source.csv", "clip-log.csv"):
+        f = Path(du_an) / nm
+        if f.exists():
+            import csv
+            try:
+                with open(f, encoding="utf-8-sig", newline="") as fh:
+                    for r in csv.DictReader(fh):
+                        b = (r.get("bo") or r.get("set") or "").strip()
+                        if r.get("id") and b:
+                            out[r["id"].strip()] = b
+            except Exception:
+                pass
     return out
+
+
+_so_cache = {}
+
+
+def bo_cua(du_an, cid):
+    """The set a clip belongs to: the `bo`/`set` column of the clip log, else the name without its trailing number (sofa-07 -> sofa)."""
+    k = str(du_an)
+    if k not in _so_cache:
+        _so_cache[k] = _so_clip(du_an)
+    stem = Path(str(cid)).stem
+    if stem in _so_cache[k]:
+        return _so_cache[k][stem]
+    m = re.match(r"^(.*?)[-_ ]?\d+$", stem)
+    return (m.group(1) if m and m.group(1) else stem).lower()
+
+
+def tat_ca_bo(du_an):
+    """{set: [ids]} of everything in source/."""
+    out = {}
+    src = D(du_an, "source")
+    if src.exists():
+        for p in sorted(src.iterdir()):
+            if p.is_file() and p.suffix.lower() in VIDEO_EXT | IMAGE_EXT and not p.name.startswith("."):
+                out.setdefault(bo_cua(du_an, p.stem), []).append(p.stem)
+    return out
+
+
+def kiem_bo(du_an, rows, khai=None, cho_phep=False):
+    """Check the scenes of one video against the set(s). rows: scene rows (kind, id, card, scene). khai: declared set(s) or None.
+    Returns (errors, warnings, set_used)."""
+    errs, warns = [], []
+    ds = [r for r in rows if r.get("kind") in ("clip", "image") and r.get("in_source")]
+    if not ds:
+        return errs, warns, khai
+    sets = [khai] if isinstance(khai, str) and khai else [str(x) for x in (khai or [])]
+    sets = [x.lower() for x in sets]
+    count = {}
+    for r in ds:
+        b0 = bo_cua(du_an, r["id"]).lower()
+        count[b0] = count.get(b0, 0) + 1
+    suy = False
+    if not sets:
+        main = max(count, key=lambda k: count[k])
+        if len(count) > 1 and count[main] >= 0.6 * len(ds):
+            sets, suy = [main], True
+        elif len(count) > 1:
+            warns.append(_("Cảnh lấy từ %d bộ khác nhau (%s) mà chưa khai \"%s\". Mỗi video chỉ nên dùng clip của MỘT bộ (chủ đề): khai \"%s\" trong kế hoạch.",
+                           "Scenes come from %d different sets (%s) and \"%s\" is not declared. One video should use clips of ONE set (topic): declare \"%s\" in the plan.")
+                         % (len(count), ", ".join("%s=%d" % kv for kv in sorted(count.items())), KEY["set"][1 if LANG == "en" else 0], KEY["set"][1 if LANG == "en" else 0]))
+            return errs, warns, None
+        else:
+            return errs, warns, main
+    for r in ds:
+        b = bo_cua(du_an, r["id"]).lower()
+        if b not in sets and not r.get("allow_other_set") and not cho_phep:
+            kn = KEY["allow_other_set"][1 if LANG == "en" else 0]
+            errs.append(_("Thẻ %d cảnh %d: clip %s thuộc bộ \"%s\", ngoài bộ của video (%s)%s. Đổi sang clip của bộ đúng, hoặc nếu cố ý thì đặt \"%s\": true.",
+                          "Card %d scene %d: clip %s belongs to set \"%s\", outside this video's set (%s)%s. Use a clip of the right set, or set \"%s\": true if you mean it.")
+                        % (r["card"], r["scene"], r["id"], b, ",".join(sets), _(" (máy đoán theo số cảnh nhiều nhất)", " (guessed from the most-used set)") if suy else "", kn))
+    return errs, warns, sets[0] if len(sets) == 1 else sets
+
+
+REPEAT_GAP = 2.0       # seconds: two uses of the same clip closer than this (in the source) look like the same shot
+
+
+def trung_doan(rows, gap=None):
+    """Pairs of clip scenes that use the SAME source clip over overlapping seconds, or over ranges closer than `gap` seconds in the source
+    (a slow pan looks identical 0.3 s later). Playing on without a break (adjacent in the video AND contiguous in the source) is fine.
+    Returns [(a, b, distance)] where distance < 0 means they overlap by -distance seconds."""
+    gap = REPEAT_GAP if gap is None else gap
+    out = []
+    cl = [r for r in rows if r.get("kind") == "clip" and r.get("frm") is not None]
+    for i in range(len(cl)):
+        for j in range(i + 1, len(cl)):
+            a, b = cl[i], cl[j]
+            if a["id"] != b["id"]:
+                continue
+            d = max(a["frm"], b["frm"]) - min(a["to"], b["to"])
+            if d >= gap:
+                continue
+            first, second = (a, b) if a["t0"] <= b["t0"] else (b, a)
+            if abs(second["t0"] - first["t1"]) < 0.05 and abs(second["frm"] - first["to"]) < 0.15:
+                continue          # one continuous shot cut in two scenes
+            out.append((a, b, d))
+    return out
+
+
+def dhash_anh(im, n=16):
+    g = im.convert("L").resize((n + 1, n))
+    px = list(g.tobytes())
+    bits = 0
+    for r in range(n):
+        for c in range(n):
+            bits = (bits << 1) | (1 if px[r * (n + 1) + c] > px[r * (n + 1) + c + 1] else 0)
+    return bits
+
+
+def ham(a, b):
+    return bin(a ^ b).count("1")
 
 
 # ------------------------------------------------------------------ audio

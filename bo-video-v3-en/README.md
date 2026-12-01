@@ -19,11 +19,11 @@ You need Python 3.10 or newer and ffmpeg (see "What your computer needs" below).
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v4.zip && unzip -oq edit-videos-with-antigravity-v4.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
+cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v5.zip && unzip -oq edit-videos-with-antigravity-v5.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v4.zip -OutFile edit-videos-with-antigravity-v4.zip; Expand-Archive -Force edit-videos-with-antigravity-v4.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
+cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v5.zip -OutFile edit-videos-with-antigravity-v5.zip; Expand-Archive -Force edit-videos-with-antigravity-v5.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
 ```
 
 To install for every assistant found on the computer (Antigravity, Claude Code, Codex) drop the `--only antigravity` part. Claude Code only: `--only claude`. Codex only: `--only codex`.
@@ -81,6 +81,15 @@ General flow: manage clips → analyse clips → one build skill → check video
 - **Permissions**: Antigravity shows a permission box when it runs a command. Click "Allow this time". The pack never tells you to turn permission prompts off and never uses a flag that skips permissions.
 - The pack ships no music and no clips. Use only clips, photos and music you have the right to use.
 - Google's prices and limits were read on 30 Nov 2026 and may change.
+
+## What changed
+
+**Version 5 (1 Dec 2026): three repeated faults seen in real runs are fixed, and the checker now catches all three.**
+- **A stray `*` on the burned-in text** (for example "RUN SLOWLY*,"): the closing `*` right before punctuation (`*slowly*,`) was treated as part of the word by the text drawer. Text is now split by its own mark reader, and every piece of markdown an AI tends to leave in (`**bold**`, `_italic_`, `` `code` ``, `#`, bullets, a lone `*`) is cleaned out of every burned-in text and voice line; a plan with stray symbols gets a NOTE. Check-video has a new **C5**: it checks the text the machine REALLY drew (a video built by an older version is tested with the old drawing rule and reported).
+- **Off-topic clips** (a running clip slipping into a sofa video because they shared `source/`): clips now have a **set** (name prefix, or a sub-folder of `raw-clips/`, `set` column in the log), each video declares `"set"` in the plan, and the machine refuses clips from outside the set (allow with `"allow-other-set": true`). `draft` takes `--set` and never mixes several sets. Check-video **C7**.
+- **Repeated shots** (the same piece of a clip used twice, even less than 2 s apart in the source clip: a slow pan looks identical): the plan check and `draft` keep at least 2 s between two uses of one clip; out of unused footage it reports an error instead of repeating silently (allow with `"allow-repeat": true`). Check-video **C8** (from the scene data) and **C9** (compares the real pictures, so it also catches the same footage under two file names).
+- **White text over a white background is hard to read**: the machine measures the brightness behind each piece of text and draws a rounded dark band behind it on a bright picture. Check-video **C6** measures the contrast (at least 3:1) on the finished video.
+- Check-video now has 18 checks (13 before).
 
 ## Content rules of the sample videos
 No company, customer or employee names; no logos. Interior videos: no prices, %, "free", installments, feng shui, altar furniture (turn on with `"rules": ["noi-that"]`). Virtual host: never points at the camera, modest clothing, no "AI" text on screen. You can add your own rules in `content-rules.txt`.

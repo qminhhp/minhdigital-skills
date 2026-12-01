@@ -165,7 +165,7 @@ def omnivoice_all(files, ss, lang, out, tam, redo):
     ffmpeg(["-i", srcs[0], "-vn", "-ac", 1, "-ar", 24000, "-c:a", "pcm_s16le", mau24], han=300)
     job = {"mau": str(mau24), "mau_txt": txtf.read_text(encoding="utf-8").strip() if txtf.exists() else "", "lang": lang,
            "ui": "en" if chung.LANG == "en" else "vi", "seed": int(time.time()),
-           "tam": str(tam / "omni"), "items": [{"out": str(Path(str(f) + ".raw.wav")), "text": re.sub(r"\*", "", s)} for f, s in todo]}
+           "tam": str(tam / "omni"), "items": [{"out": str(Path(str(f) + ".raw.wav")), "text": chung.chu_tron(s)} for f, s in todo]}
     jf = tam / "omni-job.json"
     jf.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
     worker = Path(__file__).resolve().parent / "omnivoice-gen.py"
@@ -311,7 +311,7 @@ def main():
             if f.exists() and not args.redo:
                 print("  %s %s" % (f.name, _("(đã có, giữ nguyên)", "(exists, kept)")))
                 continue
-            txt = re.sub(r"\*", "", s)
+            txt = chung.chu_tron(s)
             raw = gemini_one(txt, args.voice, args.style, key, model)
             decode_to_wav(raw, f)
             time.sleep(1.2)

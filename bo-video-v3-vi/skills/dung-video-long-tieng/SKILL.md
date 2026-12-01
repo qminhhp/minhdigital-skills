@@ -28,6 +28,13 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 - Chọn mức suy nghĩ thấp ("Low") cho việc điền kế hoạch nếu ứng dụng cho chọn.
 - **Sửa tối đa một vòng.** Thấy mình tự thử lệnh quá ba lần: dừng, đọc lỗi cuối, sửa đúng một dòng, chạy một lần.
 
+## Ba luật của máy dựng: một bộ clip, không lặp cảnh, chữ sạch
+
+- **Mỗi video chỉ dùng clip của MỘT bộ (chủ đề).** Bộ = nhóm clip cùng chủ đề: tiền tố tên (`sofa-01`, `chay-03`) hoặc thư mục con của `clip-goc/` (`clip-goc/sofa/` thành `sofa-01`...); sổ `so-source.csv` có cột `bo`. Nếu `source/` có nhiều bộ, **hỏi người dùng video này nói về bộ nào** rồi ghi `"bo": "sofa"` vào kế hoạch (hoặc `--bo sofa` khi tạo nháp). Máy từ chối clip ngoài bộ (ví dụ clip chạy bộ lọt vào video sofa). Chỉ khi người dùng muốn thật mới đặt `"cho-phep-ngoai-bo": true`.
+- **Không lặp cảnh.** Hai cảnh không được dùng cùng một clip nếu hai đoạn chồng giây hoặc cách nhau dưới 2 giây trong clip gốc (cảnh quay chậm trông y hệt dù cách vài giây). Máy báo "Cảnh lặp" và dừng; sửa bằng cách đổi sang clip hoặc đoạn khác của bộ. Hết đoạn chưa dùng thì báo người dùng (thêm clip vào bộ, rút bớt lời); chỉ khi họ đồng ý mới đặt `"cho-phep-lap": true`. Một cảnh dài cắt đôi liền nhau thì không tính là lặp.
+- **Chữ lên hình chỉ dùng `*từ*` để tô vàng.** Không markdown khác (`**đậm**`, `_nghiêng_`, `` `mã` ``, `#`, gạch đầu dòng). Máy tự làm sạch và báo CHÚ Ý, nhưng viết sạch ngay từ đầu.
+- **Chữ tự có dải nền tối khi hình phía sau sáng** (chữ trắng trên bàn trắng khó đọc); soát video đo tương phản chữ so với hình phía sau.
+
 ## Các bước
 
 1. **Cần có**: `source/` đã quét và `phan-tich/` đã đọc, một bản nhạc có quyền dùng trong `nhac/`. Hỏi người dùng: sản phẩm gì, 6-8 ý muốn nói (chất liệu, cảm giác khi dùng, hợp phòng nào...), và cách lấy giọng (tự thu / OmniVoice / Gemini, đọc mục "Giọng" bên dưới và nói thật ưu nhược từng cách).
@@ -44,7 +51,7 @@ python3 "<S>/scripts/giong.py" ke-hoach/loi.txt --ngon-ngu vi --che-do gemini --
    Ra `giong/cau-01.wav`... Bảo người dùng nghe thử file đầu (nghe bằng tai, không nhờ AI nghe).
 5. **Tạo kế hoạch nháp** (máy tự chia cảnh theo độ dài giọng và nhãn, không tốn lượt):
 ```
-python3 "<S>/scripts/dung.py" draft --du-an "<DA>" --name noi-that --type long-tieng --lang vi --lines ke-hoach/loi.txt --music nhac/<tên-nhạc> --rules noi-that
+python3 "<S>/scripts/dung.py" draft --du-an "<DA>" --name noi-that --type long-tieng --lang vi --lines ke-hoach/loi.txt --bo <tên-bộ> --music nhac/<tên-nhạc> --rules noi-that
 ```
 6. **Kiểm rồi dựng.** Kiểm in danh sách "CẦN XÁC NHẬN" (số liệu, từ lạ: hỏi người dùng) và dừng nếu có từ cấm:
 ```

@@ -35,6 +35,7 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 ```
 python3 "<S>/scripts/scan.py" --project "<P>" --prefix run
 ```
+   **Several topics in one project** (for example sofa clips mixed with running clips): put each topic in ONE sub-folder of `raw-clips/` (`raw-clips/sofa/`, `raw-clips/run/`). The new names follow the sub-folder (`sofa-01`, `run-01`...) and the log gets a `set` column. From then on each video uses clips of ONE set only; the build machine refuses clips from outside the set.
 3. Read the summary: how many clips, how many photos, the warnings column (clips under 1.5 s, low resolution).
 4. Tell the user in one sentence: "N clips and M photos are in source/, the log is clip-log.csv." Remind them to open a new chat for **analyse-source**.
 

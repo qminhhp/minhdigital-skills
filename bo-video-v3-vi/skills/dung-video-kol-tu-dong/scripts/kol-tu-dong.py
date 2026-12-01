@@ -19,7 +19,7 @@ import kiemchu
 
 ALIAS = {"chu-de": "topic", "ten": "name", "ngon-ngu": "language", "loi": "lines", "nhan-vat": "character", "canh": "shots", "che-do": "mode",
          "luat": "rules", "nhac": "music", "canh-phu": "cutaways", "anh": "image", "mo-ta": "desc", "trang-phuc": "outfit", "ma": "id",
-         "hanh-dong": "action", "bo-cuc": "setting", "khung": "aspect", "giong": "voice"}
+         "hanh-dong": "action", "bo-cuc": "setting", "khung": "aspect", "giong": "voice", "bo": "set"}
 
 
 def canon(d):
@@ -58,6 +58,14 @@ def load(a):
     if mode == "flow" and not (d.get("shots") and (d.get("character") or {}).get("desc")):
         errs.append(_("Chế độ flow cần \"nhan-vat\".\"mo-ta\" và danh sách \"canh\".", "Mode flow needs \"character\".\"desc\" and a \"shots\" list."))
     lang = str(d.get("language", "vi")).lower()[:2]
+    cut = d.get("cutaways") or []
+    if cut:                                       # extra shots must come from ONE set (topic); the host clips are a separate thing
+        bs = sorted({chung.bo_cua(du_an, c).lower() for c in cut})
+        want = str(d.get("set") or "").lower()
+        if want and any(b != want for b in bs):
+            errs.append(_("\"canh-phu\" có clip ngoài bộ \"%s\" (%s). Chỉ dùng clip cùng bộ (chủ đề).", "\"cutaways\" has clips outside set \"%s\" (%s). Use clips of the same set (topic) only.") % (want, ", ".join(bs)))
+        elif not want and len(bs) > 1:
+            errs.append(_("\"canh-phu\" lấy từ %d bộ khác nhau (%s). Chọn MỘT bộ và ghi \"bo\": \"<tên>\".", "\"cutaways\" come from %d different sets (%s). Pick ONE set and write \"set\": \"<name>\".") % (len(bs), ", ".join(bs)))
     r = kiemchu.check([(_("câu %d", "line %d") % (i + 1), x) for i, x in enumerate(ls)], lang, (d.get("rules") or []) + ["kol"], du_an)
     errs += [_("Luật nội dung: ", "Content rule: ") + x for x in r["block"]]
     chung.bao_loi(errs, str(f))
@@ -72,6 +80,8 @@ def skeleton(d):
             "cards": [{"say": x} for x in d["lines"]], "rules": d.get("rules") or []}
     if d.get("music"):
         plan["music"] = d["music"]
+    if d.get("set"):
+        plan["set"] = d["set"]
     return plan
 
 
@@ -160,7 +170,7 @@ def cmd_assemble(a):
                             sc.append({"image": rr["id"], "motion": "in"})
                         else:
                             sc.append({"clip": rr["id"], "from": round(rr["cursor"], 2), "to": rr["to"]})
-                            rr["cursor"] += each + 0.3
+                            rr["cursor"] += each + chung.REPEAT_GAP + 0.05
                         rs.append(rs.pop(rs.index(rr)))
                         continue
                 sc.append(host_piece(each))
@@ -184,7 +194,7 @@ def cmd_assemble(a):
                     if rr:
                         sc.append({"image": rr["id"], "motion": "in"} if rr["image"] else {"clip": rr["id"], "from": round(rr["cursor"], 2), "to": rr["to"]})
                         if not rr["image"]:
-                            rr["cursor"] += vd / n + 0.3
+                            rr["cursor"] += vd / n + chung.REPEAT_GAP + 0.05
                         continue
                 sc.append({"image": imgs[(i + k) % len(imgs)], "motion": motions[(i * 2 + k) % len(motions)], "focus": [0.5, 0.42]})
             cards.append({"say": d["lines"][i], "scene": sc[0] if len(sc) == 1 else sc})

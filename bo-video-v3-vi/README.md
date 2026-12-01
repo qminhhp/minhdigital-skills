@@ -19,11 +19,11 @@ Cần Python 3.10 trở lên và ffmpeg (xem mục "Máy cần có" bên dưới
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v4.zip && unzip -oq dung-video-antigravity-v4.zip && python3 dung-video-antigravity/cai-dat.py --chi antigravity
+cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v5.zip && unzip -oq dung-video-antigravity-v5.zip && python3 dung-video-antigravity/cai-dat.py --chi antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v4.zip -OutFile dung-video-antigravity-v4.zip; Expand-Archive -Force dung-video-antigravity-v4.zip .; py -3 dung-video-antigravity\cai-dat.py --chi antigravity
+cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v5.zip -OutFile dung-video-antigravity-v5.zip; Expand-Archive -Force dung-video-antigravity-v5.zip .; py -3 dung-video-antigravity\cai-dat.py --chi antigravity
 ```
 
 Muốn cài cho mọi trợ lý tìm thấy trên máy (Antigravity, Claude Code, Codex): bỏ phần `--chi antigravity`. Chỉ Claude Code: `--chi claude`. Chỉ Codex: `--chi codex`.
@@ -81,6 +81,15 @@ Luồng chung: quản lý clip → đọc clip tiết kiệm → một skill d�
 - **Hỏi quyền**: Antigravity sẽ hiện hộp xin quyền khi chạy lệnh. Bấm "Allow this time". Bộ skill không bảo bạn tắt hỏi quyền và không dùng cờ bỏ qua quyền.
 - Bộ skill không kèm nhạc và không kèm clip. Chỉ dùng clip, ảnh, nhạc bạn có quyền dùng.
 - Dữ liệu giá và giới hạn của Google đọc ngày 30/11/2026, có thể đổi.
+
+## Thay đổi
+
+**Bản 5 (01/12/2026): sửa ba lỗi lặp lại thấy trong các lần chạy thật, máy soát cũng bắt được ba lỗi này.**
+- **Dấu `*` thừa trên chữ in lên hình** (ví dụ "RUN SLOWLY*,"): nguyên nhân là dấu đóng `*` đứng sát dấu câu (`*slowly*,`) bị máy vẽ chữ coi là một phần của từ. Nay chữ được tách bằng bộ đọc ký hiệu riêng, mọi markdown AI hay để lọt vào (`**đậm**`, `_nghiêng_`, `` `mã` ``, `#`, gạch đầu dòng, dấu `*` lẻ) được làm sạch ở mọi chữ in và lời đọc; kế hoạch có ký hiệu thừa thì máy báo CHÚ Ý. Soát video thêm mục **C5**: kiểm chữ máy THẬT SỰ vẽ lên hình (video dựng bằng bản cũ thì kiểm bằng luật vẽ cũ và báo lỗi).
+- **Clip lạc chủ đề** (clip chạy bộ lọt vào video sofa vì chung thư mục `source/`): clip có **bộ** (tiền tố tên hoặc thư mục con của `clip-goc/`, cột `bo` trong sổ), mỗi video khai `"bo"` trong kế hoạch, máy từ chối clip ngoài bộ (cho phép bằng `"cho-phep-ngoai-bo": true`). Lệnh `draft` có `--bo` và không tự trộn nhiều bộ. Soát video mục **C7**.
+- **Cảnh lặp** (cùng đoạn clip dùng hai lần, kể cả cách nhau chưa tới 2 giây trong clip gốc: quay chậm trông y hệt): kiểm kế hoạch và `draft` giữ cách tối thiểu 2 giây giữa hai lần dùng một clip; hết đoạn chưa dùng thì báo lỗi thay vì lặp ngầm (cho phép bằng `"cho-phep-lap": true`). Soát video mục **C8** (theo dữ liệu cảnh) và **C9** (so hình thật, bắt cả trường hợp hai file khác tên chứa cùng cảnh).
+- **Chữ trắng đè nền trắng khó đọc**: máy đo độ sáng phía sau từng đoạn chữ, nền sáng thì tự vẽ dải nền tối bo góc sau chữ. Soát video mục **C6** đo tương phản (từ 3:1) trên video thành phẩm.
+- Soát video nay có 18 mục (trước đây 13).
 
 ## Luật nội dung của video mẫu
 Không tên công ty, khách, nhân viên; không logo. Video nội thất: không nói giá, %, "miễn phí", trả góp, phong thuỷ, đồ thờ (bật bằng `"luat": ["noi-that"]`). Người dẫn ảo: không chỉ tay vào máy quay, mặc kín, không chữ "AI" trên hình. Bạn có thể thêm luật riêng vào `luat-noi-dung.txt`.

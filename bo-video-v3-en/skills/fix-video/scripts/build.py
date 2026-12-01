@@ -76,8 +76,24 @@ def _img_size(p):
 
 
 # ------------------------------------------------------------------ plan loading and checking
+SCHEMA = 5          # version of the .dung.json written next to each video (check-video reads it)
+
+
 def load_plan(path):
+    """Read a plan (either key language) and clean the markdown an AI leaves in `text`/`say` (**bold**, _x_, `x`, #, "*word*," ...).
+    What was changed is kept in plan["_md"] so check/build can tell the author."""
     p = norm(doc_json(path))
+    fixes = []
+    for i, c in enumerate(p.get("cards") or []):
+        if not isinstance(c, dict):
+            continue
+        for k in ("text", "say"):
+            if isinstance(c.get(k), str):
+                new = chung.lam_sach_md(c[k])
+                if new != " ".join(c[k].split()):
+                    fixes.append((i + 1, k, c[k], new, chung.md_loi(c[k])))
+                    c[k] = new
+    p["_md"] = fixes
     return p
 
 
@@ -121,6 +137,76 @@ def scene_alloc(card, total):
     elif not free and out:
         out[-1] += max(0, total - sum(out))       # explicit durations too short: stretch the last one
     return out
+
+
+def scene_table(plan, du_an, ds, kiem=None):
+    """One row per scene with the real source seconds it uses: {card, scene, kind, id, t0, t1, frm, to, speed, in_source, allow_repeat, allow_other_set}.
+    Used to catch off-topic clips (other set) and the same piece of a clip used twice (overlapping seconds)."""
+    kiem = kiem if kiem is not None else kiem_json(du_an)
+    rows = []
+    t = 0.0
+    src = D(du_an, "source")
+    for i, c in enumerate(plan.get("cards") or []):
+        al = scene_alloc(c, ds[i])
+        tt = t
+        for j, (s, a) in enumerate(zip(card_scenes(c), al)):
+            kind = "clip" if s.get("clip") else ("image" if s.get("image") else ("host" if s.get("host") else None))
+            if kind:
+                try:
+                    f = tim_nguon(du_an, s[kind])
+                except Loi:
+                    f = None
+                if f is not None:
+                    row = {"card": i + 1, "scene": j + 1, "kind": kind, "id": f.stem, "t0": round(tt, 2), "t1": round(tt + a, 2),
+                           "in_source": Path(f).parent == src, "allow_repeat": bool(s.get("allow_repeat")), "allow_other_set": bool(s.get("allow_other_set"))}
+                    if kind != "image" and not la_anh(f):
+                        sp = float(s.get("speed") or 1.0)
+                        ss = None
+                        if s.get("from") is not None:
+                            ss = float(s["from"])
+                        else:
+                            kk = kiem.get(f.stem) or kiem.get(f.name)
+                            if kk:
+                                ss = float(kk["from"])
+                        if ss is not None:
+                            row.update({"frm": round(ss, 2), "to": round(ss + a * sp, 2), "speed": sp})
+                    rows.append(row)
+            tt += a
+        t += ds[i]
+    return rows
+
+
+def check_sets_repeats(plan, du_an, rows, t):
+    """Errors/warnings: clips outside the video's set; the same piece of a clip used twice."""
+    errs, warns = [], []
+    cho_ngoai = bool(plan.get("allow_other_set")) and plan.get("allow_other_set") is not False
+    e, w, _used = chung.kiem_bo(du_an, rows, plan.get("set"), cho_ngoai)
+    errs += e
+    warns += w
+    cho_lap = bool(plan.get("allow_repeat"))
+    for a, b, d in chung.trung_doan(rows):
+        if d < 0:
+            what = _("trùng %.1f giây (giây %.1f-%.1f)", "%.1f s overlap (seconds %.1f-%.1f)") % (-d, max(a["frm"], b["frm"]), min(a["to"], b["to"]))
+        else:
+            what = _("chỉ cách nhau %.1f giây trong clip gốc (giây %.1f-%.1f và %.1f-%.1f), trông như cùng một cảnh",
+                     "only %.1f s apart in the source clip (seconds %.1f-%.1f and %.1f-%.1f), it looks like the same shot") % (d, a["frm"], a["to"], b["frm"], b["to"])
+        msg = _("Cảnh lặp: thẻ %d cảnh %d và thẻ %d cảnh %d cùng dùng %s, %s. Đổi một cảnh sang đoạn/clip khác chưa dùng (cách ít nhất %.0f giây), hoặc nếu cố ý đặt \"%s\": true.",
+                "Repeated shot: card %d scene %d and card %d scene %d both use %s, %s. Switch one to an unused range/clip (at least %.0f s away), or set \"%s\": true if you mean it.") % (
+            a["card"], a["scene"], b["card"], b["scene"], a["id"], what, chung.REPEAT_GAP, K("allow_repeat"))
+        if cho_lap or a.get("allow_repeat") or b.get("allow_repeat"):
+            continue
+        errs.append(msg)
+    # host clips are often few and reused on purpose (different zoom): only a note
+    hs = [r for r in rows if r.get("kind") == "host" and r.get("frm") is not None]
+    n = 0
+    for i in range(len(hs)):
+        for j in range(i + 1, len(hs)):
+            if hs[i]["id"] == hs[j]["id"] and min(hs[i]["to"], hs[j]["to"]) - max(hs[i]["frm"], hs[j]["frm"]) > 0.25:
+                n += 1
+    if n and t == "host" and not cho_lap:
+        warns.append(_("Người dẫn: %d cặp cảnh dùng lại cùng đoạn clip người dẫn. Nếu ít clip thì đổi phóng/tâm khác nhau; nếu cố ý, đặt \"%s\": true.",
+                       "Host: %d pairs of scenes reuse the same piece of a host clip. If clips are few, vary zoom/focus; if intended, set \"%s\": true.") % (n, K("allow_repeat")))
+    return errs, warns
 
 
 def validate(plan, du_an):
@@ -208,6 +294,16 @@ def validate(plan, du_an):
                 errs.append(_("%s: cần %.1f giây hình từ giây %.1f nhưng đoạn dùng được chỉ tới giây %.1f. Chọn đoạn dài hơn, thêm cảnh, hoặc giảm \"%s\".",
                               "%s: needs %.1f s of picture from second %.1f but the usable range ends at %.1f. Use a longer range, add a scene, or lower \"%s\".")
                             % (who, need, rng[0], min(rng[1], info["dai"]), K_("speed")))
+    try:
+        rows = scene_table(plan, du_an, ds, kiem)
+        e2, w2 = check_sets_repeats(plan, du_an, rows, t)
+        errs += e2
+        warns += w2
+    except Exception as ex:                     # never let the new checks hide the old ones
+        warns.append("scene check: %s" % ex)
+    for (n_, k_, old_, new_, why) in plan.get("_md") or []:
+        warns.append(_("Thẻ %d %s: có ký hiệu thừa (%s); máy đã tự làm sạch: «%s» -> «%s».", "Card %d %s: stray markup (%s); cleaned automatically: «%s» -> «%s».")
+                     % (n_, K_(k_), "; ".join(why) or "markdown", old_, new_))
     if t == "host" and nhost == 0:
         errs.append(_("Loại kol cần ít nhất một cảnh \"%s\".", "Host videos need at least one \"%s\" scene.") % K_("host"))
     tot = sum(ds)
@@ -420,6 +516,62 @@ def auto_position(plan, du_an, card, dur, fmt, tam, txt, kind, seg):
     return best[1]
 
 
+# ------------------------------------------------------------------ text contrast
+BG_SCALE = 6          # the background frames used to judge contrast are the picture reduced 6x (4 per second)
+BG_FPS = 4
+BAND_TP = 3.6         # band is added when the text would have less contrast than this over the picture (check-video demands >= 3.0)
+
+
+def bg_frames(vid, fmt, tam):
+    """The silent picture as small gray frames (ONE ffmpeg): [(t, gray image)]. None when it cannot be made (then no band is judged)."""
+    W, H = SIZE[fmt]
+    d = Path(tam) / ("bg-" + fmt)
+    d.mkdir(parents=True, exist_ok=True)
+    for f in d.glob("b*.jpg"):
+        f.unlink()
+    try:
+        ffmpeg(["-i", vid, "-an", "-vf", "fps=%d,scale=%d:%d:flags=area" % (BG_FPS, W // BG_SCALE, H // BG_SCALE), "-q:v", "3", str(d / "b%05d.jpg")], han=300)
+    except Loi:
+        return None
+    Image = chung._pil()[0]
+    out = []
+    for k, f in enumerate(sorted(d.glob("b*.jpg"))):
+        with Image.open(f) as im:
+            out.append((k / float(BG_FPS), im.convert("L").copy()))
+    import shutil
+    shutil.rmtree(d, ignore_errors=True)
+    return out
+
+
+def bg_contrast(bg, rect, a, b, hl, kieu):
+    """Worst contrast ratio of the text colour over the picture just around the text between a and b seconds (None = not measured)."""
+    if not bg:
+        return None
+    fr = [g for t, g in bg if a - 0.13 <= t < b] or [min(bg, key=lambda x: abs(x[0] - (a + b) / 2))[1]]
+    worst = None
+    for g in fr:
+        m = chung.trung_vi(chung.vung_nen(g, rect, BG_SCALE))
+        if m is not None:
+            L = chung.luma_l(m)
+            worst = L if worst is None else max(worst, L)
+    if worst is None:
+        return None
+    lt = chung.TEXT_L["vang"] if (kieu == "card" or hl) else chung.TEXT_L["trang"]
+    return chung.tuong_phan(lt, worst)
+
+
+def draw_checked(txt, fmt, png, kieu, pos, a, b, bg):
+    """Draw the text; when the picture behind it is too bright for it (white text on a white table), draw it again on a dark band."""
+    info = chung.draw_text(txt, fmt, png, kieu, pos)
+    tp = bg_contrast(bg, info["rect"], a, b, info["hl"], kieu)
+    info["nen"] = False
+    if tp is not None and tp < BAND_TP:
+        info = chung.draw_text(txt, fmt, png, kieu, pos, nen=True)
+        info["nen"] = True
+    info["tp_goc"] = None if tp is None else round(tp, 2)
+    return info
+
+
 # ------------------------------------------------------------------ build
 def build_format(plan, du_an, fmt, ds, starts, audio, tam, timer, kiem, giu=False):
     W, H = SIZE[fmt]
@@ -448,6 +600,16 @@ def build_format(plan, du_an, fmt, ds, starts, audio, tam, timer, kiem, giu=Fals
     pngs = []
     lang = str(plan.get("language", "vi")).lower()[:2]
     cap_words = 5 if lang == "vi" else 4
+    has_text = any(c.get("text") or c.get("say") for c in plan["cards"])
+    bg = None
+    if has_text:
+        with timer("measure background %s" % fmt):
+            bg = bg_frames(vid, fmt, tam)
+
+    def add_box(x, a, b, info, kind):
+        boxes.append({"t0": round(a, 2), "t1": round(b, 2), "text": chung.chu_tron(x), "drawn": info["drawn"], "rect": info["rect"], "kind": kind,
+                      "size": info["size"], "hl": info["hl"], "band": bool(info["nen"]), "contrast_raw": info["tp_goc"]})
+
     with timer("draw text %s" % fmt):
         for i, c in enumerate(plan["cards"]):
             t0, t1 = starts[i], starts[i] + ds[i]
@@ -458,9 +620,9 @@ def build_format(plan, du_an, fmt, ds, starts, audio, tam, timer, kiem, giu=Fals
                 if txt:
                     png = tam / ("txt-%s-%02d.png" % (fmt, i))
                     pos = pos or auto_position(plan, du_an, c, ds[i], fmt, tam, txt, "card", seg_of.get(i))
-                    info = chung.draw_text(txt, fmt, png, "card", pos)
+                    info = draw_checked(txt, fmt, png, "card", pos, t0 + 0.10, t1, bg)
                     pngs.append((png, t0 + 0.10, t1))
-                    boxes.append({"t0": round(t0 + 0.10, 2), "t1": round(t1, 2), "text": re.sub(r"\*", "", txt), "rect": info["rect"], "kind": "card", "size": info["size"]})
+                    add_box(txt, t0 + 0.10, t1, info, "card")
             else:
                 src = txt if txt else c.get("say")
                 if not src:
@@ -481,9 +643,9 @@ def build_format(plan, du_an, fmt, ds, starts, audio, tam, timer, kiem, giu=Fals
                 pos_c = pos or auto_position(plan, du_an, c, ds[i], fmt, tam, max(chunks, key=lambda z: len(z[0]))[0], "caption", seg_of.get(i))
                 for k, (x, a, b) in enumerate(chunks):
                     png = tam / ("cap-%s-%02d-%02d.png" % (fmt, i, k))
-                    info = chung.draw_text(x, fmt, png, "caption", pos_c)
+                    info = draw_checked(x, fmt, png, "caption", pos_c, a, b, bg)
                     pngs.append((png, a, b))
-                    boxes.append({"t0": round(a, 2), "t1": round(b, 2), "text": re.sub(r"\*", "", x), "rect": info["rect"], "kind": "caption", "size": info["size"]})
+                    add_box(x, a, b, info, "caption")
     T = sum(ds)
     ra = Path(du_an) / D(du_an, "xuat").name / ("%s-%s.mp4" % (ten, fmt))
     ra.parent.mkdir(parents=True, exist_ok=True)
@@ -505,10 +667,13 @@ def build_format(plan, du_an, fmt, ds, starts, audio, tam, timer, kiem, giu=Fals
     with timer("encode %s" % fmt):
         ffmpeg(args, han=900)
     info = thong_so(ra)
+    rows = scene_table(plan, du_an, ds, kiem)
+    used_set = chung.kiem_bo(du_an, rows, plan.get("set"), True)[2]
     ghi_json(Path(du_an) / D(du_an, "xuat").name / ("%s-%s.dung.json" % (ten, fmt)), {
         "name": ten, "type": plan["type"], "language": lang, "format": fmt, "w": W, "h": H, "duration": round(info["dai"], 2),
         "cards": [{"start": round(starts[i], 2), "dur": round(ds[i], 2), "text": c.get("text"), "say": c.get("say")} for i, c in enumerate(plan["cards"])],
-        "text_boxes": boxes, "rules": as_list(plan.get("rules"))})
+        "text_boxes": boxes, "rules": as_list(plan.get("rules")), "schema": SCHEMA, "set": used_set, "scenes": rows,
+        "allow_repeat": bool(plan.get("allow_repeat")), "allow_other_set": bool(plan.get("allow_other_set"))})
     return ra, info
 
 
@@ -604,12 +769,36 @@ def cmd_draft(a):
         if "|" in ln:
             ln, tg = ln.rsplit("|", 1)
             tags = [x.strip().lower() for x in tg.split(",") if x.strip()]
-        lines.append((ln.strip(), tags))
+        lines.append((chung.lam_sach_md(ln.strip()), tags))
     t = TYPES[a.type.lower()]
-    ids = [x.strip() for x in a.clips.split(",")] if a.clips else sorted(p.stem for p in D(du_an, "source").iterdir() if p.suffix.lower() in chung.VIDEO_EXT | chung.IMAGE_EXT)
+    sets = chung.tat_ca_bo(du_an)
+    if a.clips:
+        ids = [x.strip() for x in a.clips.split(",")]
+        bo = (a.bo or "").lower() or None
+        if not bo:
+            bs = sorted({chung.bo_cua(du_an, i).lower() for i in ids})
+            if len(bs) > 1:
+                raise Loi(_("--clips lấy từ %d bộ khác nhau (%s). Một video chỉ dùng MỘT bộ: chọn bộ rồi thêm --bo <tên-bộ>.", "--clips come from %d different sets (%s). One video uses ONE set: pick it and add --set <name>.") % (len(bs), ", ".join(bs)))
+            bo = bs[0] if bs else None
+    else:
+        bo = (a.bo or "").lower() or None
+        if not bo:
+            if len(sets) > 1:
+                raise Loi(_("source/ có %d bộ clip khác chủ đề (%s). Một video chỉ dùng MỘT bộ: hỏi người dùng video này về bộ nào rồi thêm --bo <tên-bộ>.",
+                            "source/ holds %d sets of clips about different topics (%s). One video uses ONE set: ask the user which set this video is about, then add --set <name>.")
+                          % (len(sets), ", ".join("%s (%d)" % (k, len(v)) for k, v in sorted(sets.items()))))
+            bo = next(iter(sets), None)
+        if bo and bo not in {k.lower() for k in sets}:
+            raise Loi(_("Không có bộ \"%s\" trong source/. Các bộ có: %s.", "There is no set \"%s\" in source/. Sets available: %s.") % (bo, ", ".join(sorted(sets)) or "-"))
+        ids = sorted(i for k, v in sets.items() if k.lower() == bo for i in v)
+    if bo:
+        out_set = [i for i in ids if chung.bo_cua(du_an, i).lower() != bo]
+        if out_set:
+            raise Loi(_("Các clip %s không thuộc bộ \"%s\". Bỏ chúng khỏi --clips (hoặc bỏ --clips để lấy cả bộ).", "Clips %s do not belong to set \"%s\". Drop them from --clips (or drop --clips to take the whole set).") % (", ".join(out_set), bo))
     rs = usable_ranges(du_an, ids)
     if not rs:
         raise Loi(_("Không có clip/ảnh nào trong source/.", "No clips/images in source/."))
+    allow_rep = bool(getattr(a, "allow_repeat", False))
     cards = []
     last = None
     motions = ["in", "left", "out", "right"]
@@ -649,19 +838,28 @@ def cmd_draft(a):
                         pick = r
                         break
             if pick is None:
+                if not allow_rep:
+                    raise Loi(_("Hết đoạn chưa dùng trong bộ \"%s\" để giữ mỗi cảnh không lặp (thẻ %d cần %.1f giây). Thêm clip vào bộ, rút bớt lời/thẻ, hoặc chấp nhận cảnh lặp bằng --cho-phep-lap.",
+                                "Not enough unused footage left in set \"%s\" to keep every shot unique (card %d needs %.1f s). Add clips to the set, shorten the script, or accept repeats with --allow-repeat.") % (bo or "-", i + 1, each))
+                for r in rs:
+                    r["cursor"] = r["from"]            # repeats were allowed: start the footage again
                 pick = max(rs, key=lambda r: r["to"] - r["cursor"])
             if pick["image"]:
                 sc.append({"image": pick["id"], "motion": motions[mi % 4]})
                 mi += 1
             else:
                 sc.append({"clip": pick["id"], "from": round(pick["cursor"], 2), "to": round(pick["to"], 2)})
-                pick["cursor"] += each + 0.25
+                pick["cursor"] += each + chung.REPEAT_GAP + 0.05          # leave a gap so a second use of this clip never looks like the same shot
             last = pick["id"]
             # rotate so the next card prefers another clip
             rs.append(rs.pop(rs.index(pick)))
         c["scene"] = sc[0] if len(sc) == 1 else sc
         cards.append(c)
     plan = {"name": a.name, "type": a.type, "language": a.lang, "formats": (["vertical", "horizontal"] if chung.LANG == "en" else ["doc", "ngang"]), "cards": cards}
+    if bo:
+        plan["set"] = bo
+    if allow_rep:
+        plan["allow_repeat"] = True
     if a.music:
         plan["music"] = a.music
     if a.rules:
@@ -697,6 +895,8 @@ def main():
     d.add_argument("--lang", "--ngon-ngu", dest="lang", default="vi")
     d.add_argument("--lines", "--loi", dest="lines", required=True, help="text file: one card per line, optional '| tag1,tag2'")
     d.add_argument("--clips", help="comma list of source ids (default: all in source/)")
+    d.add_argument("--set", "--bo", dest="bo", help="the set of clips this video is about (a prefix such as sofa, or a sub-folder name of the raw-clips folder)")
+    d.add_argument("--allow-repeat", "--cho-phep-lap", dest="allow_repeat", action="store_true", help="allow the same piece of a clip to be used twice")
     d.add_argument("--music", "--nhac", dest="music")
     d.add_argument("--rules", "--luat", dest="rules", help="e.g. noi-that")
     d.add_argument("--card-dur", type=float, default=2.5)

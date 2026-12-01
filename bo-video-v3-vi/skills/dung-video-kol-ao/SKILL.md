@@ -30,6 +30,13 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 - Chọn mức suy nghĩ thấp ("Low") cho việc điền kế hoạch nếu ứng dụng cho chọn.
 - **Sửa tối đa một vòng.** Thấy mình tự thử lệnh quá ba lần: dừng, đọc lỗi cuối, sửa đúng một dòng, chạy một lần.
 
+## Ba luật của máy dựng: một bộ clip, không lặp cảnh, chữ sạch
+
+- **Mỗi video chỉ dùng clip của MỘT bộ (chủ đề).** Bộ = nhóm clip cùng chủ đề: tiền tố tên (`sofa-01`, `chay-03`) hoặc thư mục con của `clip-goc/` (`clip-goc/sofa/` thành `sofa-01`...); sổ `so-source.csv` có cột `bo`. Nếu `source/` có nhiều bộ, **hỏi người dùng video này nói về bộ nào** rồi ghi `"bo": "sofa"` vào kế hoạch (hoặc `--bo sofa` khi tạo nháp). Máy từ chối clip ngoài bộ (ví dụ clip chạy bộ lọt vào video sofa). Chỉ khi người dùng muốn thật mới đặt `"cho-phep-ngoai-bo": true`.
+- **Không lặp cảnh.** Hai cảnh không được dùng cùng một clip nếu hai đoạn chồng giây hoặc cách nhau dưới 2 giây trong clip gốc (cảnh quay chậm trông y hệt dù cách vài giây). Máy báo "Cảnh lặp" và dừng; sửa bằng cách đổi sang clip hoặc đoạn khác của bộ. Hết đoạn chưa dùng thì báo người dùng (thêm clip vào bộ, rút bớt lời); chỉ khi họ đồng ý mới đặt `"cho-phep-lap": true`. Một cảnh dài cắt đôi liền nhau thì không tính là lặp.
+- **Chữ lên hình chỉ dùng `*từ*` để tô vàng.** Không markdown khác (`**đậm**`, `_nghiêng_`, `` `mã` ``, `#`, gạch đầu dòng). Máy tự làm sạch và báo CHÚ Ý, nhưng viết sạch ngay từ đầu.
+- **Chữ tự có dải nền tối khi hình phía sau sáng** (chữ trắng trên bàn trắng khó đọc); soát video đo tương phản chữ so với hình phía sau.
+
 ## Phần A: viết câu lệnh Flow rồi DỪNG
 
 1. Hỏi người dùng nhân vật: tuổi, tóc, nét mặt, trang phục (kín đáo), nền cảnh. Nhân vật tự tạo, **không dùng mặt người thật khi chưa được phép**.
@@ -51,7 +58,7 @@ python3 "<S>/scripts/kol-kiem.py" --du-an "<DA>"
 2. **Mở xem** `kol/kiem-kol-1.jpg`... (mỗi tấm một ô mỗi nửa giây) và soát: tay chỉ thẳng vào máy, chữ hoặc logo lạ trong cảnh, ngón tay thừa, mặt biến dạng. Clip lỗi thì loại khỏi bước sau (hoặc nhờ người dùng tạo lại).
 3. Viết lời theo skill **dung-video-long-tieng** (bước 2, 3 và 4 của skill đó: lời 6-8 câu, người dùng duyệt, tạo giọng). Tạo nháp video sản phẩm:
 ```
-python3 "<S>/scripts/dung.py" draft --du-an "<DA>" --name noi-that-kol --type kol --lang vi --lines ke-hoach/loi.txt --music nhac/<tên-nhạc> --rules noi-that
+python3 "<S>/scripts/dung.py" draft --du-an "<DA>" --name noi-that-kol --type kol --lang vi --lines ke-hoach/loi.txt --bo <tên-bộ> --music nhac/<tên-nhạc> --rules noi-that
 ```
 4. Chèn người dẫn (đầu 2 giây, giữa 1,5 giây, cuối 2 giây; hình người dẫn dài thế nào thì giọng đọc vẫn chạy liền):
 ```

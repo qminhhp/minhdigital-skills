@@ -96,9 +96,9 @@ def check(items, lang, profiles=(), du_an=None, burned=True):
                         prof_soft = True
                 msg = "%s: «%s» -> %s" % (where, m.group(0), me if chung.LANG == "en" else mv)
                 (out["warn"] if prof_soft else out["block"]).append(msg)
-        plain = re.sub(r"\*", "", t)
-        if t.count("*") % 2:
-            out["warn"].append(_("%s: dấu * chưa đóng cặp", "%s: unmatched * highlight mark") % where)
+        plain = chung._RE_STAR_CHARS.sub("", t)
+        for why in chung.md_loi(t):
+            out["warn"].append(_("%s: %s (máy tự làm sạch khi dựng, nhưng nên sửa trong kế hoạch)", "%s: %s (the machine cleans it when building, but fix it in the plan)") % (where, why))
         if "  " in plain:
             out["warn"].append(_("%s: có hai dấu cách liền nhau", "%s: double space") % where)
         if re.search(r"[,.;:!?](?=[A-Za-zÀ-ỹ])", plain):

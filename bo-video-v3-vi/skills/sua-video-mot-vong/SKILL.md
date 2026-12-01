@@ -28,6 +28,13 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 - Chọn mức suy nghĩ thấp ("Low") cho việc điền kế hoạch nếu ứng dụng cho chọn.
 - **Sửa tối đa một vòng.** Thấy mình tự thử lệnh quá ba lần: dừng, đọc lỗi cuối, sửa đúng một dòng, chạy một lần.
 
+## Ba luật của máy dựng: một bộ clip, không lặp cảnh, chữ sạch
+
+- **Mỗi video chỉ dùng clip của MỘT bộ (chủ đề).** Bộ = nhóm clip cùng chủ đề: tiền tố tên (`sofa-01`, `chay-03`) hoặc thư mục con của `clip-goc/` (`clip-goc/sofa/` thành `sofa-01`...); sổ `so-source.csv` có cột `bo`. Nếu `source/` có nhiều bộ, **hỏi người dùng video này nói về bộ nào** rồi ghi `"bo": "sofa"` vào kế hoạch (hoặc `--bo sofa` khi tạo nháp). Máy từ chối clip ngoài bộ (ví dụ clip chạy bộ lọt vào video sofa). Chỉ khi người dùng muốn thật mới đặt `"cho-phep-ngoai-bo": true`.
+- **Không lặp cảnh.** Hai cảnh không được dùng cùng một clip nếu hai đoạn chồng giây hoặc cách nhau dưới 2 giây trong clip gốc (cảnh quay chậm trông y hệt dù cách vài giây). Máy báo "Cảnh lặp" và dừng; sửa bằng cách đổi sang clip hoặc đoạn khác của bộ. Hết đoạn chưa dùng thì báo người dùng (thêm clip vào bộ, rút bớt lời); chỉ khi họ đồng ý mới đặt `"cho-phep-lap": true`. Một cảnh dài cắt đôi liền nhau thì không tính là lặp.
+- **Chữ lên hình chỉ dùng `*từ*` để tô vàng.** Không markdown khác (`**đậm**`, `_nghiêng_`, `` `mã` ``, `#`, gạch đầu dòng). Máy tự làm sạch và báo CHÚ Ý, nhưng viết sạch ngay từ đầu.
+- **Chữ tự có dải nền tối khi hình phía sau sáng** (chữ trắng trên bàn trắng khó đọc); soát video đo tương phản chữ so với hình phía sau.
+
 ## Các bước
 
 1. Lấy danh sách lỗi từ người dùng, mỗi lỗi một dòng có giây và mô tả thật ("giây 12: chữ đè mặt"), cộng các mục [ ] trong `soat/.../bao-cao.md`. Người dùng tự xem video và ghi lỗi tốt hơn AI tự đoán.
@@ -36,7 +43,7 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 python3 "<S>/scripts/sua.py" begin "<DA>/ke-hoach/<tên>.json" --du-an "<DA>"
 ```
    **Đọc kỹ luật in ra và đừng phạm lại.**
-3. Sửa tệp kế hoạch: đổi `"chu"`, `"canh"` (`"tu"`, `"den"`, `"clip"`), `"vi-tri"` (`"tren"`, `"giua"`, `"duoi"`) chỉ ở các thẻ có lỗi. Đừng đụng thẻ khác.
+3. Sửa tệp kế hoạch: đổi `"chu"`, `"canh"` (`"tu"`, `"den"`, `"clip"`), `"vi-tri"` (`"tren"`, `"giua"`, `"duoi"`) chỉ ở các thẻ có lỗi. Đừng đụng thẻ khác. Lỗi C7 (clip ngoài bộ) hoặc C8/C9 (cảnh lặp): đổi `"clip"` sang clip CÙNG BỘ chưa dùng ở chỗ khác (hoặc đoạn cách xa ít nhất 2 giây trong clip gốc). Lỗi C5: sửa `"chu"` (chỉ còn `*từ*`). Lỗi C6: không cần sửa tay, dựng lại là máy tự thêm dải nền tối sau chữ.
 4. Dựng lại, soát lại và ghi luật (mỗi bài học một `--luat`, ngắn, cụ thể):
 ```
 python3 "<S>/scripts/sua.py" finish "<DA>/ke-hoach/<tên>.json" --du-an "<DA>" --luat "Không đặt chữ đè lên mặt người ở cảnh selfie"

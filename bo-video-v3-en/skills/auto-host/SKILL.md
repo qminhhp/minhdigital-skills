@@ -30,6 +30,13 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 - Pick a low thinking level ("Low") for filling the plan if the app lets you.
 - **Fix at most one round.** If you catch yourself retrying a command more than three times: stop, read the last error, fix exactly one line, run once.
 
+## Three rules of the build machine: one set of clips, no repeated shots, clean text
+
+- **One video uses clips of ONE set (topic).** A set = clips about the same topic: the name prefix (`sofa-01`, `run-03`) or a sub-folder of `raw-clips/` (`raw-clips/sofa/` becomes `sofa-01`...); the log `clip-log.csv` has a `set` column. If `source/` holds several sets, **ask the user which set this video is about**, then write `"set": "sofa"` in the plan (or `--set sofa` when drafting). The machine refuses clips from outside the set (for example a running clip slipping into a sofa video). Only when the user really wants it, set `"allow-other-set": true`.
+- **No repeated shots.** Two scenes must not use the same clip if the two ranges overlap or sit less than 2 seconds apart in the source clip (a slow pan looks identical a few seconds later). The machine reports "Repeated shot" and stops; fix it by switching to another clip or range of the set. Out of unused footage: tell the user (add clips to the set, shorten the script); only if they agree set `"allow-repeat": true`. One long shot cut in two back to back does not count as a repeat.
+- **On-screen text uses only `*word*` to turn a word yellow.** No other markdown (`**bold**`, `_italic_`, `` `code` ``, `#`, bullets). The machine cleans it and prints a NOTE, but write it clean from the start.
+- **Text gets a dark band by itself when the picture behind it is bright** (white text over a white table is hard to read); check-video measures the contrast of the text against the picture behind it.
+
 ## Part A: prepare, then STOP exactly once
 
 1. Ask the user: the topic, the character (1-2 English sentences, modest clothing), where the voice comes from (see skill **voiceover**), mode `flow` or `still`, and whether there are cutaway clips in `source/`.
@@ -46,7 +53,7 @@ python3 "<S>/scripts/auto-host.py" prepare host/auto-host.json --project "<P>" -
 ```
 python3 "<S>/scripts/auto-host.py" assemble host/auto-host.json --project "<P>"
 ```
-The machine checks the clips, builds the plan (re-using a clip with a different crop when they run out, a cutaway every third sentence) and builds both formats. Then **open** `host/check-*.jpg` (a finger pointing at the camera, strange text/logos) and use skill **check-video** in a new chat.
+The machine checks the clips, builds the plan (re-using a HOST clip with a different crop when they run out; a cutaway every third sentence, taken only from the ONE set written in `"set"` and never repeating a range) and builds both formats. Then **open** `host/check-*.jpg` (a finger pointing at the camera, strange text/logos) and use skill **check-video** in a new chat.
 
 Many videos: change `"name"`, `"topic"` and `"lines"` in a new `auto-host.json`, keep the character; every new video needs new Flow clips (or use mode still, no credits).
 

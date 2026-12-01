@@ -43,6 +43,17 @@ def main():
             if c.get("say"):
                 items.append((_("thẻ %d lời", "card %d voice") % (i + 1), c["say"]))
     r = kiemchu.check(items, lang, profs, du_an)
+    if "text_boxes" in d:
+        # what the engine REALLY drew (v5+ writes it); older videos only have the plan text: test it with the old drawing rule
+        for b in d["text_boxes"]:
+            bad = chung.ky_hieu_thua(b.get("drawn")) if b.get("drawn") is not None else []
+            if bad:
+                r["block"].append(_("%.1fs: chữ in lên hình có ký hiệu thừa %s: «%s»", "%.1fs: the text burned into the picture has stray symbols %s: «%s»") % (b["t0"], " ".join(bad), b.get("drawn")))
+        if d.get("schema") is None:
+            for i, c in enumerate(d.get("cards") or []):
+                for k in ("text", "say"):
+                    if c.get(k) and chung.sao_thua_cu(c[k]):
+                        r["block"].append(_("thẻ %d (%s): video dựng bằng bản cũ, dấu * sát dấu câu hiện lên hình: «%s». Dựng lại bằng bản mới.", "card %d (%s): built by an older version, a * next to punctuation shows on screen: «%s». Rebuild with the new version.") % (i + 1, k, c[k]))
     print(_("Soát %d đoạn chữ (%s, luật: %s)", "Checked %d texts (%s, rules: %s)") % (len(items), lang, ",".join(["mac-dinh"] + list(profs))))
     kiemchu.in_ket_qua(r)
     ten = d.get("name") or p.stem

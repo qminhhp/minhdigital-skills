@@ -30,6 +30,13 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 - Chọn mức suy nghĩ thấp ("Low") cho việc điền kế hoạch nếu ứng dụng cho chọn.
 - **Sửa tối đa một vòng.** Thấy mình tự thử lệnh quá ba lần: dừng, đọc lỗi cuối, sửa đúng một dòng, chạy một lần.
 
+## Ba luật của máy dựng: một bộ clip, không lặp cảnh, chữ sạch
+
+- **Mỗi video chỉ dùng clip của MỘT bộ (chủ đề).** Bộ = nhóm clip cùng chủ đề: tiền tố tên (`sofa-01`, `chay-03`) hoặc thư mục con của `clip-goc/` (`clip-goc/sofa/` thành `sofa-01`...); sổ `so-source.csv` có cột `bo`. Nếu `source/` có nhiều bộ, **hỏi người dùng video này nói về bộ nào** rồi ghi `"bo": "sofa"` vào kế hoạch (hoặc `--bo sofa` khi tạo nháp). Máy từ chối clip ngoài bộ (ví dụ clip chạy bộ lọt vào video sofa). Chỉ khi người dùng muốn thật mới đặt `"cho-phep-ngoai-bo": true`.
+- **Không lặp cảnh.** Hai cảnh không được dùng cùng một clip nếu hai đoạn chồng giây hoặc cách nhau dưới 2 giây trong clip gốc (cảnh quay chậm trông y hệt dù cách vài giây). Máy báo "Cảnh lặp" và dừng; sửa bằng cách đổi sang clip hoặc đoạn khác của bộ. Hết đoạn chưa dùng thì báo người dùng (thêm clip vào bộ, rút bớt lời); chỉ khi họ đồng ý mới đặt `"cho-phep-lap": true`. Một cảnh dài cắt đôi liền nhau thì không tính là lặp.
+- **Chữ lên hình chỉ dùng `*từ*` để tô vàng.** Không markdown khác (`**đậm**`, `_nghiêng_`, `` `mã` ``, `#`, gạch đầu dòng). Máy tự làm sạch và báo CHÚ Ý, nhưng viết sạch ngay từ đầu.
+- **Chữ tự có dải nền tối khi hình phía sau sáng** (chữ trắng trên bàn trắng khó đọc); soát video đo tương phản chữ so với hình phía sau.
+
 ## Phần A: chuẩn bị rồi DỪNG đúng một lần
 
 1. Hỏi người dùng: chủ đề, nhân vật (mô tả tiếng Anh 1-2 câu, trang phục kín đáo), cách lấy giọng (xem skill **dung-video-long-tieng**), chế độ `flow` hay `anh-tinh`, có clip cảnh phụ trong `source/` không.
@@ -46,7 +53,7 @@ python3 "<S>/scripts/kol-tu-dong.py" prepare kol/tu-dong.json --du-an "<DA>" --v
 ```
 python3 "<S>/scripts/kol-tu-dong.py" assemble kol/tu-dong.json --du-an "<DA>"
 ```
-Máy kiểm clip, dựng kế hoạch (dùng lại clip bằng khung cắt khác khi hết, cảnh phụ cứ ba câu một lần), dựng cả hai khổ. Sau đó **mở xem** `kol/kiem-*.jpg` (tay chỉ vào máy, chữ/logo lạ) và dùng skill **soat-video-thanh-pham** trong cuộc trò chuyện mới.
+Máy kiểm clip, dựng kế hoạch (dùng lại clip NGƯỜI DẪN bằng khung cắt khác khi hết; cảnh phụ cứ ba câu một lần, chỉ lấy clip của MỘT bộ ghi ở `"bo"` và không lặp đoạn), dựng cả hai khổ. Sau đó **mở xem** `kol/kiem-*.jpg` (tay chỉ vào máy, chữ/logo lạ) và dùng skill **soat-video-thanh-pham** trong cuộc trò chuyện mới.
 
 Làm hàng loạt: đổi `"ten"`, `"chu-de"` và `"loi"` trong một tệp `tu-dong.json` mới, giữ nguyên nhân vật; mỗi video mới cần clip Flow mới (hoặc dùng chế độ anh-tinh, không tốn credit).
 

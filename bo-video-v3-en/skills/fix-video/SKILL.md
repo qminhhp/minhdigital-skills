@@ -28,6 +28,13 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 - Pick a low thinking level ("Low") for filling the plan if the app lets you.
 - **Fix at most one round.** If you catch yourself retrying a command more than three times: stop, read the last error, fix exactly one line, run once.
 
+## Three rules of the build machine: one set of clips, no repeated shots, clean text
+
+- **One video uses clips of ONE set (topic).** A set = clips about the same topic: the name prefix (`sofa-01`, `run-03`) or a sub-folder of `raw-clips/` (`raw-clips/sofa/` becomes `sofa-01`...); the log `clip-log.csv` has a `set` column. If `source/` holds several sets, **ask the user which set this video is about**, then write `"set": "sofa"` in the plan (or `--set sofa` when drafting). The machine refuses clips from outside the set (for example a running clip slipping into a sofa video). Only when the user really wants it, set `"allow-other-set": true`.
+- **No repeated shots.** Two scenes must not use the same clip if the two ranges overlap or sit less than 2 seconds apart in the source clip (a slow pan looks identical a few seconds later). The machine reports "Repeated shot" and stops; fix it by switching to another clip or range of the set. Out of unused footage: tell the user (add clips to the set, shorten the script); only if they agree set `"allow-repeat": true`. One long shot cut in two back to back does not count as a repeat.
+- **On-screen text uses only `*word*` to turn a word yellow.** No other markdown (`**bold**`, `_italic_`, `` `code` ``, `#`, bullets). The machine cleans it and prints a NOTE, but write it clean from the start.
+- **Text gets a dark band by itself when the picture behind it is bright** (white text over a white table is hard to read); check-video measures the contrast of the text against the picture behind it.
+
 ## Steps
 
 1. Get the list of problems from the user, one per line with a second and a real description ("second 12: text over the face"), plus the [ ] items in `checks/.../report.md`. The user watching the video finds problems better than an AI guessing.
@@ -36,7 +43,7 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 python3 "<S>/scripts/fix.py" begin "<P>/plans/<name>.json" --project "<P>"
 ```
    **Read the rules it prints and never break them again.**
-3. Edit the plan: change `"text"`, `"scene"` (`"from"`, `"to"`, `"clip"`), `"position"` (`"top"`, `"middle"`, `"bottom"`) only on the cards with problems. Do not touch other cards.
+3. Edit the plan: change `"text"`, `"scene"` (`"from"`, `"to"`, `"clip"`), `"position"` (`"top"`, `"middle"`, `"bottom"`) only on the cards with problems. Do not touch other cards. For C7 (clip outside the set) or C8/C9 (repeated shot): switch `"clip"` to an unused clip OF THE SAME SET (or a range at least 2 s away in the source clip). For C5: fix `"text"` (only `*word*` is left). For C6 there is nothing to edit: rebuilding makes the machine add a dark band behind the text.
 4. Rebuild, check again and save the rules (one `--rule` per lesson, short and specific):
 ```
 python3 "<S>/scripts/fix.py" finish "<P>/plans/<name>.json" --project "<P>" --rule "Never put text over a face in selfie shots"
