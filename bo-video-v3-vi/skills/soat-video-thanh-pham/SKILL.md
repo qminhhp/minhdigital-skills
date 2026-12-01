@@ -1,6 +1,6 @@
 ---
 name: soat-video-thanh-pham
-description: Soát video đã dựng bằng số đo của máy (kích thước, 30 khung hình, âm lượng -14 LUFS, đỉnh âm, hình đứng, khung đen, im lặng, chữ trong vùng an toàn bản dọc, chính tả và luật nội dung của chữ in trên hình) cộng một vài tấm lưới ảnh để AI nhìn những gì máy không thấy. Dùng khi người dùng nói "soát video", "kiểm tra video trước khi đăng", "video này đạt chưa", hoặc ngay sau khi dựng xong.
+description: Soát video đã dựng bằng số đo của máy (kích thước, 30 khung hình, âm lượng -14 LUFS, đỉnh âm, hình đứng, khung đen, im lặng, chữ trong vùng an toàn bản dọc, chính tả và luật nội dung của chữ in trên hình, ký hiệu thừa như dấu * trên hình, độ tương phản của chữ với nền, clip đúng bộ chủ đề, cảnh lặp) cộng một vài tấm lưới ảnh để AI nhìn những gì máy không thấy. Dùng khi người dùng nói "soát video", "kiểm tra video trước khi đăng", "video này đạt chưa", hoặc ngay sau khi dựng xong.
 ---
 
 # Soát video thành phẩm

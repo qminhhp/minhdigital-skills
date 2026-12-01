@@ -1,6 +1,6 @@
 ---
 name: check-video
-description: Check a finished video with the machine's measurements (size, 30 fps, loudness -14 LUFS, true peak, frozen frames, black frames, silence, text inside the vertical safe zone, spelling and content rules of the burned-in text) plus a few contact sheets so the AI can look for what a machine cannot see. Use when the user says "check the video", "test the video before posting", "is this video good enough", or right after a build.
+description: Check a finished video with the machine's measurements (size, 30 fps, loudness -14 LUFS, true peak, frozen frames, black frames, silence, text inside the vertical safe zone, spelling and content rules of the burned-in text, stray symbols such as * on screen, text contrast over the picture, clips of the right set, repeated shots) plus a few contact sheets so the AI can look for what a machine cannot see. Use when the user says "check the video", "test the video before posting", "is this video good enough", or right after a build.
 ---
 
 # Check the finished video
