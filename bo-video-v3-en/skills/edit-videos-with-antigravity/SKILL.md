@@ -38,7 +38,7 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
    - **3. Interior video with a virtual host**: like type 2, plus 3 short host clips made in Google Flow (skill `virtual-host`).
    - **4. Automated virtual host**: one topic line in, a finished video out (skill `auto-host`).
 2. Which format? **Vertical 9:16** (TikTok, Reels, Shorts), **horizontal 16:9** (YouTube) or **both** (the default; one build makes both).
-3. Voice (types 2, 3, 4): **record it yourself** with a phone (the most real), **free Gemini** in Google AI Studio (Vietnamese and English; on the free tier Google may use the text you send to improve its products, so send nothing private), or **the computer's own voice** (only for a quick test, it sounds robotic)?
+3. Voice (types 2, 3, 4): **record it yourself** with a phone (the most real, recommended), **OmniVoice** (your own voice made on your computer from one 10-20 s sample; free, no data leaves the computer, about 7 GB to download the first time, slow on a CPU-only machine), or **Gemini** (only if you already have a Google AI Studio key from a project with no billing; about 10 requests a day, and Google may use the text you send to improve its products)? The computer's built-in voice was removed.
 
 Be honest with the user from the start: types 3 and 4 need host clips that **they make themselves in Google Flow**. Flow's free plan gives about 50 credits a day (about 5 clips) and in Vietnam the clips carry a visible watermark. This pack NEVER clicks Flow for them. If they do not want to use Flow, type 4 has a 0-cost mode: a still character picture with slow motion.
 

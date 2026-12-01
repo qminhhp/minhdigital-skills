@@ -606,9 +606,28 @@ def do_loudnorm(wav, I=-14.0, TP=-1.5, LRA=11.0):
 
 
 def loudnorm_cuoi(wav_vao, wav_ra, I=-14.0, TP=-1.5, LRA=11.0):
-    """Two-pass loudnorm to I LUFS (linear), output 48 kHz stereo PCM."""
+    """Two-pass loudnorm to I LUFS (linear), output 48 kHz stereo PCM.
+    A peaky mix (needs more gain than the true-peak ceiling allows, e.g. a voice with a few loud peaks) makes loudnorm fall back to its
+    dynamic mode and land 1-2 LU under the target: then raise the gain and catch the peaks with a limiter, re-measuring up to 3 times."""
     m = do_loudnorm(wav_vao, I, TP, LRA)
     if m:
+        try:
+            need = I - float(m["input_i"])
+            if float(m["input_tp"]) + need > TP and need > 0:
+                lim = 10 ** ((TP - 0.3) / 20.0)
+                g, tmp = need, Path(str(wav_ra) + ".lim.wav")
+                for _i in range(4):
+                    ffmpeg(["-i", wav_vao, "-af", "volume=%.2fdB,alimiter=limit=%.3f:attack=5:release=60:level=disabled,aresample=48000" % (g, lim),
+                            "-ac", "2", "-c:a", "pcm_s16le", tmp], han=300)
+                    r = do_loudnorm(str(tmp), I, TP, LRA)
+                    err = I - float(r["input_i"]) if r else 0.0
+                    if abs(err) <= 0.3:
+                        break
+                    g += err
+                tmp.replace(wav_ra)
+                return
+        except Exception:
+            pass
         af = ("loudnorm=I=%g:TP=%g:LRA=%g:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true"
               % (I, TP, LRA, m["input_i"], m["input_tp"], m["input_lra"], m["input_thresh"], m["target_offset"]))
     else:

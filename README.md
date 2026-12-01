@@ -88,7 +88,7 @@ Mọi agent đọc được `SKILL.md` (frontmatter có `name` và `description`
 
 ### Bộ dựng video v3 (Antigravity, Claude Code, Codex)
 
-Hai bộ tự chứa, mỗi bộ có bộ cài riêng (`cai-dat.py`), font và mười skill; làm 4 loại video, mỗi loại ra khổ dọc 9:16 và ngang 16:9, tiết kiệm hạn mức gói miễn phí (script làm phần nặng, AI chỉ điền kế hoạch nhỏ).
+Hai bộ tự chứa, mỗi bộ có bộ cài riêng (`cai-dat.py`), font và mười skill; làm 4 loại video, mỗi loại ra khổ dọc 9:16 và ngang 16:9, tiết kiệm hạn mức gói miễn phí (script làm phần nặng, AI chỉ điền kế hoạch nhỏ). Giọng đọc có ba cách: tự thu bằng điện thoại, OmniVoice (giọng của chính bạn tạo trên máy, miễn phí, lần đầu tải khoảng 7 GB) hoặc Gemini (cần khoá Google AI Studio của dự án không gắn thanh toán, khoảng 10 lượt mỗi ngày).
 
 | Thư mục | Ngôn ngữ | Cài |
 |---|---|---|
@@ -155,4 +155,4 @@ Vietnamese-language skills for AI coding agents (Claude Code and any agent that 
 
 Install: copy a folder from `skills/` into `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`) or into your agent's skill directory, then restart the agent. Each `SKILL.md` lists its dependencies, what has been tested, and its warnings. Skills that automate web UIs may violate a service's terms and can get an account restricted; use them at your own risk. Not legal advice. License: free to use and modify for your own work; no resale (see LICENSE). Contact: minhdigital.com.
 
-Every skill in this repo is free and complete; there is no paid tier. The repo also holds two self-contained video packs (`bo-video-v3-vi/` in Vietnamese, `bo-video-v3-en/` in English). Each ships its own installer (`cai-dat.py`), fonts and ten skills for Antigravity, Claude Code and Codex; install with `python3 bo-video-v3-en/cai-dat.py --only claude`.
+Every skill in this repo is free and complete; there is no paid tier. The repo also holds two self-contained video packs (`bo-video-v3-vi/` in Vietnamese, `bo-video-v3-en/` in English). Each ships its own installer (`cai-dat.py`), fonts and ten skills for Antigravity, Claude Code and Codex; install with `python3 bo-video-v3-en/cai-dat.py --only claude`. The voice-over has three ways: record it yourself, OmniVoice (your own voice made on your computer, free, about 7 GB to download the first time) or Gemini (needs a Google AI Studio key from a project with no billing, about 10 requests a day).

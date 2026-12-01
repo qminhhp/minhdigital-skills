@@ -38,7 +38,7 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 ```
 python3 "<S>/scripts/auto-host.py" prepare host/auto-host.json --project "<P>" --voice-mode own
 ```
-   (`--voice-mode gemini` or `system` as chosen). The machine checks the lines (blocks forbidden words), makes the voice, writes `host/flow-prompts.txt` and `host/flow-guide.txt`, then prints "STOPPED".
+   (`--voice-mode own`, `omnivoice` or `gemini` as chosen). The machine checks the lines (blocks forbidden words), makes the voice, writes `host/flow-prompts.txt` and `host/flow-guide.txt`, then prints "STOPPED".
 4. **STOP.** Tell the user: "Make the clips in Flow following host/flow-guide.txt, download kol-1.mp4, kol-2.mp4, kol-3.mp4 into the host/ folder, then tell me 'downloaded'." Mode still: no Flow, only the character picture in `host/`.
 
 ## Part B: assemble (the user says "downloaded")

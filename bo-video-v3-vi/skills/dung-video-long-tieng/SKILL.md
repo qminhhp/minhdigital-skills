@@ -1,6 +1,6 @@
 ---
 name: dung-video-long-tieng
-description: Dựng video nội thất (hoặc sản phẩm, bài giới thiệu bất kỳ) có giọng đọc: AI viết lời ngắn người dùng duyệt, giọng lấy từ bản tự thu, Gemini miễn phí hoặc giọng máy tính, rồi cảnh theo từng câu, phụ đề theo cụm, nhạc tự nhỏ khi có tiếng, xuất cả dọc 9:16 và ngang 16:9. Dùng khi người dùng nói "dựng video có giọng đọc", "làm video giới thiệu sản phẩm có lời", "video nội thất có thuyết minh", sau khi đã quản lý và đọc clip.
+description: Dựng video nội thất (hoặc sản phẩm, bài giới thiệu bất kỳ) có giọng đọc: AI viết lời ngắn người dùng duyệt, giọng lấy từ bản tự thu (khuyên dùng), giọng của chính bạn tạo trên máy bằng OmniVoice (miễn phí) hoặc Gemini (nếu có khoá AI Studio), rồi cảnh theo từng câu, phụ đề theo cụm, nhạc tự nhỏ khi có tiếng, xuất cả dọc 9:16 và ngang 16:9. Dùng khi người dùng nói "dựng video có giọng đọc", "làm video giới thiệu sản phẩm có lời", "video nội thất có thuyết minh", sau khi đã quản lý và đọc clip.
 ---
 
 # Dựng video có giọng đọc (loại 2: nội thất)
@@ -30,16 +30,16 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 
 ## Các bước
 
-1. **Cần có**: `source/` đã quét và `phan-tich/` đã đọc, một bản nhạc có quyền dùng trong `nhac/`. Hỏi người dùng: sản phẩm gì, 6-8 ý muốn nói (chất liệu, cảm giác khi dùng, hợp phòng nào...), và cách lấy giọng (tự thu / Gemini / giọng máy).
+1. **Cần có**: `source/` đã quét và `phan-tich/` đã đọc, một bản nhạc có quyền dùng trong `nhac/`. Hỏi người dùng: sản phẩm gì, 6-8 ý muốn nói (chất liệu, cảm giác khi dùng, hợp phòng nào...), và cách lấy giọng (tự thu / OmniVoice / Gemini, đọc mục "Giọng" bên dưới và nói thật ưu nhược từng cách).
 2. **Viết lời** vào `ke-hoach/loi.txt`: 6-8 câu, mỗi dòng một câu, mỗi câu 8-16 từ, văn nói tự nhiên. Sau dấu `|` có thể ghi nhãn cảnh (`chat-lieu`, `toan-canh`, `tay-vin`...) lấy từ `ban-text-source.md`. `*từ*` tô vàng từ khoá trong phụ đề. Chép mẫu `vi-du/loi-noi-that-mau.txt`.
    - **Chỉ viết điều người dùng đã nói hoặc nhìn thấy trong clip.** Không bịa thông số (kích thước, xuất xứ, độ bền).
-   - Video nội thất: không giá, không %, không "miễn phí", không trả góp, không phong thuỷ, không đồ thờ. Tránh từ khó đọc với giọng máy (tên tiếng nước ngoài, ký hiệu).
+   - Video nội thất: không giá, không %, không "miễn phí", không trả góp, không phong thuỷ, không đồ thờ. Tránh từ khó đọc với giọng tạo bằng máy (tên tiếng nước ngoài, ký hiệu), viết số bằng chữ nếu muốn chắc.
 3. **DỪNG: cho người dùng đọc lại lời.** Nói rõ "AI có thể bịa thông số, bạn đọc từng câu". Chỉ đi tiếp khi họ đồng ý (có thể họ sửa tay trong `loi.txt`).
-4. **Tạo giọng** trước (độ dài giọng thật quyết định độ dài từng cảnh), chọn một trong ba (đọc kỹ mục "Giọng" bên dưới):
+4. **Tạo giọng** trước (độ dài giọng thật quyết định độ dài từng cảnh), chọn một trong ba theo thứ tự này (đọc kỹ mục "Giọng" bên dưới):
 ```
 python3 "<S>/scripts/giong.py" ke-hoach/loi.txt --ngon-ngu vi --che-do own --du-an "<DA>"
+python3 "<S>/scripts/giong.py" ke-hoach/loi.txt --ngon-ngu vi --che-do omnivoice --du-an "<DA>"
 python3 "<S>/scripts/giong.py" ke-hoach/loi.txt --ngon-ngu vi --che-do gemini --du-an "<DA>"
-python3 "<S>/scripts/giong.py" ke-hoach/loi.txt --ngon-ngu vi --che-do system --du-an "<DA>"
 ```
    Ra `giong/cau-01.wav`... Bảo người dùng nghe thử file đầu (nghe bằng tai, không nhờ AI nghe).
 5. **Tạo kế hoạch nháp** (máy tự chia cảnh theo độ dài giọng và nhãn, không tốn lượt):
@@ -55,9 +55,22 @@ python3 "<S>/scripts/dung.py" build "<DA>/ke-hoach/noi-that.json" --du-an "<DA>"
 7. Báo người dùng đường dẫn; nhắc mở cuộc trò chuyện mới và dùng skill **soat-video-thanh-pham**.
 
 ## Giọng
-- **own (tự thu), khuyên dùng**: người dùng thu bằng điện thoại, mỗi câu cách nhau khoảng nửa giây im lặng, chép MỘT file vào `giong/` (máy tự cắt theo chỗ nghỉ và báo nếu số đoạn khác số câu), hoặc mỗi câu một file `cau-01.wav`, `cau-02.wav`... Thu chỗ yên tĩnh, đọc đúng thứ tự lời.
-- **gemini (miễn phí, có tiếng Việt và tiếng Anh)**: cần khoá Google AI Studio của chính người dùng. Họ lấy khoá ở aistudio.google.com (mục Get API key) rồi **tự lưu vào file `~/.edit-ai/aistudio-key.txt`** (một dòng; Windows: `%USERPROFILE%\.edit-ai\aistudio-key.txt`). **Đừng bao giờ bảo người dùng dán khoá vào cuộc trò chuyện, đừng in khoá, đừng ghi khoá vào dự án.** Nói thật: bậc miễn phí Google có thể dùng chữ gửi lên để cải thiện sản phẩm; đừng đưa nội dung riêng tư. Số lượt miễn phí mỗi ngày Google không công bố; hết lượt thì đợi rồi chạy lại (câu đã tạo được giữ). Chọn giọng bằng `--giong Kore` (mặc định), kiểu đọc bằng `--kieu "ấm áp, chậm rãi"`.
-- **system (giọng máy tính)**: Mac dùng giọng có sẵn, Windows dùng giọng đã cài; nghe máy móc, chỉ để thử. Windows chưa có giọng tiếng Việt thì báo lỗi, dùng own hoặc gemini.
+Thứ tự gợi ý: (1) tự thu, (2) OmniVoice, (3) Gemini. Hỏi người dùng muốn cách nào và nói thật ưu nhược. Giọng có sẵn của máy tính (`--che-do system`) đã BỎ từ 01/12/2026 vì nghe máy móc; ai chọn thì báo đã bỏ và gợi ý (1) hoặc (2).
+
+**(1) own (tự thu), khuyên dùng**: người dùng thu bằng điện thoại, mỗi câu cách nhau khoảng nửa giây im lặng, chép MỘT file vào `giong/` (máy tự cắt theo chỗ nghỉ và báo nếu số đoạn khác số câu), hoặc mỗi câu một file `cau-01.wav`, `cau-02.wav`... Thu chỗ yên tĩnh, đọc đúng thứ tự lời. Thật nhất, không tốn gì, không gửi dữ liệu đi đâu.
+
+**(2) omnivoice (giọng của CHÍNH BẠN, tạo trên máy, miễn phí)**: bạn thu MỘT đoạn mẫu 10-20 giây rồi máy đọc cả lời bằng giọng đó (dùng bộ giọng OmniVoice, giấy phép Apache-2.0, trong ứng dụng "Tạo giọng" của minhdigital).
+- Thu mẫu: nói liền, tự nhiên, chỗ yên tĩnh, không nhạc nền, đầu và cuối có khoảng nửa giây im lặng. Chép vào `giong/mau/mau.wav` (m4a, mp3 cũng được). Nên gõ đúng lời đã nói vào `giong/mau/mau.txt` (một dòng); không có thì máy tự nghe mẫu, tải thêm khoảng 1,6 GB.
+- Mẫu phải cắt đúng ranh giới từ: bắt đầu trong khoảng lặng trước từ đầu, kết thúc sau khi từ cuối đã tắt hẳn. Cắt giữa chữ thì câu nào tạo ra cũng bị đệm tiếng "ế" ở đầu. Máy tự cắt ở chỗ nghỉ và làm mờ hai đầu; mẫu dài quá 22 giây mà không có `mau.txt` thì máy tự chọn đoạn 8-14 giây; có `mau.txt` thì mẫu phải đúng đoạn 10-20 giây đã ghi lời.
+- Chưa cài thì lệnh tự in lệnh cài một dòng (Mac: `cai-v3.sh`, Windows: `cai-win-v3b.ps1`, từ minhdigital.com, cài vào `~/TaoGiong`, không cần quyền quản trị). Báo người dùng tải khoảng 7 GB, cần 15 GB ổ trống, đọc file cài trước khi chạy. Đã cài chỗ khác: đặt biến `OMNIVOICE_PYTHON` trỏ tới python của nó.
+- Nói thật: miễn phí; chạy hoàn toàn trên máy, không gửi chữ hay giọng ra ngoài; không cần card đồ hoạ; chỉ dùng giọng của chính bạn hoặc người đã đồng ý. Tốc độ (đo 01/12/2026): Mac chip Apple khoảng 8 giây một câu (bộ giọng đã tải sẵn); máy Windows chỉ có CPU (Xeon 36 luồng, dùng 24 luồng) khoảng 85 giây một câu, một video 8 câu mất cỡ 12 phút, lần đầu thêm thời gian tải bộ giọng; máy RAM 16 GB đã chạy được, thấp hơn chưa thử. Giọng tạo bằng máy đôi khi đọc sai dấu hoặc từ lạ (đo 3 đến 7 câu tiếng Việt: máy nghe lại khớp chữ 0,88 đến 0,97, có câu sai dấu như "sồi" thành "sổi"): bảo người dùng nghe từng câu bằng tai và tạo lại câu chưa ưng. Một lệnh mỗi lúc, đừng chạy chồng.
+- Câu nào chưa ưng: `--lam-lai` (tạo lại cả bộ bằng giọng mới), hoặc xoá đúng các file `cau-NN.wav` cần làm lại rồi chạy lại lệnh.
+
+**(3) gemini (chỉ khi bạn đã có khoá AI Studio; miễn phí có điều kiện)**:
+- Khoá Google AI Studio của chính người dùng, lấy ở aistudio.google.com: trang Projects, tạo dự án MỚI, rồi Create API key trong dự án đó. **Dự án KHÔNG được gắn tài khoản thanh toán**; kiểm trên trang API Keys phải ghi "Free tier". Đừng dùng khoá của dự án đã có thanh toán. **Tự lưu khoá vào file `~/.edit-ai/aistudio-key.txt`** (một dòng; Windows: `%USERPROFILE%\.edit-ai\aistudio-key.txt`). **Đừng bao giờ bảo người dùng dán khoá vào cuộc trò chuyện, đừng in khoá, đừng ghi khoá vào dự án.**
+- Gắn thanh toán là bị tính tiền từ lần gọi đầu: 0,0135 USD mỗi phút giọng (Flash TTS; Flash-Lite 0,009 USD/phút) tới hết 2026, gấp đôi từ 01/01/2027.
+- Bậc miễn phí: Google có thể dùng chữ gửi lên để cải thiện sản phẩm, đừng đưa nội dung riêng tư. Giới hạn đo 01/12/2026: khoảng 10 lượt mỗi ngày mỗi model (thông báo "limit: 10 requests per day on Free Tier"); đủ cho một video 8 câu mỗi ngày. Hết lượt thì đợi hoặc dùng `--model lite` (model khác, hạn mức riêng); câu đã tạo được giữ lại.
+- Chọn giọng bằng `--giong Kore` (mặc định), kiểu đọc bằng `--kieu "ấm áp, chậm rãi"`, model bằng `--model flash` (mặc định, `gemini-3.8-flash-tts`) hoặc `--model lite`. Đo thử 10 câu tiếng Việt, 10 câu tiếng Anh: máy nghe lại khớp chữ khoảng 0,95 (Việt) và 0,99 (Anh), mỗi câu 5-10 giây.
 
 ## Ra file
 - `giong/cau-NN.wav`, `ke-hoach/<tên>.json`, `xuat/<tên>-9x16.mp4`, `xuat/<tên>-16x9.mp4`, `xuat/<tên>-<khổ>.dung.json`.
@@ -68,3 +81,4 @@ python3 "<S>/scripts/dung.py" build "<DA>/ke-hoach/noi-that.json" --du-an "<DA>"
 - Cảnh trong lưới ảnh có mặt người lạ, biển số, số điện thoại, tem giá, logo, màn hình hiện thông tin cá nhân.
 - Người dùng bảo "đạt rồi" khi máy báo chưa đạt: ghi lại lời họ, không đổi kết quả đo.
 - Máy báo "THIẾU khoá" khi chọn gemini: hướng dẫn người dùng tự lưu khoá, không xin họ gửi khoá cho bạn.
+- Máy báo thiếu OmniVoice hoặc thiếu giọng mẫu: làm theo đúng lời nhắn trong báo lỗi, không tự đi cài khi người dùng chưa đồng ý tải khoảng 7 GB.

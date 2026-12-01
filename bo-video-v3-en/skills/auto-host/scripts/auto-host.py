@@ -204,7 +204,7 @@ def main():
     p = sub.add_parser("prepare")
     p.add_argument("file")
     p.add_argument("--du-an", "--project", dest="du_an")
-    p.add_argument("--voice-mode", "--che-do-giong", dest="voice_mode", default="own", choices=["own", "gemini", "system"])
+    p.add_argument("--voice-mode", "--che-do-giong", dest="voice_mode", default="own", choices=["own", "omnivoice", "gemini", "system"])
     p.add_argument("--voice-name", "--ten-giong", dest="voice_name", default="Kore")
     b = sub.add_parser("assemble")
     b.add_argument("file")

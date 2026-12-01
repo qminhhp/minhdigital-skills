@@ -38,7 +38,7 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 ```
 python3 "<S>/scripts/kol-tu-dong.py" prepare kol/tu-dong.json --du-an "<DA>" --voice-mode own
 ```
-   (`--voice-mode gemini` hoặc `system` tuỳ cách lấy giọng). Máy kiểm lời (chặn từ cấm), tạo giọng, viết `kol/cau-lenh-flow.txt` và `kol/huong-dan-flow.txt`, rồi in "ĐÃ DỪNG".
+   (`--voice-mode own`, `omnivoice` hoặc `gemini` tuỳ cách lấy giọng). Máy kiểm lời (chặn từ cấm), tạo giọng, viết `kol/cau-lenh-flow.txt` và `kol/huong-dan-flow.txt`, rồi in "ĐÃ DỪNG".
 4. **DỪNG.** Nói người dùng: "Tạo clip trên Flow theo kol/huong-dan-flow.txt, tải về kol-1.mp4, kol-2.mp4, kol-3.mp4 vào thư mục kol/, rồi nhắn 'đã tải'." Chế độ anh-tinh: không cần Flow, chỉ cần ảnh nhân vật trong `kol/`.
 
 ## Phần B: ghép (người dùng nói "đã tải")

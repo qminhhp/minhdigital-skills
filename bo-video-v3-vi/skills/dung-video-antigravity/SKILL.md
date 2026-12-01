@@ -38,7 +38,7 @@ Quy ước: **`<S>`** = thư mục chứa SKILL.md này; **`<DA>`** = thư mục
    - **3. Nội thất có người dẫn ảo**: như loại 2, thêm 3 đoạn ngắn người dẫn làm bằng Google Flow (skill `dung-video-kol-ao`).
    - **4. Người dẫn ảo tự động**: chỉ đưa một câu chủ đề (skill `dung-video-kol-tu-dong`).
 2. Ra khổ nào? **dọc 9:16** (TikTok, Reels, Shorts), **ngang 16:9** (YouTube) hay **cả hai** (mặc định, một lần dựng ra cả hai).
-3. Giọng đọc (loại 2, 3, 4): **tự thu** bằng điện thoại (thật nhất), **Gemini miễn phí** trong Google AI Studio (có tiếng Việt và tiếng Anh; bậc miễn phí Google có thể dùng chữ bạn gửi để cải thiện sản phẩm của họ, đừng đưa nội dung riêng tư), hay **giọng của máy tính** (chỉ để thử, nghe máy móc)?
+3. Giọng đọc (loại 2, 3, 4): **tự thu** bằng điện thoại (thật nhất, khuyên dùng), **OmniVoice** (giọng của chính bạn tạo trên máy từ một đoạn mẫu 10-20 giây; miễn phí, không gửi dữ liệu đi đâu, lần đầu tải khoảng 7 GB, máy chỉ có CPU thì chậm), hay **Gemini** (chỉ khi đã có khoá Google AI Studio của dự án không gắn thanh toán; khoảng 10 lượt mỗi ngày, Google có thể dùng chữ bạn gửi để cải thiện sản phẩm)? Giọng có sẵn của máy tính đã bỏ.
 
 Nói thật với người dùng ngay từ đầu: loại 3 và 4 cần clip nhân vật do **họ tự tạo trên Google Flow**. Bản miễn phí của Flow cho khoảng 50 credit mỗi ngày (khoảng 5 clip), ở Việt Nam clip có hình mờ. Bộ skill KHÔNG tự bấm Flow thay họ. Không muốn dùng Flow thì loại 4 có chế độ 0 đồng: ảnh nhân vật có chuyển động chậm.
 

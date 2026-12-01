@@ -2,12 +2,15 @@
 """Voice maker (VN: giong.py, EN: voice.py). Reads the sentences from the plan (or a .txt file) ("say" fields) and writes voice/cau-01.wav, cau-02.wav...
 
 Modes (--mode / --che-do)
-  own      you recorded it yourself (best): put cau-01.wav... (one file per sentence) OR one long recording (any audio file) in the voice folder.
-           A single long recording is split at the pauses; it must contain exactly the sentences of the plan, in order.
-  gemini   Gemini text-to-speech with YOUR OWN Google AI Studio key (free tier: Google may use the text to improve its products).
-           Key: environment variable GEMINI_API_KEY, or the file ~/.edit-ai/aistudio-key.txt. The key is never printed or stored in the project.
-  system   the voice built into your computer (Mac `say`, Windows speech). Offline, robotic, good for a quick test only.
-  none     no voice (music only).
+  own        you recorded it yourself (best): put cau-01.wav... (one file per sentence) OR one long recording (any audio file) in the voice folder.
+             A single long recording is split at the pauses; it must contain exactly the sentences of the plan, in order.
+  omnivoice  free, on your own computer, nothing is sent out: clones YOUR voice from one 10-20 s sample (voice/mau/mau.wav (EN pack: voice/sample/sample.wav)) with the
+             "Tao giong" app's OmniVoice engine, then reads every sentence. First run downloads ~7 GB; CPU-only machines are slow.
+  gemini     Gemini text-to-speech with YOUR OWN Google AI Studio key. Free only while the key's project has NO billing account
+             (measured 01/12/2026: about 10 requests per day per model; Google may use the text to improve its products).
+             Key: environment variable GEMINI_API_KEY, or the file ~/.edit-ai/aistudio-key.txt. The key is never printed or stored in the project.
+  none       no voice (music only).
+  (the old "system" mode, the computer's built-in voice, was removed 01/12/2026)
 """
 import argparse
 import base64
@@ -26,6 +29,7 @@ chung.vao_venv()
 from chung import _, S, Loi, D, norm, ffmpeg, doc_json, ghi_json, TYPES
 
 MODEL = "gemini-3.8-flash-tts"
+MODELS = {"flash": "gemini-3.8-flash-tts", "lite": "gemini-3.8-flash-lite-tts"}
 URL = os.environ.get("GEMINI_TTS_URL") or "https://generativelanguage.googleapis.com/v1beta/interactions"
 SR = 48000
 
@@ -41,8 +45,8 @@ def key_aistudio():
     f = chung.NHA / "aistudio-key.txt"
     if f.exists():
         return f.read_text().strip()
-    raise Loi(_("Chưa có khoá Google AI Studio. Lấy khoá miễn phí ở aistudio.google.com (mục Get API key), rồi lưu vào file %s (chỉ một dòng) hoặc đặt biến môi trường GEMINI_API_KEY. Đừng dán khoá vào cuộc trò chuyện.",
-                "No Google AI Studio key. Get a free key at aistudio.google.com (Get API key), then save it in the file %s (one line) or set the GEMINI_API_KEY environment variable. Never paste the key into the chat.") % f)
+    raise Loi(_("Chưa có khoá Google AI Studio. Lấy khoá ở aistudio.google.com trong một dự án KHÔNG gắn thanh toán (mục Get API key), rồi lưu vào file %s (chỉ một dòng) hoặc đặt biến môi trường GEMINI_API_KEY. Đừng dán khoá vào cuộc trò chuyện.",
+                "No Google AI Studio key. Get a key at aistudio.google.com in a project with NO billing account (Get API key), then save it in the file %s (one line) or set the GEMINI_API_KEY environment variable. Never paste the key into the chat.") % f)
 
 
 def _find_audio_b64(obj):
@@ -62,8 +66,8 @@ def _find_audio_b64(obj):
     return None
 
 
-def gemini_one(text, voice, style, key, tries=4):
-    body = {"model": MODEL,
+def gemini_one(text, voice, style, key, model=MODEL, tries=4):
+    body = {"model": model,
             "input": [{"type": "user_input", "content": [{"type": "text", "text": text,
                                                          "annotations": [dict({"type": "speech_metadata"}, **({"style": style} if style else {}))]}]}],
             "response_format": {"type": "audio"},
@@ -79,12 +83,21 @@ def gemini_one(text, voice, style, key, tries=4):
                 raise Loi(_("Google trả về nhưng không có âm thanh.", "Google answered but there was no audio."))
             return base64.b64decode(b)
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 503) and t < tries - 1:
+            try:
+                emsg = json.loads(e.read().decode("utf-8")).get("error", {}).get("message", "")
+            except Exception:
+                emsg = ""
+            daily = e.code == 429 and re.search(r"per day|daily", emsg, re.I)
+            if e.code in (429, 500, 503) and t < tries - 1 and not daily:
                 time.sleep(6 * (t + 1))
                 continue
+            if daily:
+                m = re.search(r"retry in ([0-9hms\.]+)", emsg)
+                raise Loi(_("Gemini: hết lượt miễn phí trong NGÀY cho model %s (bậc Free chỉ cho khoảng 10 lượt/ngày/model). Đợi %s, hoặc thử --model lite (model khác, hạn mức riêng), hoặc dùng --che-do omnivoice / own. Câu đã tạo được giữ lại.",
+                            "Gemini: the free DAILY quota for model %s is used up (the Free tier allows about 10 requests/day/model). Wait %s, or try --model lite (another model, its own quota), or use --mode omnivoice / own. Finished sentences are kept.") % (model, m.group(1) if m else "?"))
             msg = {400: _("câu lệnh sai (kiểm tên model/giọng)", "bad request (check model/voice name)"),
                    401: _("khoá sai", "wrong key"), 403: _("khoá bị từ chối hoặc vùng không hỗ trợ", "key rejected or region not supported"),
-                   429: _("hết lượt miễn phí, đợi rồi chạy lại (câu đã tạo được giữ lại)", "free quota used up, wait and run again (finished sentences are kept)")}.get(e.code, "")
+                   429: _("quá nhiều yêu cầu, đợi một phút rồi chạy lại (câu đã tạo được giữ lại)", "too many requests, wait a minute and run again (finished sentences are kept)")}.get(e.code, "")
             raise Loi(_("Gemini TTS lỗi HTTP %d %s", "Gemini TTS HTTP error %d %s") % (e.code, msg))
         except urllib.error.URLError as e:
             if t < tries - 1:
@@ -105,31 +118,70 @@ def decode_to_wav(raw, dst):
     tmp.unlink()
 
 
-def system_one(text, lang, dst):
-    tmp = Path(str(dst) + ".src")
-    if sys.platform == "darwin":
-        voice = "Linh" if lang == "vi" else "Samantha"
-        r = subprocess.run(["say", "-v", voice, "-o", str(tmp) + ".aiff", text], capture_output=True, text=True)
-        if r.returncode:
-            raise Loi(_("Mac không có giọng '%s' (Cài đặt > Trợ năng > Nội dung nói). %s", "This Mac has no '%s' voice (System Settings > Accessibility > Spoken Content). %s") % (voice, r.stderr.strip()))
-        chung.to_wav48(str(tmp) + ".aiff", dst)
-        Path(str(tmp) + ".aiff").unlink()
-    elif os.name == "nt":
-        cul = "vi" if lang == "vi" else "en"
-        txtf = Path(str(dst) + ".txt")
-        txtf.write_text(text, encoding="utf-8")
-        ps = ("Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; "
-              "$v=$s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.TwoLetterISOLanguageName -eq '%s' } | Select-Object -First 1; "
-              "if(-not $v){ Write-Output 'NOVOICE'; exit 3 }; $s.SelectVoice($v.VoiceInfo.Name); $s.SetOutputToWaveFile('%s'); "
-              "$s.Speak([IO.File]::ReadAllText('%s',[Text.Encoding]::UTF8)); $s.Dispose()" % (cul, str(tmp) + ".wav", str(txtf)))
-        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True)
-        txtf.unlink()
-        if r.returncode:
-            raise Loi(_("Windows chưa có giọng đọc tiếng %s. Dùng chế độ own (tự thu) hoặc gemini.", "Windows has no %s speech voice installed. Use mode own (record yourself) or gemini.") % cul)
-        chung.to_wav48(str(tmp) + ".wav", dst)
-        Path(str(tmp) + ".wav").unlink()
-    else:
-        raise Loi(_("Chế độ system chỉ có trên Mac và Windows.", "Mode system only exists on Mac and Windows."))
+def omni_python():
+    """Python of the "Tao giong" app (it has OmniVoice). Env OMNIVOICE_PYTHON wins; else ~/TaoGiong/.venv."""
+    cands = []
+    if os.environ.get("OMNIVOICE_PYTHON"):
+        cands.append(Path(os.environ["OMNIVOICE_PYTHON"]))
+    home = Path(os.environ.get("TAO_GIONG_NHA") or (Path.home() / "TaoGiong"))
+    cands.append(home / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+    for c in cands:
+        if c.exists():
+            r = subprocess.run([str(c), "-c", "import omnivoice, torch"], capture_output=True)
+            if r.returncode == 0:
+                return c
+    return None
+
+
+def omni_cai_lenh():
+    if os.name == "nt":
+        return ('irm https://minhdigital.com/wp-content/uploads/tao-giong/cai-win-v3b.ps1 -OutFile "$env:TEMP\\cai-tao-giong.ps1"; '
+                'powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\\cai-tao-giong.ps1"')
+    return "curl -fsSL https://minhdigital.com/wp-content/uploads/tao-giong/cai-v3.sh -o /tmp/cai-tao-giong.sh && bash /tmp/cai-tao-giong.sh"
+
+
+def omnivoice_all(files, ss, lang, out, tam, redo):
+    """Make every missing sentence with OmniVoice (one run of the worker: the model loads once)."""
+    todo = [(f, s) for f, s in zip(files, ss) if redo or not f.exists()]
+    for f in files:
+        if f.exists() and not redo:
+            print("  %s %s" % (f.name, _("(đã có, giữ nguyên)", "(exists, kept)")))
+    if not todo:
+        return
+    py = omni_python()
+    if not py:
+        raise Loi(_("Chưa có bộ giọng OmniVoice. Cài ứng dụng \"Tạo giọng\" của minhdigital (miễn phí, chạy trên máy, tải khoảng 7 GB, cần 15 GB ổ trống) bằng đúng một lệnh rồi chạy lại. Đọc file cài trước khi chạy:\n%s\n(Đã cài ở chỗ khác thì đặt biến OMNIVOICE_PYTHON trỏ tới python của nó.)",
+                    "OmniVoice is not installed. Install minhdigital's \"Tao giong\" app (free, runs on your computer, about 7 GB download, 15 GB free disk needed) with exactly one command, then run again. Read the installer before you run it:\n%s\n(Installed elsewhere? Set OMNIVOICE_PYTHON to its python.)") % omni_cai_lenh())
+    mau_ten = "sample" if chung.LANG == "en" else "mau"
+    mdir = out / mau_ten
+    srcs = [p for p in sorted(mdir.iterdir()) if p.suffix.lower() in chung.AUDIO_EXT] if mdir.exists() else []
+    if not srcs:
+        raise Loi(_("Chưa có giọng mẫu. Thu 10-20 giây bạn nói liền, tự nhiên, chỗ yên tĩnh (đọc một đoạn văn bất kỳ, đầu và cuối có nửa giây im lặng), chép vào %s/mau.wav (m4a, mp3 cũng được). Nên ghi lời đã nói vào %s/mau.txt để máy khỏi tải thêm bộ nghe chữ. Chỉ dùng giọng của chính bạn hoặc người đã đồng ý.",
+                    "No voice sample yet. Record 10-20 s of yourself speaking continuously and naturally in a quiet place (read any paragraph, with half a second of silence at the start and the end) and copy it to %s/sample.wav (m4a, mp3 also fine). Better write what you said into %s/sample.txt so the machine does not have to download the speech-to-text model. Use only your own voice or someone's who agreed.") % (mdir, mdir))
+    if len(srcs) > 1:
+        raise Loi(_("Có %d file trong %s. Để đúng MỘT file giọng mẫu.", "%d files in %s. Keep exactly ONE voice sample file.") % (len(srcs), mdir))
+    txtf = mdir / (mau_ten + ".txt")
+    mau24 = tam / "mau24.wav"
+    ffmpeg(["-i", srcs[0], "-vn", "-ac", 1, "-ar", 24000, "-c:a", "pcm_s16le", mau24], han=300)
+    job = {"mau": str(mau24), "mau_txt": txtf.read_text(encoding="utf-8").strip() if txtf.exists() else "", "lang": lang,
+           "ui": "en" if chung.LANG == "en" else "vi", "seed": int(time.time()),
+           "tam": str(tam / "omni"), "items": [{"out": str(Path(str(f) + ".raw.wav")), "text": re.sub(r"\*", "", s)} for f, s in todo]}
+    jf = tam / "omni-job.json"
+    jf.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
+    worker = Path(__file__).resolve().parent / "omnivoice-gen.py"
+    print(_("OmniVoice: %d câu, chạy trên máy bạn (lần đầu tải ~7 GB; máy chỉ có CPU thì chậm, tính vài phút mỗi câu). Đừng chạy lệnh thứ hai chồng lên.",
+            "OmniVoice: %d sentences, running on your computer (first run downloads ~7 GB; a CPU-only machine is slow, count minutes per sentence). Do not start a second command on top.") % len(todo))
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1")
+    r = subprocess.run([str(py), str(worker), "--job", str(jf)], env=env)
+    if r.returncode:
+        raise Loi(_("OmniVoice báo lỗi (xem dòng trên). Câu đã tạo được giữ lại; chạy lại cùng lệnh để làm tiếp.",
+                    "OmniVoice reported an error (see the line above). Finished sentences are kept; run the same command again to continue."))
+    for f, _s in todo:
+        raw = Path(str(f) + ".raw.wav")
+        chung.to_wav48(raw, f)
+        raw.unlink()
+        polish(f)
+        print("  %s %.1f s" % (f.name, chung.wav_dai(f)))
 
 
 def polish(dst):
@@ -193,8 +245,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=__import__("argparse").RawDescriptionHelpFormatter)
     ap.add_argument("plan", help="plan .json or a .txt file with one spoken sentence per line")
     ap.add_argument("--du-an", "--project", dest="du_an")
-    ap.add_argument("--che-do", "--mode", dest="mode", default="own", choices=["own", "tu-thu", "gemini", "system", "none", "khong"])
+    ap.add_argument("--che-do", "--mode", dest="mode", default="own", choices=["own", "tu-thu", "omnivoice", "gemini", "system", "none", "khong"])
     ap.add_argument("--giong", "--voice", dest="voice", default="Kore", help="Gemini voice name (default Kore)")
+    ap.add_argument("--model", dest="model", default="flash", help="Gemini model: flash (gemini-3.8-flash-tts, default), lite (gemini-3.8-flash-lite-tts) or a full model name")
     ap.add_argument("--kieu", "--style", dest="style", default="", help="Gemini speaking style, e.g. 'warm and calm'")
     ap.add_argument("--ngon-ngu", "--lang", dest="lang", default="vi", help="language of a .txt lines file (vi or en)")
     ap.add_argument("--lam-lai", "--redo", dest="redo", action="store_true", help="redo sentences even if the file exists")
@@ -215,6 +268,9 @@ def main():
         lang = str(plan.get("language", "vi")).lower()[:2]
         ss = sentences(plan)
     mode = {"tu-thu": "own", "khong": "none"}.get(args.mode, args.mode)
+    if mode == "system":
+        raise Loi(_("Chế độ system (giọng có sẵn của máy tính) đã BỎ ngày 01/12/2026. Dùng: (1) own, tự thu (khuyên dùng), (2) omnivoice, giọng của chính bạn tạo trên máy, miễn phí, hoặc (3) gemini nếu bạn có khoá AI Studio.",
+                    "Mode system (the computer's built-in voice) was REMOVED on 01/12/2026. Use: (1) own, record yourself (recommended), (2) omnivoice, your own voice made on your computer, free, or (3) gemini if you have an AI Studio key."))
     if mode == "none" or not ss:
         print(_("Không có giọng đọc cần tạo.", "No voice to make."))
         return
@@ -236,30 +292,29 @@ def main():
         else:
             recs = [p for p in sorted(out.iterdir()) if p.suffix.lower() in chung.AUDIO_EXT and not re.match(r"cau-\d+\.wav$", p.name)]
             if not recs:
-                raise Loi(_("Thư mục giong/ chưa có gì. Thu lời đọc (điện thoại cũng được) rồi chép vào đây, hoặc dùng --che-do gemini.",
-                            "The voice/ folder is empty. Record the lines (a phone is fine) and copy the file here, or use --mode gemini."))
+                raise Loi(_("Thư mục giong/ chưa có gì. Thu lời đọc (điện thoại cũng được) rồi chép vào đây, hoặc dùng --che-do omnivoice / gemini.",
+                            "The voice/ folder is empty. Record the lines (a phone is fine) and copy the file here, or use --mode omnivoice / gemini."))
             if len(recs) > 1:
                 raise Loi(_("Có %d file thu lẻ trong giong/. Để đúng MỘT file thu dài, hoặc mỗi câu một file cau-01.wav...", "%d loose recordings in voice/. Keep exactly ONE long recording, or one file per sentence: cau-01.wav...") % len(recs))
             print(_("Cắt bản thu '%s' thành %d câu...", "Splitting the recording '%s' into %d sentences...") % (recs[0].name, n))
             split_recording(recs[0], n, out, tam)
             for f in files:
                 polish(f)
+    elif mode == "omnivoice":
+        omnivoice_all(files, ss, lang, out, tam, args.redo)
     else:
-        key = key_aistudio() if mode == "gemini" else None
-        if mode == "gemini":
-            print(_("LƯU Ý: bậc miễn phí của Google AI Studio có thể dùng chữ bạn gửi để cải thiện sản phẩm của Google. Đừng đưa nội dung riêng tư.",
-                    "NOTE: the free tier of Google AI Studio may use the text you send to improve Google's products. Do not send private content."))
+        key = key_aistudio()
+        model = MODELS.get(args.model, args.model)
+        print(_("LƯU Ý: bậc miễn phí của Google AI Studio có thể dùng chữ bạn gửi để cải thiện sản phẩm của Google, và chỉ cho khoảng 10 lượt/ngày/model. Chỉ miễn phí khi dự án của khoá KHÔNG gắn tài khoản thanh toán. Đừng đưa nội dung riêng tư.",
+                "NOTE: the free tier of Google AI Studio may use the text you send to improve Google's products, and allows only about 10 requests/day/model. It is free only while the key's project has NO billing account. Do not send private content."))
         for i, (f, s) in enumerate(zip(files, ss)):
             if f.exists() and not args.redo:
                 print("  %s %s" % (f.name, _("(đã có, giữ nguyên)", "(exists, kept)")))
                 continue
             txt = re.sub(r"\*", "", s)
-            if mode == "gemini":
-                raw = gemini_one(txt, args.voice, args.style, key)
-                decode_to_wav(raw, f)
-                time.sleep(1.2)
-            else:
-                system_one(txt, lang, f)
+            raw = gemini_one(txt, args.voice, args.style, key, model)
+            decode_to_wav(raw, f)
+            time.sleep(1.2)
             polish(f)
             print("  %s %.1f s" % (f.name, chung.wav_dai(f)))
     info = [{"file": f.name, "seconds": round(chung.wav_dai(f), 2), "text": s} for f, s in zip(files, ss)]

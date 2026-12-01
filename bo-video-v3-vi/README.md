@@ -19,11 +19,11 @@ Cần Python 3.10 trở lên và ffmpeg (xem mục "Máy cần có" bên dưới
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v3.zip && unzip -oq dung-video-antigravity-v3.zip && python3 dung-video-antigravity/cai-dat.py --chi antigravity
+cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v4.zip && unzip -oq dung-video-antigravity-v4.zip && python3 dung-video-antigravity/cai-dat.py --chi antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v3.zip -OutFile dung-video-antigravity-v3.zip; Expand-Archive -Force dung-video-antigravity-v3.zip .; py -3 dung-video-antigravity\cai-dat.py --chi antigravity
+cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v4.zip -OutFile dung-video-antigravity-v4.zip; Expand-Archive -Force dung-video-antigravity-v4.zip .; py -3 dung-video-antigravity\cai-dat.py --chi antigravity
 ```
 
 Muốn cài cho mọi trợ lý tìm thấy trên máy (Antigravity, Claude Code, Codex): bỏ phần `--chi antigravity`. Chỉ Claude Code: `--chi claude`. Chỉ Codex: `--chi codex`.
@@ -77,7 +77,7 @@ Luồng chung: quản lý clip → đọc clip tiết kiệm → một skill d�
 
 - **Antigravity bản miễn phí có hạn mức theo tuần**, Google không công bố con số, và hạn mức tính theo lượng việc AI làm. Bộ skill được thiết kế để AI làm ít (xem phần trên) nhưng **chưa có số đo cho gói miễn phí**: các lần thử chạy trên gói Google AI Pro.
 - **Clip người dẫn (loại 3, 4) làm bằng Google Flow, bạn tự bấm.** Bản miễn phí khoảng 50 credit/ngày (khoảng 5 clip), ở Việt Nam có hình mờ. Không cho phần mềm hay AI tự bấm Flow thay bạn. Có chế độ 0 đồng dùng ảnh chuyển động (không phải người nói thật).
-- **Giọng đọc**: tự thu là thật nhất. Gemini miễn phí trong AI Studio: Google có thể dùng chữ bạn gửi để cải thiện sản phẩm của họ, đừng đưa nội dung riêng tư. Giọng máy tính chỉ để thử.
+- **Giọng đọc** (ba cách, theo thứ tự): (1) **tự thu** bằng điện thoại, thật nhất; (2) **OmniVoice**: giọng của chính bạn tạo trên máy từ một đoạn mẫu 10-20 giây, miễn phí, không gửi dữ liệu đi đâu, lần đầu tải khoảng 7 GB, không cần card đồ hoạ, máy chỉ có CPU thì chậm; (3) **Gemini** trong Google AI Studio, chỉ miễn phí khi dự án của khoá KHÔNG gắn tài khoản thanh toán (gắn là bị tính tiền từ lần đầu), khoảng 10 lượt mỗi ngày mỗi model, Google có thể dùng chữ bạn gửi để cải thiện sản phẩm, đừng đưa nội dung riêng tư. Giọng có sẵn của máy tính đã bỏ từ 01/12/2026.
 - **Hỏi quyền**: Antigravity sẽ hiện hộp xin quyền khi chạy lệnh. Bấm "Allow this time". Bộ skill không bảo bạn tắt hỏi quyền và không dùng cờ bỏ qua quyền.
 - Bộ skill không kèm nhạc và không kèm clip. Chỉ dùng clip, ảnh, nhạc bạn có quyền dùng.
 - Dữ liệu giá và giới hạn của Google đọc ngày 30/11/2026, có thể đổi.

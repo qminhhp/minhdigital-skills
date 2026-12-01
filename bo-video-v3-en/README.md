@@ -19,11 +19,11 @@ You need Python 3.10 or newer and ffmpeg (see "What your computer needs" below).
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v3.zip && unzip -oq edit-videos-with-antigravity-v3.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
+cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v4.zip && unzip -oq edit-videos-with-antigravity-v4.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v3.zip -OutFile edit-videos-with-antigravity-v3.zip; Expand-Archive -Force edit-videos-with-antigravity-v3.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
+cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v4.zip -OutFile edit-videos-with-antigravity-v4.zip; Expand-Archive -Force edit-videos-with-antigravity-v4.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
 ```
 
 To install for every assistant found on the computer (Antigravity, Claude Code, Codex) drop the `--only antigravity` part. Claude Code only: `--only claude`. Codex only: `--only codex`.
@@ -77,7 +77,7 @@ General flow: manage clips → analyse clips → one build skill → check video
 
 - **The free Antigravity plan has a weekly quota**, Google does not publish the number, and the quota follows how much work the AI does. The pack is designed to make the AI do little (see above) but there is **no measurement for the free plan yet**: the tests ran on a Google AI Pro account.
 - **Host clips (types 3, 4) are made in Google Flow, by you.** The free plan gives about 50 credits a day (about 5 clips) and in Vietnam the clips carry a visible watermark. Never let software or an AI click Flow for you. There is a 0-cost mode with a moving still picture (not a real person speaking).
-- **Voice**: recording it yourself is the most real. Free Gemini in AI Studio: Google may use the text you send to improve its products, so send nothing private. The computer's own voice is only for a test.
+- **Voice** (three ways, in this order): (1) **record it yourself** with a phone, the most real; (2) **OmniVoice**: your own voice made on your computer from one 10-20 s sample, free, no data leaves the computer, about 7 GB to download the first time, no graphics card needed, slow on a CPU-only machine; (3) **Gemini** in Google AI Studio, free only while the key's project has NO billing account (link one and you are charged from the first call), about 10 requests a day per model, and Google may use the text you send to improve its products, so send nothing private. The computer's built-in voice was removed on 01/12/2026.
 - **Permissions**: Antigravity shows a permission box when it runs a command. Click "Allow this time". The pack never tells you to turn permission prompts off and never uses a flag that skips permissions.
 - The pack ships no music and no clips. Use only clips, photos and music you have the right to use.
 - Google's prices and limits were read on 30 Nov 2026 and may change.
