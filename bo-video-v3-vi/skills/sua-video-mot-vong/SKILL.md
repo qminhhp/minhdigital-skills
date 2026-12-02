@@ -7,7 +7,7 @@ description: Sửa video chưa đạt bằng đúng MỘT vòng: đọc luật n
 
 Mỗi vòng sửa tốn cả một lượt dựng cộng soát, nên trên bản miễn phí **chỉ sửa MỘT vòng**. Cách tiết kiệm: sửa **đúng các thẻ có lỗi** trong tệp kế hoạch, không viết lại cả kế hoạch; script dựng lại và dùng lại mọi cảnh không đổi.
 
-Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. Mac gõ `python3`, Windows gõ `python`. Trước lệnh đầu chạy `ls "<S>/scripts"`.
+Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. `<PY>` = Python riêng của bộ skill: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (gõ đúng như vậy, không để trong dấu ngoặc kép; máy cài kiểu cũ chưa có thư mục này thì dùng `python3` trên Mac, `python` trên Windows). Đừng dùng `python3` có sẵn của Mac: nó là bản 3.9, quá cũ. Trước lệnh đầu chạy `ls "<S>/scripts"`.
 
 ## Quyền chạy lệnh: hỏi bình thường, đừng bảo người dùng tắt
 
@@ -40,13 +40,13 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 1. Lấy danh sách lỗi từ người dùng, mỗi lỗi một dòng có giây và mô tả thật ("giây 12: chữ đè mặt"), cộng các mục [ ] trong `soat/.../bao-cao.md`. Người dùng tự xem video và ghi lỗi tốt hơn AI tự đoán.
 2. Bắt đầu vòng sửa (đọc `luat-cua-toi.md` và báo cáo soát, sao lưu kế hoạch cũ; lần thứ hai sẽ bị từ chối nếu không thêm `--them`):
 ```
-python3 "<S>/scripts/sua.py" begin "<DA>/ke-hoach/<tên>.json" --du-an "<DA>"
+<PY> "<S>/scripts/sua.py" begin "<DA>/ke-hoach/<tên>.json" --du-an "<DA>"
 ```
    **Đọc kỹ luật in ra và đừng phạm lại.**
 3. Sửa tệp kế hoạch: đổi `"chu"`, `"canh"` (`"tu"`, `"den"`, `"clip"`), `"vi-tri"` (`"tren"`, `"giua"`, `"duoi"`) chỉ ở các thẻ có lỗi. Đừng đụng thẻ khác. Lỗi C7 (clip ngoài bộ) hoặc C8/C9 (cảnh lặp): đổi `"clip"` sang clip CÙNG BỘ chưa dùng ở chỗ khác (hoặc đoạn cách xa ít nhất 2 giây trong clip gốc). Lỗi C5: sửa `"chu"` (chỉ còn `*từ*`). Lỗi C6: không cần sửa tay, dựng lại là máy tự thêm dải nền tối sau chữ.
 4. Dựng lại, soát lại và ghi luật (mỗi bài học một `--luat`, ngắn, cụ thể):
 ```
-python3 "<S>/scripts/sua.py" finish "<DA>/ke-hoach/<tên>.json" --du-an "<DA>" --luat "Không đặt chữ đè lên mặt người ở cảnh selfie"
+<PY> "<S>/scripts/sua.py" finish "<DA>/ke-hoach/<tên>.json" --du-an "<DA>" --luat "Không đặt chữ đè lên mặt người ở cảnh selfie"
 ```
 5. Báo người dùng thẻ nào đã đổi, kết quả soát mới. **Dừng**: không sửa thêm vòng nữa nếu họ chưa yêu cầu.
 

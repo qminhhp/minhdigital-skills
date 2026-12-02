@@ -7,7 +7,7 @@ description: Fix a video that did not pass in exactly ONE round: read the user's
 
 Each fix round costs a whole build plus a check, so on the free plan **do only ONE round**. How to save quota: edit **only the cards that have a problem** in the plan file, do not rewrite the whole plan; the script rebuilds and reuses every scene that did not change.
 
-Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. Mac: `python3`, Windows: `python`. Before the first command run `ls "<S>/scripts"`.
+Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. `<PY>` = the pack's own Python: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (type it exactly like that, not inside quotes; an older manual install without this folder uses `python3` on Mac, `python` on Windows). Do not use the Mac's built-in `python3`: it is version 3.9, too old. Before the first command run `ls "<S>/scripts"`.
 
 ## Permissions: ask normally, never tell the user to switch them off
 
@@ -40,13 +40,13 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 1. Get the list of problems from the user, one per line with a second and a real description ("second 12: text over the face"), plus the [ ] items in `checks/.../report.md`. The user watching the video finds problems better than an AI guessing.
 2. Begin the round (it prints `my-rules.md` and the check report and backs up the old plan; a second round is refused unless you add `--more`):
 ```
-python3 "<S>/scripts/fix.py" begin "<P>/plans/<name>.json" --project "<P>"
+<PY> "<S>/scripts/fix.py" begin "<P>/plans/<name>.json" --project "<P>"
 ```
    **Read the rules it prints and never break them again.**
 3. Edit the plan: change `"text"`, `"scene"` (`"from"`, `"to"`, `"clip"`), `"position"` (`"top"`, `"middle"`, `"bottom"`) only on the cards with problems. Do not touch other cards. For C7 (clip outside the set) or C8/C9 (repeated shot): switch `"clip"` to an unused clip OF THE SAME SET (or a range at least 2 s away in the source clip). For C5: fix `"text"` (only `*word*` is left). For C6 there is nothing to edit: rebuilding makes the machine add a dark band behind the text.
 4. Rebuild, check again and save the rules (one `--rule` per lesson, short and specific):
 ```
-python3 "<S>/scripts/fix.py" finish "<P>/plans/<name>.json" --project "<P>" --rule "Never put text over a face in selfie shots"
+<PY> "<S>/scripts/fix.py" finish "<P>/plans/<name>.json" --project "<P>" --rule "Never put text over a face in selfie shots"
 ```
 5. Tell the user which cards changed and the new check result. **Stop**: no further round unless they ask.
 

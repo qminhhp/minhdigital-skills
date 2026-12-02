@@ -10,15 +10,19 @@
     python cai-dat.py --chi-chep              copy skills only (no venv / Pillow)
     python cai-dat.py --chi-kiem              only check the machine
     python cai-dat.py --cai-ffmpeg            Windows: download ffmpeg for your user only
+    python cai-dat.py --mot-dong              (used by the one-line installer: ffmpeg/Python already prepared, print the final summary)
 
 Nothing is installed system-wide. A skill with the same name that already exists is NEVER overwritten without --thay:
 the installer stops (exit code 3), copies nothing, and lists the conflicts so you can ask the user.
+A same-named skill whose files are IDENTICAL to this version is not a conflict: it is left as it is (running the installer twice is safe).
 """
+import filecmp
 import functools
 import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 print = functools.partial(print, flush=True)
@@ -40,7 +44,8 @@ def _(vi, en):
 
 
 if sys.version_info < (3, 10):
-    sys.exit(_("Cần Python 3.10 trở lên. Tải tại python.org rồi chạy lại.", "Python 3.10 or newer is needed. Get it at python.org and run again."))
+    sys.exit(_("Cần Python 3.10 trở lên. Cách dễ nhất: dùng dòng cài một dòng trong README.md (mục Cài đặt), nó tự lấy Python riêng, không đụng Python của máy.",
+               "Python 3.10 or newer is needed. Easiest: use the one-line install command in README.md (Install); it brings its own Python and leaves the computer's Python alone."))
 
 URL_FFMPEG_WIN = "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip"
 HOME = Path.home()
@@ -73,7 +78,11 @@ def arg_val(args, flag):
     return args[args.index(flag) + 1] if flag in args and args.index(flag) + 1 < len(args) else None
 
 
-def find_ffmpeg():
+def find_ffmpeg(nha=None):
+    if nha is not None:
+        ext = ".exe" if os.name == "nt" else ""
+        if (Path(nha) / "bin" / ("ffmpeg" + ext)).is_file() and (Path(nha) / "bin" / ("ffprobe" + ext)).is_file():
+            return True
     if shutil.which("ffmpeg") and shutil.which("ffprobe"):
         return True
     if os.name == "nt":
@@ -103,6 +112,22 @@ def cai_ffmpeg_windows():
         return False
 
 
+def giong_het(a, b):
+    """True when folder b holds exactly the same files (names and bytes) as folder a, ignoring caches."""
+    bo = {"__pycache__", ".DS_Store"}
+    c = filecmp.dircmp(str(a), str(b), ignore=list(bo))
+    if c.left_only or c.right_only or c.funny_files:
+        return False
+    _, khac, loi = filecmp.cmpfiles(str(a), str(b), c.common_files, shallow=False)
+    if khac or loi:
+        return False
+    return all(giong_het(Path(a) / d, Path(b) / d) for d in c.common_dirs)
+
+
+def ten_he():
+    return "mac" if sys.platform == "darwin" else ("win" if os.name == "nt" else "linux")
+
+
 USAGE = {"vi": """Cài bộ skill dựng video.
   python3 cai-dat.py                      cài cho mọi trợ lý tìm thấy (KHÔNG đè skill cùng tên: gặp thì dừng và hỏi)
   python3 cai-dat.py --chi antigravity    chỉ cài cho Antigravity (hoặc claude, codex)
@@ -122,7 +147,7 @@ USAGE = {"vi": """Cài bộ skill dựng video.
   python3 cai-dat.py --check-only         only check the machine (Python, ffmpeg), copy nothing
   python3 cai-dat.py --install-ffmpeg     Windows: download ffmpeg for your user only
 """}
-KNOWN = {"--nha", "--home", "--dich", "--dest", "--chi", "--only", "--thay", "--replace", "--chi-chep", "--copy-only", "--chi-kiem", "--check-only",
+KNOWN = {"--mot-dong", "--nha", "--home", "--dich", "--dest", "--chi", "--only", "--thay", "--replace", "--chi-chep", "--copy-only", "--chi-kiem", "--check-only",
          "--cai-ffmpeg", "--install-ffmpeg", "-h", "--help"}
 
 
@@ -145,11 +170,14 @@ def main():
     # ---- machine check
     print(_("Kiểm máy:", "Machine check:"))
     print("  Python %d.%d OK" % sys.version_info[:2])
-    ff = find_ffmpeg()
+    mot_dong = "--mot-dong" in args
+    ff = find_ffmpeg(nha)
     print("  ffmpeg %s" % ("OK" if ff else _("CHƯA CÓ", "MISSING")))
     if not ff:
         if "--cai-ffmpeg" in args and os.name == "nt":
             ff = cai_ffmpeg_windows()
+        elif mot_dong:
+            print(_("  !! Bộ cài một dòng chưa lấy được ffmpeg. Dán lại dòng lệnh cài (phần đã tải được giữ lại).", "  !! The one-line installer could not get ffmpeg. Paste the install line again (what was downloaded is kept)."))
         else:
             print(_("  Cài ffmpeg: Mac chạy `brew install ffmpeg`; Windows chạy `python cai-dat.py --cai-ffmpeg` (tải về riêng cho tài khoản của bạn).",
                     "  Install ffmpeg: on Mac run `brew install ffmpeg`; on Windows run `python cai-dat.py --install-ffmpeg` (downloaded for your user only)."))
@@ -172,11 +200,16 @@ def main():
             # Antigravity keeps one extra legacy folder only when it already exists
             targets = [(a, d) for a, d in targets if not (a == "antigravity" and d.name == "skills" and d.parent.name == "antigravity" and not d.parent.exists())]
     thay = "--thay" in args or "--replace" in args
-    conflicts = [(a, d / n) for a, d in targets for n in names if (d / n).exists()]
+    same = [(a, d / n) for a, d in targets for n in names if (d / n).exists() and giong_het(skills_src / n, d / n)]
+    conflicts = [(a, d / n) for a, d in targets for n in names if (d / n).exists() and (a, d / n) not in same]
     if conflicts and not thay:
         print(_("\nCÓ SKILL CÙNG TÊN ĐÃ CÀI SẴN (%d chỗ). CHƯA CHÉP GÌ, CHƯA ĐÈ GÌ:", "\nSKILLS WITH THE SAME NAME ALREADY EXIST (%d places). NOTHING COPIED, NOTHING OVERWRITTEN:") % len(conflicts))
         for a, p in conflicts[:30]:
             print("   [%s] %s" % (a, p))
+        if mot_dong:
+            print(_("Các skill này khác bản bạn đang cài (có thể là bản cũ, hoặc bạn đã sửa). Bộ cài KHÔNG tự thay.",
+                    "These skills differ from the version you are installing (an older version, or you edited them). The installer does NOT replace them by itself."))
+            sys.exit(3)
         print(_("HỎI NGƯỜI DÙNG: thay bằng bản mới (chạy lại cùng lệnh kèm --thay), chỉ cài cho một trợ lý (--chi antigravity | claude | codex), hay chép sang thư mục khác (--dich THƯ-MỤC)?",
                 "ASK THE USER: replace with the new version (run the same command with --replace), install for one assistant only (--only antigravity | claude | codex), or copy to another folder (--dest FOLDER)?"))
         sys.exit(3)
@@ -185,6 +218,12 @@ def main():
         print(_("1/3 Tạo môi trường Python riêng và cài Pillow (không cài gì toàn máy)", "1/3 Making a private Python environment and installing Pillow (nothing system-wide)"))
         venv = nha / "venv"
         vpy = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        if vpy.exists():
+            r = subprocess.run([str(vpy), "-c", "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"], capture_output=True)
+            if r.returncode:
+                cu = nha / ("venv-cu-" + time.strftime("%Y%m%d-%H%M%S"))
+                print(_("  Môi trường cũ %s dùng Python dưới 3.10 hoặc bị hỏng: đổi tên thành %s (không xoá) rồi tạo lại.", "  The old environment %s uses Python below 3.10 or is broken: renamed to %s (not deleted), making a new one.") % (venv, cu.name))
+                venv.rename(cu)
         if not vpy.exists():
             nha.mkdir(parents=True, exist_ok=True)
             if not chay([sys.executable, "-m", "venv", venv]):
@@ -203,23 +242,45 @@ def main():
     done = []
     for a, d in targets:
         d.mkdir(parents=True, exist_ok=True)
+        giu = 0
         for n in names:
             dst = d / n
+            if (a, dst) in same:
+                giu += 1
+                continue
             if dst.exists():
-                shutil.rmtree(dst)
+                # replaced (--thay): keep the old copy OUTSIDE the skills folder (a copy inside it would load twice)
+                bk = nha / "sao-luu-skill" / time.strftime("%Y%m%d-%H%M%S") / a / n
+                bk.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(dst), str(bk))
+                print(_("  bản cũ của %s cất ở %s", "  the old %s was kept in %s") % (n, bk))
             shutil.copytree(skills_src / n, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
         done.append((a, d))
-        print("  [%s] %s" % (a, d))
+        print("  [%s] %s%s" % (a, d, (_("  (%d skill đã đúng bản này, giữ nguyên)", "  (%d skills already this version, left as they are)") % giu) if giu else ""))
     # make the venv/home known to the scripts when it is not the default place
     if str(nha) != str(HOME / ".edit-ai"):
         print(_("LƯU Ý: bạn dùng --nha khác mặc định. Trước khi chạy script, đặt biến môi trường EDIT_AI_HOME=%s.", "NOTE: you used a non-default --nha. Before running the scripts set the environment variable EDIT_AI_HOME=%s.") % nha)
+    hub = (GOC / "HUB.txt").read_text().strip() if (GOC / "HUB.txt").exists() else names[0]
+    if mot_dong:
+        chi_ag = all(a == "antigravity" for a, _d in done)
+        print("")
+        print("=" * 60)
+        print(_("CÀI XONG", "INSTALL COMPLETE"))
+        print(_("%d skill đã cài%s:", "%d skills installed%s:") % (len(names), _(" cho Antigravity", " for Antigravity") if chi_ag else ""))
+        for n in [hub] + [x for x in names if x != hub]:
+            print("  - " + n)
+        if ten_he() == "mac":
+            print(_("Thoát Antigravity (Command + Q) rồi mở lại.", "Quit Antigravity (Command + Q) and open it again."))
+        else:
+            print(_("Thoát Antigravity (đóng hẳn cửa sổ, hoặc Alt + F4) rồi mở lại.", "Quit Antigravity (close the window completely, or Alt + F4) and open it again."))
+        print(_("Rồi gõ vào ô chat: Dùng skill %s để giúp tôi bắt đầu", "Then type in the chat: Use the %s skill to help me get started") % hub)
+        print("=" * 60)
+        return
     print(_("\nXONG. Skill đã nằm ở:", "\nDONE. The skills are in:"))
     for a, d in done:
         print("   [%s] %s" % (a, d))
     print(_("Mở lại ứng dụng (Antigravity / Claude Code / Codex) để nó nhận skill mới.", "Reopen the app (Antigravity / Claude Code / Codex) so it picks up the new skills."))
-    hub = (GOC / "HUB.txt").read_text().strip() if (GOC / "HUB.txt").exists() else names[0]
     print(_("Bắt đầu bằng cách nói với AI: \"Dùng skill %s để giúp tôi bắt đầu\".", "Start by telling the AI: \"Use the %s skill to help me get started\".") % hub)
-
 
 if __name__ == "__main__":
     main()

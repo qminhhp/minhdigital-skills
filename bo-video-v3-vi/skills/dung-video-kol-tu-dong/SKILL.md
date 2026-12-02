@@ -9,7 +9,7 @@ Một câu chủ đề vào, một video ra: lời, câu lệnh Flow, giọng đ
 
 **Chế độ 0 đồng**: không có credit hoặc không muốn hình mờ thì dùng `"che-do": "anh-tinh"`: ảnh nhân vật (làm bằng Nano Banana trong Flow, ảnh không tốn credit, hoặc ảnh người dùng có quyền dùng) chuyển động chậm, có giọng đọc và phụ đề. Nói thẳng với người xem: đó không phải người nói thật.
 
-Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. Mac gõ `python3`, Windows gõ `python`. Trước lệnh đầu chạy `ls "<S>/scripts"`.
+Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. `<PY>` = Python riêng của bộ skill: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (gõ đúng như vậy, không để trong dấu ngoặc kép; máy cài kiểu cũ chưa có thư mục này thì dùng `python3` trên Mac, `python` trên Windows). Đừng dùng `python3` có sẵn của Mac: nó là bản 3.9, quá cũ. Trước lệnh đầu chạy `ls "<S>/scripts"`.
 
 ## Quyền chạy lệnh: hỏi bình thường, đừng bảo người dùng tắt
 
@@ -43,15 +43,15 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 2. Viết `kol/tu-dong.json` (chép `vi-du/tu-dong-mau.json`): `"ten"`, `"chu-de"`, `"ngon-ngu"`, `"loi"` (6-8 câu, mỗi câu 8-16 từ, **người dùng duyệt**), `"nhan-vat"` + `"canh"` (3 hành động ngắn bằng tiếng Anh) nếu chế độ flow, `"nhac"`, `"luat"`. Lời chỉ nói điều người dùng đã cung cấp; không bịa số liệu.
 3. Chạy:
 ```
-python3 "<S>/scripts/kol-tu-dong.py" prepare kol/tu-dong.json --du-an "<DA>" --voice-mode own
+<PY> "<S>/scripts/kol-tu-dong.py" prepare kol/tu-dong.json --du-an "<DA>" --voice-mode own
 ```
-   (`--voice-mode own`, `omnivoice` hoặc `gemini` tuỳ cách lấy giọng). Máy kiểm lời (chặn từ cấm), tạo giọng, viết `kol/cau-lenh-flow.txt` và `kol/huong-dan-flow.txt`, rồi in "ĐÃ DỪNG".
+   (`--voice-mode own`, `colab`, `co-san`, `omnivoice` hoặc `gemini` tuỳ cách lấy giọng; `colab` cần đăng nhập một lần như skill dung-video-long-tieng mục (2)). Máy kiểm lời (chặn từ cấm), tạo giọng, viết `kol/cau-lenh-flow.txt` và `kol/huong-dan-flow.txt`, rồi in "ĐÃ DỪNG".
 4. **DỪNG.** Nói người dùng: "Tạo clip trên Flow theo kol/huong-dan-flow.txt, tải về kol-1.mp4, kol-2.mp4, kol-3.mp4 vào thư mục kol/, rồi nhắn 'đã tải'." Chế độ anh-tinh: không cần Flow, chỉ cần ảnh nhân vật trong `kol/`.
 
 ## Phần B: ghép (người dùng nói "đã tải")
 
 ```
-python3 "<S>/scripts/kol-tu-dong.py" assemble kol/tu-dong.json --du-an "<DA>"
+<PY> "<S>/scripts/kol-tu-dong.py" assemble kol/tu-dong.json --du-an "<DA>"
 ```
 Máy kiểm clip, dựng kế hoạch (dùng lại clip NGƯỜI DẪN bằng khung cắt khác khi hết; cảnh phụ cứ ba câu một lần, chỉ lấy clip của MỘT bộ ghi ở `"bo"` và không lặp đoạn), dựng cả hai khổ. Sau đó **mở xem** `kol/kiem-*.jpg` (tay chỉ vào máy, chữ/logo lạ) và dùng skill **soat-video-thanh-pham** trong cuộc trò chuyện mới.
 

@@ -1,7 +1,5 @@
 # Video skill pack v3 (Antigravity and Claude Code)
 
-> Install from the GitHub repo `qminhhp/minhdigital-skills`: `git clone https://github.com/qminhhp/minhdigital-skills.git`, then `python3 minhdigital-skills/bo-video-v3-en/cai-dat.py --only claude`. The one-line install below uses the zip on minhdigital.com; both give the same result.
-
 This pack helps a beginner make **4 kinds of video**, each exported in **vertical 9:16** and **horizontal 16:9**:
 
 1. Running clip: yellow text cards + music over running shots.
@@ -11,33 +9,55 @@ This pack helps a beginner make **4 kinds of video**, each exported in **vertica
 
 How it **saves quota** on the free plan: **scripts do the heavy work** (cutting, joining, drawing text, mixing music, measuring -14 LUFS loudness); the AI only looks at a few sparse contact sheets and fills in a small plan file. Works on Mac and Windows, with Antigravity, Claude Code or Codex.
 
-## Install (one line)
+## Install: paste exactly ONE line (version 6)
 
-You need Python 3.10 or newer and ffmpeg (see "What your computer needs" below). Paste exactly one line into Terminal (Mac) or PowerShell (Windows). Read it before you run it: it downloads the zip file into your Downloads folder, unzips it, and runs the installer. The installer **installs nothing system-wide**.
+No need to install Python or ffmpeg first, no computer password. The line puts everything into **one private folder `~/.edit-ai`** (Windows: `C:\Users\<your name>\.edit-ai`), leaves the computer's own Python and ffmpeg alone and edits no configuration file. By default it installs the skills for **Antigravity** only.
 
-**For Antigravity only** (recommended if Antigravity is the only assistant you use):
+**Mac**: open the **Terminal** app (Command + Space, type Terminal, Enter), paste this line and press Enter:
+```
+curl -fsSL https://minhdigital.com/cai/edit-videos.sh | bash
+```
+**Windows**: press the Windows key, type **PowerShell**, open it (no "Run as administrator" needed), paste this line and press Enter:
+```
+irm https://minhdigital.com/cai/edit-videos.ps1 | iex
+```
+
+Read the script before you run it (open that same link in a browser to see all of it). It does 6 stages and prints each one:
+1. Download this skill pack (zip), check its sha256.
+2. Download **uv** (Astral's Python tool, version 0.13.8, from its official GitHub releases), check sha256.
+3. uv fetches a **private Python 3.12** (the official python-build-standalone builds, checked by uv) + a private environment + **Pillow**.
+4. Download static **ffmpeg + ffprobe 9.1**, check sha256: Mac from [ffmpeg.martin-riedl.de](https://ffmpeg.martin-riedl.de) (Apple silicon and Intel, signed builds); Windows the "essentials" build of [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) (the copy kept on GitHub GyanD/codexffmpeg). Both are sources ffmpeg.org lists or links to. The sha256 codes are written in the script; a download that differs by one byte stops the install.
+5. Final check (test-runs ffmpeg and Python).
+6. Copy the 10 skills for Antigravity, then print **INSTALL COMPLETE**, the list of skills and "Quit Antigravity (Command + Q) and open it again".
+
+**Measured on 2 Dec 2026** (home fibre, simulated clean machine): Apple-silicon Mac about 15-20 s, about 100 MB downloaded, about 270 MB on disk; the Intel-Mac branch about 45 s, about 110 MB; 64-bit Windows 10 about 35 s, about 155 MB downloaded (the Windows ffmpeg is bigger), about 350 MB on disk. A slower connection takes proportionally longer (e.g. 10 Mbps: about 2-3 minutes).
+
+**Safe to run again**: paste the same line any time (reinstall, repair, the network dropped half way). Nothing already there is downloaded again; skills already at this version are left as they are. **It never overwrites a same-named skill of another version**: it stops, copies nothing, lists them and prints the line to replace them if you want (when replaced, the old copy is kept in `~/.edit-ai/sao-luu-skill/`) (Mac: `curl -fsSL https://minhdigital.com/cai/edit-videos.sh | EDIT_AI_THAY=1 bash`; Windows: `$env:EDIT_AI_THAY="1"; irm https://minhdigital.com/cai/edit-videos.ps1 | iex`).
+
+For another assistant: on Mac add `EDIT_AI_CHI=claude` (or `codex`, `antigravity,claude`) right before the word `bash`; on Windows run `$env:EDIT_AI_CHI="claude"` before the `irm` line.
+
+**Uninstall**: delete the folder `~/.edit-ai` and the skill folders printed during the install (`~/.gemini/config/skills/<skill name>`...).
+
+When it is done, **quit Antigravity completely and open it again**, then tell the AI: "Use the edit-videos-with-antigravity skill to help me get started".
+
+### The manual way (if you prefer not to use the line above)
+
+Your computer must already have Python 3.10 or newer and ffmpeg (you install them yourself). The Mac's built-in `python3` is 3.9, too old.
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v5.zip && unzip -oq edit-videos-with-antigravity-v5.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
+cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v6.zip && unzip -oq edit-videos-with-antigravity-v6.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v5.zip -OutFile edit-videos-with-antigravity-v5.zip; Expand-Archive -Force edit-videos-with-antigravity-v5.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
+cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v6.zip -OutFile edit-videos-with-antigravity-v6.zip; Expand-Archive -Force edit-videos-with-antigravity-v6.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
 ```
-
-To install for every assistant found on the computer (Antigravity, Claude Code, Codex) drop the `--only antigravity` part. Claude Code only: `--only claude`. Codex only: `--only codex`.
-
-**The installer never overwrites a skill with the same name.** If it finds one it stops, copies nothing, lists the clashes and asks you: replace with the new version (run the same line again with `--replace`), install for one assistant only (`--only ...`), or copy to another folder (`--dest FOLDER`). The v3 skill names differ from older packs, so clashes are unusual.
-
-Other options: `--home FOLDER` (where the private Python environment and the font go, default `~/.edit-ai`; if you change it, set the environment variable `EDIT_AI_HOME` to match), `--copy-only` (just copy the skills), `--check-only` (just check the machine), `--install-ffmpeg` (Windows: download ffmpeg for your user only).
-
-When it is done, **reopen the app** and tell the AI: "Use the edit-videos-with-antigravity skill to help me get started".
+Drop `--only antigravity` to install for every assistant found (Antigravity, Claude Code, Codex); `--only claude` or `--only codex` picks one. A same-named skill of another version makes the installer stop and ask: replace (`--replace`), one assistant only (`--only ...`), or another folder (`--dest FOLDER`). Other options: `--home FOLDER` (where the private Python environment and the font go, default `~/.edit-ai`; if you change it, set `EDIT_AI_HOME` to match), `--copy-only`, `--check-only`, `--install-ffmpeg` (Windows: download ffmpeg for your user only).
 
 ## What your computer needs
-- Python 3.10+ (Windows: tick "Add Python to PATH" when installing; use `python` or `py -3`; Mac uses `python3`).
-- ffmpeg (Mac: `brew install ffmpeg`; Windows: `python cai-dat.py --install-ffmpeg`).
-- The installer makes a private Python environment and installs Pillow (the text-drawing library). The machine places text away from faces if you also install OpenCV (optional): `pip install opencv-python-headless` inside the private environment; without it text goes to fixed places.
+- With the one-line install: internet, about 1.5 GB free disk (Mac) or 2 GB (Windows), macOS 11 or newer or 64-bit Windows 10/11.
+- The skills' scripts use the private Python (`~/.edit-ai/venv`) and the private ffmpeg (`~/.edit-ai/bin`) first, then whatever the computer has.
+- The machine places text away from faces if you also install OpenCV (optional): Mac `~/.edit-ai/venv/bin/python -m pip install opencv-python-headless`; Windows `~\.edit-ai\venv\Scripts\python.exe -m pip install opencv-python-headless`. Without it text goes to fixed places.
 
 ## The skills in this pack
 
@@ -77,12 +97,18 @@ General flow: manage clips → analyse clips → one build skill → check video
 
 - **The free Antigravity plan has a weekly quota**, Google does not publish the number, and the quota follows how much work the AI does. The pack is designed to make the AI do little (see above) but there is **no measurement for the free plan yet**: the tests ran on a Google AI Pro account.
 - **Host clips (types 3, 4) are made in Google Flow, by you.** The free plan gives about 50 credits a day (about 5 clips) and in Vietnam the clips carry a visible watermark. Never let software or an AI click Flow for you. There is a 0-cost mode with a moving still picture (not a real person speaking).
-- **Voice** (three ways, in this order): (1) **record it yourself** with a phone, the most real; (2) **OmniVoice**: your own voice made on your computer from one 10-20 s sample, free, no data leaves the computer, about 7 GB to download the first time, no graphics card needed, slow on a CPU-only machine; (3) **Gemini** in Google AI Studio, free only while the key's project has NO billing account (link one and you are charged from the first call), about 10 requests a day per model, and Google may use the text you send to improve its products, so send nothing private. The computer's built-in voice was removed on 01/12/2026.
+- **Voice** (suggested order): (1) **record it yourself** with a phone, the most real; (2) **Google Colab**: your own voice made with OmniVoice on Google's free T4 GPU, easiest for beginners (sign in to Gmail once with a link + code; measured 3 Dec: 7 sentences in about 7 minutes, mostly waiting for Google to hand out a GPU, the voice itself 15 s; the voice sample and the lines are sent to the Colab VM of your account; the free GPU has a daily limit Google does not publish; one session per account at a time, never make extra accounts to get around it); (3) **ready-made**: `cau-01.wav`... files you already have (for example made with the Colab notebook in the browser), only checked and levelled; (4) **OmniVoice on the computer**: free, no data leaves the computer, about 7 GB to download the first time, slow on a CPU-only machine; (5) **Gemini** in Google AI Studio, free only while the key's project has NO billing account (link one and you are charged from the first call), about 10 requests a day per model, and Google may use the text you send to improve its products, so send nothing private.
 - **Permissions**: Antigravity shows a permission box when it runs a command. Click "Allow this time". The pack never tells you to turn permission prompts off and never uses a flag that skips permissions.
 - The pack ships no music and no clips. Use only clips, photos and music you have the right to use.
 - Google's prices and limits were read on 30 Nov 2026 and may change.
 
 ## What changed
+
+**Version 6 (2 Dec 2026): install with exactly one line, plus a voice made on Google Colab.**
+- **One line** (Mac Terminal or Windows PowerShell) brings a private Python 3.12, a private ffmpeg (sha256-checked) and Pillow into `~/.edit-ai`, with no admin rights, without touching the computer's Python/ffmpeg and without editing any configuration file. Safe to run again and again: nothing already there is downloaded again, skills of the same version are left as they are, same-named skills of another version make it stop and ask.
+- Every script uses ffmpeg/ffprobe from `~/.edit-ai/bin` first, then the computer's. The skills run scripts with the private Python `~/.edit-ai/venv` (the Mac's built-in Python 3.9 is too old).
+- **Voice on Google Colab** (`--mode colab`): OmniVoice runs on a free T4 GPU through Google's official Colab command-line tool; the AI gives you a sign-in link, you paste the code into the chat; the VM stops by itself when done or on an error.
+- **Ready-made voice** (`--mode ready`): uses the `cau-01.wav`... files already in `voice/` (for example made with the Colab notebook), no new voice is made.
 
 **Version 5 (1 Dec 2026): three repeated faults seen in real runs are fixed, and the checker now catches all three.**
 - **A stray `*` on the burned-in text** (for example "RUN SLOWLY*,"): the closing `*` right before punctuation (`*slowly*,`) was treated as part of the word by the text drawer. Text is now split by its own mark reader, and every piece of markdown an AI tends to leave in (`**bold**`, `_italic_`, `` `code` ``, `#`, bullets, a lone `*`) is cleaned out of every burned-in text and voice line; a plan with stray symbols gets a NOTE. Check-video has a new **C5**: it checks the text the machine REALLY drew (a video built by an older version is tested with the old drawing rule and reported).

@@ -9,7 +9,7 @@ One topic line in, one video out: the lines, the Flow prompts, the voice, the as
 
 **0-cost mode**: no credits, or no wish for a watermark: use `"mode": "still"`: a character picture (made with Nano Banana in Flow, which costs no credits for images, or a picture the user may use) with slow motion, the voice-over and captions. Tell viewers plainly that it is not a real person speaking.
 
-Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. Mac: `python3`, Windows: `python`. Before the first command run `ls "<S>/scripts"`.
+Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. `<PY>` = the pack's own Python: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (type it exactly like that, not inside quotes; an older manual install without this folder uses `python3` on Mac, `python` on Windows). Do not use the Mac's built-in `python3`: it is version 3.9, too old. Before the first command run `ls "<S>/scripts"`.
 
 ## Permissions: ask normally, never tell the user to switch them off
 
@@ -43,15 +43,15 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 2. Write `host/auto-host.json` (copy `examples/auto-host.json`): `"name"`, `"topic"`, `"language"`, `"lines"` (6-8 sentences, 8-16 words each, **the user approves them**), `"character"` + `"shots"` (3 short English actions) for mode flow, `"music"`, `"rules"`. The lines say only what the user supplied; never invent figures.
 3. Run:
 ```
-python3 "<S>/scripts/auto-host.py" prepare host/auto-host.json --project "<P>" --voice-mode own
+<PY> "<S>/scripts/auto-host.py" prepare host/auto-host.json --project "<P>" --voice-mode own
 ```
-   (`--voice-mode own`, `omnivoice` or `gemini` as chosen). The machine checks the lines (blocks forbidden words), makes the voice, writes `host/flow-prompts.txt` and `host/flow-guide.txt`, then prints "STOPPED".
+   (`--voice-mode own`, `colab`, `co-san` (ready-made files), `omnivoice` or `gemini` as chosen; `colab` needs a one-time sign-in as in the voiceover skill, part (2)). The machine checks the lines (blocks forbidden words), makes the voice, writes `host/flow-prompts.txt` and `host/flow-guide.txt`, then prints "STOPPED".
 4. **STOP.** Tell the user: "Make the clips in Flow following host/flow-guide.txt, download kol-1.mp4, kol-2.mp4, kol-3.mp4 into the host/ folder, then tell me 'downloaded'." Mode still: no Flow, only the character picture in `host/`.
 
 ## Part B: assemble (the user says "downloaded")
 
 ```
-python3 "<S>/scripts/auto-host.py" assemble host/auto-host.json --project "<P>"
+<PY> "<S>/scripts/auto-host.py" assemble host/auto-host.json --project "<P>"
 ```
 The machine checks the clips, builds the plan (re-using a HOST clip with a different crop when they run out; a cutaway every third sentence, taken only from the ONE set written in `"set"` and never repeating a range) and builds both formats. Then **open** `host/check-*.jpg` (a finger pointing at the camera, strange text/logos) and use skill **check-video** in a new chat.
 

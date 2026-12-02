@@ -7,7 +7,7 @@ description: Check a finished video with the machine's measurements (size, 30 fp
 
 The machine measures what can be measured and prints every result. **There is no self-given AI score**: a score the AI gives itself runs about a point higher than the real one, so you only look at the sheets for problems the machine cannot see and write them down by second.
 
-Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. Mac: `python3`, Windows: `python`. Before the first command run `ls "<S>/scripts"`.
+Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. `<PY>` = the pack's own Python: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (type it exactly like that, not inside quotes; an older manual install without this folder uses `python3` on Mac, `python` on Windows). Do not use the Mac's built-in `python3`: it is version 3.9, too old. Before the first command run `ls "<S>/scripts"`.
 
 ## Permissions: ask normally, never tell the user to switch them off
 
@@ -32,7 +32,7 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 
 1. Measure (one command per file; for both formats run it twice, one at a time):
 ```
-python3 "<S>/scripts/check-video.py" "<P>/export/<name>-9x16.mp4" --project "<P>"
+<PY> "<S>/scripts/check-video.py" "<P>/export/<name>-9x16.mp4" --project "<P>"
 ```
    The machine checks: K1 size, K2 30 fps, K3 h264/yuv420p/has audio, K4 length matches the plan, K5 frozen picture over 1.6 s, K6 black frames, A1 loudness -14 LUFS (±1), A2 true peak, A3 silence over 2 s, C1 text inside the safe zone (vertical only: clear of the top bar, the buttons on the right and the caption area below), C2 readable text size, C3 text breaks no content rule, C4 spelling, **C5 no stray symbols (`*`, `_`, `` ` ``, `#`) in the text really burned into the picture**, **C6 the text has at least 3:1 contrast over the picture behind it (a dark band on a bright picture)**, **C7 every clip belongs to the video's set (topic)**, **C8 no piece of a clip is used twice (overlapping or less than 2 s apart in the source clip)**, **C9 no two shots look identical**. A video built by an older version (no scene data) shows [ ] on C5/C7/C8: rebuild it with the new version. Results go to `checks/<name>-<format>/report.md` and `result.json`.
 2. **Open** the sheet printed at the end (`checks/<name>-<format>/sheet-01.jpg`, one tile per 1.5 s). Look only at these sheets; do not open the video. Look for: text over a face, wrong or accent-less text, a logo / price tag / licence plate in the picture, a finger pointing at the camera, repeated shots, jumpy cuts.

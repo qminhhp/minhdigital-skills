@@ -7,7 +7,7 @@ description: Điểm bắt đầu của bộ skill dựng video bằng Antigravi
 
 Bộ skill này làm một việc: biến clip/ảnh của bạn thành video có chữ, giọng đọc, nhạc, xuất cả khổ dọc 9:16 và khổ ngang 16:9. **Script làm phần nặng** (cắt, ghép, vẽ chữ, trộn nhạc, đo âm lượng). **AI chỉ làm phần nhẹ**: nhìn vài tấm lưới ảnh thưa và điền một tệp kế hoạch nhỏ. Thiết kế như vậy để tiết kiệm hạn mức của gói miễn phí.
 
-Quy ước: **`<S>`** = thư mục chứa SKILL.md này; **`<DA>`** = thư mục dự án (thư mục người dùng đang mở trong ứng dụng). Mac gõ `python3`, Windows gõ `python`. Mỗi lệnh là MỘT lệnh, chạy xong mới chạy lệnh kế tiếp.
+Quy ước: **`<S>`** = thư mục chứa SKILL.md này; **`<DA>`** = thư mục dự án (thư mục người dùng đang mở trong ứng dụng). `<PY>` = Python riêng của bộ skill: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (gõ đúng như vậy, không để trong dấu ngoặc kép; máy cài kiểu cũ chưa có thư mục này thì dùng `python3` trên Mac, `python` trên Windows). Đừng dùng `python3` có sẵn của Mac: nó là bản 3.9, quá cũ. Mỗi lệnh là MỘT lệnh, chạy xong mới chạy lệnh kế tiếp.
 
 **Đường dẫn `<S>` phải đúng nguyên văn**, lấy từ dòng đường dẫn của skill trong danh sách skill, không rút gọn, không đoán. Trước lệnh đầu tiên chạy `ls "<S>/scripts"` (Windows: `dir "<S>\scripts"`); không thấy script thì dừng và lấy lại đường dẫn đúng.
 
@@ -38,16 +38,16 @@ Quy ước: **`<S>`** = thư mục chứa SKILL.md này; **`<DA>`** = thư mục
    - **3. Nội thất có người dẫn ảo**: như loại 2, thêm 3 đoạn ngắn người dẫn làm bằng Google Flow (skill `dung-video-kol-ao`).
    - **4. Người dẫn ảo tự động**: chỉ đưa một câu chủ đề (skill `dung-video-kol-tu-dong`).
 2. Ra khổ nào? **dọc 9:16** (TikTok, Reels, Shorts), **ngang 16:9** (YouTube) hay **cả hai** (mặc định, một lần dựng ra cả hai).
-3. Giọng đọc (loại 2, 3, 4): **tự thu** bằng điện thoại (thật nhất, khuyên dùng), **OmniVoice** (giọng của chính bạn tạo trên máy từ một đoạn mẫu 10-20 giây; miễn phí, không gửi dữ liệu đi đâu, lần đầu tải khoảng 7 GB, máy chỉ có CPU thì chậm), hay **Gemini** (chỉ khi đã có khoá Google AI Studio của dự án không gắn thanh toán; khoảng 10 lượt mỗi ngày, Google có thể dùng chữ bạn gửi để cải thiện sản phẩm)? Giọng có sẵn của máy tính đã bỏ.
+3. Giọng đọc (loại 2, 3, 4): **tự thu** bằng điện thoại (thật nhất, khuyên dùng); **giọng của chính bạn tạo trên Google Colab** (miễn phí, dễ nhất cho người mới: chỉ cần một đoạn mẫu 10-20 giây và tài khoản Gmail, máy GPU của Google làm, không tải gì nặng về máy); **đã có sẵn file giọng** `cau-01.wav`... (ví dụ làm bằng sổ tay Colab trên trình duyệt); **OmniVoice ngay trên máy** (không gửi dữ liệu đi đâu, lần đầu tải khoảng 7 GB, máy chỉ có CPU thì chậm); hay **Gemini** (chỉ khi đã có khoá Google AI Studio của dự án không gắn thanh toán; khoảng 10 lượt mỗi ngày, Google có thể dùng chữ bạn gửi để cải thiện sản phẩm)?
 
 Nói thật với người dùng ngay từ đầu: loại 3 và 4 cần clip nhân vật do **họ tự tạo trên Google Flow**. Bản miễn phí của Flow cho khoảng 50 credit mỗi ngày (khoảng 5 clip), ở Việt Nam clip có hình mờ. Bộ skill KHÔNG tự bấm Flow thay họ. Không muốn dùng Flow thì loại 4 có chế độ 0 đồng: ảnh nhân vật có chuyển động chậm.
 
 ## Bước 1: khởi tạo dự án
 
 ```
-python3 "<S>/scripts/khoi-tao.py" --du-an "<DA>"
+<PY> "<S>/scripts/khoi-tao.py" --du-an "<DA>"
 ```
-Lệnh tạo các thư mục (`clip-goc`, `nhac`, `giong`, `kol`, `ke-hoach`, `xuat`...) và kiểm máy: Python 3.10+, ffmpeg, Pillow, font. Thiếu gì thì báo người dùng cách cài, **đừng tự cài thứ gì toàn máy**.
+Lệnh tạo các thư mục (`clip-goc`, `nhac`, `giong`, `kol`, `ke-hoach`, `xuat`...) và kiểm máy: Python 3.10+, ffmpeg, Pillow, font. Thiếu gì thì bảo người dùng dán lại dòng cài một dòng (README.md, mục Cài đặt) vào Terminal (Mac) hoặc PowerShell (Windows): nó tự lấy Python và ffmpeg riêng vào `~/.edit-ai`, không cần quyền quản trị. **Đừng tự cài thứ gì toàn máy** (không `brew`, không `winget`, không `sudo`).
 
 Bảo người dùng chép vào đúng chỗ (file thật nằm trong thư mục dự án, không phải đường dẫn tắt trỏ ra ổ ngoài):
 - clip hoặc ảnh của họ vào `clip-goc/`;

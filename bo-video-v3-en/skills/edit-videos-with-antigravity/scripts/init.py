@@ -34,7 +34,7 @@ def main():
         import PIL
         print("  Pillow %s OK" % PIL.__version__)
     except Exception:
-        print("  Pillow %s" % _("THIẾU: chạy cai-dat.py", "MISSING: run cai-dat.py"))
+        print("  Pillow %s" % _("THIẾU: dán lại dòng cài một dòng (README.md, mục Cài đặt)", "MISSING: paste the one-line install command again (README.md, Install)"))
         ok = False
     try:
         print("  %s OK (%s)" % (_("Font", "Font"), Path(tim_font("Bold")).name))

@@ -7,7 +7,7 @@ description: Soát video đã dựng bằng số đo của máy (kích thước,
 
 Máy đo những gì đo được và in kết quả từng mục. **Không có điểm AI tự chấm**: điểm AI tự cho thường cao hơn điểm thật gần một điểm, nên bạn chỉ nhìn lưới ảnh để tìm lỗi mà máy không thấy và ghi lỗi theo giây.
 
-Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. Mac gõ `python3`, Windows gõ `python`. Trước lệnh đầu chạy `ls "<S>/scripts"`.
+Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. `<PY>` = Python riêng của bộ skill: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (gõ đúng như vậy, không để trong dấu ngoặc kép; máy cài kiểu cũ chưa có thư mục này thì dùng `python3` trên Mac, `python` trên Windows). Đừng dùng `python3` có sẵn của Mac: nó là bản 3.9, quá cũ. Trước lệnh đầu chạy `ls "<S>/scripts"`.
 
 ## Quyền chạy lệnh: hỏi bình thường, đừng bảo người dùng tắt
 
@@ -32,7 +32,7 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 
 1. Đo (một lệnh cho mỗi file; cả hai khổ thì chạy hai lần, từng lần một):
 ```
-python3 "<S>/scripts/soat-video.py" "<DA>/xuat/<tên>-9x16.mp4" --du-an "<DA>"
+<PY> "<S>/scripts/soat-video.py" "<DA>/xuat/<tên>-9x16.mp4" --du-an "<DA>"
 ```
    Máy kiểm: K1 kích thước, K2 30 fps, K3 h264/yuv420p/có tiếng, K4 độ dài khớp kế hoạch, K5 hình đứng trên 1,6 giây, K6 khung đen, A1 âm lượng -14 LUFS (±1), A2 đỉnh âm, A3 im lặng quá 2 giây, C1 chữ trong vùng an toàn (chỉ khổ dọc: tránh thanh trên, nút bên phải, vùng mô tả phía dưới), C2 cỡ chữ đọc được, C3 chữ không phạm luật nội dung, C4 chính tả, **C5 không có ký hiệu thừa (`*`, `_`, `` ` ``, `#`) trong chữ thật sự in lên hình**, **C6 chữ đủ tương phản (từ 3:1) với hình phía sau, tức có dải nền tối khi nền sáng**, **C7 mọi clip thuộc đúng bộ (chủ đề) của video**, **C8 không dùng lại cùng đoạn clip (trùng hoặc cách dưới 2 giây trong clip gốc)**, **C9 không có hai cảnh trông giống hệt nhau**. Video dựng bằng bản cũ (không có dữ liệu cảnh) báo [ ] ở C5/C7/C8: dựng lại bằng bản mới. Kết quả ghi `soat/<tên>-<khổ>/bao-cao.md` và `ket-qua.json`.
 2. **Mở xem** tấm lưới in ở cuối (`soat/<tên>-<khổ>/luoi-01.jpg`, mỗi ô 1,5 giây). Chỉ cần xem các tấm này, đừng mở video. Tìm: chữ đè mặt người, chữ khó đọc trên nền sáng, chữ sai hoặc mất dấu, logo/tem giá/biển số lọt vào hình, tay chỉ thẳng vào máy, cảnh lặp, nhảy cảnh giật.

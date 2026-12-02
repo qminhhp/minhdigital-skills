@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""OmniVoice worker (runs INSIDE the "Tao giong" app's Python, not the pack's venv). Called by giong.py --che-do omnivoice.
+"""OmniVoice worker (runs INSIDE the "Tao giong" app's Python, or on a Google Colab GPU VM; not in the pack's venv). Called by giong.py --che-do omnivoice / colab.
 Free, runs on your computer, nothing is sent out. Clones the voice of ONE short sample and reads each sentence with it.
 
   python omnivoice-gen.py --job job.json
@@ -205,7 +205,7 @@ def main():
     dev = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
     t0 = time.time()
     print(T("Đang nạp bộ giọng trên %s (lần đầu máy tải khoảng 3 GB)...", "Loading the voice model on %s (first time downloads about 3 GB)...") % dev)
-    m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=dev, dtype=torch.float32)
+    m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=dev, dtype=torch.float16 if dev == "cuda" else torch.float32)   # fp16 on an NVIDIA GPU (Colab T4)
     ref = (job.get("mau_txt") or "").strip() or None
     if ref is None:
         print(T("Chưa có lời mẫu (mau.txt): nạp bộ nghe chữ để tự nghe mẫu (lần đầu tải thêm khoảng 1,6 GB)...", "No sample text (sample.txt): loading the speech-to-text model to listen to the sample (first time downloads about 1.6 GB more)..."))

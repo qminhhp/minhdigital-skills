@@ -65,9 +65,7 @@ No credits today? Use the 0-cost fallback: still image with motion (skill auto-h
 
 def cmd_prompts(a):
     du_an = chung.du_an_tu_dong(a.du_an)
-    f = Path(a.file)
-    if not f.exists():
-        f = D(du_an, "kol") / a.file
+    f = chung.tim_tep(du_an, a.file, "kol")
     d = canon(doc_json(f))
     ch = d.get("character") or {}
     desc = (ch.get("desc") or "").strip()
@@ -117,9 +115,7 @@ def cmd_prompts(a):
 
 def cmd_insert(a):
     du_an = chung.du_an_tu_dong(a.du_an)
-    pp = Path(a.plan)
-    if not pp.exists():
-        pp = D(du_an, "ke-hoach") / a.plan
+    pp = chung.tim_tep(du_an, a.plan, "ke-hoach")
     plan = norm(doc_json(pp))
     cards = plan.get("cards") or []
     if len(cards) < 3:

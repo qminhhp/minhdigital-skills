@@ -7,7 +7,7 @@ description: Đọc clip và ảnh theo kiểu tiết kiệm hạn mức. Script
 
 Việc nặng nhất trong cả quy trình là bắt AI đọc hình, nên skill này đẩy hầu hết cho script: script chia clip thành đoạn 2 giây, đo độ sáng, độ rung, tìm cảnh trùng giữa các clip, **loại sẵn đoạn tối, rung mạnh, trùng**, rồi gom các đoạn còn lại thành tấm lưới nhỏ (12 ô mỗi tấm, một khung mỗi 2 giây). Bạn chỉ **nhìn lưới và điền vài chữ**. Không bóc lời nói (không chạy nhận dạng giọng) trừ khi người dùng đòi. Ảnh cũng được nhận: mỗi ảnh một ô.
 
-Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. Mac gõ `python3`, Windows gõ `python`. Trước lệnh đầu chạy `ls "<S>/scripts"`.
+Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. `<PY>` = Python riêng của bộ skill: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (gõ đúng như vậy, không để trong dấu ngoặc kép; máy cài kiểu cũ chưa có thư mục này thì dùng `python3` trên Mac, `python` trên Windows). Đừng dùng `python3` có sẵn của Mac: nó là bản 3.9, quá cũ. Trước lệnh đầu chạy `ls "<S>/scripts"`.
 
 ## Quyền chạy lệnh: hỏi bình thường, đừng bảo người dùng tắt
 
@@ -32,7 +32,7 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 
 1. Tạo lưới (một lệnh; đo bằng máy, không tốn hạn mức):
 ```
-python3 "<S>/scripts/luoi.py" --du-an "<DA>"
+<PY> "<S>/scripts/luoi.py" --du-an "<DA>"
 ```
    Nhiều clip quá (hơn khoảng 6 tấm lưới): hỏi người dùng chọn clip cần dùng rồi chạy lại với `--chi chay-01,chay-03`. Chỉ khi người dùng đòi xem kỹ mới thêm `--day` (một khung mỗi giây, tốn hơn).
 2. **Mở xem từng tấm lưới** `phan-tich/luoi-NN.jpg` (và `luoi-anh-NN.jpg` nếu có ảnh). Mỗi ô ghi `mã @giây`. Đừng mở clip nào khác.
@@ -43,7 +43,7 @@ python3 "<S>/scripts/luoi.py" --du-an "<DA>"
    - Đoạn máy đã loại (`"tu-dong"` khác `ok`) để nguyên.
 4. Gộp và kiểm:
 ```
-python3 "<S>/scripts/gop.py" --du-an "<DA>"
+<PY> "<S>/scripts/gop.py" --du-an "<DA>"
 ```
    Báo lỗi từng dòng (thiếu mô tả...) thì sửa đúng dòng đó rồi chạy lại. Thành công ghi `ban-text-source.md`.
 5. Báo người dùng bằng một câu: "N đoạn dùng được, tổng M giây." Nhắc mở cuộc trò chuyện mới cho bước dựng.

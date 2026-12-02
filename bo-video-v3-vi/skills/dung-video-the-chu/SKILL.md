@@ -7,7 +7,7 @@ description: Dựng video thẻ chữ: các cảnh nối nhau, chữ vàng hiệ
 
 Video 8-25 giây gồm 4-8 thẻ: mỗi thẻ là một cảnh và một dòng chữ ngắn (tối đa 9 từ), có nhạc nền. Máy tự đặt chữ **tránh mặt người** (nếu máy có OpenCV), tự cắt cảnh, trộn nhạc, đo -14 LUFS. Bạn chỉ viết các dòng chữ.
 
-Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. Mac gõ `python3`, Windows gõ `python`. Trước lệnh đầu chạy `ls "<S>/scripts"`.
+Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. `<PY>` = Python riêng của bộ skill: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (gõ đúng như vậy, không để trong dấu ngoặc kép; máy cài kiểu cũ chưa có thư mục này thì dùng `python3` trên Mac, `python` trên Windows). Đừng dùng `python3` có sẵn của Mac: nó là bản 3.9, quá cũ. Trước lệnh đầu chạy `ls "<S>/scripts"`.
 
 ## Quyền chạy lệnh: hỏi bình thường, đừng bảo người dùng tắt
 
@@ -41,17 +41,17 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 2. Viết tệp `ke-hoach/loi.txt`: **mỗi dòng một thẻ chữ**, 4-8 dòng, mỗi dòng tối đa 9 từ, `*từ*` để tô vàng từ khoá, sau dấu `|` là nhãn gợi ý cảnh (tuỳ chọn). Chép mẫu `vi-du/loi-the-chu-mau.txt` rồi sửa. Chữ không dùng số liệu bịa; số liệu chỉ lấy từ người dùng.
 3. Tạo kế hoạch nháp (máy tự chia cảnh từ các đoạn dùng được, mỗi thẻ 2,5 giây):
 ```
-python3 "<S>/scripts/dung.py" draft --du-an "<DA>" --name chay-sang --type the-chu --lang vi --lines ke-hoach/loi.txt --bo <tên-bộ> --music nhac/<tên-nhạc> --card-dur 2.5
+<PY> "<S>/scripts/dung.py" draft --du-an "<DA>" --name chay-sang --type the-chu --lang vi --lines ke-hoach/loi.txt --bo <tên-bộ> --music nhac/<tên-nhạc> --card-dur 2.5
 ```
    Video nội thất hoặc có luật nội dung riêng: thêm `--rules noi-that`.
 4. Mở `ke-hoach/chay-sang.json` và nhìn lướt: chỉ sửa chữ hoặc đổi cảnh thẻ nào chưa ổn (sửa `"clip"`, `"tu"`, `"den"`). Muốn một khổ thì sửa `"kho"`. Kiểm không dựng:
 ```
-python3 "<S>/scripts/dung.py" check "<DA>/ke-hoach/chay-sang.json" --du-an "<DA>"
+<PY> "<S>/scripts/dung.py" check "<DA>/ke-hoach/chay-sang.json" --du-an "<DA>"
 ```
    Báo lỗi từng dòng thì sửa tệp kế hoạch theo dòng đó, không sửa script. Mục "CẦN XÁC NHẬN" (số liệu, từ lạ) hỏi người dùng.
 5. Dựng (cả hai khổ; muốn một khổ thêm `--kho doc` hoặc `--kho ngang`):
 ```
-python3 "<S>/scripts/dung.py" build "<DA>/ke-hoach/chay-sang.json" --du-an "<DA>"
+<PY> "<S>/scripts/dung.py" build "<DA>/ke-hoach/chay-sang.json" --du-an "<DA>"
 ```
    Ra `xuat/chay-sang-9x16.mp4` và `xuat/chay-sang-16x9.mp4`, mỗi khổ khoảng 1-2 phút trên máy thường. Lệnh có thể chạy lâu: nhìn như đứng nhưng đang chạy; đừng chạy lệnh thứ hai chồng lên.
 6. Báo người dùng đường dẫn hai file. Dừng. Nhắc mở cuộc trò chuyện mới và dùng skill **soat-video-thanh-pham**.

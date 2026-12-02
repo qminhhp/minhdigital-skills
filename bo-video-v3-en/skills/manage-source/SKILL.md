@@ -7,7 +7,7 @@ description: Scan the user's raw clip and photo folder, make neutral-named copie
 
 Job: turn `raw-clips/` into `source/` (standard names `clip-01`, `clip-02`... or a prefix you choose), `clip-log.csv` (the log) and `previews/` (640-pixel copies so later steps read fast). Clips and photos both work. **Never delete, rename or move the user's originals**: this skill only makes copies (or hard links on the same drive).
 
-Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. Mac: `python3`, Windows: `python`. Take the `<S>` path verbatim from the skill list; before the first command run `ls "<S>/scripts"`.
+Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. `<PY>` = the pack's own Python: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (type it exactly like that, not inside quotes; an older manual install without this folder uses `python3` on Mac, `python` on Windows). Do not use the Mac's built-in `python3`: it is version 3.9, too old. Take the `<S>` path verbatim from the skill list; before the first command run `ls "<S>/scripts"`.
 
 ## Permissions: ask normally, never tell the user to switch them off
 
@@ -33,7 +33,7 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 1. Check the project has `raw-clips/` with real files in it (not shortcuts to an external drive).
 2. Scan, with a prefix that matches the content (`run`, `sofa`, `table`, `clip`...). The new names show on screen and in the log, so they must be clean: no company, customer or product-code names.
 ```
-python3 "<S>/scripts/scan.py" --project "<P>" --prefix run
+<PY> "<S>/scripts/scan.py" --project "<P>" --prefix run
 ```
    **Several topics in one project** (for example sofa clips mixed with running clips): put each topic in ONE sub-folder of `raw-clips/` (`raw-clips/sofa/`, `raw-clips/run/`). The new names follow the sub-folder (`sofa-01`, `run-01`...) and the log gets a `set` column. From then on each video uses clips of ONE set only; the build machine refuses clips from outside the set.
 3. Read the summary: how many clips, how many photos, the warnings column (clips under 1.5 s, low resolution).

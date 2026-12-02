@@ -7,7 +7,7 @@ description: Read clips and photos in a quota-saving way. The script measures br
 
 Making the AI read pictures is the heaviest part of the whole workflow, so this skill pushes almost all of it to a script: it cuts each clip into 2-second slots, measures brightness and shake, finds duplicate shots across clips, **drops dark, very shaky and duplicate slots**, and puts what remains on small sheets (12 tiles per sheet, one frame per 2 seconds). You only **look at the sheets and fill in a few words**. Speech is not transcribed (no speech recognition) unless the user asks. Photos work too: one tile per photo.
 
-Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. Mac: `python3`, Windows: `python`. Before the first command run `ls "<S>/scripts"`.
+Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. `<PY>` = the pack's own Python: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (type it exactly like that, not inside quotes; an older manual install without this folder uses `python3` on Mac, `python` on Windows). Do not use the Mac's built-in `python3`: it is version 3.9, too old. Before the first command run `ls "<S>/scripts"`.
 
 ## Permissions: ask normally, never tell the user to switch them off
 
@@ -32,7 +32,7 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 
 1. Make the sheets (one command, measured by the machine, costs no quota):
 ```
-python3 "<S>/scripts/sheets.py" --project "<P>"
+<PY> "<S>/scripts/sheets.py" --project "<P>"
 ```
    Too many clips (more than about 6 sheets): ask the user which clips they will use, then run again with `--only run-01,run-03`. Add `--dense` (one frame per second, costs more) only if the user asks for a close look.
 2. **Open each sheet** `analysis/sheet-NN.jpg` (and `sheet-photos-NN.jpg` if there are photos). Every tile says `id @second`. Do not open any other clip.
@@ -43,7 +43,7 @@ python3 "<S>/scripts/sheets.py" --project "<P>"
    - Slots the machine dropped (`"auto"` is not `ok`) stay as they are.
 4. Merge and check:
 ```
-python3 "<S>/scripts/merge.py" --project "<P>"
+<PY> "<S>/scripts/merge.py" --project "<P>"
 ```
    Errors come one per line (missing description...): fix exactly that line and run again. On success it writes `source-text.md`.
 5. Tell the user in one sentence: "N usable ranges, M seconds in total." Remind them to open a new chat for the build step.

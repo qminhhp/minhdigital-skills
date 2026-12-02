@@ -7,7 +7,7 @@ description: Make a text-card video: scenes joined one after another, yellow tex
 
 An 8-25 second video of 4-8 cards: each card is one scene and one short line of text (9 words at most), with background music. The machine places the text **away from faces** (if OpenCV is installed), cuts the scenes, mixes the music and measures -14 LUFS. You only write the lines.
 
-Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. Mac: `python3`, Windows: `python`. Before the first command run `ls "<S>/scripts"`.
+Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. `<PY>` = the pack's own Python: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (type it exactly like that, not inside quotes; an older manual install without this folder uses `python3` on Mac, `python` on Windows). Do not use the Mac's built-in `python3`: it is version 3.9, too old. Before the first command run `ls "<S>/scripts"`.
 
 ## Permissions: ask normally, never tell the user to switch them off
 
@@ -41,17 +41,17 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 2. Write `plans/lines.txt`: **one text card per line**, 4-8 lines, 9 words at most each, `*word*` makes a word yellow-highlighted, an optional `| tag` after a bar hints which scene to use. Copy the sample `examples/lines-text-cards.txt` and edit it. Never invent figures; figures come only from the user.
 3. Make a draft plan (the machine splits scenes from the usable ranges, 2.5 s per card):
 ```
-python3 "<S>/scripts/build.py" draft --project "<P>" --name morning-run --type text-cards --lang en --lines plans/lines.txt --set <set-name> --music music/<track> --card-dur 2.5
+<PY> "<S>/scripts/build.py" draft --project "<P>" --name morning-run --type text-cards --lang en --lines plans/lines.txt --set <set-name> --music music/<track> --card-dur 2.5
 ```
    For an interior video or any content rules of your own add `--rules noi-that`.
 4. Open `plans/morning-run.json` and skim it: only fix text or change the scene of a card that looks wrong (edit `"clip"`, `"from"`, `"to"`). For one format only, edit `"formats"`. Validate without building:
 ```
-python3 "<S>/scripts/build.py" check "<P>/plans/morning-run.json" --project "<P>"
+<PY> "<S>/scripts/build.py" check "<P>/plans/morning-run.json" --project "<P>"
 ```
    Errors come one per line: fix the plan file, never the script. Ask the user about the "TO CONFIRM" list (figures, unusual words).
 5. Build (both formats; for one format add `--formats vertical` or `--formats horizontal`):
 ```
-python3 "<S>/scripts/build.py" build "<P>/plans/morning-run.json" --project "<P>"
+<PY> "<S>/scripts/build.py" build "<P>/plans/morning-run.json" --project "<P>"
 ```
    Output: `export/morning-run-9x16.mp4` and `export/morning-run-16x9.mp4`, about 1-2 minutes per format on an ordinary computer. It may look stuck but it is working; never start a second copy on top of it.
 6. Give the user the two paths. Stop. Remind them to open a new chat and use **check-video**.

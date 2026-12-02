@@ -7,7 +7,7 @@ description: Starting point of the video skill pack for Antigravity (works with 
 
 This pack does one thing: it turns your clips and photos into a video with text, voice, and music, exported in vertical 9:16 and horizontal 16:9. **Scripts do the heavy work** (cutting, joining, drawing text, mixing music, measuring loudness). **The AI only does the light part**: it looks at a few sparse contact sheets and fills in a small plan file. That is how it saves the quota of the free plan.
 
-Conventions: **`<S>`** = the folder that holds this SKILL.md; **`<P>`** = the project folder (the folder the user has open in the app). On Mac type `python3`, on Windows type `python`. Each command is ONE command; run the next one only when it has finished.
+Conventions: **`<S>`** = the folder that holds this SKILL.md; **`<P>`** = the project folder (the folder the user has open in the app). `<PY>` = the pack's own Python: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (type it exactly like that, not inside quotes; an older manual install without this folder uses `python3` on Mac, `python` on Windows). Do not use the Mac's built-in `python3`: it is version 3.9, too old. Each command is ONE command; run the next one only when it has finished.
 
 **The `<S>` path must be exact**, taken from the skill's path line in the skill list; never shorten or guess it. Before the first command run `ls "<S>/scripts"` (Windows: `dir "<S>\scripts"`); if you do not see the scripts, stop and get the right path.
 
@@ -38,16 +38,16 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
    - **3. Interior video with a virtual host**: like type 2, plus 3 short host clips made in Google Flow (skill `virtual-host`).
    - **4. Automated virtual host**: one topic line in, a finished video out (skill `auto-host`).
 2. Which format? **Vertical 9:16** (TikTok, Reels, Shorts), **horizontal 16:9** (YouTube) or **both** (the default; one build makes both).
-3. Voice (types 2, 3, 4): **record it yourself** with a phone (the most real, recommended), **OmniVoice** (your own voice made on your computer from one 10-20 s sample; free, no data leaves the computer, about 7 GB to download the first time, slow on a CPU-only machine), or **Gemini** (only if you already have a Google AI Studio key from a project with no billing; about 10 requests a day, and Google may use the text you send to improve its products)? The computer's built-in voice was removed.
+3. Voice (types 2, 3, 4): **record it yourself** with a phone (the most real, recommended); **your own voice made on Google Colab** (free, easiest for beginners: just a 10-20 s sample and a Gmail account, Google's GPU does the work, nothing heavy downloaded to the computer); **voice files you already have** `cau-01.wav`... (for example made with the Colab notebook in the browser); **OmniVoice right on the computer** (no data leaves the computer, about 7 GB to download the first time, slow on a CPU-only machine); or **Gemini** (only if you already have a Google AI Studio key from a project with no billing; about 10 requests a day, and Google may use the text you send to improve its products)?
 
 Be honest with the user from the start: types 3 and 4 need host clips that **they make themselves in Google Flow**. Flow's free plan gives about 50 credits a day (about 5 clips) and in Vietnam the clips carry a visible watermark. This pack NEVER clicks Flow for them. If they do not want to use Flow, type 4 has a 0-cost mode: a still character picture with slow motion.
 
 ## Step 1: start the project
 
 ```
-python3 "<S>/scripts/init.py" --project "<P>"
+<PY> "<S>/scripts/init.py" --project "<P>"
 ```
-This makes the folders (`raw-clips`, `music`, `voice`, `host`, `plans`, `export`...) and checks the machine: Python 3.10+, ffmpeg, Pillow, font. If something is missing, tell the user how to install it; **do not install anything system-wide yourself**.
+This makes the folders (`raw-clips`, `music`, `voice`, `host`, `plans`, `export`...) and checks the machine: Python 3.10+, ffmpeg, Pillow, font. If something is missing, ask the user to paste the one-line install command again (README.md, Install) into Terminal (Mac) or PowerShell (Windows): it brings its own Python and ffmpeg into `~/.edit-ai`, no admin rights needed. **Do not install anything system-wide yourself** (no `brew`, no `winget`, no `sudo`).
 
 Ask the user to put things in the right place (real files inside the project folder, not shortcuts to an external drive):
 - their clips or photos into `raw-clips/`;

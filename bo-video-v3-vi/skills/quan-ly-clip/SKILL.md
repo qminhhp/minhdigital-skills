@@ -7,7 +7,7 @@ description: Quét thư mục clip và ảnh quay thô của người dùng, đ�
 
 Việc: biến thư mục `clip-goc/` thành `source/` (tên chuẩn `clip-01`, `clip-02`... hoặc tiền tố bạn đặt), `so-source.csv` (sổ) và `xem-nhe/` (bản 640 điểm ảnh để các bước sau đọc nhanh). Nhận cả clip lẫn ảnh. **Không xoá, không đổi tên, không di chuyển file gốc**: skill chỉ tạo bản sao (hoặc liên kết cứng nếu cùng ổ).
 
-Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. Mac gõ `python3`, Windows gõ `python`. Đường dẫn `<S>` lấy nguyên văn từ danh sách skill; trước lệnh đầu chạy `ls "<S>/scripts"`.
+Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. `<PY>` = Python riêng của bộ skill: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (gõ đúng như vậy, không để trong dấu ngoặc kép; máy cài kiểu cũ chưa có thư mục này thì dùng `python3` trên Mac, `python` trên Windows). Đừng dùng `python3` có sẵn của Mac: nó là bản 3.9, quá cũ. Đường dẫn `<S>` lấy nguyên văn từ danh sách skill; trước lệnh đầu chạy `ls "<S>/scripts"`.
 
 ## Quyền chạy lệnh: hỏi bình thường, đừng bảo người dùng tắt
 
@@ -33,7 +33,7 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 1. Kiểm thư mục dự án có `clip-goc/` và trong đó có file thật (không phải đường dẫn tắt trỏ ra ổ ngoài).
 2. Quét, đặt tiền tố theo nội dung (`chay`, `sofa`, `ban-an`, `clip`...). Tên mới hiện trên màn hình và trong sổ nên phải sạch: không tên công ty, khách, mã sản phẩm.
 ```
-python3 "<S>/scripts/quet.py" --du-an "<DA>" --tien-to chay
+<PY> "<S>/scripts/quet.py" --du-an "<DA>" --tien-to chay
 ```
    **Nhiều chủ đề trong một dự án** (ví dụ clip sofa lẫn clip chạy bộ): bỏ mỗi chủ đề vào MỘT thư mục con của `clip-goc/` (`clip-goc/sofa/`, `clip-goc/chay/`). Tên mới lấy theo thư mục con (`sofa-01`, `chay-01`...) và sổ ghi cột `bo` (bộ). Mỗi video về sau chỉ dùng clip của MỘT bộ; máy dựng từ chối clip ngoài bộ.
 3. Đọc kết cục in ra: bao nhiêu clip, bao nhiêu ảnh, cột cảnh báo (clip quá ngắn dưới 1,5 giây, độ phân giải thấp).

@@ -7,7 +7,7 @@ description: Soát chữ sẽ in lên video trước khi dựng: chặn từ vi 
 
 Soát bằng máy, không tốn hạn mức. Việc này **chạy tự động** mỗi lần dựng (từ cấm làm lệnh dựng dừng), skill này để chạy riêng khi người dùng muốn xem trước, hoặc soát chữ **thật sự đã in lên** video đã xuất.
 
-Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. Mac gõ `python3`, Windows gõ `python`. Trước lệnh đầu chạy `ls "<S>/scripts"`.
+Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. `<PY>` = Python riêng của bộ skill: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (gõ đúng như vậy, không để trong dấu ngoặc kép; máy cài kiểu cũ chưa có thư mục này thì dùng `python3` trên Mac, `python` trên Windows). Đừng dùng `python3` có sẵn của Mac: nó là bản 3.9, quá cũ. Trước lệnh đầu chạy `ls "<S>/scripts"`.
 
 ## Quyền chạy lệnh: hỏi bình thường, đừng bảo người dùng tắt
 
@@ -23,8 +23,8 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 
 1. Soát kế hoạch (chữ thẻ và lời đọc), hoặc chữ trong video đã xuất:
 ```
-python3 "<S>/scripts/soat-chu.py" "<DA>/ke-hoach/<tên>.json" --du-an "<DA>"
-python3 "<S>/scripts/soat-chu.py" "<DA>/xuat/<tên>-9x16.dung.json" --du-an "<DA>"
+<PY> "<S>/scripts/soat-chu.py" "<DA>/ke-hoach/<tên>.json" --du-an "<DA>"
+<PY> "<S>/scripts/soat-chu.py" "<DA>/xuat/<tên>-9x16.dung.json" --du-an "<DA>"
 ```
 2. Đọc ba nhóm kết quả:
    - **CẤM (phải sửa)**: vi phạm luật nội dung; sửa trong kế hoạch rồi chạy lại. Mã thoát 2.

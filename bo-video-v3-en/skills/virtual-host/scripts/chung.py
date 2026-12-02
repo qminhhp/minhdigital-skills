@@ -72,7 +72,24 @@ def S(key):
     return SCRIPT[key][1 if LANG == "en" else 0]
 
 
+def tim_tep(du_an, ten, *thu_muc):
+    """A file named on the command line: as given (absolute or from the current folder), else from the project folder,
+    else inside one of the given project sub-folders. Returns the first that exists, or the path as given."""
+    p = Path(ten)
+    if p.exists():
+        return p
+    if not p.is_absolute():
+        for g in (Path(du_an),) + tuple(D(du_an, t) for t in thu_muc):
+            if (g / p).exists():
+                return g / p
+    return p
+
+
 def PY():
+    """The command to show the user for running a script: the pack's own Python when it exists."""
+    v = NHA / "venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    if v.exists():
+        return str(v)
     return "python" if os.name == "nt" else "python3"
 
 
@@ -154,6 +171,10 @@ def can_thu_vien(*ten):
 
 
 def exe(ten):
+    """ffmpeg/ffprobe: the pack's own copy in <EDIT_AI_HOME>/bin first (put there by the one-line installer), then PATH."""
+    rieng = NHA / "bin" / (ten + (".exe" if os.name == "nt" else ""))
+    if rieng.is_file() and os.access(str(rieng), os.X_OK):
+        return str(rieng)
     p = shutil.which(ten)
     if p:
         return p
@@ -162,8 +183,8 @@ def exe(ten):
         ung = sorted(goc.glob("**/bin/%s.exe" % ten))
         if ung:
             return str(ung[-1])
-    raise Loi(_("THIẾU %s. Cài ffmpeg: Mac `brew install ffmpeg`; Windows chạy `python cai-dat.py --cai-ffmpeg`.",
-                "MISSING %s. Install ffmpeg: Mac `brew install ffmpeg`; Windows run `python cai-dat.py --install-ffmpeg`.") % ten)
+    raise Loi(_("THIẾU %s. Cách dễ nhất: dán lại dòng cài một dòng của bộ skill vào Terminal (Mac) hoặc PowerShell (Windows), nó tự tải ffmpeg riêng vào %s, không cần quyền quản trị. Xem mục Cài đặt trong README.md.",
+                "MISSING %s. Easiest: paste the pack's one-line install command again into Terminal (Mac) or PowerShell (Windows); it downloads a private ffmpeg into %s, no admin rights needed. See Install in README.md.") % (ten, NHA / "bin"))
 
 
 class _Khoa:

@@ -9,7 +9,7 @@ A product video where a virtual host appears **three very short times** (start, 
 
 Be honest with the user before starting: Flow's free plan gives about 50 credits a day (about 5 Veo 3.1 Lite clips of 8 seconds), not carried over; **in Vietnam the clips carry a visible watermark** that the free plan cannot remove; at peak hours (9 pm to midnight Vietnam time) free users may not be able to generate; Flow's help page states nothing about commercial use. Removing the watermark needs a paid plan. Figures read on 30 Nov 2026, they may change.
 
-Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. Mac: `python3`, Windows: `python`. Before the first command run `ls "<S>/scripts"`.
+Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. `<PY>` = the pack's own Python: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (type it exactly like that, not inside quotes; an older manual install without this folder uses `python3` on Mac, `python` on Windows). Do not use the Mac's built-in `python3`: it is version 3.9, too old. Before the first command run `ls "<S>/scripts"`.
 
 ## Permissions: ask normally, never tell the user to switch them off
 
@@ -43,7 +43,7 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 2. Write `host/host-shots.json` (copy `examples/host-shots.json`): `"character"` with `"desc"` (English, 1-2 sentences) and `"outfit"`; `"shots"` = 3 shots `open`, `middle`, `close`, each with a short English `"action"`, for example: stands next to the dining table, opens one palm towards the table, smiles. **Write only the action**; the machine adds the safety rules.
 3. Run:
 ```
-python3 "<S>/scripts/host-prompts.py" prompts host/host-shots.json --project "<P>"
+<PY> "<S>/scripts/host-prompts.py" prompts host/host-shots.json --project "<P>"
 ```
    The machine rejects actions with: pointing, speaking, text/signs/logos, revealing clothing. On an error, rewrite the action.
 4. It writes `host/flow-prompts.txt` (one image prompt + one prompt per clip) and `host/flow-guide.txt` (the click-by-click steps in Flow). Hand both to the user.
@@ -53,20 +53,20 @@ python3 "<S>/scripts/host-prompts.py" prompts host/host-shots.json --project "<P
 
 1. Check the clips: the machine finds where real motion starts, cuts the page-flip effect Veo sometimes adds at the end, and makes check images:
 ```
-python3 "<S>/scripts/host-check.py" --project "<P>"
+<PY> "<S>/scripts/host-check.py" --project "<P>"
 ```
 2. **Open** `host/check-kol-1.jpg`... (one tile every half second) and look for: a finger pointing straight at the camera, strange text or logos in the scene, extra fingers, a distorted face. Leave a bad clip out of the later steps (or ask the user to make it again).
 3. Write the lines following skill **voiceover** (its steps 2, 3 and 4: 6-8 lines, the user approves, make the voice). Then draft the product video:
 ```
-python3 "<S>/scripts/build.py" draft --project "<P>" --name interior-host --type host --lang en --lines plans/lines.txt --set <set-name> --music music/<track> --rules noi-that
+<PY> "<S>/scripts/build.py" draft --project "<P>" --name interior-host --type host --lang en --lines plans/lines.txt --set <set-name> --music music/<track> --rules noi-that
 ```
 4. Put the host in (2 s at the start, 1.5 s in the middle, 2 s at the end; the voice-over keeps running whatever the picture does):
 ```
-python3 "<S>/scripts/host-prompts.py" insert plans/interior-host.json --host kol-1,kol-2,kol-3 --project "<P>"
+<PY> "<S>/scripts/host-prompts.py" insert plans/interior-host.json --host kol-1,kol-2,kol-3 --project "<P>"
 ```
 5. Build both formats:
 ```
-python3 "<S>/scripts/build.py" build "<P>/plans/interior-host.json" --project "<P>"
+<PY> "<S>/scripts/build.py" build "<P>/plans/interior-host.json" --project "<P>"
 ```
    Vertical clips in the horizontal format are centred over a blurred copy of the same shot. The host should stay under about half of the running time (the machine warns when over).
 6. Give the paths; remind the user to open a new chat and use **check-video**.

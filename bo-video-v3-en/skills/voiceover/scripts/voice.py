@@ -4,6 +4,11 @@
 Modes (--mode / --che-do)
   own        you recorded it yourself (best): put cau-01.wav... (one file per sentence) OR one long recording (any audio file) in the voice folder.
              A single long recording is split at the pauses; it must contain exactly the sentences of the plan, in order.
+  colab      YOUR voice cloned with OmniVoice on a FREE Google Colab GPU (T4), driven by Google's official Colab CLI: the
+             easiest way for a beginner (fast, nothing heavy on your computer). Needs a Google account; sign in once
+             (--dang-nhap-colab, then --ma-colab CODE). Same voice sample as omnivoice. The sample and the lines are sent to Google Colab.
+  co-san     ready-made voice files already in the voice folder: cau-01.wav, cau-02.wav... (e.g. made in the Colab notebook):
+             only checked, trimmed and levelled, no new voice is made.
   omnivoice  free, on your own computer, nothing is sent out: clones YOUR voice from one 10-20 s sample (voice/mau/mau.wav (EN pack: voice/sample/sample.wav)) with the
              "Tao giong" app's OmniVoice engine, then reads every sentence. First run downloads ~7 GB; CPU-only machines are slow.
   gemini     Gemini text-to-speech with YOUR OWN Google AI Studio key. Free only while the key's project has NO billing account
@@ -26,6 +31,7 @@ from pathlib import Path
 
 import chung
 chung.vao_venv()
+import colab_eai
 from chung import _, S, Loi, D, norm, ffmpeg, doc_json, ghi_json, TYPES
 
 MODEL = "gemini-3.8-flash-tts"
@@ -152,15 +158,12 @@ def omnivoice_all(files, ss, lang, out, tam, redo):
     if not py:
         raise Loi(_("Chưa có bộ giọng OmniVoice. Cài ứng dụng \"Tạo giọng\" của minhdigital (miễn phí, chạy trên máy, tải khoảng 7 GB, cần 15 GB ổ trống) bằng đúng một lệnh rồi chạy lại. Đọc file cài trước khi chạy:\n%s\n(Đã cài ở chỗ khác thì đặt biến OMNIVOICE_PYTHON trỏ tới python của nó.)",
                     "OmniVoice is not installed. Install minhdigital's \"Tao giong\" app (free, runs on your computer, about 7 GB download, 15 GB free disk needed) with exactly one command, then run again. Read the installer before you run it:\n%s\n(Installed elsewhere? Set OMNIVOICE_PYTHON to its python.)") % omni_cai_lenh())
-    mau_ten = "sample" if chung.LANG == "en" else "mau"
-    mdir = out / mau_ten
-    srcs = [p for p in sorted(mdir.iterdir()) if p.suffix.lower() in chung.AUDIO_EXT] if mdir.exists() else []
+    srcs, txtf, mdir = find_sample(out)
     if not srcs:
         raise Loi(_("Chưa có giọng mẫu. Thu 10-20 giây bạn nói liền, tự nhiên, chỗ yên tĩnh (đọc một đoạn văn bất kỳ, đầu và cuối có nửa giây im lặng), chép vào %s/mau.wav (m4a, mp3 cũng được). Nên ghi lời đã nói vào %s/mau.txt để máy khỏi tải thêm bộ nghe chữ. Chỉ dùng giọng của chính bạn hoặc người đã đồng ý.",
                     "No voice sample yet. Record 10-20 s of yourself speaking continuously and naturally in a quiet place (read any paragraph, with half a second of silence at the start and the end) and copy it to %s/sample.wav (m4a, mp3 also fine). Better write what you said into %s/sample.txt so the machine does not have to download the speech-to-text model. Use only your own voice or someone's who agreed.") % (mdir, mdir))
     if len(srcs) > 1:
         raise Loi(_("Có %d file trong %s. Để đúng MỘT file giọng mẫu.", "%d files in %s. Keep exactly ONE voice sample file.") % (len(srcs), mdir))
-    txtf = mdir / (mau_ten + ".txt")
     mau24 = tam / "mau24.wav"
     ffmpeg(["-i", srcs[0], "-vn", "-ac", 1, "-ar", 24000, "-c:a", "pcm_s16le", mau24], han=300)
     job = {"mau": str(mau24), "mau_txt": txtf.read_text(encoding="utf-8").strip() if txtf.exists() else "", "lang": lang,
@@ -176,6 +179,63 @@ def omnivoice_all(files, ss, lang, out, tam, redo):
     if r.returncode:
         raise Loi(_("OmniVoice báo lỗi (xem dòng trên). Câu đã tạo được giữ lại; chạy lại cùng lệnh để làm tiếp.",
                     "OmniVoice reported an error (see the line above). Finished sentences are kept; run the same command again to continue."))
+    for f, _s in todo:
+        raw = Path(str(f) + ".raw.wav")
+        chung.to_wav48(raw, f)
+        raw.unlink()
+        polish(f)
+        print("  %s %.1f s" % (f.name, chung.wav_dai(f)))
+
+
+SAMPLE_NAMES = ("giong-mau", "mau", "sample", "voice-sample")
+
+
+def is_sample(p):
+    return p.stem.lower() in SAMPLE_NAMES
+
+
+def find_sample(out):
+    """Voice sample: <voice>/mau/mau.wav (EN: voice/sample/sample.wav) or a file giong-mau.* / voice-sample.* straight in the voice folder.
+    Returns (audio files found, text file of what the sample says, folder)."""
+    mau_ten = "sample" if chung.LANG == "en" else "mau"
+    mdir = out / mau_ten
+    srcs = [p for p in sorted(mdir.iterdir()) if p.suffix.lower() in chung.AUDIO_EXT] if mdir.exists() else []
+    if srcs:
+        return srcs, mdir / (mau_ten + ".txt"), mdir
+    loose = [p for p in sorted(out.iterdir()) if p.suffix.lower() in chung.AUDIO_EXT and is_sample(p)] if out.exists() else []
+    if loose:
+        return loose, loose[0].with_suffix(".txt"), out
+    return [], mdir / (mau_ten + ".txt"), mdir
+
+
+def colab_all(files, ss, lang, out, tam, redo):
+    """Make every missing sentence with OmniVoice on a free Colab GPU (one VM, stopped at the end)."""
+    todo = [(f, s) for f, s in zip(files, ss) if redo or not f.exists()]
+    for f in files:
+        if f.exists() and not redo:
+            print("  %s %s" % (f.name, _("(đã có, giữ nguyên)", "(exists, kept)")))
+    if not todo:
+        return
+    srcs, txtf, mdir = find_sample(out)
+    if not srcs:
+        raise Loi(_("Chưa có giọng mẫu. Thu 10-20 giây bạn nói liền, tự nhiên, chỗ yên tĩnh (đầu và cuối có nửa giây im lặng), chép vào %s/mau.wav "
+                    "(m4a, mp3 cũng được; hoặc đặt tên giong-mau.wav ngay trong %s). Gõ đúng lời đã nói vào tệp .txt cùng tên (một dòng). Chỉ dùng giọng của chính bạn hoặc người đã đồng ý.",
+                    "No voice sample yet. Record 10-20 s of yourself speaking continuously in a quiet place (half a second of silence at both ends) and copy it to %s/sample.wav "
+                    "(m4a, mp3 also fine; or name it voice-sample.wav right in %s). Type what you said into a .txt file with the same name (one line). Use only your own voice or someone's who agreed.") % (mdir, out))
+    if len(srcs) > 1:
+        raise Loi(_("Có %d file giọng mẫu (%s). Để đúng MỘT file.", "%d voice sample files (%s). Keep exactly ONE.") % (len(srcs), ", ".join(p.name for p in srcs)))
+    mau24 = tam / "mau24.wav"
+    ffmpeg(["-i", srcs[0], "-vn", "-ac", 1, "-ar", 24000, "-c:a", "pcm_s16le", mau24], han=300)
+    mau_txt = txtf.read_text(encoding="utf-8").strip() if txtf.exists() else ""
+    if not mau_txt:
+        print(_("LƯU Ý: chưa có lời của giọng mẫu (%s): máy ảo sẽ tự nghe mẫu, lâu hơn khoảng 1 phút.", "NOTE: no text for the voice sample (%s): the VM will listen to it itself, about 1 minute longer.") % txtf.name)
+    print(_("LƯU Ý: giọng mẫu và lời đọc được gửi lên máy ảo Google Colab của tài khoản bạn để tạo giọng, rồi máy ảo bị tắt.",
+            "NOTE: the voice sample and the lines are sent to the Google Colab VM of your account to make the voice; the VM is stopped afterwards."))
+    items = [(str(f) + ".raw.wav", chung.chu_tron(s)) for f, s in todo]
+    colab_eai.make_voices(items, mau24, mau_txt, lang, tam, int(time.time()))
+    thieu = [Path(r).name for r, _s in items if not Path(r).exists()]
+    if thieu:
+        raise Loi(_("Colab trả về thiếu %d câu (%s). Chạy lại cùng lệnh để làm tiếp các câu thiếu.", "Colab returned %d sentences short (%s). Run the same command again to make the missing ones.") % (len(thieu), ", ".join(thieu)))
     for f, _s in todo:
         raw = Path(str(f) + ".raw.wav")
         chung.to_wav48(raw, f)
@@ -243,19 +303,32 @@ def split_recording(src, n, outdir, tam):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=__import__("argparse").RawDescriptionHelpFormatter)
-    ap.add_argument("plan", help="plan .json or a .txt file with one spoken sentence per line")
+    ap.add_argument("plan", nargs="?", help="plan .json or a .txt file with one spoken sentence per line")
     ap.add_argument("--du-an", "--project", dest="du_an")
-    ap.add_argument("--che-do", "--mode", dest="mode", default="own", choices=["own", "tu-thu", "omnivoice", "gemini", "system", "none", "khong"])
+    ap.add_argument("--che-do", "--mode", dest="mode", default="own", choices=["own", "tu-thu", "colab", "co-san", "ready", "omnivoice", "gemini", "system", "none", "khong"])
+    ap.add_argument("--dang-nhap-colab", "--colab-login", dest="colab_login", action="store_true", help="sign in to Google Colab once (prints a link)")
+    ap.add_argument("--ma-colab", "--colab-code", dest="colab_code", help="the code Google showed after the sign-in link")
     ap.add_argument("--giong", "--voice", dest="voice", default="Kore", help="Gemini voice name (default Kore)")
     ap.add_argument("--model", dest="model", default="flash", help="Gemini model: flash (gemini-3.8-flash-tts, default), lite (gemini-3.8-flash-lite-tts) or a full model name")
     ap.add_argument("--kieu", "--style", dest="style", default="", help="Gemini speaking style, e.g. 'warm and calm'")
     ap.add_argument("--ngon-ngu", "--lang", dest="lang", default="vi", help="language of a .txt lines file (vi or en)")
     ap.add_argument("--lam-lai", "--redo", dest="redo", action="store_true", help="redo sentences even if the file exists")
     args = ap.parse_args()
+    if args.colab_code:
+        colab_eai.login_finish(args.colab_code)
+        return
+    if args.colab_login:
+        colab_eai.login_start(interactive=sys.stdin is not None and sys.stdin.isatty())
+        if not (sys.stdin is not None and sys.stdin.isatty()):
+            print(_("AI: đưa nguyên link trên cho người dùng, chờ họ dán mã vào chat, rồi chạy cùng lệnh này với --ma-colab \"<MÃ>\" thay cho --dang-nhap-colab.",
+                    "AI: give the user the link above exactly, wait for them to paste the code into the chat, then run this same command with --colab-code \"<CODE>\" instead of --colab-login."))
+        return
+    if not args.plan:
+        raise Loi(_("Thiếu tệp lời (vd ke-hoach/loi.txt).", "Missing the lines file (e.g. plans/lines.txt)."))
     du_an = chung.du_an_tu_dong(args.du_an)
-    plan_p = Path(args.plan)
+    plan_p = chung.tim_tep(du_an, args.plan, "ke-hoach")
     if not plan_p.exists():
-        plan_p = D(du_an, "ke-hoach") / args.plan
+        raise Loi(_("Không thấy tệp lời %s (tính từ thư mục dự án %s).", "Cannot find the lines file %s (looked from the project folder %s).") % (args.plan, du_an))
     if plan_p.suffix.lower() == ".txt":
         ss = []
         for ln in plan_p.read_text(encoding="utf-8").splitlines():
@@ -267,7 +340,7 @@ def main():
         plan = norm(doc_json(plan_p))
         lang = str(plan.get("language", "vi")).lower()[:2]
         ss = sentences(plan)
-    mode = {"tu-thu": "own", "khong": "none"}.get(args.mode, args.mode)
+    mode = {"tu-thu": "own", "khong": "none", "ready": "co-san"}.get(args.mode, args.mode)
     if mode == "system":
         raise Loi(_("Chế độ system (giọng có sẵn của máy tính) đã BỎ ngày 01/12/2026. Dùng: (1) own, tự thu (khuyên dùng), (2) omnivoice, giọng của chính bạn tạo trên máy, miễn phí, hoặc (3) gemini nếu bạn có khoá AI Studio.",
                     "Mode system (the computer's built-in voice) was REMOVED on 01/12/2026. Use: (1) own, record yourself (recommended), (2) omnivoice, your own voice made on your computer, free, or (3) gemini if you have an AI Studio key."))
@@ -281,7 +354,27 @@ def main():
     t0 = time.time()
     n = len(ss)
     files = [out / ("cau-%02d.wav" % (i + 1)) for i in range(n)]
-    if mode == "own":
+    if mode == "co-san":
+        have = [f for f in files if f.exists()]
+        if len(have) < n:
+            sub = [p for p in out.rglob("cau-*.wav") if p.parent != out]
+            goi_y = (_(" Thấy file câu nằm trong thư mục con %s: chép các file cau-NN.wav ra thẳng thư mục giong/.", " Found sentence files inside the sub-folder %s: move the cau-NN.wav files straight into voice/.") % sub[0].parent) if sub else ""
+            raise Loi(_("Chế độ co-san cần đủ %d file cau-01.wav đến cau-%02d.wav trong %s (mỗi câu của lời một file, đúng thứ tự). Đang thiếu: %s.%s",
+                        "Mode ready needs all %d files cau-01.wav to cau-%02d.wav in %s (one per line, in order). Missing: %s.%s")
+                      % (n, n, out, ", ".join(f.name for f in files if not f.exists()), goi_y))
+        du = sorted(p.name for p in out.glob("cau-*.wav") if p not in files)
+        if du:
+            print(_("CHÚ Ý: có file thừa %s (lời chỉ có %d câu): máy bỏ qua chúng.", "NOTE: extra files %s (the lines have only %d sentences): ignored.") % (", ".join(du), n))
+        print(_("Dùng giọng có sẵn, không tạo giọng mới: chỉ đổi về 48 kHz, cắt lặng thừa, chỉnh mức to.", "Using the ready-made voice, no new voice is made: only converted to 48 kHz, trimmed and levelled."))
+        for f in files:
+            tmp = Path(str(f) + ".t.wav")
+            chung.to_wav48(f, tmp)
+            tmp.replace(f)
+            polish(f)
+            print("  %s %.1f s" % (f.name, chung.wav_dai(f)))
+    elif mode == "colab":
+        colab_all(files, ss, lang, out, tam, args.redo)
+    elif mode == "own":
         have = [f for f in files if f.exists()]
         if len(have) == n:
             for f in files:
@@ -290,7 +383,11 @@ def main():
                 tmp.replace(f)
                 polish(f)
         else:
-            recs = [p for p in sorted(out.iterdir()) if p.suffix.lower() in chung.AUDIO_EXT and not re.match(r"cau-\d+\.wav$", p.name)]
+            recs = [p for p in sorted(out.iterdir()) if p.suffix.lower() in chung.AUDIO_EXT and not re.match(r"cau-\d+\.wav$", p.name) and not is_sample(p)]
+            if have and not recs:
+                thieu = [f.name for f in files if not f.exists()]
+                raise Loi(_("Thư mục giong/ có %d/%d file câu, còn thiếu: %s. Lời có %d câu thì cần đủ cau-01.wav đến cau-%02d.wav (đúng thứ tự lời).",
+                            "The voice/ folder has %d/%d sentence files, missing: %s. %d lines need cau-01.wav to cau-%02d.wav (in the order of the lines).") % (len(have), n, ", ".join(thieu), n, n))
             if not recs:
                 raise Loi(_("Thư mục giong/ chưa có gì. Thu lời đọc (điện thoại cũng được) rồi chép vào đây, hoặc dùng --che-do omnivoice / gemini.",
                             "The voice/ folder is empty. Record the lines (a phone is fine) and copy the file here, or use --mode omnivoice / gemini."))

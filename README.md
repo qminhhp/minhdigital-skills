@@ -88,7 +88,16 @@ Mọi agent đọc được `SKILL.md` (frontmatter có `name` và `description`
 
 ### Bộ dựng video v3 (Antigravity, Claude Code, Codex)
 
-Hai bộ tự chứa, mỗi bộ có bộ cài riêng (`cai-dat.py`), font và mười skill; làm 4 loại video, mỗi loại ra khổ dọc 9:16 và ngang 16:9, tiết kiệm hạn mức gói miễn phí (script làm phần nặng, AI chỉ điền kế hoạch nhỏ). Giọng đọc có ba cách: tự thu bằng điện thoại, OmniVoice (giọng của chính bạn tạo trên máy, miễn phí, lần đầu tải khoảng 7 GB) hoặc Gemini (cần khoá Google AI Studio của dự án không gắn thanh toán, khoảng 10 lượt mỗi ngày).
+Hai bộ tự chứa, mỗi bộ có bộ cài riêng (`cai-dat.py`), font và mười skill; làm 4 loại video, mỗi loại ra khổ dọc 9:16 và ngang 16:9, tiết kiệm hạn mức gói miễn phí (script làm phần nặng, AI chỉ điền kế hoạch nhỏ). Giọng đọc: tự thu bằng điện thoại; giọng của chính bạn tạo bằng OmniVoice trên GPU miễn phí của Google Colab (công cụ dòng lệnh Colab chính chủ, dễ nhất cho người mới) hoặc ngay trên máy; file giọng có sẵn `cau-01.wav`...; hoặc Gemini (cần khoá Google AI Studio của dự án không gắn thanh toán).
+
+**Cài một dòng (bản 6, khuyên dùng)**: tự lấy Python 3.12 và ffmpeg riêng vào `~/.edit-ai`, không cần quyền quản trị, mặc định chỉ cài cho Antigravity. Mã nguồn bộ cài ở [`cai/`](cai/).
+
+| | Mac (Terminal) | Windows (PowerShell) |
+|---|---|---|
+| Tiếng Việt | `curl -fsSL https://minhdigital.com/cai/dung-video.sh \| bash` | `irm https://minhdigital.com/cai/dung-video.ps1 \| iex` |
+| English | `curl -fsSL https://minhdigital.com/cai/edit-videos.sh \| bash` | `irm https://minhdigital.com/cai/edit-videos.ps1 \| iex` |
+
+Cài thủ công (máy đã có Python 3.10+ và ffmpeg):
 
 | Thư mục | Ngôn ngữ | Cài |
 |---|---|---|
@@ -133,6 +142,7 @@ Hai bộ tự chứa, mỗi bộ có bộ cài riêng (`cai-dat.py`), font và m
 
 ## Thay đổi
 
+- **02/12/2026, bộ dựng video v3 lên bản 6**: cài bằng đúng một dòng (Mac `curl ... | bash`, Windows `irm ... | iex`), tự lấy Python 3.12 (qua uv) và ffmpeg 9.1 bản tĩnh (kiểm sha256) vào `~/.edit-ai`, không cần quyền quản trị, chạy lại an toàn; mọi script dùng ffmpeg trong `~/.edit-ai/bin` trước; thêm giọng OmniVoice trên GPU Colab miễn phí bằng công cụ dòng lệnh Colab chính chủ (`--che-do colab`) và dùng file giọng có sẵn (`--che-do co-san`).
 - **01/12/2026, bộ dựng video v3 lên bản 5** (`bo-video-v3-vi/`, `bo-video-v3-en/`): sửa ba lỗi lặp lại thấy khi chạy thật và dạy máy soát bắt được cả ba.
   - Dấu `*` thừa trên chữ in lên hình (như "RUN SLOWLY*,"): chữ được tách bằng bộ đọc ký hiệu riêng, markdown AI hay để lọt vào (`**đậm**`, `_nghiêng_`, `` `mã` ``, `#`) bị làm sạch ở mọi chữ in; soát video có mục C5 kiểm chữ máy thật sự vẽ.
   - Clip lạc chủ đề (clip chạy bộ lọt vào video sofa): clip có "bộ", mỗi video khai `"bo"`, máy từ chối clip ngoài bộ; soát video mục C7.
@@ -166,6 +176,6 @@ Vietnamese-language skills for AI coding agents (Claude Code and any agent that 
 
 Install: copy a folder from `skills/` into `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`) or into your agent's skill directory, then restart the agent. Each `SKILL.md` lists its dependencies, what has been tested, and its warnings. Skills that automate web UIs may violate a service's terms and can get an account restricted; use them at your own risk. Not legal advice. License: free to use and modify for your own work; no resale (see LICENSE). Contact: minhdigital.com.
 
-Every skill in this repo is free and complete; there is no paid tier. The repo also holds two self-contained video packs (`bo-video-v3-vi/` in Vietnamese, `bo-video-v3-en/` in English). Each ships its own installer (`cai-dat.py`), fonts and ten skills for Antigravity, Claude Code and Codex; install with `python3 bo-video-v3-en/cai-dat.py --only claude`. The voice-over has three ways: record it yourself, OmniVoice (your own voice made on your computer, free, about 7 GB to download the first time) or Gemini (needs a Google AI Studio key from a project with no billing, about 10 requests a day).
+Every skill in this repo is free and complete; there is no paid tier. The repo also holds two self-contained video packs (`bo-video-v3-vi/` in Vietnamese, `bo-video-v3-en/` in English). Each ships its own installer (`cai-dat.py`), fonts and ten skills for Antigravity, Claude Code and Codex; the easiest install is one line that brings its own Python and ffmpeg (Mac: `curl -fsSL https://minhdigital.com/cai/edit-videos.sh | bash`; Windows PowerShell: `irm https://minhdigital.com/cai/edit-videos.ps1 | iex`; source in `cai/`), or by hand with `python3 bo-video-v3-en/cai-dat.py --only claude`. The voice-over: record it yourself, your own voice made with OmniVoice on a free Google Colab GPU (Google's official Colab CLI) or on your computer, ready-made voice files, or Gemini (needs a Google AI Studio key from a project with no billing).
 
 Changelog (1 Dec 2026): video pack v3 is now version 5. It fixes three repeated faults and the checker catches them: a stray `*` burned into on-screen text, clips from the wrong topic (set) slipping into a video, and the same piece of a clip used twice; white text over a bright picture now gets a dark band. The checker has 18 checks (13 before).

@@ -1,7 +1,5 @@
 # Bộ skill dựng video v3 (Antigravity và Claude Code)
 
-> Cài từ kho GitHub `qminhhp/minhdigital-skills`: `git clone https://github.com/qminhhp/minhdigital-skills.git` rồi `python3 minhdigital-skills/bo-video-v3-vi/cai-dat.py --chi claude`. Đoạn dưới mô tả cách cài bằng một dòng từ trang minhdigital.com; cả hai cách cho cùng kết quả.
-
 Bộ skill này giúp người mới làm **4 loại video**, mỗi loại ra cả **khổ dọc 9:16** và **khổ ngang 16:9**:
 
 1. Clip chạy bộ: thẻ chữ vàng + nhạc trên cảnh chạy.
@@ -11,33 +9,55 @@ Bộ skill này giúp người mới làm **4 loại video**, mỗi loại ra c�
 
 Cách làm để **tiết kiệm hạn mức** của gói miễn phí: **script làm phần nặng** (cắt, ghép, vẽ chữ, trộn nhạc, đo âm lượng -14 LUFS), AI chỉ nhìn vài tấm lưới ảnh thưa và điền một tệp kế hoạch nhỏ. Chạy được trên Mac và Windows. Dùng với Antigravity, Claude Code hoặc Codex.
 
-## Cài đặt (một dòng)
+## Cài đặt: dán đúng MỘT dòng (bản 6)
 
-Cần Python 3.10 trở lên và ffmpeg (xem mục "Máy cần có" bên dưới). Dán đúng một dòng vào Terminal (Mac) hoặc PowerShell (Windows). Bạn nên đọc dòng lệnh trước khi chạy: nó tải file zip về thư mục Downloads, giải nén, rồi chạy bộ cài. Bộ cài **không cài gì toàn máy**.
+Không cần cài Python hay ffmpeg trước, không cần mật khẩu máy. Dòng lệnh tự lấy mọi thứ vào **một thư mục riêng `~/.edit-ai`** (Windows: `C:\Users\<tên bạn>\.edit-ai`), không đụng Python hay ffmpeg sẵn có của máy, không sửa tệp cấu hình nào. Mặc định chỉ cài skill cho **Antigravity**.
 
-**Chỉ cho Antigravity** (khuyên dùng nếu bạn chỉ dùng Antigravity):
+**Mac**: mở ứng dụng **Terminal** (bấm Command + Space, gõ Terminal, Enter), dán dòng này rồi bấm Enter:
+```
+curl -fsSL https://minhdigital.com/cai/dung-video.sh | bash
+```
+**Windows**: bấm phím Windows, gõ **PowerShell**, mở nó (không cần "Run as administrator"), dán dòng này rồi bấm Enter:
+```
+irm https://minhdigital.com/cai/dung-video.ps1 | iex
+```
+
+Nên đọc dòng lệnh trước khi chạy (mở đúng link đó trong trình duyệt là thấy toàn bộ script). Nó làm 6 chặng và in từng chặng bằng tiếng Việt:
+1. Tải bộ skill (zip này), kiểm mã sha256.
+2. Tải **uv** (công cụ lấy Python của Astral, bản 0.13.8, từ trang phát hành chính thức trên GitHub), kiểm sha256.
+3. uv lấy **Python 3.12 riêng** (bản dựng chính thức python-build-standalone, uv tự kiểm mã) + môi trường riêng + **Pillow**.
+4. Tải **ffmpeg + ffprobe 9.1** bản tĩnh, kiểm sha256: Mac từ [ffmpeg.martin-riedl.de](https://ffmpeg.martin-riedl.de) (chip Apple và chip Intel, bản đã ký); Windows bản "essentials" của [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) (bản lưu trên GitHub GyanD/codexffmpeg). Cả hai đều là nguồn được trang ffmpeg.org giới thiệu hoặc dẫn tới. Mã sha256 ghi sẵn trong script, tải về sai một byte là dừng.
+5. Kiểm lần cuối (chạy thử ffmpeg, Python).
+6. Chép 10 skill cho Antigravity, rồi in **CÀI XONG**, danh sách skill và câu "Thoát Antigravity (Command + Q) rồi mở lại".
+
+**Đo thật 02/12/2026** (mạng cáp quang nhà, máy sạch giả lập): Mac chip Apple khoảng 15-20 giây, tải khoảng 100 MB, chiếm khoảng 270 MB ổ; nhánh Mac chip Intel khoảng 45 giây, tải khoảng 110 MB; Windows 10 64-bit khoảng 35 giây, tải khoảng 155 MB (ffmpeg Windows nặng hơn), chiếm khoảng 350 MB ổ. Mạng chậm thì lâu hơn theo tỉ lệ (ví dụ mạng 10 Mbps: khoảng 2-3 phút).
+
+**Chạy lại an toàn**: dán lại đúng dòng đó bất cứ lúc nào (cài lại, sửa lỗi, mạng rớt giữa chừng). Thứ đã có không tải lại; skill đã đúng bản này thì giữ nguyên. **Không bao giờ đè skill cùng tên khác bản**: gặp thì dừng, không chép gì, in danh sách và dòng lệnh để thay nếu bạn muốn (khi thay, bản cũ được cất ở `~/.edit-ai/sao-luu-skill/`) (Mac: `curl -fsSL https://minhdigital.com/cai/dung-video.sh | EDIT_AI_THAY=1 bash`; Windows: `$env:EDIT_AI_THAY="1"; irm https://minhdigital.com/cai/dung-video.ps1 | iex`).
+
+Cài cho trợ lý khác: Mac thêm `EDIT_AI_CHI=claude` (hoặc `codex`, `antigravity,claude`) ngay trước chữ `bash`; Windows chạy `$env:EDIT_AI_CHI="claude"` trước dòng `irm`.
+
+**Gỡ**: xoá thư mục `~/.edit-ai` và các thư mục skill in ra lúc cài (`~/.gemini/config/skills/<tên skill>`...).
+
+Cài xong, **thoát hẳn Antigravity rồi mở lại**, nói với AI: "Dùng skill dung-video-antigravity để giúp tôi bắt đầu".
+
+### Cách thủ công (khi không muốn dùng dòng lệnh trên)
+
+Máy phải có sẵn Python 3.10 trở lên và ffmpeg (bạn tự cài). Mac có sẵn `python3` bản 3.9 là quá cũ.
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v5.zip && unzip -oq dung-video-antigravity-v5.zip && python3 dung-video-antigravity/cai-dat.py --chi antigravity
+cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v6.zip && unzip -oq dung-video-antigravity-v6.zip && python3 dung-video-antigravity/cai-dat.py --chi antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v5.zip -OutFile dung-video-antigravity-v5.zip; Expand-Archive -Force dung-video-antigravity-v5.zip .; py -3 dung-video-antigravity\cai-dat.py --chi antigravity
+cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v6.zip -OutFile dung-video-antigravity-v6.zip; Expand-Archive -Force dung-video-antigravity-v6.zip .; py -3 dung-video-antigravity\cai-dat.py --chi antigravity
 ```
-
-Muốn cài cho mọi trợ lý tìm thấy trên máy (Antigravity, Claude Code, Codex): bỏ phần `--chi antigravity`. Chỉ Claude Code: `--chi claude`. Chỉ Codex: `--chi codex`.
-
-**Bộ cài không bao giờ đè skill cùng tên.** Nếu thấy skill cùng tên đã có, nó dừng lại, không chép gì, liệt kê chỗ trùng và hỏi bạn: thay bằng bản mới (chạy lại thêm `--thay`), chỉ cài cho một trợ lý (`--chi ...`), hay chép sang thư mục khác (`--dich THƯ-MỤC`). Tên skill v3 khác tên bộ cũ nên thường không trùng.
-
-Các tuỳ chọn khác: `--nha THƯ-MỤC` (nơi đặt môi trường Python riêng và font, mặc định `~/.edit-ai`; nếu đổi, đặt biến môi trường `EDIT_AI_HOME` cho khớp), `--chi-chep` (chỉ chép skill), `--chi-kiem` (chỉ kiểm máy), `--cai-ffmpeg` (Windows: tải ffmpeg riêng cho tài khoản của bạn).
-
-Cài xong, **mở lại ứng dụng**, rồi nói với AI: "Dùng skill dung-video-antigravity để giúp tôi bắt đầu".
+Bỏ `--chi antigravity` để cài cho mọi trợ lý tìm thấy (Antigravity, Claude Code, Codex); `--chi claude` hoặc `--chi codex` để chọn một. Gặp skill cùng tên khác bản thì bộ cài dừng và hỏi: thay (`--thay`), chỉ cài cho một trợ lý (`--chi ...`), hay chép sang thư mục khác (`--dich THƯ-MỤC`). Tuỳ chọn khác: `--nha THƯ-MỤC` (nơi đặt môi trường Python riêng và font, mặc định `~/.edit-ai`; đổi thì đặt biến `EDIT_AI_HOME` cho khớp), `--chi-chep`, `--chi-kiem`, `--cai-ffmpeg` (Windows: tải ffmpeg riêng cho tài khoản của bạn).
 
 ## Máy cần có
-- Python 3.10+ (Windows: tick "Add Python to PATH" khi cài; dùng `python` hoặc `py -3`; Mac dùng `python3`).
-- ffmpeg (Mac: `brew install ffmpeg`; Windows: `python cai-dat.py --cai-ffmpeg`).
-- Bộ cài tự tạo môi trường Python riêng và cài Pillow (thư viện vẽ chữ). Mặt người trong cảnh được máy tránh chữ nếu cài thêm OpenCV (tuỳ chọn): `pip install opencv-python-headless` trong môi trường riêng; không có thì chữ đặt ở vị trí cố định.
+- Cài bằng dòng lệnh một dòng: chỉ cần mạng, khoảng 1,5 GB ổ trống (Mac) hoặc 2 GB (Windows), macOS 11 trở lên hoặc Windows 10/11 64-bit.
+- Script trong skill tự dùng Python riêng (`~/.edit-ai/venv`) và ffmpeg riêng (`~/.edit-ai/bin`) trước, rồi mới tới bản có sẵn trên máy.
+- Mặt người trong cảnh được máy tránh chữ nếu cài thêm OpenCV (tuỳ chọn): Mac `~/.edit-ai/venv/bin/python -m pip install opencv-python-headless`; Windows `~\.edit-ai\venv\Scripts\python.exe -m pip install opencv-python-headless`. Không có thì chữ đặt ở vị trí cố định.
 
 ## Các skill trong bộ
 
@@ -77,12 +97,18 @@ Luồng chung: quản lý clip → đọc clip tiết kiệm → một skill d�
 
 - **Antigravity bản miễn phí có hạn mức theo tuần**, Google không công bố con số, và hạn mức tính theo lượng việc AI làm. Bộ skill được thiết kế để AI làm ít (xem phần trên) nhưng **chưa có số đo cho gói miễn phí**: các lần thử chạy trên gói Google AI Pro.
 - **Clip người dẫn (loại 3, 4) làm bằng Google Flow, bạn tự bấm.** Bản miễn phí khoảng 50 credit/ngày (khoảng 5 clip), ở Việt Nam có hình mờ. Không cho phần mềm hay AI tự bấm Flow thay bạn. Có chế độ 0 đồng dùng ảnh chuyển động (không phải người nói thật).
-- **Giọng đọc** (ba cách, theo thứ tự): (1) **tự thu** bằng điện thoại, thật nhất; (2) **OmniVoice**: giọng của chính bạn tạo trên máy từ một đoạn mẫu 10-20 giây, miễn phí, không gửi dữ liệu đi đâu, lần đầu tải khoảng 7 GB, không cần card đồ hoạ, máy chỉ có CPU thì chậm; (3) **Gemini** trong Google AI Studio, chỉ miễn phí khi dự án của khoá KHÔNG gắn tài khoản thanh toán (gắn là bị tính tiền từ lần đầu), khoảng 10 lượt mỗi ngày mỗi model, Google có thể dùng chữ bạn gửi để cải thiện sản phẩm, đừng đưa nội dung riêng tư. Giọng có sẵn của máy tính đã bỏ từ 01/12/2026.
+- **Giọng đọc** (theo thứ tự gợi ý): (1) **tự thu** bằng điện thoại, thật nhất; (2) **Google Colab**: giọng của chính bạn tạo bằng OmniVoice trên máy GPU T4 miễn phí của Google, dễ nhất cho người mới (đăng nhập Gmail một lần bằng link + mã; đo 03/12: 7 câu mất khoảng 7 phút, phần lớn là chờ Google cấp máy GPU, tạo giọng chỉ 15 giây; giọng mẫu và lời được gửi lên máy ảo Colab của tài khoản bạn; GPU miễn phí có giới hạn theo ngày Google không công bố; mỗi tài khoản một phiên một lúc, không tạo thêm tài khoản để lách); (3) **có sẵn**: các file `cau-01.wav`... bạn đã có (ví dụ làm bằng sổ tay Colab trên trình duyệt), máy chỉ kiểm và chỉnh mức to; (4) **OmniVoice trên máy**: miễn phí, không gửi dữ liệu đi đâu, lần đầu tải khoảng 7 GB, máy chỉ có CPU thì chậm; (5) **Gemini** trong Google AI Studio, chỉ miễn phí khi dự án của khoá KHÔNG gắn tài khoản thanh toán (gắn là bị tính tiền từ lần đầu), khoảng 10 lượt mỗi ngày mỗi model, Google có thể dùng chữ bạn gửi để cải thiện sản phẩm, đừng đưa nội dung riêng tư.
 - **Hỏi quyền**: Antigravity sẽ hiện hộp xin quyền khi chạy lệnh. Bấm "Allow this time". Bộ skill không bảo bạn tắt hỏi quyền và không dùng cờ bỏ qua quyền.
 - Bộ skill không kèm nhạc và không kèm clip. Chỉ dùng clip, ảnh, nhạc bạn có quyền dùng.
 - Dữ liệu giá và giới hạn của Google đọc ngày 30/11/2026, có thể đổi.
 
 ## Thay đổi
+
+**Bản 6 (02/12/2026): cài bằng đúng một dòng, thêm giọng trên Google Colab.**
+- **Một dòng lệnh** (Mac Terminal hoặc Windows PowerShell) tự lấy Python 3.12 riêng, ffmpeg riêng (kiểm sha256) và Pillow vào `~/.edit-ai`, không cần quyền quản trị, không đụng Python/ffmpeg của máy, không sửa tệp cấu hình. Chạy lại bao nhiêu lần cũng an toàn: không tải lại thứ đã có, skill cùng bản thì giữ nguyên, skill cùng tên khác bản thì dừng và hỏi.
+- Mọi script dùng ffmpeg/ffprobe trong `~/.edit-ai/bin` trước, rồi mới tới bản trên máy. Skill chạy script bằng Python riêng `~/.edit-ai/venv` (Mac có sẵn Python 3.9, quá cũ).
+- **Giọng trên Google Colab** (`--che-do colab`): OmniVoice chạy trên GPU T4 miễn phí bằng công cụ dòng lệnh Colab chính chủ của Google; AI đưa link đăng nhập, bạn dán mã vào chat; máy ảo tự tắt khi xong hoặc khi lỗi.
+- **Giọng có sẵn** (`--che-do co-san`): dùng thẳng các file `cau-01.wav`... đã có trong `giong/` (ví dụ làm bằng sổ tay Colab), không tạo giọng mới.
 
 **Bản 5 (01/12/2026): sửa ba lỗi lặp lại thấy trong các lần chạy thật, máy soát cũng bắt được ba lỗi này.**
 - **Dấu `*` thừa trên chữ in lên hình** (ví dụ "RUN SLOWLY*,"): nguyên nhân là dấu đóng `*` đứng sát dấu câu (`*slowly*,`) bị máy vẽ chữ coi là một phần của từ. Nay chữ được tách bằng bộ đọc ký hiệu riêng, mọi markdown AI hay để lọt vào (`**đậm**`, `_nghiêng_`, `` `mã` ``, `#`, gạch đầu dòng, dấu `*` lẻ) được làm sạch ở mọi chữ in và lời đọc; kế hoạch có ký hiệu thừa thì máy báo CHÚ Ý. Soát video thêm mục **C5**: kiểm chữ máy THẬT SỰ vẽ lên hình (video dựng bằng bản cũ thì kiểm bằng luật vẽ cũ và báo lỗi).

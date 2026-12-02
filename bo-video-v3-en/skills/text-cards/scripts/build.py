@@ -679,9 +679,7 @@ def build_format(plan, du_an, fmt, ds, starts, audio, tam, timer, kiem, giu=Fals
 
 def cmd_build(a):
     du_an = chung.du_an_tu_dong(a.du_an)
-    plan_p = Path(a.plan)
-    if not plan_p.is_absolute() and not plan_p.exists():
-        plan_p = D(du_an, "ke-hoach") / a.plan
+    plan_p = chung.tim_tep(du_an, a.plan, "ke-hoach")
     plan = load_plan(plan_p)
     errs, warns = validate(plan, du_an)
     for w in warns:
@@ -761,7 +759,10 @@ def usable_ranges(du_an, ids):
 def cmd_draft(a):
     du_an = chung.du_an_tu_dong(a.du_an)
     lines = []
-    for ln in Path(a.lines).read_text(encoding="utf-8").splitlines():
+    lp = chung.tim_tep(du_an, a.lines, "ke-hoach")   # relative to the project, whatever folder the command runs from
+    if not lp.exists():
+        raise Loi(_("Không thấy tệp lời %s (tính từ thư mục dự án %s).", "Cannot find the lines file %s (looked from the project folder %s).") % (a.lines, du_an))
+    for ln in lp.read_text(encoding="utf-8").splitlines():
         ln = ln.strip()
         if not ln or ln.startswith("#"):
             continue

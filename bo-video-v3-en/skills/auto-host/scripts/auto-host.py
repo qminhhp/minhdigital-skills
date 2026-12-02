@@ -40,9 +40,7 @@ def sib(key, *args):
 
 def load(a):
     du_an = chung.du_an_tu_dong(a.du_an)
-    f = Path(a.file)
-    if not f.exists():
-        f = D(du_an, "kol") / a.file
+    f = chung.tim_tep(du_an, a.file, "kol")
     d = canon(doc_json(f))
     errs = []
     if not d.get("name"):
@@ -214,7 +212,7 @@ def main():
     p = sub.add_parser("prepare")
     p.add_argument("file")
     p.add_argument("--du-an", "--project", dest="du_an")
-    p.add_argument("--voice-mode", "--che-do-giong", dest="voice_mode", default="own", choices=["own", "omnivoice", "gemini", "system"])
+    p.add_argument("--voice-mode", "--che-do-giong", dest="voice_mode", default="own", choices=["own", "colab", "co-san", "omnivoice", "gemini", "system"])
     p.add_argument("--voice-name", "--ten-giong", dest="voice_name", default="Kore")
     b = sub.add_parser("assemble")
     b.add_argument("file")

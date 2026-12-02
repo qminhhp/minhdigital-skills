@@ -7,7 +7,7 @@ description: Check the text that will be printed on a video before building: blo
 
 A machine check that costs no quota. It **runs automatically** at every build (a forbidden word stops the build); this skill is for running it on its own when the user wants a preview, or to check the text **actually burned into** an exported video.
 
-Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. Mac: `python3`, Windows: `python`. Before the first command run `ls "<S>/scripts"`.
+Conventions: `<S>` = the folder that holds this SKILL.md; `<P>` = the project folder. `<PY>` = the pack's own Python: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (type it exactly like that, not inside quotes; an older manual install without this folder uses `python3` on Mac, `python` on Windows). Do not use the Mac's built-in `python3`: it is version 3.9, too old. Before the first command run `ls "<S>/scripts"`.
 
 ## Permissions: ask normally, never tell the user to switch them off
 
@@ -23,8 +23,8 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 
 1. Check a plan (card text and spoken lines), or the text inside an exported video:
 ```
-python3 "<S>/scripts/check-text.py" "<P>/plans/<name>.json" --project "<P>"
-python3 "<S>/scripts/check-text.py" "<P>/export/<name>-9x16.dung.json" --project "<P>"
+<PY> "<S>/scripts/check-text.py" "<P>/plans/<name>.json" --project "<P>"
+<PY> "<S>/scripts/check-text.py" "<P>/export/<name>-9x16.dung.json" --project "<P>"
 ```
 2. Read the three groups of results:
    - **BLOCKING (must fix)**: a content rule is broken; fix it in the plan and run again. Exit code 2.

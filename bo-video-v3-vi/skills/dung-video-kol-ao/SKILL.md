@@ -9,7 +9,7 @@ Video sản phẩm với một người dẫn ảo xuất hiện **ba lần rấ
 
 Nói thật với người dùng trước khi bắt đầu: Flow bản miễn phí có khoảng 50 credit mỗi ngày (khoảng 5 clip Veo 3.1 Lite 8 giây), không cộng dồn; **ở Việt Nam clip có hình mờ** mà bản miễn phí không bỏ được; giờ cao điểm 21h-24h người dùng miễn phí có thể không tạo được; trang trợ giúp Flow không nêu quyền dùng thương mại. Muốn bỏ hình mờ phải dùng gói trả phí. Số liệu đọc ngày 30/11/2026, có thể đổi.
 
-Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. Mac gõ `python3`, Windows gõ `python`. Trước lệnh đầu chạy `ls "<S>/scripts"`.
+Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. `<PY>` = Python riêng của bộ skill: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (gõ đúng như vậy, không để trong dấu ngoặc kép; máy cài kiểu cũ chưa có thư mục này thì dùng `python3` trên Mac, `python` trên Windows). Đừng dùng `python3` có sẵn của Mac: nó là bản 3.9, quá cũ. Trước lệnh đầu chạy `ls "<S>/scripts"`.
 
 ## Quyền chạy lệnh: hỏi bình thường, đừng bảo người dùng tắt
 
@@ -43,7 +43,7 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 2. Viết `kol/canh-kol.json` (chép `vi-du/canh-kol-mau.json`): `"nhan-vat"` có `"mo-ta"` (tiếng Anh, 1-2 câu) và `"trang-phuc"`; `"canh"` gồm 3 cảnh `mo`, `giua`, `ket`, mỗi cảnh một `"hanh-dong"` ngắn bằng tiếng Anh, ví dụ: đứng cạnh bàn ăn, xoè lòng bàn tay về phía bàn, mỉm cười. **Chỉ viết hành động**; máy tự thêm luật an toàn.
 3. Chạy:
 ```
-python3 "<S>/scripts/kol-lenh.py" prompts kol/canh-kol.json --du-an "<DA>"
+<PY> "<S>/scripts/kol-lenh.py" prompts kol/canh-kol.json --du-an "<DA>"
 ```
    Máy chặn hành động có: chỉ tay, nói, chữ/biển/logo, đồ gợi cảm. Báo lỗi thì viết lại hành động.
 4. Ra `kol/cau-lenh-flow.txt` (một câu lệnh ảnh + từng câu lệnh clip) và `kol/huong-dan-flow.txt` (các bước bấm trên Flow). Đưa cho người dùng.
@@ -53,20 +53,20 @@ python3 "<S>/scripts/kol-lenh.py" prompts kol/canh-kol.json --du-an "<DA>"
 
 1. Kiểm clip: máy tìm chỗ bắt đầu thật sự chuyển động, cắt hiệu ứng lật trang cuối clip Veo hay thêm vào, làm ảnh kiểm:
 ```
-python3 "<S>/scripts/kol-kiem.py" --du-an "<DA>"
+<PY> "<S>/scripts/kol-kiem.py" --du-an "<DA>"
 ```
 2. **Mở xem** `kol/kiem-kol-1.jpg`... (mỗi tấm một ô mỗi nửa giây) và soát: tay chỉ thẳng vào máy, chữ hoặc logo lạ trong cảnh, ngón tay thừa, mặt biến dạng. Clip lỗi thì loại khỏi bước sau (hoặc nhờ người dùng tạo lại).
 3. Viết lời theo skill **dung-video-long-tieng** (bước 2, 3 và 4 của skill đó: lời 6-8 câu, người dùng duyệt, tạo giọng). Tạo nháp video sản phẩm:
 ```
-python3 "<S>/scripts/dung.py" draft --du-an "<DA>" --name noi-that-kol --type kol --lang vi --lines ke-hoach/loi.txt --bo <tên-bộ> --music nhac/<tên-nhạc> --rules noi-that
+<PY> "<S>/scripts/dung.py" draft --du-an "<DA>" --name noi-that-kol --type kol --lang vi --lines ke-hoach/loi.txt --bo <tên-bộ> --music nhac/<tên-nhạc> --rules noi-that
 ```
 4. Chèn người dẫn (đầu 2 giây, giữa 1,5 giây, cuối 2 giây; hình người dẫn dài thế nào thì giọng đọc vẫn chạy liền):
 ```
-python3 "<S>/scripts/kol-lenh.py" insert ke-hoach/noi-that-kol.json --kol kol-1,kol-2,kol-3 --du-an "<DA>"
+<PY> "<S>/scripts/kol-lenh.py" insert ke-hoach/noi-that-kol.json --kol kol-1,kol-2,kol-3 --du-an "<DA>"
 ```
 5. Dựng cả hai khổ:
 ```
-python3 "<S>/scripts/dung.py" build "<DA>/ke-hoach/noi-that-kol.json" --du-an "<DA>"
+<PY> "<S>/scripts/dung.py" build "<DA>/ke-hoach/noi-that-kol.json" --du-an "<DA>"
 ```
    Clip dọc đưa sang khổ ngang được đặt giữa, nền mờ cùng cảnh. Người dẫn không được chiếm quá khoảng một nửa thời lượng (máy nhắc nếu quá).
 6. Báo đường dẫn, nhắc mở cuộc mới và dùng skill **soat-video-thanh-pham**.
