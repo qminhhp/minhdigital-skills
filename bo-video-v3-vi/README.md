@@ -9,7 +9,7 @@ Bộ skill này giúp người mới làm **4 loại video**, mỗi loại ra c�
 
 Cách làm để **tiết kiệm hạn mức** của gói miễn phí: **script làm phần nặng** (cắt, ghép, vẽ chữ, trộn nhạc, đo âm lượng -14 LUFS), AI chỉ nhìn vài tấm lưới ảnh thưa và điền một tệp kế hoạch nhỏ. Chạy được trên Mac và Windows. Dùng với Antigravity, Claude Code hoặc Codex.
 
-## Cài đặt: dán đúng MỘT dòng (bản 6)
+## Cài đặt: dán đúng MỘT dòng (bản 7)
 
 Không cần cài Python hay ffmpeg trước, không cần mật khẩu máy. Dòng lệnh tự lấy mọi thứ vào **một thư mục riêng `~/.edit-ai`** (Windows: `C:\Users\<tên bạn>\.edit-ai`), không đụng Python hay ffmpeg sẵn có của máy, không sửa tệp cấu hình nào. Mặc định chỉ cài skill cho **Antigravity**.
 
@@ -46,11 +46,11 @@ Máy phải có sẵn Python 3.10 trở lên và ffmpeg (bạn tự cài). Mac c
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v6.zip && unzip -oq dung-video-antigravity-v6.zip && python3 dung-video-antigravity/cai-dat.py --chi antigravity
+cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v7.zip && unzip -oq dung-video-antigravity-v7.zip && python3 dung-video-antigravity/cai-dat.py --chi antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v6.zip -OutFile dung-video-antigravity-v6.zip; Expand-Archive -Force dung-video-antigravity-v6.zip .; py -3 dung-video-antigravity\cai-dat.py --chi antigravity
+cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v7.zip -OutFile dung-video-antigravity-v7.zip; Expand-Archive -Force dung-video-antigravity-v7.zip .; py -3 dung-video-antigravity\cai-dat.py --chi antigravity
 ```
 Bỏ `--chi antigravity` để cài cho mọi trợ lý tìm thấy (Antigravity, Claude Code, Codex); `--chi claude` hoặc `--chi codex` để chọn một. Gặp skill cùng tên khác bản thì bộ cài dừng và hỏi: thay (`--thay`), chỉ cài cho một trợ lý (`--chi ...`), hay chép sang thư mục khác (`--dich THƯ-MỤC`). Tuỳ chọn khác: `--nha THƯ-MỤC` (nơi đặt môi trường Python riêng và font, mặc định `~/.edit-ai`; đổi thì đặt biến `EDIT_AI_HOME` cho khớp), `--chi-chep`, `--chi-kiem`, `--cai-ffmpeg` (Windows: tải ffmpeg riêng cho tài khoản của bạn).
 
@@ -103,6 +103,10 @@ Luồng chung: quản lý clip → đọc clip tiết kiệm → một skill d�
 - Dữ liệu giá và giới hạn của Google đọc ngày 30/11/2026, có thể đổi.
 
 ## Thay đổi
+
+**Bản 7 (03/12/2026): người dẫn ảo khép miệng chắc hơn, đăng nhập Colab gọn hơn.**
+- Câu lệnh Flow cho người dẫn ảo (loại 3, 4) nói rõ hơn: cô ấy im lặng suốt clip, môi khép nhẹ với nụ cười, không nói và không mở miệng (bản cũ đôi khi ra clip người dẫn mấp máy môi).
+- Đăng nhập Colab không còn ngồi chờ gõ mã trong cửa sổ lệnh của AI (trước đây trong Antigravity lệnh treo, mã dán vào chat bị xếp hàng). AI chạy lệnh đăng nhập thì chỉ in link; bạn dán mã vào chat. Muốn tự gõ mã ngay trong Terminal/PowerShell thì thêm `--hoi-ma`.
 
 **Bản 6 (02/12/2026): cài bằng đúng một dòng, thêm giọng trên Google Colab.**
 - **Một dòng lệnh** (Mac Terminal hoặc Windows PowerShell) tự lấy Python 3.12 riêng, ffmpeg riêng (kiểm sha256) và Pillow vào `~/.edit-ai`, không cần quyền quản trị, không đụng Python/ffmpeg của máy, không sửa tệp cấu hình. Chạy lại bao nhiêu lần cũng an toàn: không tải lại thứ đã có, skill cùng bản thì giữ nguyên, skill cùng tên khác bản thì dừng và hỏi.

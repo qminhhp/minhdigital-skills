@@ -308,6 +308,8 @@ def main():
     ap.add_argument("--che-do", "--mode", dest="mode", default="own", choices=["own", "tu-thu", "colab", "co-san", "ready", "omnivoice", "gemini", "system", "none", "khong"])
     ap.add_argument("--dang-nhap-colab", "--colab-login", dest="colab_login", action="store_true", help="sign in to Google Colab once (prints a link)")
     ap.add_argument("--ma-colab", "--colab-code", dest="colab_code", help="the code Google showed after the sign-in link")
+    ap.add_argument("--hoi-ma", "--ask-code", dest="ask_code", action="store_true",
+                    help="with --dang-nhap-colab: wait for the code right here (only when YOU run it in Terminal/PowerShell; never when an AI runs it)")
     ap.add_argument("--giong", "--voice", dest="voice", default="Kore", help="Gemini voice name (default Kore)")
     ap.add_argument("--model", dest="model", default="flash", help="Gemini model: flash (gemini-3.8-flash-tts, default), lite (gemini-3.8-flash-lite-tts) or a full model name")
     ap.add_argument("--kieu", "--style", dest="style", default="", help="Gemini speaking style, e.g. 'warm and calm'")
@@ -318,8 +320,11 @@ def main():
         colab_eai.login_finish(args.colab_code)
         return
     if args.colab_login:
-        colab_eai.login_start(interactive=sys.stdin is not None and sys.stdin.isatty())
-        if not (sys.stdin is not None and sys.stdin.isatty()):
+        # 03/12/2026: KHÔNG tự đoán theo isatty: terminal của Antigravity là TTY nên lệnh ngồi chờ mã, cuộc trò chuyện còn
+        # "1 background task" và mã người dùng dán vào chat bị xếp hàng (Queued) mãi. Chỉ chờ mã tại chỗ khi có --hoi-ma.
+        ask = bool(args.ask_code) and sys.stdin is not None and sys.stdin.isatty()
+        colab_eai.login_start(interactive=ask)
+        if not ask:
             print(_("AI: đưa nguyên link trên cho người dùng, chờ họ dán mã vào chat, rồi chạy cùng lệnh này với --ma-colab \"<MÃ>\" thay cho --dang-nhap-colab.",
                     "AI: give the user the link above exactly, wait for them to paste the code into the chat, then run this same command with --colab-code \"<CODE>\" instead of --colab-login."))
         return

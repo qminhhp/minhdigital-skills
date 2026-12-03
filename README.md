@@ -90,7 +90,7 @@ Mọi agent đọc được `SKILL.md` (frontmatter có `name` và `description`
 
 Hai bộ tự chứa, mỗi bộ có bộ cài riêng (`cai-dat.py`), font và mười skill; làm 4 loại video, mỗi loại ra khổ dọc 9:16 và ngang 16:9, tiết kiệm hạn mức gói miễn phí (script làm phần nặng, AI chỉ điền kế hoạch nhỏ). Giọng đọc: tự thu bằng điện thoại; giọng của chính bạn tạo bằng OmniVoice trên GPU miễn phí của Google Colab (công cụ dòng lệnh Colab chính chủ, dễ nhất cho người mới) hoặc ngay trên máy; file giọng có sẵn `cau-01.wav`...; hoặc Gemini (cần khoá Google AI Studio của dự án không gắn thanh toán).
 
-**Cài một dòng (bản 6, khuyên dùng)**: tự lấy Python 3.12 và ffmpeg riêng vào `~/.edit-ai`, không cần quyền quản trị, mặc định chỉ cài cho Antigravity. Mã nguồn bộ cài ở [`cai/`](cai/).
+**Cài một dòng (bản 7, khuyên dùng)**: tự lấy Python 3.12 và ffmpeg riêng vào `~/.edit-ai`, không cần quyền quản trị, mặc định chỉ cài cho Antigravity. Mã nguồn bộ cài ở [`cai/`](cai/).
 
 | | Mac (Terminal) | Windows (PowerShell) |
 |---|---|---|
@@ -142,6 +142,7 @@ Cài thủ công (máy đã có Python 3.10+ và ffmpeg):
 
 ## Thay đổi
 
+- **03/12/2026, bộ dựng video v3 lên bản 7**: câu lệnh Google Flow cho người dẫn ảo (loại 3, 4) giữ miệng khép chắc hơn (im lặng suốt clip, môi khép nhẹ, không nói, không mở miệng); đăng nhập Colab không còn ngồi chờ gõ mã trong cửa sổ lệnh của AI: AI chỉ in link, người dùng dán mã vào chat; muốn tự gõ mã trong Terminal/PowerShell thì thêm `--hoi-ma` (bản Anh `--ask-code`).
 - **02/12/2026, bộ dựng video v3 lên bản 6**: cài bằng đúng một dòng (Mac `curl ... | bash`, Windows `irm ... | iex`), tự lấy Python 3.12 (qua uv) và ffmpeg 9.1 bản tĩnh (kiểm sha256) vào `~/.edit-ai`, không cần quyền quản trị, chạy lại an toàn; mọi script dùng ffmpeg trong `~/.edit-ai/bin` trước; thêm giọng OmniVoice trên GPU Colab miễn phí bằng công cụ dòng lệnh Colab chính chủ (`--che-do colab`) và dùng file giọng có sẵn (`--che-do co-san`).
 - **01/12/2026, bộ dựng video v3 lên bản 5** (`bo-video-v3-vi/`, `bo-video-v3-en/`): sửa ba lỗi lặp lại thấy khi chạy thật và dạy máy soát bắt được cả ba.
   - Dấu `*` thừa trên chữ in lên hình (như "RUN SLOWLY*,"): chữ được tách bằng bộ đọc ký hiệu riêng, markdown AI hay để lọt vào (`**đậm**`, `_nghiêng_`, `` `mã` ``, `#`) bị làm sạch ở mọi chữ in; soát video có mục C5 kiểm chữ máy thật sự vẽ.

@@ -9,7 +9,7 @@ This pack helps a beginner make **4 kinds of video**, each exported in **vertica
 
 How it **saves quota** on the free plan: **scripts do the heavy work** (cutting, joining, drawing text, mixing music, measuring -14 LUFS loudness); the AI only looks at a few sparse contact sheets and fills in a small plan file. Works on Mac and Windows, with Antigravity, Claude Code or Codex.
 
-## Install: paste exactly ONE line (version 6)
+## Install: paste exactly ONE line (version 7)
 
 No need to install Python or ffmpeg first, no computer password. The line puts everything into **one private folder `~/.edit-ai`** (Windows: `C:\Users\<your name>\.edit-ai`), leaves the computer's own Python and ffmpeg alone and edits no configuration file. By default it installs the skills for **Antigravity** only.
 
@@ -46,11 +46,11 @@ Your computer must already have Python 3.10 or newer and ffmpeg (you install the
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v6.zip && unzip -oq edit-videos-with-antigravity-v6.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
+cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v7.zip && unzip -oq edit-videos-with-antigravity-v7.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v6.zip -OutFile edit-videos-with-antigravity-v6.zip; Expand-Archive -Force edit-videos-with-antigravity-v6.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
+cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v7.zip -OutFile edit-videos-with-antigravity-v7.zip; Expand-Archive -Force edit-videos-with-antigravity-v7.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
 ```
 Drop `--only antigravity` to install for every assistant found (Antigravity, Claude Code, Codex); `--only claude` or `--only codex` picks one. A same-named skill of another version makes the installer stop and ask: replace (`--replace`), one assistant only (`--only ...`), or another folder (`--dest FOLDER`). Other options: `--home FOLDER` (where the private Python environment and the font go, default `~/.edit-ai`; if you change it, set `EDIT_AI_HOME` to match), `--copy-only`, `--check-only`, `--install-ffmpeg` (Windows: download ffmpeg for your user only).
 
@@ -103,6 +103,10 @@ General flow: manage clips → analyse clips → one build skill → check video
 - Google's prices and limits were read on 30 Nov 2026 and may change.
 
 ## What changed
+
+**Version 7 (3 Dec 2026): the virtual host keeps her mouth closed more reliably; a smoother Colab sign-in.**
+- The Flow prompt for the virtual host (types 3, 4) is clearer: she stays silent the whole clip, lips gently closed in a soft smile, never talks and never opens her mouth (the old prompt sometimes gave a host moving her lips).
+- The Colab sign-in no longer sits waiting for a code in the AI's terminal (in Antigravity the command used to hang and the code pasted into the chat stayed queued). When the AI runs the sign-in it only prints the link; you paste the code into the chat. To type the code yourself in Terminal/PowerShell, add `--ask-code`.
 
 **Version 6 (2 Dec 2026): install with exactly one line, plus a voice made on Google Colab.**
 - **One line** (Mac Terminal or Windows PowerShell) brings a private Python 3.12, a private ffmpeg (sha256-checked) and Pillow into `~/.edit-ai`, with no admin rights, without touching the computer's Python/ffmpeg and without editing any configuration file. Safe to run again and again: nothing already there is downloaded again, skills of the same version are left as they are, same-named skills of another version make it stop and ask.

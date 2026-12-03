@@ -87,7 +87,7 @@ def cmd_prompts(a):
     aspect = {"doc": "9:16", "vertical": "9:16", "9x16": "9:16", "9:16": "9:16", "ngang": "16:9", "horizontal": "16:9", "16x9": "16:9"}.get(str(d.get("aspect", "9x16")).lower(), "9:16")
     ori = "vertical 9:16" if aspect == "9:16" else "horizontal 16:9"
     rules = ("She never points her finger at the camera; her gestures are open-palm and natural. She wears modest, fully covered clothing. "
-             "There is no text, no sign, no logo and no brand name anywhere in the scene. She does not speak: her lips stay closed or form a gentle smile. "
+             "There is no text, no sign, no logo and no brand name anywhere in the scene. She is completely silent the whole time: her lips stay gently closed in a soft smile, she never talks and never opens her mouth. "
              "Realistic, natural lighting, handheld smartphone look, no cinematic effects, no page-flip or transition effect at the end.")
     imgp = ("Photorealistic portrait of %s, %s. Neutral background, soft natural light, head and shoulders, looking slightly off-camera, relaxed smile. "
             "Modest clothing, no text, no logo, no jewellery with writing." % (desc, outfit or "plain modest clothes"))

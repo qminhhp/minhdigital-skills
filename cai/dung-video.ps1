@@ -15,9 +15,9 @@
 function EditAiMain {
 $NGON = "vi"
 $SLUG = "dung-video-antigravity"
-$PHIEN = "6"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v6.zip"
-$ZIP_SHA = "63741334884063af8ef5b21d7af2d40da47c0e886bebfd7e0f3a92d32eba5477"
+$PHIEN = "7"
+$ZIP_URL = "https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v7.zip"
+$ZIP_SHA = "e5174d85be8183e3940dbc3c07c0fbde937cf573409945d96cf391de2fefdda0"
 $URL_PS1 = "https://minhdigital.com/cai/dung-video.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"

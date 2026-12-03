@@ -15,9 +15,9 @@
 function EditAiMain {
 $NGON = "en"
 $SLUG = "edit-videos-with-antigravity"
-$PHIEN = "6"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v6.zip"
-$ZIP_SHA = "6dea693347f2b36485444a1caac40e8556b6b5f6c3f311cbd88d78c86679c5c9"
+$PHIEN = "7"
+$ZIP_URL = "https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v7.zip"
+$ZIP_SHA = "b431ac16df55e7794c95e80c09f8d5de0668677069a9a8c0a497a66783a6b413"
 $URL_PS1 = "https://minhdigital.com/cai/edit-videos.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"

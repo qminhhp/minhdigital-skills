@@ -134,11 +134,11 @@ def check_login():
         if c == 0 and not need_login(t):
             return t
     raise Loi(_("CHƯA ĐĂNG NHẬP COLAB (chỉ làm một lần). AI chạy lệnh đăng nhập: %s \"%s\" --dang-nhap-colab --du-an \"<DA>\"; lệnh in một link. "
-                "Người dùng mở link, chọn Gmail, bấm Cho phép, chép dãy mã Google hiện ra và dán vào ô chat. AI chạy tiếp: %s \"%s\" --ma-colab \"<MÃ>\" --du-an \"<DA>\". "
-                "(Hoặc người dùng tự dán lệnh đăng nhập vào Terminal/PowerShell, lệnh sẽ hỏi mã ngay tại đó.)",
+                "Người dùng mở link, chọn Gmail, bấm Tiếp tục (hai lần), chép dãy mã Google hiện ra và dán vào ô chat. AI chạy tiếp: %s \"%s\" --ma-colab \"<MÃ>\" --du-an \"<DA>\". "
+                "(Hoặc người dùng tự dán lệnh đăng nhập kèm --hoi-ma vào Terminal/PowerShell, lệnh sẽ hỏi mã ngay tại đó.)",
                 "NOT SIGNED IN TO COLAB (one time only). The AI runs the sign-in command: %s \"%s\" --colab-login --project \"<P>\"; it prints a link. "
-                "The user opens it, picks the Gmail account, clicks Allow, copies the code Google shows and pastes it into the chat. The AI then runs: %s \"%s\" --colab-code \"<CODE>\" --project \"<P>\". "
-                "(Or the user pastes the sign-in command into Terminal/PowerShell themselves; it asks for the code right there.)")
+                "The user opens it, picks the Gmail account, clicks Continue (twice), copies the code Google shows and pastes it into the chat. The AI then runs: %s \"%s\" --colab-code \"<CODE>\" --project \"<P>\". "
+                "(Or the user pastes the sign-in command with --ask-code into Terminal/PowerShell themselves; it asks for the code right there.)")
               % (chung.PY(), HERE / chung.S("voice"), chung.PY(), HERE / chung.S("voice")))
 
 
