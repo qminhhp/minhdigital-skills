@@ -724,6 +724,12 @@ def _so_clip(du_an):
 _so_cache = {}
 
 
+def khoa_loi(s):
+    """03/12/2026: khoá của một câu lời (bỏ khoảng trắng thừa) để cất/tìm file giọng theo lời: giong/theo-loi/<khoá>.wav."""
+    import hashlib
+    return hashlib.sha1(" ".join(str(s).split()).encode("utf-8")).hexdigest()[:12]
+
+
 def bo_cua(du_an, cid):
     """The set a clip belongs to: the `bo`/`set` column of the clip log, else the name without its trailing number (sofa-07 -> sofa)."""
     k = str(du_an)

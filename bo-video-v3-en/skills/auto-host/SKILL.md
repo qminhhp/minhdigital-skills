@@ -5,7 +5,7 @@ description: Make a virtual-host video almost automatically from ONE topic line:
 
 # Automated virtual host from one topic line (type 4)
 
-One topic line in, one video out: the lines, the Flow prompts, the voice, the assembly, captions, music, both formats. **Only ONE step cannot be automated**: making the clips in Google Flow, because the free plan has no API and letting a bot click it risks a block. The user clicks a few times, the machine does the rest. 50 credits a day means about 1-2 host videos a day (2-4 clips each), and in Vietnam the clips carry a watermark (say so).
+One topic line in, one video out: the lines, the Flow prompts, the voice, the assembly, captions, music, both formats. **Only ONE step cannot be automated**: making the clips in Google Flow, because the free plan has no API and letting a bot click it risks a block. The user clicks a few times, the machine does the rest. 50 credits a day means about 1-2 host videos a day (2-4 clips each), and in Vietnam the clips carry a small watermark, on the Pro plan too (say so).
 
 **0-cost mode**: no credits, or no wish for a watermark: use `"mode": "still"`: a character picture (made with Nano Banana in Flow, which costs no credits for images, or a picture the user may use) with slow motion, the voice-over and captions. Tell viewers plainly that it is not a real person speaking.
 
@@ -40,7 +40,7 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 ## Part A: prepare, then STOP exactly once
 
 1. Ask the user: the topic, the character (1-2 English sentences, modest clothing), where the voice comes from (see skill **voiceover**), mode `flow` or `still`, and whether there are cutaway clips in `source/`.
-2. Write `host/auto-host.json` (copy `examples/auto-host.json`): `"name"`, `"topic"`, `"language"`, `"lines"` (6-8 sentences, 8-16 words each, **the user approves them**), `"character"` + `"shots"` (3 short English actions) for mode flow, `"music"`, `"rules"`. The lines say only what the user supplied; never invent figures.
+2. Write `host/auto-host.json` (copy `examples/auto-host.json`): `"name"`, `"topic"`, `"language"`, `"lines"` (6-8 sentences, 8-16 words each, **the user approves them**), `"character"` + `"shots"` (3 short English actions) for mode flow, `"music"`, `"rules"`, `"set"` (the set of product clips in `source/`, e.g. `"dining"`: the machine inserts shots of that set every third line; to choose them yourself add `"cutaways": ["dining-01", ...]`). The lines say only what the user supplied; never invent figures.
 3. Run:
 ```
 <PY> "<S>/scripts/auto-host.py" prepare host/auto-host.json --project "<P>" --voice-mode own

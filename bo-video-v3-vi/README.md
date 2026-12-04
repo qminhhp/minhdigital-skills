@@ -9,7 +9,7 @@ Bộ skill này giúp người mới làm **4 loại video**, mỗi loại ra c�
 
 Cách làm để **tiết kiệm hạn mức** của gói miễn phí: **script làm phần nặng** (cắt, ghép, vẽ chữ, trộn nhạc, đo âm lượng -14 LUFS), AI chỉ nhìn vài tấm lưới ảnh thưa và điền một tệp kế hoạch nhỏ. Chạy được trên Mac và Windows. Dùng với Antigravity, Claude Code hoặc Codex.
 
-## Cài đặt: dán đúng MỘT dòng (bản 7)
+## Cài đặt: dán đúng MỘT dòng (bản 8)
 
 Không cần cài Python hay ffmpeg trước, không cần mật khẩu máy. Dòng lệnh tự lấy mọi thứ vào **một thư mục riêng `~/.edit-ai`** (Windows: `C:\Users\<tên bạn>\.edit-ai`), không đụng Python hay ffmpeg sẵn có của máy, không sửa tệp cấu hình nào. Mặc định chỉ cài skill cho **Antigravity**.
 
@@ -46,11 +46,11 @@ Máy phải có sẵn Python 3.10 trở lên và ffmpeg (bạn tự cài). Mac c
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v7.zip && unzip -oq dung-video-antigravity-v7.zip && python3 dung-video-antigravity/cai-dat.py --chi antigravity
+cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v8.zip && unzip -oq dung-video-antigravity-v8.zip && python3 dung-video-antigravity/cai-dat.py --chi antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v7.zip -OutFile dung-video-antigravity-v7.zip; Expand-Archive -Force dung-video-antigravity-v7.zip .; py -3 dung-video-antigravity\cai-dat.py --chi antigravity
+cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v8.zip -OutFile dung-video-antigravity-v8.zip; Expand-Archive -Force dung-video-antigravity-v8.zip .; py -3 dung-video-antigravity\cai-dat.py --chi antigravity
 ```
 Bỏ `--chi antigravity` để cài cho mọi trợ lý tìm thấy (Antigravity, Claude Code, Codex); `--chi claude` hoặc `--chi codex` để chọn một. Gặp skill cùng tên khác bản thì bộ cài dừng và hỏi: thay (`--thay`), chỉ cài cho một trợ lý (`--chi ...`), hay chép sang thư mục khác (`--dich THƯ-MỤC`). Tuỳ chọn khác: `--nha THƯ-MỤC` (nơi đặt môi trường Python riêng và font, mặc định `~/.edit-ai`; đổi thì đặt biến `EDIT_AI_HOME` cho khớp), `--chi-chep`, `--chi-kiem`, `--cai-ffmpeg` (Windows: tải ffmpeg riêng cho tài khoản của bạn).
 
@@ -96,13 +96,19 @@ Luồng chung: quản lý clip → đọc clip tiết kiệm → một skill d�
 ## Nói thật về giới hạn
 
 - **Antigravity bản miễn phí có hạn mức theo tuần**, Google không công bố con số, và hạn mức tính theo lượng việc AI làm. Bộ skill được thiết kế để AI làm ít (xem phần trên) nhưng **chưa có số đo cho gói miễn phí**: các lần thử chạy trên gói Google AI Pro.
-- **Clip người dẫn (loại 3, 4) làm bằng Google Flow, bạn tự bấm.** Bản miễn phí khoảng 50 credit/ngày (khoảng 5 clip), ở Việt Nam có hình mờ. Không cho phần mềm hay AI tự bấm Flow thay bạn. Có chế độ 0 đồng dùng ảnh chuyển động (không phải người nói thật).
+- **Clip người dẫn (loại 3, 4) làm bằng Google Flow, bạn tự bấm.** Bản miễn phí khoảng 50 credit/ngày (khoảng 5 clip), ở Việt Nam clip có hình mờ nhỏ (cả gói Pro; trợ giúp Flow chỉ ghi gói Ultra 20x là không bị gắn). Không cho phần mềm hay AI tự bấm Flow thay bạn. Có chế độ 0 đồng dùng ảnh chuyển động (không phải người nói thật).
 - **Giọng đọc** (theo thứ tự gợi ý): (1) **tự thu** bằng điện thoại, thật nhất; (2) **Google Colab**: giọng của chính bạn tạo bằng OmniVoice trên máy GPU T4 miễn phí của Google, dễ nhất cho người mới (đăng nhập Gmail một lần bằng link + mã; đo 03/12: 7 câu mất khoảng 7 phút, phần lớn là chờ Google cấp máy GPU, tạo giọng chỉ 15 giây; giọng mẫu và lời được gửi lên máy ảo Colab của tài khoản bạn; GPU miễn phí có giới hạn theo ngày Google không công bố; mỗi tài khoản một phiên một lúc, không tạo thêm tài khoản để lách); (3) **có sẵn**: các file `cau-01.wav`... bạn đã có (ví dụ làm bằng sổ tay Colab trên trình duyệt), máy chỉ kiểm và chỉnh mức to; (4) **OmniVoice trên máy**: miễn phí, không gửi dữ liệu đi đâu, lần đầu tải khoảng 7 GB, máy chỉ có CPU thì chậm; (5) **Gemini** trong Google AI Studio, chỉ miễn phí khi dự án của khoá KHÔNG gắn tài khoản thanh toán (gắn là bị tính tiền từ lần đầu), khoảng 10 lượt mỗi ngày mỗi model, Google có thể dùng chữ bạn gửi để cải thiện sản phẩm, đừng đưa nội dung riêng tư.
 - **Hỏi quyền**: Antigravity sẽ hiện hộp xin quyền khi chạy lệnh. Bấm "Allow this time". Bộ skill không bảo bạn tắt hỏi quyền và không dùng cờ bỏ qua quyền.
 - Bộ skill không kèm nhạc và không kèm clip. Chỉ dùng clip, ảnh, nhạc bạn có quyền dùng.
 - Dữ liệu giá và giới hạn của Google đọc ngày 30/11/2026, có thể đổi.
 
 ## Thay đổi
+
+**Bản 8 (04/12/2026): không lấy nhầm giọng giữa các video, câu lệnh Flow sạch chữ hơn.**
+- **Giọng đúng video**: làm video thứ hai trong cùng dự án với lời khác, trước đây máy giữ `cau-01.wav`... của video trước và dựng ra nhầm giọng. Nay câu nào lời đổi thì file cũ được cất sang `giong/cu-<giờ>/` (không xoá) rồi tạo lại; mỗi câu còn một bản theo lời trong `giong/theo-loi/` để dựng lại video cũ vẫn đúng giọng; thiếu giọng đúng thì máy dừng và báo, không dựng nhầm.
+- **Câu lệnh Flow** không còn chữ "9:16" (Flow từng vẽ chữ này lên đỉnh khung hình); khổ hình chọn trong Flow như cũ.
+- **Hình mờ Flow** nói rõ: ở Việt Nam cả gói Pro vẫn có hình mờ nhỏ, trợ giúp Flow chỉ ghi gói Ultra 20x là không bị gắn.
+- **Người dẫn tự động (loại 4)**: ghi `"bo"` (bộ clip sản phẩm) là máy tự chèn cảnh của bộ đó cứ ba câu một lần; chế độ ảnh tĩnh chỉ dùng ảnh nhân vật mới nhất trong `kol/`, bỏ ảnh kiểm (trước đây lẫn cả tấm lưới kiểm và ảnh nhân vật của video khác).
 
 **Bản 7 (03/12/2026): người dẫn ảo khép miệng chắc hơn, đăng nhập Colab gọn hơn.**
 - Câu lệnh Flow cho người dẫn ảo (loại 3, 4) nói rõ hơn: cô ấy im lặng suốt clip, môi khép nhẹ với nụ cười, không nói và không mở miệng (bản cũ đôi khi ra clip người dẫn mấp máy môi).

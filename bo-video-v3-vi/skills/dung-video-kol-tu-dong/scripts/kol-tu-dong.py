@@ -128,6 +128,12 @@ def cmd_assemble(a):
             raise Loi(_("Chưa có giọng %s. Chạy prepare trước.", "Voice %s is missing. Run prepare first.") % p.name)
         voice_dur.append(chung.wav_dai(p) + dung.LEAD + dung.TAIL)
     cut = d.get("cutaways") or []
+    if not cut and d.get("set"):
+        # 03/12/2026: có "bo" mà không liệt kê "canh-phu" thì trước đây video ra toàn người dẫn, không có cảnh sản phẩm.
+        # Nay tự lấy mọi clip của bộ đó trong source/ làm cảnh phụ (vẫn cứ ba câu một lần, không lặp đoạn).
+        cut = chung.tat_ca_bo(du_an).get(str(d["set"]).lower(), [])
+        if cut:
+            print(_("Cảnh phụ: tự lấy %d clip của bộ \"%s\" (không ghi \"canh-phu\" trong tệp).", "Cutaways: using the %d clips of set \"%s\" (no \"cutaways\" in the file).") % (len(cut), d["set"]))
     rs = dung.usable_ranges(du_an, cut) if cut else []
     cards = []
     if d["mode"] == "flow":
@@ -178,8 +184,16 @@ def cmd_assemble(a):
         imgs = d.get("image") or []
         imgs = imgs if isinstance(imgs, list) else [imgs]
         if not imgs:
-            ks = [p for p in D(du_an, "kol").iterdir() if p.suffix.lower() in chung.IMAGE_EXT] if D(du_an, "kol").exists() else []
-            imgs = [str(p) for p in sorted(ks)]
+            # 03/12/2026: trước đây lấy MỌI ảnh trong kol/, lẫn cả ảnh kiểm kiem-kol-*.jpg (lưới khung) và ảnh nhân vật của video
+            # khác -> video ảnh tĩnh chiếu cả tấm lưới và hai người khác nhau. Nay bỏ ảnh kiểm, và nếu còn nhiều ảnh thì chỉ dùng
+            # ảnh MỚI NHẤT (nhân vật vừa làm); muốn ảnh khác thì ghi "anh": "kol/<tên>.png" trong tệp.
+            ks = [p for p in D(du_an, "kol").iterdir() if p.suffix.lower() in chung.IMAGE_EXT
+                  and not p.name.lower().startswith(("kiem-", "check-", "thumb")) and not p.name.startswith(".")] if D(du_an, "kol").exists() else []
+            ks = sorted(ks, key=lambda p: p.stat().st_mtime, reverse=True)
+            if len(ks) > 1:
+                print(_("Có %d ảnh nhân vật trong kol/; dùng ảnh mới nhất %s. Muốn ảnh khác: ghi \"anh\" trong tệp.",
+                        "%d character images in host/; using the newest, %s. For another one, set \"image\" in the file.") % (len(ks), ks[0].name))
+            imgs = [str(p) for p in ks[:1]]
         if not imgs:
             raise Loi(_("Chế độ anh-tinh cần ít nhất một ảnh nhân vật trong kol/.", "Mode still needs at least one character image in host/."))
         motions = ["in", "left", "out", "right", "up"]

@@ -50,10 +50,27 @@ def voice_files(plan, du_an):
     """Map card index -> voice wav for the cards that have `say`, numbered in order of appearance (cau-01.wav ...)."""
     out = {}
     n = 0
+    g = D(du_an, "giong")
+    try:   # 03/12/2026: giong/cau-NN.wav có thể là của video KHÁC (lời khác) -> trước đây dựng ra nhầm giọng mà không báo
+        so = {x["file"]: " ".join(str(x.get("text", "")).split()) for x in doc_json(g / "so.json").get("sentences", [])} if (g / "so.json").exists() else {}
+    except Exception:
+        so = {}
+    sai = []
     for i, c in enumerate(plan.get("cards") or []):
         if c.get("say"):
             n += 1
-            out[i] = D(du_an, "giong") / ("cau-%02d.wav" % n)
+            p = g / ("cau-%02d.wav" % n)
+            say = " ".join(str(c["say"]).split())
+            if so and p.name in so and so[p.name] != say:
+                alt = g / "theo-loi" / (chung.khoa_loi(c["say"]) + ".wav")
+                if alt.exists():
+                    p = alt
+                else:
+                    sai.append(p.name)
+            out[i] = p
+    if sai:
+        raise Loi(_("Giọng %s trong giong/ là của video khác (lời khác với kế hoạch này). Tạo lại giọng cho đúng lời của video này (giong.py với tệp lời của nó) rồi dựng lại.",
+                    "Voice %s in voice/ belongs to another video (its text differs from this plan). Make the voice again for this video's lines (voice.py with its line file), then build again.") % ", ".join(sai))
     return out
 
 

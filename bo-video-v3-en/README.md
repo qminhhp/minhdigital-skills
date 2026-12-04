@@ -9,7 +9,7 @@ This pack helps a beginner make **4 kinds of video**, each exported in **vertica
 
 How it **saves quota** on the free plan: **scripts do the heavy work** (cutting, joining, drawing text, mixing music, measuring -14 LUFS loudness); the AI only looks at a few sparse contact sheets and fills in a small plan file. Works on Mac and Windows, with Antigravity, Claude Code or Codex.
 
-## Install: paste exactly ONE line (version 7)
+## Install: paste exactly ONE line (version 8)
 
 No need to install Python or ffmpeg first, no computer password. The line puts everything into **one private folder `~/.edit-ai`** (Windows: `C:\Users\<your name>\.edit-ai`), leaves the computer's own Python and ffmpeg alone and edits no configuration file. By default it installs the skills for **Antigravity** only.
 
@@ -46,11 +46,11 @@ Your computer must already have Python 3.10 or newer and ffmpeg (you install the
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v7.zip && unzip -oq edit-videos-with-antigravity-v7.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
+cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v8.zip && unzip -oq edit-videos-with-antigravity-v8.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v7.zip -OutFile edit-videos-with-antigravity-v7.zip; Expand-Archive -Force edit-videos-with-antigravity-v7.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
+cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v8.zip -OutFile edit-videos-with-antigravity-v8.zip; Expand-Archive -Force edit-videos-with-antigravity-v8.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
 ```
 Drop `--only antigravity` to install for every assistant found (Antigravity, Claude Code, Codex); `--only claude` or `--only codex` picks one. A same-named skill of another version makes the installer stop and ask: replace (`--replace`), one assistant only (`--only ...`), or another folder (`--dest FOLDER`). Other options: `--home FOLDER` (where the private Python environment and the font go, default `~/.edit-ai`; if you change it, set `EDIT_AI_HOME` to match), `--copy-only`, `--check-only`, `--install-ffmpeg` (Windows: download ffmpeg for your user only).
 
@@ -96,13 +96,19 @@ General flow: manage clips → analyse clips → one build skill → check video
 ## The honest limits
 
 - **The free Antigravity plan has a weekly quota**, Google does not publish the number, and the quota follows how much work the AI does. The pack is designed to make the AI do little (see above) but there is **no measurement for the free plan yet**: the tests ran on a Google AI Pro account.
-- **Host clips (types 3, 4) are made in Google Flow, by you.** The free plan gives about 50 credits a day (about 5 clips) and in Vietnam the clips carry a visible watermark. Never let software or an AI click Flow for you. There is a 0-cost mode with a moving still picture (not a real person speaking).
+- **Host clips (types 3, 4) are made in Google Flow, by you.** The free plan gives about 50 credits a day (about 5 clips) and in Vietnam the clips carry a small watermark (the Pro plan too; Flow help names only the Ultra 20x plan as unmarked). Never let software or an AI click Flow for you. There is a 0-cost mode with a moving still picture (not a real person speaking).
 - **Voice** (suggested order): (1) **record it yourself** with a phone, the most real; (2) **Google Colab**: your own voice made with OmniVoice on Google's free T4 GPU, easiest for beginners (sign in to Gmail once with a link + code; measured 3 Dec: 7 sentences in about 7 minutes, mostly waiting for Google to hand out a GPU, the voice itself 15 s; the voice sample and the lines are sent to the Colab VM of your account; the free GPU has a daily limit Google does not publish; one session per account at a time, never make extra accounts to get around it); (3) **ready-made**: `cau-01.wav`... files you already have (for example made with the Colab notebook in the browser), only checked and levelled; (4) **OmniVoice on the computer**: free, no data leaves the computer, about 7 GB to download the first time, slow on a CPU-only machine; (5) **Gemini** in Google AI Studio, free only while the key's project has NO billing account (link one and you are charged from the first call), about 10 requests a day per model, and Google may use the text you send to improve its products, so send nothing private.
 - **Permissions**: Antigravity shows a permission box when it runs a command. Click "Allow this time". The pack never tells you to turn permission prompts off and never uses a flag that skips permissions.
 - The pack ships no music and no clips. Use only clips, photos and music you have the right to use.
 - Google's prices and limits were read on 30 Nov 2026 and may change.
 
 ## What changed
+
+**Version 8 (4 Dec 2026): no more mixed-up voices between videos, cleaner Flow prompts.**
+- **The right voice for each video**: making a second video in the same project with different lines used to keep the previous video's `cau-01.wav`... and build with the wrong voice. Now any line whose text changed has its old file moved to an old folder (not deleted) and made again; every line also keeps a copy named by its text, so an old video can be rebuilt with its own voice; if the right voice is missing the build stops and says so.
+- **Flow prompts** no longer contain "9:16" (Flow used to draw it at the top of the picture); you still pick the frame shape in Flow.
+- **Flow watermark** stated plainly: in Vietnam the Pro plan has the small watermark too; Flow help names only the Ultra 20x plan as unmarked.
+- **Auto-host (type 4)**: setting `"set"` (the product clip set) inserts shots of that set every third line by itself; still-image mode uses only the newest character image in `host/` and skips check images (it used to mix in the check grid and another video's character).
 
 **Version 7 (3 Dec 2026): the virtual host keeps her mouth closed more reliably; a smoother Colab sign-in.**
 - The Flow prompt for the virtual host (types 3, 4) is clearer: she stays silent the whole clip, lips gently closed in a soft smile, never talks and never opens her mouth (the old prompt sometimes gave a host moving her lips).

@@ -43,7 +43,7 @@ Giá và giới hạn đọc ngày 30/11/2026, có thể đổi: xem lại ở t
 3. Với MỖI câu lệnh clip (CLIP 1, CLIP 2...): thêm ảnh nhân vật làm "thành phần" (ingredient) của câu lệnh, dán câu lệnh, chọn khung hình %(aspect)s, mô hình Veo 3.1 Lite (khoảng 10 credit một clip 8 giây, 720p), bấm tạo.
 4. Tải clip về, đặt tên kol-1.mp4, kol-2.mp4... và chép vào thư mục kol/ của dự án. Rồi chạy kol-kiem.py.
 
-Nói thật về bản miễn phí: 50 credit mỗi ngày (khoảng 5 clip), không cộng dồn; ở Việt Nam clip có hình mờ (watermark) mà bản miễn phí không bỏ được; giờ cao điểm 21h-24h người dùng miễn phí có thể không tạo được. Muốn bỏ hình mờ hoặc làm nhiều hơn thì phải dùng gói trả phí.
+Nói thật về bản miễn phí: 50 credit mỗi ngày (khoảng 5 clip), không cộng dồn; ở Việt Nam clip có hình mờ nhỏ (watermark, dấu ngôi sao góc dưới phải), cả gói Pro cũng có; giờ cao điểm 21h-24h người dùng miễn phí có thể không tạo được. Gói Pro thêm 1.000 credit mỗi tháng nhưng vẫn có hình mờ; trợ giúp Flow chỉ ghi gói Ultra 20x là không bị gắn.
 KHÔNG cho phần mềm hay AI tự bấm Flow thay bạn: dễ bị Google chặn tài khoản. Bạn tự bấm, phần còn lại máy làm.
 Không có credit hôm nay? Dùng phương án 0 đồng: ảnh nhân vật có chuyển động (skill dung-video-kol-tu-dong, chế độ anh-tinh).
 """,
@@ -56,7 +56,7 @@ Prices and limits read on 30 Nov 2026 and may change: check Flow's help page.
 3. For EACH clip prompt (CLIP 1, CLIP 2...): add the character image as an ingredient, paste the prompt, choose the %(aspect)s aspect ratio and Veo 3.1 Lite (about 10 credits for an 8-second 720p clip), then generate.
 4. Download each clip, name it kol-1.mp4, kol-2.mp4... and put it in the project's host/ folder. Then run host-check.py.
 
-The honest part about the free plan: 50 credits a day (about 5 clips), not carried over; in Vietnam the clips carry a visible watermark that the free plan cannot remove; at peak hours (9 pm to midnight, Vietnam time) free users may not be able to generate. Removing the watermark or making more clips means a paid plan.
+The honest part about the free plan: 50 credits a day (about 5 clips), not carried over; in Vietnam the clips carry a small watermark (a star in the lower right corner), on the Pro plan too; at peak hours (9 pm to midnight, Vietnam time) free users may not be able to generate. The Pro plan adds 1,000 credits a month but keeps the watermark; Flow help names only the Ultra 20x plan as unmarked.
 Do NOT let software or an AI click Flow for you: Google may block the account. You click, the machine does the rest.
 No credits today? Use the 0-cost fallback: still image with motion (skill auto-host, mode still).
 """,
@@ -85,7 +85,8 @@ def cmd_prompts(a):
             errs.append(_("Cảnh %d: thiếu hanh-dong.", "Shot %d: missing action.") % i)
     chung.bao_loi(errs, a.shown or str(f))
     aspect = {"doc": "9:16", "vertical": "9:16", "9x16": "9:16", "9:16": "9:16", "ngang": "16:9", "horizontal": "16:9", "16x9": "16:9"}.get(str(d.get("aspect", "9x16")).lower(), "9:16")
-    ori = "vertical 9:16" if aspect == "9:16" else "horizontal 16:9"
+    # 03/12/2026: không ghi chữ "9:16" vào câu lệnh (Veo từng vẽ chữ "9:16" lên đỉnh khung); khổ đã chọn trong Flow
+    ori = "Vertical portrait framing" if aspect == "9:16" else "Horizontal landscape framing"
     rules = ("She never points her finger at the camera; her gestures are open-palm and natural. She wears modest, fully covered clothing. "
              "There is no text, no sign, no logo and no brand name anywhere in the scene. She is completely silent the whole time: her lips stay gently closed in a soft smile, she never talks and never opens her mouth. "
              "Realistic, natural lighting, handheld smartphone look, no cinematic effects, no page-flip or transition effect at the end.")
@@ -99,7 +100,7 @@ def cmd_prompts(a):
         act = s["action"].strip().rstrip(".")
         act = act[:1].upper() + act[1:]
         sett = (s.get("setting") or "").strip().rstrip(".")
-        L.append("%s. %s. %sCamera: %s. %s" % (who, act, (sett[:1].upper() + sett[1:] + ". ") if sett else "", "slow, steady, medium shot", rules) + (" Format: %s, 8 seconds." % ori))
+        L.append("%s. %s. %sCamera: %s. %s" % (who, act, (sett[:1].upper() + sett[1:] + ". ") if sett else "", "slow, steady, medium shot", rules) + (" %s, about 8 seconds, no captions and no numbers on screen." % ori))
         L.append("")
     kd = D(du_an, "kol")
     kd.mkdir(exist_ok=True)

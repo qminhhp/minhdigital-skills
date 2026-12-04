@@ -7,7 +7,7 @@ description: Dựng video nội thất có người dẫn ảo: viết câu lệ
 
 Video sản phẩm với một người dẫn ảo xuất hiện **ba lần rất ngắn** (đầu, giữa, cuối), còn lại là cảnh sản phẩm thật và một giọng đọc liền mạch. Clip người dẫn do **người dùng tự tạo trên Google Flow**: bộ skill chỉ viết câu lệnh và ghép, **KHÔNG bao giờ tự bấm Flow** (dễ bị Google chặn tài khoản).
 
-Nói thật với người dùng trước khi bắt đầu: Flow bản miễn phí có khoảng 50 credit mỗi ngày (khoảng 5 clip Veo 3.1 Lite 8 giây), không cộng dồn; **ở Việt Nam clip có hình mờ** mà bản miễn phí không bỏ được; giờ cao điểm 21h-24h người dùng miễn phí có thể không tạo được; trang trợ giúp Flow không nêu quyền dùng thương mại. Muốn bỏ hình mờ phải dùng gói trả phí. Số liệu đọc ngày 30/11/2026, có thể đổi.
+Nói thật với người dùng trước khi bắt đầu: Flow bản miễn phí có khoảng 50 credit mỗi ngày (khoảng 5 clip Veo 3.1 Lite 8 giây), không cộng dồn; **ở Việt Nam clip có hình mờ nhỏ** (dấu ngôi sao góc dưới phải), cả gói Pro cũng có; giờ cao điểm 21h-24h người dùng miễn phí có thể không tạo được; trang trợ giúp Flow không nêu quyền dùng thương mại. Trang trợ giúp Flow chỉ ghi gói Ultra 20x là không bị gắn hình mờ; gói Pro thêm 1.000 credit mỗi tháng nhưng vẫn có hình mờ. Số liệu đọc ngày 30/11 và 02/12/2026, có thể đổi.
 
 Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự án. `<PY>` = Python riêng của bộ skill: Mac `~/.edit-ai/venv/bin/python`, Windows `~\.edit-ai\venv\Scripts\python.exe` (gõ đúng như vậy, không để trong dấu ngoặc kép; máy cài kiểu cũ chưa có thư mục này thì dùng `python3` trên Mac, `python` trên Windows). Đừng dùng `python3` có sẵn của Mac: nó là bản 3.9, quá cũ. Trước lệnh đầu chạy `ls "<S>/scripts"`.
 

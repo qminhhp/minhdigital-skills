@@ -16,9 +16,9 @@ main() {
 set -u
 NGON="en"
 SLUG="edit-videos-with-antigravity"
-PHIEN="7"
-ZIP_URL="https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v7.zip"
-ZIP_SHA="b431ac16df55e7794c95e80c09f8d5de0668677069a9a8c0a497a66783a6b413"
+PHIEN="8"
+ZIP_URL="https://minhdigital.com/wp-content/uploads/qua/le/edit-videos-with-antigravity-v8.zip"
+ZIP_SHA="da0b0d0a8acf4c4e031342c65914967336ebe714dbf885ec17e923468aea53bd"
 URL_SH="https://minhdigital.com/cai/edit-videos.sh"
 UV_VER="0.13.8"
 UV_SHA_ARM="6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558"

@@ -208,6 +208,26 @@ def find_sample(out):
     return [], mdir / (mau_ten + ".txt"), mdir
 
 
+
+def cat_cau_cu(files, ss, out):
+    """03/12/2026: video thứ hai trong cùng dự án có lời KHÁC nhưng giong/ còn cau-01.wav... của video trước.
+    Trước đây máy in "(đã có, giữ nguyên)" và dùng nhầm giọng cũ. Nay: so lời với giong/so.json; câu nào lời đổi thì
+    cất file cũ sang giong/cu-<giờ>/ (không xoá) để tạo lại."""
+    try:
+        cu = {x["file"]: x.get("text", "").strip() for x in json.loads((out / "so.json").read_text(encoding="utf-8")).get("sentences", [])}
+    except Exception:
+        return
+    # câu có trong sổ mà lời khác, HOẶC file có sẵn mà sổ lần trước không ghi (sót từ một lần chạy cũ dài hơn)
+    doi = [f for f, s in zip(files, ss) if f.exists() and (f.name not in cu or cu[f.name] != s.strip())]
+    if not doi:
+        return
+    cat = out / ("cu-" + time.strftime("%Y%m%d-%H%M%S"))
+    cat.mkdir(parents=True, exist_ok=True)
+    for f in doi:
+        f.rename(cat / f.name)
+    print(_("Lời của %d câu khác lần tạo giọng trước (%s): cất file cũ vào %s rồi tạo lại.",
+            "%d lines differ from the last voice run (%s): old files moved to %s, making them again.") % (len(doi), ", ".join(f.name for f in doi), cat))
+
 def colab_all(files, ss, lang, out, tam, redo):
     """Make every missing sentence with OmniVoice on a free Colab GPU (one VM, stopped at the end)."""
     todo = [(f, s) for f, s in zip(files, ss) if redo or not f.exists()]
@@ -359,6 +379,8 @@ def main():
     t0 = time.time()
     n = len(ss)
     files = [out / ("cau-%02d.wav" % (i + 1)) for i in range(n)]
+    if mode in ("colab", "omnivoice", "gemini") and not args.redo:
+        cat_cau_cu(files, ss, out)
     if mode == "co-san":
         have = [f for f in files if f.exists()]
         if len(have) < n:
@@ -421,6 +443,14 @@ def main():
             print("  %s %.1f s" % (f.name, chung.wav_dai(f)))
     info = [{"file": f.name, "seconds": round(chung.wav_dai(f), 2), "text": s} for f, s in zip(files, ss)]
     ghi_json(out / "so.json", {"mode": mode, "sentences": info})
+    # 03/12/2026: cất thêm một bản theo lời (giong/theo-loi/<khoá>.wav) để sau này dựng/sửa lại video CŨ vẫn đúng giọng
+    # dù giong/cau-NN.wav đã bị video mới hơn thay.
+    import shutil
+    tl = out / "theo-loi"
+    tl.mkdir(exist_ok=True)
+    for f, s in zip(files, ss):
+        if f.exists():
+            shutil.copy2(f, tl / (chung.khoa_loi(s) + ".wav"))
     tot = sum(x["seconds"] for x in info)
     print(_("XONG: %d câu, %.1f giây giọng, mất %.0f giây.", "DONE: %d sentences, %.1f s of voice, took %.0f s.") % (n, tot, time.time() - t0))
     print(_("Nghe thử file đầu rồi chạy %s.", "Listen to the first file, then run %s.") % S("build"))

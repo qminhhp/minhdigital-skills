@@ -40,7 +40,7 @@ Quy ước: **`<S>`** = thư mục chứa SKILL.md này; **`<DA>`** = thư mục
 2. Ra khổ nào? **dọc 9:16** (TikTok, Reels, Shorts), **ngang 16:9** (YouTube) hay **cả hai** (mặc định, một lần dựng ra cả hai).
 3. Giọng đọc (loại 2, 3, 4): **tự thu** bằng điện thoại (thật nhất, khuyên dùng); **giọng của chính bạn tạo trên Google Colab** (miễn phí, dễ nhất cho người mới: chỉ cần một đoạn mẫu 10-20 giây và tài khoản Gmail, máy GPU của Google làm, không tải gì nặng về máy); **đã có sẵn file giọng** `cau-01.wav`... (ví dụ làm bằng sổ tay Colab trên trình duyệt); **OmniVoice ngay trên máy** (không gửi dữ liệu đi đâu, lần đầu tải khoảng 7 GB, máy chỉ có CPU thì chậm); hay **Gemini** (chỉ khi đã có khoá Google AI Studio của dự án không gắn thanh toán; khoảng 10 lượt mỗi ngày, Google có thể dùng chữ bạn gửi để cải thiện sản phẩm)?
 
-Nói thật với người dùng ngay từ đầu: loại 3 và 4 cần clip nhân vật do **họ tự tạo trên Google Flow**. Bản miễn phí của Flow cho khoảng 50 credit mỗi ngày (khoảng 5 clip), ở Việt Nam clip có hình mờ. Bộ skill KHÔNG tự bấm Flow thay họ. Không muốn dùng Flow thì loại 4 có chế độ 0 đồng: ảnh nhân vật có chuyển động chậm.
+Nói thật với người dùng ngay từ đầu: loại 3 và 4 cần clip nhân vật do **họ tự tạo trên Google Flow**. Bản miễn phí của Flow cho khoảng 50 credit mỗi ngày (khoảng 5 clip), ở Việt Nam clip có hình mờ nhỏ, cả gói Pro cũng vậy (trợ giúp Flow chỉ ghi gói Ultra 20x là không bị gắn). Bộ skill KHÔNG tự bấm Flow thay họ. Không muốn dùng Flow thì loại 4 có chế độ 0 đồng: ảnh nhân vật có chuyển động chậm.
 
 ## Bước 1: khởi tạo dự án
 

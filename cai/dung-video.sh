@@ -16,9 +16,9 @@ main() {
 set -u
 NGON="vi"
 SLUG="dung-video-antigravity"
-PHIEN="7"
-ZIP_URL="https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v7.zip"
-ZIP_SHA="e5174d85be8183e3940dbc3c07c0fbde937cf573409945d96cf391de2fefdda0"
+PHIEN="8"
+ZIP_URL="https://minhdigital.com/wp-content/uploads/qua/le/dung-video-antigravity-v8.zip"
+ZIP_SHA="b17d8f6d2e207234281f12712bc50d07aaba93f4da2616c5798fab858a3ebf45"
 URL_SH="https://minhdigital.com/cai/dung-video.sh"
 UV_VER="0.13.8"
 UV_SHA_ARM="6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558"

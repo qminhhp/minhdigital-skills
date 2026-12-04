@@ -5,7 +5,7 @@ description: Làm video người dẫn ảo gần như tự động từ MỘT c
 
 # Người dẫn ảo tự động từ một câu chủ đề (loại 4)
 
-Một câu chủ đề vào, một video ra: lời, câu lệnh Flow, giọng đọc, ghép, phụ đề, nhạc, hai khổ. **Chỉ MỘT chỗ không tự động được**: tạo clip trên Google Flow, vì bản miễn phí không có cổng gọi bằng mã và để máy tự bấm thì dễ bị chặn. Người dùng bấm vài lần, phần còn lại máy làm. 50 credit mỗi ngày nghĩa là khoảng 1-2 video người dẫn mỗi ngày (mỗi video 2-4 clip), ở Việt Nam clip có hình mờ (nói thật điều này).
+Một câu chủ đề vào, một video ra: lời, câu lệnh Flow, giọng đọc, ghép, phụ đề, nhạc, hai khổ. **Chỉ MỘT chỗ không tự động được**: tạo clip trên Google Flow, vì bản miễn phí không có cổng gọi bằng mã và để máy tự bấm thì dễ bị chặn. Người dùng bấm vài lần, phần còn lại máy làm. 50 credit mỗi ngày nghĩa là khoảng 1-2 video người dẫn mỗi ngày (mỗi video 2-4 clip), ở Việt Nam clip có hình mờ nhỏ, cả gói Pro cũng vậy (nói thật điều này).
 
 **Chế độ 0 đồng**: không có credit hoặc không muốn hình mờ thì dùng `"che-do": "anh-tinh"`: ảnh nhân vật (làm bằng Nano Banana trong Flow, ảnh không tốn credit, hoặc ảnh người dùng có quyền dùng) chuyển động chậm, có giọng đọc và phụ đề. Nói thẳng với người xem: đó không phải người nói thật.
 
@@ -40,7 +40,7 @@ Quy ước: `<S>` = thư mục chứa SKILL.md này; `<DA>` = thư mục dự á
 ## Phần A: chuẩn bị rồi DỪNG đúng một lần
 
 1. Hỏi người dùng: chủ đề, nhân vật (mô tả tiếng Anh 1-2 câu, trang phục kín đáo), cách lấy giọng (xem skill **dung-video-long-tieng**), chế độ `flow` hay `anh-tinh`, có clip cảnh phụ trong `source/` không.
-2. Viết `kol/tu-dong.json` (chép `vi-du/tu-dong-mau.json`): `"ten"`, `"chu-de"`, `"ngon-ngu"`, `"loi"` (6-8 câu, mỗi câu 8-16 từ, **người dùng duyệt**), `"nhan-vat"` + `"canh"` (3 hành động ngắn bằng tiếng Anh) nếu chế độ flow, `"nhac"`, `"luat"`. Lời chỉ nói điều người dùng đã cung cấp; không bịa số liệu.
+2. Viết `kol/tu-dong.json` (chép `vi-du/tu-dong-mau.json`): `"ten"`, `"chu-de"`, `"ngon-ngu"`, `"loi"` (6-8 câu, mỗi câu 8-16 từ, **người dùng duyệt**), `"nhan-vat"` + `"canh"` (3 hành động ngắn bằng tiếng Anh) nếu chế độ flow, `"nhac"`, `"luat"`, `"bo"` (tên bộ clip cảnh sản phẩm trong `source/`, ví dụ `"ban-an"`: máy tự chèn cảnh của bộ đó cứ ba câu một lần; muốn chọn tay thì thêm `"canh-phu": ["ban-an-01", ...]`). Lời chỉ nói điều người dùng đã cung cấp; không bịa số liệu.
 3. Chạy:
 ```
 <PY> "<S>/scripts/kol-tu-dong.py" prepare kol/tu-dong.json --du-an "<DA>" --voice-mode own

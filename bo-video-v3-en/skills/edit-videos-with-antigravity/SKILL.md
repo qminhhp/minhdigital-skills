@@ -40,7 +40,7 @@ The app shows a permission box ("Allow ...?") when you run a command. That box i
 2. Which format? **Vertical 9:16** (TikTok, Reels, Shorts), **horizontal 16:9** (YouTube) or **both** (the default; one build makes both).
 3. Voice (types 2, 3, 4): **record it yourself** with a phone (the most real, recommended); **your own voice made on Google Colab** (free, easiest for beginners: just a 10-20 s sample and a Gmail account, Google's GPU does the work, nothing heavy downloaded to the computer); **voice files you already have** `cau-01.wav`... (for example made with the Colab notebook in the browser); **OmniVoice right on the computer** (no data leaves the computer, about 7 GB to download the first time, slow on a CPU-only machine); or **Gemini** (only if you already have a Google AI Studio key from a project with no billing; about 10 requests a day, and Google may use the text you send to improve its products)?
 
-Be honest with the user from the start: types 3 and 4 need host clips that **they make themselves in Google Flow**. Flow's free plan gives about 50 credits a day (about 5 clips) and in Vietnam the clips carry a visible watermark. This pack NEVER clicks Flow for them. If they do not want to use Flow, type 4 has a 0-cost mode: a still character picture with slow motion.
+Be honest with the user from the start: types 3 and 4 need host clips that **they make themselves in Google Flow**. Flow's free plan gives about 50 credits a day (about 5 clips) and in Vietnam the clips carry a small watermark, on the Pro plan too (Flow help names only the Ultra 20x plan as unmarked). This pack NEVER clicks Flow for them. If they do not want to use Flow, type 4 has a 0-cost mode: a still character picture with slow motion.
 
 ## Step 1: start the project
 
