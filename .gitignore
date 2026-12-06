@@ -34,9 +34,9 @@ ket-qua/
 .env
 
 # Nội bộ, không đăng công khai
-/_luu/
+/_archive/
 /pro/
-/ke-hoach/
+/plans/
 *.bak
 *.bak-*
 *.tmp

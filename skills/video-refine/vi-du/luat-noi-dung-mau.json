@@ -1,0 +1,13 @@
+{
+  "_doc_truoc": "Sao chép tệp này vào thư mục dự án, đổi tên thành luat-noi-dung.json, rồi đổi false thành true ở luật kênh của bạn cần. Khoá bắt đầu bằng dấu gạch dưới là chú thích, máy bỏ qua. Không có tệp này thì mọi luật dưới đây TẮT.",
+  "_gio_tay": "gio_tay (L1): bật thì đoạn người giơ/vẫy/chỉ tay vào máy buộc phải có cảnh phụ che; bản phân tích bắt buộc trường cu_chi_tay và có cột Tay; máy dò tư thế tìm tay giơ; video-quality-check nhận mã loại thẳng L1.",
+  "gio_tay": false,
+  "_cam_dien_thoai_dau_clip": "cam_dien_thoai_dau_clip (L2): bật thì cảnh cầm điện thoại ở đầu clip bị coi là lỗi loại thẳng (mã L2 của video-quality-check, lý do loại cam-dien-thoai của footage-analysis).",
+  "cam_dien_thoai_dau_clip": false,
+  "_chan_dat": "chan_dat (L3): bật thì cảnh chân đất bị coi là lỗi loại thẳng (mã L3 của video-quality-check, lý do loại chan-dat của footage-analysis).",
+  "chan_dat": false,
+  "_ten_thiet_bi": "ten_thiet_bi (L7): bật thì tieu_de của kế hoạch dựng không được chứa từ nào trong tu-cam.txt (mỗi dòng một từ), và video-quality-check nhận mã L7 (nhắc tên thiết bị quay).",
+  "ten_thiet_bi": false,
+  "_ao_rong": "ao_rong (L8): bật thì máy dò tư thế tìm cảnh quay chúi xuống thân áo/áo rộng phồng trong từng câu và buộc cảnh phụ che; video-quality-check nhận mã L8. Máy vẫn dò tư thế cho 3 giây đầu của câu đầu dù luật này tắt (luật 3 giây đầu luôn bật).",
+  "ao_rong": false
+}

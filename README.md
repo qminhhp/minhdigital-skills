@@ -4,7 +4,7 @@ Tiếng Việt: [README.vi.md](README.vi.md)
 
 A set of skills for AI coding agents (Claude Code, Antigravity, Codex, and any agent that reads `SKILL.md`): office work, short-form video, SEO and websites, and AI-assisted data work. Each skill is a self-contained folder: one `SKILL.md` with instructions for the AI, plus Python scripts and fake sample data where needed.
 
-**Language note:** most skills were written for Vietnamese users, so their `SKILL.md` instructions, prompts and output are in Vietnamese. The two video packs have full English editions: `bo-video-v3-en/` (video pack v3) and `bo-nguoi-que-en/` (stickman 3D video skill). The Vietnamese editions are `bo-video-v3-vi/` and `bo-nguoi-que-vi/`. The skill descriptions in this README are in English.
+**Language note:** most skills were written for Vietnamese users, so their `SKILL.md` instructions, prompts and output are in Vietnamese. The two video packs have full English editions: `video-pack-v3-en/` (video pack v3) and `stickman-3d-pack-en/` (stickman 3D video skill). The Vietnamese editions are `video-pack-v3-vi/` and `stickman-3d-pack-vi/`. The skill descriptions in this README are in English.
 
 This repo is compiled by Quang Minh (minhdigital.com) from work done for real, then cleaned up for sharing. Every skill is free, a single complete edition with all features. Use them for your own work; no resale (see LICENSE).
 
@@ -13,7 +13,8 @@ This repo is compiled by Quang Minh (minhdigital.com) from work done for real, t
 - `skills/<name>/SKILL.md`: instructions for the AI (when to use it, steps, hard rules, notes), following the Agent Skills format.
 - `skills/<name>/scripts/`: Python scripts that run on Python 3.10 or later. Any command that only runs on a Mac is marked "Mac only".
 - `skills/<name>/vi-du/`: made-up sample data for trying a skill before using real data.
-- `tai-lieu-tap/`: practice material, not skills (see below).
+- `practice-docs/`: practice material, not skills (see below).
+- `install/`: source of the one-line installers (`edit-videos*`, `stickman-3d*`) served from minhdigital.com/install/.
 
 Each `SKILL.md` has a **Lưu ý** (Notes) section that states what has been run for real, what has not been tried, and the warnings (terms of service, copyright, privacy).
 
@@ -27,17 +28,17 @@ Mac or Linux:
 ```bash
 git clone https://github.com/qminhhp/minhdigital-skills.git
 mkdir -p ~/.claude/skills
-cp -R minhdigital-skills/skills/lam-word ~/.claude/skills/
+cp -R minhdigital-skills/skills/word-docs ~/.claude/skills/
 ```
 
 Windows (PowerShell):
 ```powershell
 git clone https://github.com/qminhhp/minhdigital-skills.git
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-Copy-Item -Recurse minhdigital-skills\skills\lam-word "$env:USERPROFILE\.claude\skills\"
+Copy-Item -Recurse minhdigital-skills\skills\word-docs "$env:USERPROFILE\.claude\skills\"
 ```
 
-To install everything, copy every subfolder of `skills/`. Some skills call other skills (for example `thiet-ke-kb` uses `anh-chatgpt`), so keep them side by side in the same skills folder.
+To install everything, copy every subfolder of `skills/`. Some skills call other skills (for example `kb-style-design` uses `chatgpt-images`), so keep them side by side in the same skills folder.
 
 After copying, tell the AI what you want in plain language, for example "Draft an official letter to a partner about postponing the delivery date" (in Vietnamese for most skills). The AI loads the matching skill by itself.
 
@@ -52,63 +53,63 @@ Any agent that reads `SKILL.md` (frontmatter with `name` and `description`, body
 
 ## Skill list
 
-Skill folder names are in Vietnamese and are kept as they are, because they are the folder names you copy. The "Name" column gives the English name.
+Skill folder names are in English kebab-case (renamed on 07/12/2026; see "Renamed on 07/12/2026" below), and they are the folder names you copy. The "Name" column gives a plain description of the skill. In the Vietnamese packs, skill names end in `-vi`.
 
 ### Office
 
 | Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`lam-word`](skills/lam-word/) | Make Word documents | Drafts official letters, proposals and long reports with a table of contents and tables, or fills in a company's Word template while keeping its logo and header. Covers 14 document types (meeting minutes, decisions, invitations, weekly/monthly reports...), mail-merge from CSV, checking against the original notes, PDF export. | Python |
-| [`lam-excel`](skills/lam-excel/) | Make Excel workbooks | Turns a raw list (CSV or Excel) into a workbook with real formulas, grouped summary tables and real charts. Includes two-period comparison, one-command repeat reports and eight ready-made report templates. | Python |
-| [`lam-slide`](skills/lam-slide/) | Make slides | PowerPoint decks with short text that stays inside the frame, speaker notes, and support for a company's slide template. | Python |
-| [`bao-gia-hang-loat`](skills/bao-gia-hang-loat/) | Bulk quotations | One Word file per customer from one template and one customer list. Money is calculated by code: line totals, VAT, grand total, amount in words. Industry templates, re-run only failed or new customers, per-customer checks. | Python |
-| [`soat-hop-dong`](skills/soat-hop-dong/) | Contract review | Compares the version you sent with the version the customer edited to show additions, deletions and changes, then reviews risk across 8 groups of clauses. Not legal advice. Checklists for 6 contract types, three-way comparison, scanned contracts. | Python |
-| [`cau-lenh-mau`](skills/cau-lenh-mau/) | Prompt library | A library of Vietnamese prompts for documents, figures, letters, meetings, sales, customer care and HR; how to hand work to an AI and a list of what not to give it. | Nothing extra |
-| [`soan-bai-noi`](skills/soan-bai-noi/) | Write presentations | Writes talks, workshops and lectures with a toolbox of speaking techniques; has a scoring tool and exports a reading page. Can export slides as images and render a rehearsal video. | Python |
-| [`doc-chu-trong-anh-mac`](skills/doc-chu-trong-anh-mac/) | Read text in images (Mac) | Reads text in photos, scans, invoices and price lists with the Mac's built-in text recognition (supports Vietnamese) and outputs plain text. Images are not sent online. | Mac, Apple's developer tools (swift) |
+| [`word-docs`](skills/word-docs/) | Make Word documents | Drafts official letters, proposals and long reports with a table of contents and tables, or fills in a company's Word template while keeping its logo and header. Covers 14 document types (meeting minutes, decisions, invitations, weekly/monthly reports...), mail-merge from CSV, checking against the original notes, PDF export. | Python |
+| [`excel-workbooks`](skills/excel-workbooks/) | Make Excel workbooks | Turns a raw list (CSV or Excel) into a workbook with real formulas, grouped summary tables and real charts. Includes two-period comparison, one-command repeat reports and eight ready-made report templates. | Python |
+| [`slide-decks`](skills/slide-decks/) | Make slides | PowerPoint decks with short text that stays inside the frame, speaker notes, and support for a company's slide template. | Python |
+| [`bulk-quotes`](skills/bulk-quotes/) | Bulk quotations | One Word file per customer from one template and one customer list. Money is calculated by code: line totals, VAT, grand total, amount in words. Industry templates, re-run only failed or new customers, per-customer checks. | Python |
+| [`contract-review`](skills/contract-review/) | Contract review | Compares the version you sent with the version the customer edited to show additions, deletions and changes, then reviews risk across 8 groups of clauses. Not legal advice. Checklists for 6 contract types, three-way comparison, scanned contracts. | Python |
+| [`prompt-library`](skills/prompt-library/) | Prompt library | A library of Vietnamese prompts for documents, figures, letters, meetings, sales, customer care and HR; how to hand work to an AI and a list of what not to give it. | Nothing extra |
+| [`talk-writer`](skills/talk-writer/) | Write presentations | Writes talks, workshops and lectures with a toolbox of speaking techniques; has a scoring tool and exports a reading page. Can export slides as images and render a rehearsal video. | Python |
+| [`mac-image-ocr`](skills/mac-image-ocr/) | Read text in images (Mac) | Reads text in photos, scans, invoices and price lists with the Mac's built-in text recognition (supports Vietnamese) and outputs plain text. Images are not sent online. | Mac, Apple's developer tools (swift) |
 
 ### Video
 
 | Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`dung-video`](skills/dung-video/) | Edit short videos (compact) | From raw clips to a 9:16 vertical video: cut, join, on-screen text, captions, background music, colour grading, MP4 export for TikTok/Reels/Shorts; runs the whole seven-step chain with one command. Posting lives in `dung-dang-video`. | ffmpeg, Python |
-| [`dung-dang-video`](skills/dung-dang-video/) | Edit and post videos automatically | Drop in raw clips and the AI edits a 9:16 vertical video; after you review it and say "post it", the AI posts to YouTube Shorts, Facebook Reels and sends it to a Zalo group. Includes 7-day post scheduling and a file check before scheduling. | ffmpeg, Python, Playwright, platform accounts |
-| [`boc-loi-video`](skills/boc-loi-video/) | Video transcription | Transcribes speech to text with timestamps for clips in a folder or a YouTube link; picks the better source between existing captions and speech recognition; catches "hallucinations" (the model inventing sentences over music). Queue for many clips that resumes after an interruption, re-check with a larger model. | Python, ffmpeg, Whisper (mlx on Mac or faster-whisper) |
-| [`them-phu-de-tu-dong`](skills/them-phu-de-tu-dong/) | Add Vietnamese subtitles | Builds Vietnamese subtitles from the transcript and burns them into a 9:16 video (line breaks at the right rhythm, fonts with diacritics, TikTok/Reels safe zones) or exports an .srt file. Five subtitle styles (outline, box, colour background, shadow, karaoke) and keyword emphasis. | ffmpeg, Pillow, Python |
-| [`chinh-mau-video`](skills/chinh-mau-video/) | Colour-grade video | Colour grading with ffmpeg in 4 presets (light, cinematic, strong, bright), brightens dark scenes without flicker, keeps skin tones; preview stills and a left/right comparison clip before exporting the full video. Never touches the original file. | ffmpeg |
-| [`tron-nhac-nen-vua-giong`](skills/tron-nhac-nen-vua-giong/) | Mix music under the voice | Puts background music into a video at a level that does not drown the voice (loudness measured in LUFS, music lowered during speech) and checks the finished file for music overpowering the voice. | ffmpeg, Python, music files you have the rights to |
-| [`tao-giong-clone`](skills/tao-giong-clone/) | Create a voice-over in your own voice | Generates narration from your own voice to dub a video sentence by sentence; fixing one sentence regenerates only that sentence; has a word-fix table for Vietnamese text that is read wrongly. Word-fix table in several formats, reads numbers, dates and money out as words. | Python, Apple Silicon Mac or Windows, a 10-15 second sample of your own voice |
-| [`soi-clip-quay-tho`](skills/soi-clip-quay-tho/) | Inspect raw clips before editing | Measures blurry, shaky, dark, overexposed, lens-covered, too-short and silent clips; builds labelled contact sheets with second markers so the AI or you can quickly see which clips to drop and which are rotated wrongly. | ffmpeg, Python, Pillow |
-| [`doc-khung-hinh-video`](skills/doc-khung-hinh-video/) | Read video frames | Takes at least one frame per second, measures scene cuts, camera moves, on-screen text (OCR) and whether a person is present; the AI describes each segment; outputs a label table. Used to "watch" a video in place of a person or to check quality. AI scene description for many videos in one command. | Python, ffmpeg, Claude API key or Claude plan |
+| [`video-edit`](skills/video-edit/) | Edit short videos (compact) | From raw clips to a 9:16 vertical video: cut, join, on-screen text, captions, background music, colour grading, MP4 export for TikTok/Reels/Shorts; runs the whole seven-step chain with one command. Posting lives in `video-edit-and-post`. | ffmpeg, Python |
+| [`video-edit-and-post`](skills/video-edit-and-post/) | Edit and post videos automatically | Drop in raw clips and the AI edits a 9:16 vertical video; after you review it and say "post it", the AI posts to YouTube Shorts, Facebook Reels and sends it to a Zalo group. Includes 7-day post scheduling and a file check before scheduling. | ffmpeg, Python, Playwright, platform accounts |
+| [`video-transcribe`](skills/video-transcribe/) | Video transcription | Transcribes speech to text with timestamps for clips in a folder or a YouTube link; picks the better source between existing captions and speech recognition; catches "hallucinations" (the model inventing sentences over music). Queue for many clips that resumes after an interruption, re-check with a larger model. | Python, ffmpeg, Whisper (mlx on Mac or faster-whisper) |
+| [`auto-subtitles`](skills/auto-subtitles/) | Add Vietnamese subtitles | Builds Vietnamese subtitles from the transcript and burns them into a 9:16 video (line breaks at the right rhythm, fonts with diacritics, TikTok/Reels safe zones) or exports an .srt file. Five subtitle styles (outline, box, colour background, shadow, karaoke) and keyword emphasis. | ffmpeg, Pillow, Python |
+| [`video-color-grade`](skills/video-color-grade/) | Colour-grade video | Colour grading with ffmpeg in 4 presets (light, cinematic, strong, bright), brightens dark scenes without flicker, keeps skin tones; preview stills and a left/right comparison clip before exporting the full video. Never touches the original file. | ffmpeg |
+| [`music-mix-under-voice`](skills/music-mix-under-voice/) | Mix music under the voice | Puts background music into a video at a level that does not drown the voice (loudness measured in LUFS, music lowered during speech) and checks the finished file for music overpowering the voice. | ffmpeg, Python, music files you have the rights to |
+| [`voice-clone`](skills/voice-clone/) | Create a voice-over in your own voice | Generates narration from your own voice to dub a video sentence by sentence; fixing one sentence regenerates only that sentence; has a word-fix table for Vietnamese text that is read wrongly. Word-fix table in several formats, reads numbers, dates and money out as words. | Python, Apple Silicon Mac or Windows, a 10-15 second sample of your own voice |
+| [`raw-clip-inspect`](skills/raw-clip-inspect/) | Inspect raw clips before editing | Measures blurry, shaky, dark, overexposed, lens-covered, too-short and silent clips; builds labelled contact sheets with second markers so the AI or you can quickly see which clips to drop and which are rotated wrongly. | ffmpeg, Python, Pillow |
+| [`video-frame-reader`](skills/video-frame-reader/) | Read video frames | Takes at least one frame per second, measures scene cuts, camera moves, on-screen text (OCR) and whether a person is present; the AI describes each segment; outputs a label table. Used to "watch" a video in place of a person or to check quality. AI scene description for many videos in one command. | Python, ffmpeg, Claude API key or Claude plan |
 
 ### Video editing chain with automated checks (six skills that work together)
 
 | Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`quan-ly-source`](skills/quan-ly-source/) | Manage raw clips | Scans a folder of clips, renames them by shooting time, builds the `so-source.csv` log, creates 540p preview copies, optional upload to Google Drive through rclone. | ffmpeg, Python |
-| [`phan-tich-source`](skills/phan-tich-source/) | Analyse raw clips | Transcribes with word-level timestamps (catches "invented" sentences over wind or music), 1-frame-per-second contact sheets for the AI to view, analyses each segment and merges everything into one text file. | ffmpeg, Python, Whisper |
-| [`dung-tuong-thuat`](skills/dung-tuong-thuat/) | Edit narrated video | Cuts by the transcribed sentences, phrase-by-phrase subtitles with keyword emphasis, cutaways, background music that ducks under speech, -14 LUFS; refuses to render until the text has been checked. | ffmpeg, Python, Whisper |
-| [`soat-chu`](skills/soat-chu/) | Proofread text before editing | Re-listens to every sentence with a larger model, compares against the text that will be printed, lists codes, figures and unusual words to ask the user about; catches wrong Vietnamese syllables for text-card videos. | Python, Whisper |
-| [`soat-video`](skills/soat-video/) | Check the finished video | Machine measurements (frozen frames, stutter, loudness, flashes, text safe zones) plus contact sheets; scores 0-10 per criterion and logs faults by second. | ffmpeg, Python |
-| [`tinh-chinh`](skills/tinh-chinh/) | Fix a video until it passes | Fixes exactly the faulty spots in the plan, re-renders, re-checks, at most 3 rounds, with a log of each round. | ffmpeg, Python |
+| [`footage-manager`](skills/footage-manager/) | Manage raw clips | Scans a folder of clips, renames them by shooting time, builds the `so-source.csv` log, creates 540p preview copies, optional upload to Google Drive through rclone. | ffmpeg, Python |
+| [`footage-analysis`](skills/footage-analysis/) | Analyse raw clips | Transcribes with word-level timestamps (catches "invented" sentences over wind or music), 1-frame-per-second contact sheets for the AI to view, analyses each segment and merges everything into one text file. | ffmpeg, Python, Whisper |
+| [`narrated-video`](skills/narrated-video/) | Edit narrated video | Cuts by the transcribed sentences, phrase-by-phrase subtitles with keyword emphasis, cutaways, background music that ducks under speech, -14 LUFS; refuses to render until the text has been checked. | ffmpeg, Python, Whisper |
+| [`caption-proofread`](skills/caption-proofread/) | Proofread text before editing | Re-listens to every sentence with a larger model, compares against the text that will be printed, lists codes, figures and unusual words to ask the user about; catches wrong Vietnamese syllables for text-card videos. | Python, Whisper |
+| [`video-quality-check`](skills/video-quality-check/) | Check the finished video | Machine measurements (frozen frames, stutter, loudness, flashes, text safe zones) plus contact sheets; scores 0-10 per criterion and logs faults by second. | ffmpeg, Python |
+| [`video-refine`](skills/video-refine/) | Fix a video until it passes | Fixes exactly the faulty spots in the plan, re-renders, re-checks, at most 3 rounds, with a log of each round. | ffmpeg, Python |
 
 ### Video pack v3 (Antigravity, Claude Code, Codex)
 
 Two self-contained packs, each with its own installer (`cai-dat.py`), fonts and ten skills. They make 4 kinds of video, each in vertical 9:16 and horizontal 16:9, and save free-plan quota (scripts do the heavy work, the AI only fills in a small plan). Voice-over: record it yourself with a phone; your own voice generated with OmniVoice on a free Google Colab GPU (Google's official Colab command-line tool, easiest for beginners) or on your own computer; ready-made voice files such as `cau-01.wav`...; or Gemini (needs a Google AI Studio key from a project with no billing).
 
-**One-line install (version 8, recommended)**: fetches its own Python 3.12 and ffmpeg into `~/.edit-ai`, needs no admin rights, installs for Antigravity only by default. Installer source is in [`cai/`](cai/).
+**One-line install (version 8, recommended)**: fetches its own Python 3.12 and ffmpeg into `~/.edit-ai`, needs no admin rights, installs for Antigravity only by default. Installer source is in [`install/`](install/).
 
 | | Mac (Terminal) | Windows (PowerShell) |
 |---|---|---|
-| Vietnamese | `curl -fsSL https://minhdigital.com/cai/dung-video.sh \| bash` | `irm https://minhdigital.com/cai/dung-video.ps1 \| iex` |
-| English | `curl -fsSL https://minhdigital.com/cai/edit-videos.sh \| bash` | `irm https://minhdigital.com/cai/edit-videos.ps1 \| iex` |
+| Vietnamese | `curl -fsSL https://minhdigital.com/install/edit-videos-vi.sh \| bash` | `irm https://minhdigital.com/install/edit-videos-vi.ps1 \| iex` |
+| English | `curl -fsSL https://minhdigital.com/install/edit-videos.sh \| bash` | `irm https://minhdigital.com/install/edit-videos.ps1 \| iex` |
 
 Manual install (the computer already has Python 3.10+ and ffmpeg):
 
 | Folder | Language | Install |
 |---|---|---|
-| [`bo-video-v3-vi/`](bo-video-v3-vi/) | Vietnamese | `python3 bo-video-v3-vi/cai-dat.py --chi claude` (Windows: `py -3 bo-video-v3-vi\cai-dat.py --chi claude`; drop `--chi ...` to install for every assistant it finds) |
-| [`bo-video-v3-en/`](bo-video-v3-en/) | English | `python3 bo-video-v3-en/cai-dat.py --only claude` |
+| [`video-pack-v3-vi/`](video-pack-v3-vi/) | Vietnamese | `python3 video-pack-v3-vi/cai-dat.py --chi claude` (Windows: `py -3 video-pack-v3-vi\cai-dat.py --chi claude`; drop `--chi ...` to install for every assistant it finds) |
+| [`video-pack-v3-en/`](video-pack-v3-en/) | English | `python3 video-pack-v3-en/cai-dat.py --only claude` |
 
 Read the `README.md` in each folder for the ten skills and the workflow.
 
@@ -116,19 +117,19 @@ Read the `README.md` in each folder for the ten skills and the workflow.
 
 One skill, two editions (Vietnamese, English): the AI writes the narration and one JSON script file, and the machine renders a vertical 1080x1920 stickman video in a 3D setting (classroom, park, supermarket, night camping, bedroom, office, kitchen, street) with voice, word-accurate subtitles and soft background music. It runs on your own computer with Chrome and ffmpeg: no credits, no watermark, no video sent anywhere.
 
-**One-line install (version 1)**: fetches its own Python 3.12, libraries and ffmpeg into `~/.nguoi-que` (plus a private Chromium if the computer has neither Chrome nor Edge), needs no admin rights, installs for Antigravity only by default, and does NOT overwrite an existing skill of the same name (if it finds one it stops and prints a command so you can decide). Installer source is in [`cai/`](cai/).
+**One-line install (version 1)**: fetches its own Python 3.12, libraries and ffmpeg into `~/.nguoi-que` (plus a private Chromium if the computer has neither Chrome nor Edge), needs no admin rights, installs for Antigravity only by default, and does NOT overwrite an existing skill of the same name (if it finds one it stops and prints a command so you can decide). Installer source is in [`install/`](install/).
 
 | | Mac (Terminal) | Windows (PowerShell) |
 |---|---|---|
-| Vietnamese | `curl -fsSL https://minhdigital.com/cai/nguoi-que-3d.sh \| bash` | `irm https://minhdigital.com/cai/nguoi-que-3d.ps1 \| iex` |
-| English | `curl -fsSL https://minhdigital.com/cai/stickman-3d.sh \| bash` | `irm https://minhdigital.com/cai/stickman-3d.ps1 \| iex` |
+| Vietnamese | `curl -fsSL https://minhdigital.com/install/stickman-3d-vi.sh \| bash` | `irm https://minhdigital.com/install/stickman-3d-vi.ps1 \| iex` |
+| English | `curl -fsSL https://minhdigital.com/install/stickman-3d.sh \| bash` | `irm https://minhdigital.com/install/stickman-3d.ps1 \| iex` |
 
 Manual install (the computer already has Python 3.10+ and ffmpeg):
 
 | Folder | Language | Install |
 |---|---|---|
-| [`bo-nguoi-que-vi/`](bo-nguoi-que-vi/) | Vietnamese | `python3 bo-nguoi-que-vi/cai-dat.py --chi claude` (Windows: `py -3 bo-nguoi-que-vi\cai-dat.py --chi claude`; drop `--chi ...` to install for Antigravity) |
-| [`bo-nguoi-que-en/`](bo-nguoi-que-en/) | English | `python3 bo-nguoi-que-en/cai-dat.py --only claude` |
+| [`stickman-3d-pack-vi/`](stickman-3d-pack-vi/) | Vietnamese | `python3 stickman-3d-pack-vi/cai-dat.py --chi claude` (Windows: `py -3 stickman-3d-pack-vi\cai-dat.py --chi claude`; drop `--chi ...` to install for Antigravity) |
+| [`stickman-3d-pack-en/`](stickman-3d-pack-en/) | English | `python3 stickman-3d-pack-en/cai-dat.py --only claude` |
 
 Voice: recording your own voice is the safest option; OmniVoice is free but its model weights are CC-BY-NC (non-commercial only). Read the `README.md` in each folder.
 
@@ -136,43 +137,44 @@ Voice: recording your own voice is the safest option; OmniVoice is free but its 
 
 | Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`phan-tich-search-console`](skills/phan-tich-search-console/) | Google Search Console analysis | Pulls 16 months of Search Console data for your website, finds keywords at positions 4-20 that are close to the top, pages that lost rank, and estimates the traffic ceiling you could reach; outputs tables and an easy-to-read report. Weekly report, multi-site two-period comparison, Telegram delivery. | Python, your own Search Console access |
-| [`lay-luot-tim-tu-khoa`](skills/lay-luot-tim-tu-khoa/) | Vietnamese keyword search volume | Gets real monthly search volume for Vietnamese keywords from Google Keyword Planner (Google Ads API or CSV download), merges variants without diacritics or with wrong diacritics so they are not double-counted, groups by intent. Handles several thousand keywords in batches, with a progress log. | Python, Google Ads account |
-| [`do-toc-do-trang-web`](skills/do-toc-do-trang-web/) | Measure page speed | Measures LCP, CLS and TTFB for a list of pages on an emulated phone on slow 4G using real Chrome, takes the median of three runs, outputs a table. | Python, Playwright, Chrome |
-| [`canh-website-song`](skills/canh-website-song/) | Website uptime watch | Every 5 minutes checks a few key pages like a real visitor; alerts on Telegram only after two failures in a row, and sends one message when the site is back. Watches several sites from one config file, with an HTML status page. | Python, Telegram bot, background scheduler |
+| [`search-console-analysis`](skills/search-console-analysis/) | Google Search Console analysis | Pulls 16 months of Search Console data for your website, finds keywords at positions 4-20 that are close to the top, pages that lost rank, and estimates the traffic ceiling you could reach; outputs tables and an easy-to-read report. Weekly report, multi-site two-period comparison, Telegram delivery. | Python, your own Search Console access |
+| [`keyword-volume`](skills/keyword-volume/) | Vietnamese keyword search volume | Gets real monthly search volume for Vietnamese keywords from Google Keyword Planner (Google Ads API or CSV download), merges variants without diacritics or with wrong diacritics so they are not double-counted, groups by intent. Handles several thousand keywords in batches, with a progress log. | Python, Google Ads account |
+| [`page-speed-test`](skills/page-speed-test/) | Measure page speed | Measures LCP, CLS and TTFB for a list of pages on an emulated phone on slow 4G using real Chrome, takes the median of three runs, outputs a table. | Python, Playwright, Chrome |
+| [`website-uptime`](skills/website-uptime/) | Website uptime watch | Every 5 minutes checks a few key pages like a real visitor; alerts on Telegram only after two failures in a row, and sends one message when the site is back. Watches several sites from one config file, with an HTML status page. | Python, Telegram bot, background scheduler |
 
 ### Data, AI and productivity
 
 | Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`phan-loai-hang-loat-bang-ai`](skills/phan-loai-hang-loat-bang-ai/) | Bulk classification with AI | Classifies hundreds or thousands of rows (comments, customer questions, keywords, sentences to check against rules) with a small, cheap model: batching, thinking turned off, trying 20-30 samples against your own labels first, re-reading only the borderline cases. Includes a report and can resume after stopping midway. | Python, API key or Claude plan |
-| [`chon-model-ai-cho-tung-viec`](skills/chon-model-ai-cho-tung-viec/) | Choose an AI model per task | How to choose a small, medium or large AI model for each kind of task; how to test 20 samples before handing over the whole batch; how to estimate cost. | Nothing extra |
-| [`nho-lai-phien-cu`](skills/nho-lai-phien-cu/) | Recall old sessions | Finds old Claude Code sessions (commands, files, answers) by keyword, including typing without diacritics. The index stays on your machine only. | Python, Claude Code |
-| [`chay-viec-nen-khong-treo`](skills/chay-viec-nen-khong-treo/) | Background jobs that do not hang | Rules and sample commands (Mac, Linux, Windows) for running heavy work in the background: hard time limits, detecting a stall by CPU use, queue locks, bounded wait loops. | Python 3.10+; on Mac also `perl` (built in), on Windows PowerShell |
+| [`bulk-ai-classify`](skills/bulk-ai-classify/) | Bulk classification with AI | Classifies hundreds or thousands of rows (comments, customer questions, keywords, sentences to check against rules) with a small, cheap model: batching, thinking turned off, trying 20-30 samples against your own labels first, re-reading only the borderline cases. Includes a report and can resume after stopping midway. | Python, API key or Claude plan |
+| [`ai-model-picker`](skills/ai-model-picker/) | Choose an AI model per task | How to choose a small, medium or large AI model for each kind of task; how to test 20 samples before handing over the whole batch; how to estimate cost. | Nothing extra |
+| [`session-recall`](skills/session-recall/) | Recall old sessions | Finds old Claude Code sessions (commands, files, answers) by keyword, including typing without diacritics. The index stays on your machine only. | Python, Claude Code |
+| [`safe-background-jobs`](skills/safe-background-jobs/) | Background jobs that do not hang | Rules and sample commands (Mac, Linux, Windows) for running heavy work in the background: hard time limits, detecting a stall by CPU use, queue locks, bounded wait loops. | Python 3.10+; on Mac also `perl` (built in), on Windows PowerShell |
 
 ### Images and browser
 
 | Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`anh-chatgpt`](skills/anh-chatgpt/) | Bulk image generation with ChatGPT | Opens ChatGPT, sends image prompts one by one and downloads the images under the right names. May violate the terms of service; see the warning. | ChatGPT account, Playwright |
-| [`dieu-khien-chrome`](skills/dieu-khien-chrome/) | Drive an open Chrome (Mac only) | Works in the Chrome you already have open: fills forms, downloads files, repeats a task many times. Mac only. | Mac, Chrome |
-| [`thiet-ke-kb`](skills/thiet-ke-kb/) | Design images in a set style | Icons, banners, illustrations and landing pages in a drawing style written down as rules; adapts to your colours. | Best used with the bulk image skill (`anh-chatgpt`) |
-| [`tach-nen-anh`](skills/tach-nen-anh/) | Remove image background | Turns the white background of an AI-drawn image into a transparent PNG or WebP, trimmed tight and padded to a square; only removes white areas connected to the image edge, so white eyes and teeth inside are kept. | Python, Pillow, scipy |
+| [`chatgpt-images`](skills/chatgpt-images/) | Bulk image generation with ChatGPT | Opens ChatGPT, sends image prompts one by one and downloads the images under the right names. May violate the terms of service; see the warning. | ChatGPT account, Playwright |
+| [`chrome-control`](skills/chrome-control/) | Drive an open Chrome (Mac only) | Works in the Chrome you already have open: fills forms, downloads files, repeats a task many times. Mac only. | Mac, Chrome |
+| [`kb-style-design`](skills/kb-style-design/) | Design images in a set style | Icons, banners, illustrations and landing pages in a drawing style written down as rules; adapts to your colours. | Best used with the bulk image skill (`chatgpt-images`) |
+| [`image-bg-remove`](skills/image-bg-remove/) | Remove image background | Turns the white background of an AI-drawn image into a transparent PNG or WebP, trimmed tight and padded to a square; only removes white areas connected to the image edge, so white eyes and teeth inside are kept. | Python, Pillow, scipy |
 
 ### Practice material (not skills)
 
 | Folder | Contents |
 |---|---|
-| [`tai-lieu-tap/du-lieu-thu/`](tai-lieu-tap/du-lieu-thu/) | A fake data folder for an interior-design company, deliberately messy (duplicate files, "FINAL-edit-2" files, invoice photos, complaint letters) for practising with the office skills. Open `00-BAT-DAU-O-DAY.txt` first. Every name, phone number, price and invoice is made up. |
-| [`tai-lieu-tap/to-huong-dan/`](tai-lieu-tap/to-huong-dan/) | Five guide sheets (in Vietnamese): 13 ready-to-paste prompts, turning on the mode where the AI works on its own, tidy data, 7 days at 15 minutes a day, and moving up to level 3 and level 4. |
+| [`practice-docs/sample-data/`](practice-docs/sample-data/) | A fake data folder for an interior-design company, deliberately messy (duplicate files, "FINAL-edit-2" files, invoice photos, complaint letters) for practising with the office skills. Open `00-BAT-DAU-O-DAY.txt` first. Every name, phone number, price and invoice is made up. |
+| [`practice-docs/guide-sheet/`](practice-docs/guide-sheet/) | Five guide sheets (in Vietnamese): 13 ready-to-paste prompts, turning on the mode where the AI works on its own, tidy data, 7 days at 15 minutes a day, and moving up to level 3 and level 4. |
 
 ## Changelog
 
-- **7 Dec 2026, stickman 3D video skill version 1.1 added** (`bo-nguoi-que-vi/`, `bo-nguoi-que-en/`): one skill for Antigravity, Claude Code and Codex. The AI writes the narration and one JSON script file, and the machine renders a vertical 1080x1920 video of a character with a big round head, coloured shirt and stick limbs, in 8 3D settings, with voice, word-accurate subtitles and background music, running on your own computer with Chrome and ffmpeg. One-line install (Mac `curl ... | bash`, Windows `irm ... | iex`) into `~/.nguoi-que`, no admin rights, does not overwrite a same-named skill. The Windows installer was only syntax-checked and has not been run on a Windows computer. The OmniVoice voice is non-commercial only. (The skill is called `stickman-3d` in the English pack and `nguoi-que-3d` in the Vietnamese pack.)
+- **7 Dec 2026, English names everywhere**: every skill, bundle, installer folder, practice folder and minhdigital.com address was renamed to English (old addresses redirect with a 301). Skills are unchanged apart from their names. Table of old and new names in "Renamed on 07/12/2026" below; why `~/.nguoi-que` and `~/.edit-ai` keep their names is explained there too.
+- **7 Dec 2026, stickman 3D video skill version 1.1 added** (`stickman-3d-pack-vi/`, `stickman-3d-pack-en/`): one skill for Antigravity, Claude Code and Codex. The AI writes the narration and one JSON script file, and the machine renders a vertical 1080x1920 video of a character with a big round head, coloured shirt and stick limbs, in 8 3D settings, with voice, word-accurate subtitles and background music, running on your own computer with Chrome and ffmpeg. One-line install (Mac `curl ... | bash`, Windows `irm ... | iex`) into `~/.nguoi-que`, no admin rights, does not overwrite a same-named skill. The Windows installer was only syntax-checked and has not been run on a Windows computer. The OmniVoice voice is non-commercial only. (The skill is called `stickman-3d` in the English pack and `stickman-3d-vi` in the Vietnamese pack.)
 - **4 Dec 2026, video pack v3 version 8**: a second video in the same project no longer picks up the previous video's voice (changed sentences are moved to `giong/cu-<time>/` and regenerated, each sentence keeps one copy matched to its text in `giong/theo-loi/`, and if the right voice is missing it stops and says so); the Flow prompts drop the "9:16" text (Flow had drawn it onto the picture); the Flow watermark is now stated plainly (it still appears on the Pro plan, only the Ultra 20x plan has none); automatic host: setting `"bo"` inserts that pack's product scenes by itself, and still-image mode only uses the newest character image.
 - **3 Dec 2026, video pack v3 version 7**: the Google Flow prompts for the virtual host (types 3 and 4) keep the mouth closed more firmly (silent throughout the clip, lips lightly closed, no speaking, no opening the mouth); Colab sign-in no longer waits for a code typed into the AI's terminal window: the AI only prints a link and the user pastes the code into the chat; to type the code in Terminal/PowerShell yourself, add `--hoi-ma` (`--ask-code` in the English pack).
 - **2 Dec 2026, video pack v3 version 6**: install with exactly one line (Mac `curl ... | bash`, Windows `irm ... | iex`), fetches Python 3.12 (through uv) and static ffmpeg 9.1 (sha256 checked) into `~/.edit-ai`, no admin rights, safe to run again; every script uses the ffmpeg in `~/.edit-ai/bin` first; adds the OmniVoice voice on a free Colab GPU through Google's official Colab command-line tool (`--che-do colab`) and use of ready-made voice files (`--che-do co-san`).
-- **1 Dec 2026, video pack v3 version 5** (`bo-video-v3-vi/`, `bo-video-v3-en/`): fixes three repeated faults seen in real runs and teaches the checker to catch all three.
+- **1 Dec 2026, video pack v3 version 5** (`video-pack-v3-vi/`, `video-pack-v3-en/`): fixes three repeated faults seen in real runs and teaches the checker to catch all three.
   - A stray `*` on on-screen text (like "RUN SLOWLY*,"): text is now split by its own symbol reader, the markdown the AI tends to let through (`**bold**`, `_italic_`, `` `code` ``, `#`) is cleaned out of every printed text; the video check has item C5, which checks the text the machine actually draws.
   - Clips from the wrong topic (a running clip slipping into a sofa video): clips belong to a "set", each video declares `"bo"`, and the machine refuses clips outside the set; video check item C7.
   - Repeated shots (the same piece of a clip used twice close together): keeps at least 2 seconds apart within the source clip and reports an error when the clip runs out instead of looping silently; video check items C8 (from scene data) and C9 (by comparing real pictures).
@@ -180,6 +182,93 @@ Voice: recording your own voice is the safest option; OmniVoice is free but its 
   - The video check now has 18 items (13 before). Downloadable zip: `-v5.zip`. Details are in the "Thay đổi" (Changes) section of each pack's `README.md`.
 - **1 Dec 2026, version 4**: voice-over has three options (record it yourself, OmniVoice, Gemini), the computer-generated voice is dropped; fixes the loudness level when the voice has high peaks.
 - **30 Nov 2026**: every skill is free, the full editions are merged into one single edition, and video pack v3 is added.
+
+## Renamed on 07/12/2026: old to new
+
+On 07/12/2026 every public folder, skill and web address got an English name, so the repo and minhdigital.com read the same way for English-speaking users. Nothing was removed: the content of each skill is unchanged except that the skill name and the cross-references to other skills now use the new name.
+
+Folders and installers:
+
+| Old | New |
+|---|---|
+| `bo-video-v3-vi` | `video-pack-v3-vi` |
+| `bo-video-v3-en` | `video-pack-v3-en` |
+| `bo-nguoi-que-vi` | `stickman-3d-pack-vi` |
+| `bo-nguoi-que-en` | `stickman-3d-pack-en` |
+| `cai/` | `install/` |
+| `cai/dung-video.sh, .ps1` | `install/edit-videos-vi.sh, .ps1` |
+| `cai/nguoi-que-3d.sh, .ps1` | `install/stickman-3d-vi.sh, .ps1` |
+| `tai-lieu-tap/` | `practice-docs/` |
+| `tai-lieu-tap/du-lieu-thu/` | `practice-docs/sample-data/` |
+| `tai-lieu-tap/to-huong-dan/` | `practice-docs/guide-sheet/` |
+| `colab/omnivoice-tao-giong.ipynb` | `colab/omnivoice-voice-clone-vi.ipynb` |
+
+Skills (the `name:` in each `SKILL.md` was changed together with the folder; skills in the Vietnamese pack end in `-vi`, the English pack's skills already had English names):
+
+| Old skill folder and `name:` | New |
+|---|---|
+| `skills/chon-model-ai-cho-tung-viec` | `skills/ai-model-picker` |
+| `skills/them-phu-de-tu-dong` | `skills/auto-subtitles` |
+| `skills/phan-loai-hang-loat-bang-ai` | `skills/bulk-ai-classify` |
+| `skills/bao-gia-hang-loat` | `skills/bulk-quotes` |
+| `skills/soat-chu` | `skills/caption-proofread` |
+| `skills/anh-chatgpt` | `skills/chatgpt-images` |
+| `skills/dieu-khien-chrome` | `skills/chrome-control` |
+| `skills/soat-hop-dong` | `skills/contract-review` |
+| `skills/lam-excel` | `skills/excel-workbooks` |
+| `skills/phan-tich-source` | `skills/footage-analysis` |
+| `skills/quan-ly-source` | `skills/footage-manager` |
+| `skills/tach-nen-anh` | `skills/image-bg-remove` |
+| `skills/thiet-ke-kb` | `skills/kb-style-design` |
+| `skills/lay-luot-tim-tu-khoa` | `skills/keyword-volume` |
+| `skills/doc-chu-trong-anh-mac` | `skills/mac-image-ocr` |
+| `skills/tron-nhac-nen-vua-giong` | `skills/music-mix-under-voice` |
+| `skills/dung-tuong-thuat` | `skills/narrated-video` |
+| `skills/do-toc-do-trang-web` | `skills/page-speed-test` |
+| `skills/cau-lenh-mau` | `skills/prompt-library` |
+| `skills/soi-clip-quay-tho` | `skills/raw-clip-inspect` |
+| `skills/chay-viec-nen-khong-treo` | `skills/safe-background-jobs` |
+| `skills/phan-tich-search-console` | `skills/search-console-analysis` |
+| `skills/nho-lai-phien-cu` | `skills/session-recall` |
+| `skills/lam-slide` | `skills/slide-decks` |
+| `skills/soan-bai-noi` | `skills/talk-writer` |
+| `skills/chinh-mau-video` | `skills/video-color-grade` |
+| `skills/dung-video` | `skills/video-edit` |
+| `skills/dung-dang-video` | `skills/video-edit-and-post` |
+| `skills/doc-khung-hinh-video` | `skills/video-frame-reader` |
+| `skills/soat-video` | `skills/video-quality-check` |
+| `skills/tinh-chinh` | `skills/video-refine` |
+| `skills/boc-loi-video` | `skills/video-transcribe` |
+| `skills/tao-giong-clone` | `skills/voice-clone` |
+| `skills/canh-website-song` | `skills/website-uptime` |
+| `skills/lam-word` | `skills/word-docs` |
+| `video-pack-v3-vi/skills/dung-video-antigravity` | `video-pack-v3-vi/skills/edit-videos-with-antigravity-vi` |
+| `video-pack-v3-vi/skills/quan-ly-clip` | `video-pack-v3-vi/skills/manage-source-vi` |
+| `video-pack-v3-vi/skills/doc-clip-tiet-kiem` | `video-pack-v3-vi/skills/analyse-source-vi` |
+| `video-pack-v3-vi/skills/dung-video-the-chu` | `video-pack-v3-vi/skills/text-cards-vi` |
+| `video-pack-v3-vi/skills/dung-video-long-tieng` | `video-pack-v3-vi/skills/voiceover-vi` |
+| `video-pack-v3-vi/skills/dung-video-kol-ao` | `video-pack-v3-vi/skills/virtual-host-vi` |
+| `video-pack-v3-vi/skills/dung-video-kol-tu-dong` | `video-pack-v3-vi/skills/auto-host-vi` |
+| `video-pack-v3-vi/skills/soat-chu-tren-hinh` | `video-pack-v3-vi/skills/check-text-vi` |
+| `video-pack-v3-vi/skills/soat-video-thanh-pham` | `video-pack-v3-vi/skills/check-video-vi` |
+| `video-pack-v3-vi/skills/sua-video-mot-vong` | `video-pack-v3-vi/skills/fix-video-vi` |
+| `bo-nguoi-que-vi/skills/nguoi-que-3d` | `stickman-3d-pack-vi/skills/stickman-3d-vi` |
+
+Web addresses:
+
+| Old URL | New URL |
+|---|---|
+| `https://minhdigital.com/cai/...` | `https://minhdigital.com/install/...` |
+| `https://minhdigital.com/qua/<old-name>/` | `https://minhdigital.com/gifts/<new-name>/` (English pages: `/en/gifts/...`) |
+| `https://minhdigital.com/wp-content/uploads/qua/le/<old-name>-vN.zip` | `https://minhdigital.com/wp-content/uploads/gifts/<new-name>-vN.zip` |
+
+Every old URL answers with a permanent redirect (301) to the new one, so saved links keep working.
+
+**If you already installed a skill under its old name:** the installers and `cai-dat.py` never touch or delete it. They install the new name next to it and print one line saying the old copy still exists (old name, new name, folder). Delete the old folder yourself when you no longer need it.
+
+**Folders on your own computer keep their old names on purpose.** `~/.nguoi-que` (stickman 3D tools, Python, ffmpeg) and `~/.edit-ai` (video pack tools, saved settings and skill backups) are working folders already filled with files of people who installed earlier. Renaming them would make a re-install download everything again and could break a project in progress, so they stay as they are. They are not part of any address and nothing links to them.
+
+**Not renamed (still Vietnamese on purpose):** file and folder names inside skills (`vi-du/`, `kich-ban.json`, `cai-dat.*` and similar), because scripts and instructions refer to them by name; file names inside `practice-docs/`, which are the made-up office files themselves; the `cai-dat.py`, `cai-dat.sh`, `cai-dat.ps1` and `GIAY-PHEP.txt` files in the packs.
 
 ## Ground rules
 
