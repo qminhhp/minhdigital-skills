@@ -1,5 +1,7 @@
 # Skill làm video người que 3D (bản 1.1)
 
+> **English:** This is the Vietnamese edition of the stickman 3D video skill (version 1.1, skill name `nguoi-que-3d`) for Antigravity, Claude Code and Codex. The AI writes the narration and a JSON script, and the machine renders a vertical 1080x1920 video on your own computer with Chrome and ffmpeg. The skill's instructions and prompts are in Vietnamese; the English edition is in [`../bo-nguoi-que-en/`](../bo-nguoi-que-en/) (skill name `stickman-3d`). Vietnamese text follows below.
+
 Một skill cho Antigravity (và Claude Code, Codex): AI viết lời, một file JSON kịch bản, máy dựng MP4 dọc 1080x1920 có giọng, phụ đề khớp từng từ, nhạc nền nhẹ. Chạy trên máy bạn, không tốn credit, không hình mờ.
 
 ## Cài một dòng

@@ -1,5 +1,7 @@
 # Tờ hướng dẫn (không phải skill)
 
+> **English:** Five short guide sheets for beginners (not skills), written in Vietnamese: 13 ready-to-paste prompts, turning on the mode where the AI works on its own, tidy data, a 7-day plan at 15 minutes a day, and moving up to level 3 and level 4. Practise on the fake data in `../du-lieu-thu/`. Vietnamese text follows below.
+
 Năm tờ đọc là dùng được ngay, không cần cài gì. Thử trên dữ liệu giả ở `../du-lieu-thu/` (mở `00-BAT-DAU-O-DAY.txt` trước).
 
 | Tờ | Nội dung |

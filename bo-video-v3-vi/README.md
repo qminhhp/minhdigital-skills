@@ -1,5 +1,7 @@
 # Bộ skill dựng video v3 (Antigravity và Claude Code)
 
+> **English:** This is the Vietnamese edition of video skill pack v3 (version 8) for Antigravity, Claude Code and Codex: ten skills that make 4 kinds of video (running clips, interior videos with a voice-over, with a virtual host, and an automated virtual host) in vertical 9:16 and horizontal 16:9, with scripts doing the heavy work to save free-plan quota. The skills' instructions and prompts are in Vietnamese; the English edition is in [`../bo-video-v3-en/`](../bo-video-v3-en/). Vietnamese text follows below.
+
 Bộ skill này giúp người mới làm **4 loại video**, mỗi loại ra cả **khổ dọc 9:16** và **khổ ngang 16:9**:
 
 1. Clip chạy bộ: thẻ chữ vàng + nhạc trên cảnh chạy.

@@ -1,25 +1,29 @@
+Tiếng Việt: [README.vi.md](README.vi.md)
+
 # minhdigital-skills
 
-Bộ skill tiếng Việt cho trợ lý AI lập trình (Claude Code và các agent đọc được `SKILL.md`): làm việc văn phòng, dựng video ngắn, SEO và website, xử lý dữ liệu bằng AI. Mỗi skill là một thư mục tự chứa: một file `SKILL.md` hướng dẫn cho AI, kèm script Python và dữ liệu mẫu giả nếu cần.
+A set of skills for AI coding agents (Claude Code, Antigravity, Codex, and any agent that reads `SKILL.md`): office work, short-form video, SEO and websites, and AI-assisted data work. Each skill is a self-contained folder: one `SKILL.md` with instructions for the AI, plus Python scripts and fake sample data where needed.
 
-Kho này do Quang Minh (minhdigital.com) biên soạn từ các việc đã làm thật hằng ngày, rồi làm sạch để chia sẻ. Mọi skill đều miễn phí, một bản duy nhất, đầy đủ tính năng. Dùng cho việc của riêng bạn; không được bán lại (xem LICENSE).
+**Language note:** most skills were written for Vietnamese users, so their `SKILL.md` instructions, prompts and output are in Vietnamese. The two video packs have full English editions: `bo-video-v3-en/` (video pack v3) and `bo-nguoi-que-en/` (stickman 3D video skill). The Vietnamese editions are `bo-video-v3-vi/` and `bo-nguoi-que-vi/`. The skill descriptions in this README are in English.
 
-## Kho này là gì
+This repo is compiled by Quang Minh (minhdigital.com) from work done for real, then cleaned up for sharing. Every skill is free, a single complete edition with all features. Use them for your own work; no resale (see LICENSE).
 
-- `skills/<tên>/SKILL.md`: hướng dẫn cho AI (khi nào dùng, các bước, luật bắt buộc, lưu ý), theo chuẩn Agent Skills.
-- `skills/<tên>/scripts/`: script Python chạy được trên Python 3.10 trở lên. Lệnh nào chỉ chạy trên Mac đều ghi rõ "chỉ Mac".
-- `skills/<tên>/vi-du/`: dữ liệu mẫu tự tạo để thử trước khi dùng dữ liệu thật.
-- `tai-lieu-tap/`: tài liệu để tập, không phải skill (xem bên dưới).
+## What is in this repo
 
-Mỗi `SKILL.md` có mục **Lưu ý** ghi rõ phần đã chạy thật, phần chưa thử thật, và các cảnh báo (điều khoản dịch vụ, bản quyền, quyền riêng tư).
+- `skills/<name>/SKILL.md`: instructions for the AI (when to use it, steps, hard rules, notes), following the Agent Skills format.
+- `skills/<name>/scripts/`: Python scripts that run on Python 3.10 or later. Any command that only runs on a Mac is marked "Mac only".
+- `skills/<name>/vi-du/`: made-up sample data for trying a skill before using real data.
+- `tai-lieu-tap/`: practice material, not skills (see below).
 
-## Cài một skill
+Each `SKILL.md` has a **Lưu ý** (Notes) section that states what has been run for real, what has not been tried, and the warnings (terms of service, copyright, privacy).
 
-### Vào Claude Code
+## Install a skill
 
-Chép thư mục skill vào `~/.claude/skills/` (cho mọi dự án) hoặc `.claude/skills/` trong dự án (chỉ dự án đó), rồi mở lại Claude Code.
+### Into Claude Code
 
-Mac hoặc Linux:
+Copy the skill folder into `~/.claude/skills/` (for every project) or `.claude/skills/` inside a project (that project only), then reopen Claude Code.
+
+Mac or Linux:
 ```bash
 git clone https://github.com/qminhhp/minhdigital-skills.git
 mkdir -p ~/.claude/skills
@@ -33,174 +37,162 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
 Copy-Item -Recurse minhdigital-skills\skills\lam-word "$env:USERPROFILE\.claude\skills\"
 ```
 
-Cài tất cả: chép mọi thư mục con của `skills/`. Một số skill gọi skill khác (ví dụ `thiet-ke-kb` dùng `anh-chatgpt`), nên để chúng cạnh nhau trong cùng thư mục skill.
+To install everything, copy every subfolder of `skills/`. Some skills call other skills (for example `thiet-ke-kb` uses `anh-chatgpt`), so keep them side by side in the same skills folder.
 
-Sau khi chép, nói với AI một câu tự nhiên, ví dụ "Soạn công văn gửi đối tác về việc lùi lịch giao hàng". AI sẽ tự nạp skill phù hợp.
+After copying, tell the AI what you want in plain language, for example "Draft an official letter to a partner about postponing the delivery date" (in Vietnamese for most skills). The AI loads the matching skill by itself.
 
-### Vào agent khác
+### Into another agent
 
-Mọi agent đọc được `SKILL.md` (frontmatter có `name` và `description`, phần thân là hướng dẫn) đều dùng được: chép thư mục skill vào thư mục skill của agent đó (xem tài liệu của agent, ví dụ Codex dùng `~/.codex/skills/`), hoặc chỉ cho agent đường dẫn tới file `SKILL.md` và dặn "làm theo skill này". Script đều là Python thường, gọi được từ dòng lệnh, không phụ thuộc agent nào.
+Any agent that reads `SKILL.md` (frontmatter with `name` and `description`, body is the instructions) can use these skills: copy the skill folder into that agent's skills folder (check the agent's documentation; for example Codex uses `~/.codex/skills/`), or point the agent at the path of the `SKILL.md` file and tell it "follow this skill". The scripts are plain Python, callable from the command line, and do not depend on any particular agent.
 
-### Cần có
+### Requirements
 
-- Python 3.10 trở lên (Mac gõ `python3`, Windows gõ `python` hoặc `py -3`).
-- Thư viện và công cụ theo từng skill (cột "Cần thêm" trong bảng và mục "Cài đặt" của `SKILL.md`): ví dụ `pip install python-docx openpyxl python-pptx`, `ffmpeg`, `playwright`.
+- Python 3.10 or later (`python3` on Mac, `python` or `py -3` on Windows).
+- Libraries and tools per skill (the "Needs" column in the tables and the "Cài đặt" (Install) section of each `SKILL.md`): for example `pip install python-docx openpyxl python-pptx`, `ffmpeg`, `playwright`.
 
-## Danh sách skill
+## Skill list
 
-### Văn phòng
+Skill folder names are in Vietnamese and are kept as they are, because they are the folder names you copy. The "Name" column gives the English name.
 
-| Skill | Tên | Làm gì | Cần thêm |
+### Office
+
+| Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`lam-word`](skills/lam-word/) | Làm Word | Soạn công văn, tờ trình, báo cáo dài có mục lục và bảng, hoặc điền vào file Word mẫu của công ty mà giữ nguyên logo và đầu trang. Có 14 loại văn bản (biên bản họp, quyết định, thư mời, báo cáo tuần/tháng…), điền hàng loạt từ CSV, soát khớp ghi chú gốc, xuất PDF. | Python |
-| [`lam-excel`](skills/lam-excel/) | Làm Excel | Biến danh sách thô (CSV hoặc Excel) thành sổ có công thức thật, bảng tổng hợp theo nhóm và biểu đồ thật. Có so sánh hai kỳ, báo cáo lặp một lệnh, tám mẫu báo cáo dựng sẵn. | Python |
-| [`lam-slide`](skills/lam-slide/) | Làm slide | Bộ slide PowerPoint gọn chữ, không tràn khung, có ghi chú cho người nói, dùng được file slide mẫu của công ty. | Python |
-| [`bao-gia-hang-loat`](skills/bao-gia-hang-loat/) | Báo giá hàng loạt | Mỗi khách một file Word từ một mẫu và một danh sách khách. Tiền do code tính: thành tiền, VAT, tổng, số tiền bằng chữ. Có mẫu theo ngành, chạy lại chỉ khách lỗi hoặc mới, kiểm từng khách. | Python |
-| [`soat-hop-dong`](skills/soat-hop-dong/) | Soát hợp đồng | So bản mình gửi với bản khách sửa để thấy chỗ thêm, bớt, đổi, rồi soát rủi ro theo 8 nhóm điều khoản. Không phải tư vấn pháp lý. Có checklist cho 6 loại hợp đồng, so ba bản, đọc hợp đồng scan. | Python |
-| [`cau-lenh-mau`](skills/cau-lenh-mau/) | Câu lệnh mẫu | Thư viện câu lệnh tiếng Việt cho giấy tờ, số liệu, thư từ, họp hành, bán hàng, chăm sóc khách, nhân sự; cách giao việc cho AI và danh sách thứ không đưa cho AI. | Không cần gì thêm |
-| [`soan-bai-noi`](skills/soan-bai-noi/) | Soạn bài thuyết trình | Soạn bài nói, workshop, bài giảng bằng hộp đồ nghề kỹ thuật nói; có máy chấm bài và xuất trang đọc. Có xuất slide thành ảnh và dựng video tập nói. | Python |
-| [`doc-chu-trong-anh-mac`](skills/doc-chu-trong-anh-mac/) | Đọc chữ trong ảnh (Mac) | Đọc chữ trong ảnh chụp, ảnh scan, hoá đơn, bảng giá bằng bộ đọc chữ có sẵn của máy Mac (hỗ trợ tiếng Việt), ra văn bản. Ảnh không gửi lên mạng. | Máy Mac, công cụ lập trình của Apple (swift) |
+| [`lam-word`](skills/lam-word/) | Make Word documents | Drafts official letters, proposals and long reports with a table of contents and tables, or fills in a company's Word template while keeping its logo and header. Covers 14 document types (meeting minutes, decisions, invitations, weekly/monthly reports...), mail-merge from CSV, checking against the original notes, PDF export. | Python |
+| [`lam-excel`](skills/lam-excel/) | Make Excel workbooks | Turns a raw list (CSV or Excel) into a workbook with real formulas, grouped summary tables and real charts. Includes two-period comparison, one-command repeat reports and eight ready-made report templates. | Python |
+| [`lam-slide`](skills/lam-slide/) | Make slides | PowerPoint decks with short text that stays inside the frame, speaker notes, and support for a company's slide template. | Python |
+| [`bao-gia-hang-loat`](skills/bao-gia-hang-loat/) | Bulk quotations | One Word file per customer from one template and one customer list. Money is calculated by code: line totals, VAT, grand total, amount in words. Industry templates, re-run only failed or new customers, per-customer checks. | Python |
+| [`soat-hop-dong`](skills/soat-hop-dong/) | Contract review | Compares the version you sent with the version the customer edited to show additions, deletions and changes, then reviews risk across 8 groups of clauses. Not legal advice. Checklists for 6 contract types, three-way comparison, scanned contracts. | Python |
+| [`cau-lenh-mau`](skills/cau-lenh-mau/) | Prompt library | A library of Vietnamese prompts for documents, figures, letters, meetings, sales, customer care and HR; how to hand work to an AI and a list of what not to give it. | Nothing extra |
+| [`soan-bai-noi`](skills/soan-bai-noi/) | Write presentations | Writes talks, workshops and lectures with a toolbox of speaking techniques; has a scoring tool and exports a reading page. Can export slides as images and render a rehearsal video. | Python |
+| [`doc-chu-trong-anh-mac`](skills/doc-chu-trong-anh-mac/) | Read text in images (Mac) | Reads text in photos, scans, invoices and price lists with the Mac's built-in text recognition (supports Vietnamese) and outputs plain text. Images are not sent online. | Mac, Apple's developer tools (swift) |
 
 ### Video
 
-| Skill | Tên | Làm gì | Cần thêm |
+| Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`dung-video`](skills/dung-video/) | Dựng video ngắn (bản gọn) | Từ clip quay thô ra video dọc 9:16: cắt, ghép, chữ lên hình, phụ đề, nhạc nền, chỉnh màu, xuất MP4 cho TikTok/Reels/Shorts; chạy cả chuỗi bảy bước bằng một lệnh. Phần đăng nằm ở `dung-dang-video`. | ffmpeg, Python |
-| [`dung-dang-video`](skills/dung-dang-video/) | Tự dựng và đăng video | Thả clip quay thô, AI dựng video dọc 9:16, bạn duyệt xong nói 'đăng đi' thì AI đăng lên YouTube Shorts, Facebook Reels và gửi vào nhóm Zalo. Có hẹn lịch đăng 7 ngày và kiểm tệp trước khi hẹn. | ffmpeg, Python, Playwright, tài khoản các nền tảng |
-| [`boc-loi-video`](skills/boc-loi-video/) | Bóc lời video thành chữ | Bóc lời nói thành chữ có mốc giây cho clip trong thư mục hoặc link YouTube; tự chọn nguồn lời tốt hơn giữa phụ đề có sẵn và nhận giọng; bắt lỗi 'ảo giác' (model bịa câu trên nền nhạc). Có hàng chờ nhiều clip chạy tiếp được khi bị đứt, soát lại bằng model lớn hơn. | Python, ffmpeg, Whisper (mlx trên Mac hoặc faster-whisper) |
-| [`them-phu-de-tu-dong`](skills/them-phu-de-tu-dong/) | Thêm phụ đề tiếng Việt | Từ lời đã bóc tạo phụ đề tiếng Việt in thẳng vào video 9:16 (chia dòng đúng nhịp, font hỗ trợ dấu, vùng an toàn của TikTok/Reels) hoặc xuất file .srt. Có 5 kiểu phụ đề (viền, hộp, nền màu, bóng, karaoke) và nhấn từ khoá. | ffmpeg, Pillow, Python |
-| [`chinh-mau-video`](skills/chinh-mau-video/) | Chỉnh màu video | Chỉnh màu bằng ffmpeg theo 4 kiểu có sẵn (nhẹ, điện ảnh, mạnh, sáng), tự đẩy sáng cảnh tối không nhấp nháy, giữ màu da; xem ảnh thử và đoạn so trái/phải trước khi xuất cả video. Không đụng file gốc. | ffmpeg |
-| [`tron-nhac-nen-vua-giong`](skills/tron-nhac-nen-vua-giong/) | Trộn nhạc nền không át giọng | Đặt nhạc nền vào video ở mức không lấn giọng nói (đo độ lớn theo LUFS, hạ nhạc khi có lời) và kiểm file thành phẩm xem nhạc có át giọng không. | ffmpeg, Python, file nhạc người dùng có bản quyền |
-| [`tao-giong-clone`](skills/tao-giong-clone/) | Tạo giọng đọc bằng giọng của mình | Tạo giọng đọc từ chính giọng của bạn để lồng tiếng video theo từng câu; sửa một câu chỉ tạo lại câu đó; có bảng sửa từ cho chữ tiếng Việt đọc sai. Có bảng sửa từ nhiều định dạng, tự đọc số, ngày, tiền thành chữ. | Python, Mac Apple Silicon hoặc Windows, mẫu giọng 10–15 giây của chính mình |
-| [`soi-clip-quay-tho`](skills/soi-clip-quay-tho/) | Soi clip quay thô trước khi dựng | Đo clip mờ, rung, tối, cháy sáng, che ống kính, quá ngắn, không có tiếng; ghép ảnh lưới có nhãn giây để AI hoặc bạn nhìn nhanh clip nào bỏ, clip nào xoay sai chiều. | ffmpeg, Python, Pillow |
-| [`doc-khung-hinh-video`](skills/doc-khung-hinh-video/) | Đọc khung hình video | Mỗi giây lấy ít nhất một khung, đo điểm cắt cảnh, cú máy, chữ trên hình (OCR), có người hay không; AI mô tả từng đoạn; ra bảng nhãn. Dùng để 'xem' video thay người hoặc kiểm chất lượng. Mô tả cảnh bằng AI cho nhiều video một lệnh. | Python, ffmpeg, khoá API Claude hoặc gói Claude |
+| [`dung-video`](skills/dung-video/) | Edit short videos (compact) | From raw clips to a 9:16 vertical video: cut, join, on-screen text, captions, background music, colour grading, MP4 export for TikTok/Reels/Shorts; runs the whole seven-step chain with one command. Posting lives in `dung-dang-video`. | ffmpeg, Python |
+| [`dung-dang-video`](skills/dung-dang-video/) | Edit and post videos automatically | Drop in raw clips and the AI edits a 9:16 vertical video; after you review it and say "post it", the AI posts to YouTube Shorts, Facebook Reels and sends it to a Zalo group. Includes 7-day post scheduling and a file check before scheduling. | ffmpeg, Python, Playwright, platform accounts |
+| [`boc-loi-video`](skills/boc-loi-video/) | Video transcription | Transcribes speech to text with timestamps for clips in a folder or a YouTube link; picks the better source between existing captions and speech recognition; catches "hallucinations" (the model inventing sentences over music). Queue for many clips that resumes after an interruption, re-check with a larger model. | Python, ffmpeg, Whisper (mlx on Mac or faster-whisper) |
+| [`them-phu-de-tu-dong`](skills/them-phu-de-tu-dong/) | Add Vietnamese subtitles | Builds Vietnamese subtitles from the transcript and burns them into a 9:16 video (line breaks at the right rhythm, fonts with diacritics, TikTok/Reels safe zones) or exports an .srt file. Five subtitle styles (outline, box, colour background, shadow, karaoke) and keyword emphasis. | ffmpeg, Pillow, Python |
+| [`chinh-mau-video`](skills/chinh-mau-video/) | Colour-grade video | Colour grading with ffmpeg in 4 presets (light, cinematic, strong, bright), brightens dark scenes without flicker, keeps skin tones; preview stills and a left/right comparison clip before exporting the full video. Never touches the original file. | ffmpeg |
+| [`tron-nhac-nen-vua-giong`](skills/tron-nhac-nen-vua-giong/) | Mix music under the voice | Puts background music into a video at a level that does not drown the voice (loudness measured in LUFS, music lowered during speech) and checks the finished file for music overpowering the voice. | ffmpeg, Python, music files you have the rights to |
+| [`tao-giong-clone`](skills/tao-giong-clone/) | Create a voice-over in your own voice | Generates narration from your own voice to dub a video sentence by sentence; fixing one sentence regenerates only that sentence; has a word-fix table for Vietnamese text that is read wrongly. Word-fix table in several formats, reads numbers, dates and money out as words. | Python, Apple Silicon Mac or Windows, a 10-15 second sample of your own voice |
+| [`soi-clip-quay-tho`](skills/soi-clip-quay-tho/) | Inspect raw clips before editing | Measures blurry, shaky, dark, overexposed, lens-covered, too-short and silent clips; builds labelled contact sheets with second markers so the AI or you can quickly see which clips to drop and which are rotated wrongly. | ffmpeg, Python, Pillow |
+| [`doc-khung-hinh-video`](skills/doc-khung-hinh-video/) | Read video frames | Takes at least one frame per second, measures scene cuts, camera moves, on-screen text (OCR) and whether a person is present; the AI describes each segment; outputs a label table. Used to "watch" a video in place of a person or to check quality. AI scene description for many videos in one command. | Python, ffmpeg, Claude API key or Claude plan |
 
-### Chuỗi dựng video có máy soát (sáu skill đi cùng nhau)
+### Video editing chain with automated checks (six skills that work together)
 
-| Skill | Tên | Làm gì | Cần thêm |
+| Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`quan-ly-source`](skills/quan-ly-source/) | Quản lý clip quay thô | Quét thư mục clip, đặt tên theo giờ quay, lập sổ `so-source.csv`, tạo bản xem nhẹ 540p, tuỳ chọn đẩy lên Google Drive qua rclone. | ffmpeg, Python |
-| [`phan-tich-source`](skills/phan-tich-source/) | Phân tích clip quay thô | Bóc lời có mốc giây từng từ (bắt câu "bịa" trên nền gió, nhạc), lưới ảnh 1 khung/giây để AI xem, phân tích từng đoạn rồi gộp thành một bản text. | ffmpeg, Python, Whisper |
-| [`dung-tuong-thuat`](skills/dung-tuong-thuat/) | Dựng video tường thuật | Cắt theo câu đã bóc lời, phụ đề theo cụm có nhấn từ khoá, cảnh phụ, nhạc nền tự hạ khi có tiếng, -14 LUFS; từ chối dựng khi chưa soát chữ. | ffmpeg, Python, Whisper |
-| [`soat-chu`](skills/soat-chu/) | Soát chữ trước khi dựng | Nghe lại từng câu bằng model lớn hơn, đối chiếu chữ sẽ in, liệt kê mã số, số liệu, từ lạ để hỏi người dùng; bắt chữ sai âm tiết cho video thẻ chữ. | Python, Whisper |
-| [`soat-video`](skills/soat-video/) | Soát video thành phẩm | Số đo của máy (đứng hình, giật, âm lượng, nháy sáng, vùng an toàn của chữ) cộng lưới ảnh; chấm 0–10 theo tiêu chí, ghi lỗi theo giây. | ffmpeg, Python |
-| [`tinh-chinh`](skills/tinh-chinh/) | Sửa video cho đạt | Sửa đúng chỗ lỗi trong kế hoạch, dựng lại, soát lại, tối đa 3 vòng, có nhật ký từng vòng. | ffmpeg, Python |
+| [`quan-ly-source`](skills/quan-ly-source/) | Manage raw clips | Scans a folder of clips, renames them by shooting time, builds the `so-source.csv` log, creates 540p preview copies, optional upload to Google Drive through rclone. | ffmpeg, Python |
+| [`phan-tich-source`](skills/phan-tich-source/) | Analyse raw clips | Transcribes with word-level timestamps (catches "invented" sentences over wind or music), 1-frame-per-second contact sheets for the AI to view, analyses each segment and merges everything into one text file. | ffmpeg, Python, Whisper |
+| [`dung-tuong-thuat`](skills/dung-tuong-thuat/) | Edit narrated video | Cuts by the transcribed sentences, phrase-by-phrase subtitles with keyword emphasis, cutaways, background music that ducks under speech, -14 LUFS; refuses to render until the text has been checked. | ffmpeg, Python, Whisper |
+| [`soat-chu`](skills/soat-chu/) | Proofread text before editing | Re-listens to every sentence with a larger model, compares against the text that will be printed, lists codes, figures and unusual words to ask the user about; catches wrong Vietnamese syllables for text-card videos. | Python, Whisper |
+| [`soat-video`](skills/soat-video/) | Check the finished video | Machine measurements (frozen frames, stutter, loudness, flashes, text safe zones) plus contact sheets; scores 0-10 per criterion and logs faults by second. | ffmpeg, Python |
+| [`tinh-chinh`](skills/tinh-chinh/) | Fix a video until it passes | Fixes exactly the faulty spots in the plan, re-renders, re-checks, at most 3 rounds, with a log of each round. | ffmpeg, Python |
 
-### Bộ dựng video v3 (Antigravity, Claude Code, Codex)
+### Video pack v3 (Antigravity, Claude Code, Codex)
 
-Hai bộ tự chứa, mỗi bộ có bộ cài riêng (`cai-dat.py`), font và mười skill; làm 4 loại video, mỗi loại ra khổ dọc 9:16 và ngang 16:9, tiết kiệm hạn mức gói miễn phí (script làm phần nặng, AI chỉ điền kế hoạch nhỏ). Giọng đọc: tự thu bằng điện thoại; giọng của chính bạn tạo bằng OmniVoice trên GPU miễn phí của Google Colab (công cụ dòng lệnh Colab chính chủ, dễ nhất cho người mới) hoặc ngay trên máy; file giọng có sẵn `cau-01.wav`...; hoặc Gemini (cần khoá Google AI Studio của dự án không gắn thanh toán).
+Two self-contained packs, each with its own installer (`cai-dat.py`), fonts and ten skills. They make 4 kinds of video, each in vertical 9:16 and horizontal 16:9, and save free-plan quota (scripts do the heavy work, the AI only fills in a small plan). Voice-over: record it yourself with a phone; your own voice generated with OmniVoice on a free Google Colab GPU (Google's official Colab command-line tool, easiest for beginners) or on your own computer; ready-made voice files such as `cau-01.wav`...; or Gemini (needs a Google AI Studio key from a project with no billing).
 
-**Cài một dòng (bản 8, khuyên dùng)**: tự lấy Python 3.12 và ffmpeg riêng vào `~/.edit-ai`, không cần quyền quản trị, mặc định chỉ cài cho Antigravity. Mã nguồn bộ cài ở [`cai/`](cai/).
+**One-line install (version 8, recommended)**: fetches its own Python 3.12 and ffmpeg into `~/.edit-ai`, needs no admin rights, installs for Antigravity only by default. Installer source is in [`cai/`](cai/).
 
 | | Mac (Terminal) | Windows (PowerShell) |
 |---|---|---|
-| Tiếng Việt | `curl -fsSL https://minhdigital.com/cai/dung-video.sh \| bash` | `irm https://minhdigital.com/cai/dung-video.ps1 \| iex` |
+| Vietnamese | `curl -fsSL https://minhdigital.com/cai/dung-video.sh \| bash` | `irm https://minhdigital.com/cai/dung-video.ps1 \| iex` |
 | English | `curl -fsSL https://minhdigital.com/cai/edit-videos.sh \| bash` | `irm https://minhdigital.com/cai/edit-videos.ps1 \| iex` |
 
-Cài thủ công (máy đã có Python 3.10+ và ffmpeg):
+Manual install (the computer already has Python 3.10+ and ffmpeg):
 
-| Thư mục | Ngôn ngữ | Cài |
+| Folder | Language | Install |
 |---|---|---|
-| [`bo-video-v3-vi/`](bo-video-v3-vi/) | Tiếng Việt | `python3 bo-video-v3-vi/cai-dat.py --chi claude` (Windows: `py -3 bo-video-v3-vi\cai-dat.py --chi claude`; bỏ `--chi ...` để cài cho mọi trợ lý tìm thấy) |
+| [`bo-video-v3-vi/`](bo-video-v3-vi/) | Vietnamese | `python3 bo-video-v3-vi/cai-dat.py --chi claude` (Windows: `py -3 bo-video-v3-vi\cai-dat.py --chi claude`; drop `--chi ...` to install for every assistant it finds) |
 | [`bo-video-v3-en/`](bo-video-v3-en/) | English | `python3 bo-video-v3-en/cai-dat.py --only claude` |
 
-Đọc `README.md` trong từng thư mục để biết mười skill và luồng làm việc.
+Read the `README.md` in each folder for the ten skills and the workflow.
 
-### Skill làm video người que 3D (Antigravity, Claude Code, Codex)
+### Stickman 3D video skill (Antigravity, Claude Code, Codex)
 
-Một skill, hai bản (Việt, Anh): AI viết lời và một file JSON kịch bản, máy dựng video dọc 1080x1920 kiểu người que trong bối cảnh 3D (lớp học, công viên, siêu thị, cắm trại ban đêm, phòng ngủ, văn phòng, bếp, đường phố) có giọng, phụ đề khớp từng từ, nhạc nền nhẹ. Chạy trên máy bạn bằng Chrome và ffmpeg: không tốn credit, không hình mờ, không gửi video đi đâu.
+One skill, two editions (Vietnamese, English): the AI writes the narration and one JSON script file, and the machine renders a vertical 1080x1920 stickman video in a 3D setting (classroom, park, supermarket, night camping, bedroom, office, kitchen, street) with voice, word-accurate subtitles and soft background music. It runs on your own computer with Chrome and ffmpeg: no credits, no watermark, no video sent anywhere.
 
-**Cài một dòng (bản 1)**: tự lấy Python 3.12, thư viện, ffmpeg riêng vào `~/.nguoi-que` (và một Chromium riêng nếu máy chưa có Chrome hoặc Edge), không cần quyền quản trị, mặc định chỉ cài cho Antigravity, KHÔNG đè skill cùng tên đã có (gặp thì dừng, in dòng lệnh để bạn tự quyết). Mã nguồn bộ cài ở [`cai/`](cai/).
+**One-line install (version 1)**: fetches its own Python 3.12, libraries and ffmpeg into `~/.nguoi-que` (plus a private Chromium if the computer has neither Chrome nor Edge), needs no admin rights, installs for Antigravity only by default, and does NOT overwrite an existing skill of the same name (if it finds one it stops and prints a command so you can decide). Installer source is in [`cai/`](cai/).
 
 | | Mac (Terminal) | Windows (PowerShell) |
 |---|---|---|
-| Tiếng Việt | `curl -fsSL https://minhdigital.com/cai/nguoi-que-3d.sh \| bash` | `irm https://minhdigital.com/cai/nguoi-que-3d.ps1 \| iex` |
+| Vietnamese | `curl -fsSL https://minhdigital.com/cai/nguoi-que-3d.sh \| bash` | `irm https://minhdigital.com/cai/nguoi-que-3d.ps1 \| iex` |
 | English | `curl -fsSL https://minhdigital.com/cai/stickman-3d.sh \| bash` | `irm https://minhdigital.com/cai/stickman-3d.ps1 \| iex` |
 
-Cài thủ công (máy đã có Python 3.10+ và ffmpeg):
+Manual install (the computer already has Python 3.10+ and ffmpeg):
 
-| Thư mục | Ngôn ngữ | Cài |
+| Folder | Language | Install |
 |---|---|---|
-| [`bo-nguoi-que-vi/`](bo-nguoi-que-vi/) | Tiếng Việt | `python3 bo-nguoi-que-vi/cai-dat.py --chi claude` (Windows: `py -3 bo-nguoi-que-vi\cai-dat.py --chi claude`; bỏ `--chi ...` để cài cho Antigravity) |
+| [`bo-nguoi-que-vi/`](bo-nguoi-que-vi/) | Vietnamese | `python3 bo-nguoi-que-vi/cai-dat.py --chi claude` (Windows: `py -3 bo-nguoi-que-vi\cai-dat.py --chi claude`; drop `--chi ...` to install for Antigravity) |
 | [`bo-nguoi-que-en/`](bo-nguoi-que-en/) | English | `python3 bo-nguoi-que-en/cai-dat.py --only claude` |
 
-Giọng đọc: tự thu giọng mình là cách an toàn nhất; OmniVoice miễn phí nhưng trọng số model là CC-BY-NC (chỉ phi thương mại). Đọc `README.md` trong từng thư mục.
+Voice: recording your own voice is the safest option; OmniVoice is free but its model weights are CC-BY-NC (non-commercial only). Read the `README.md` in each folder.
 
-### SEO và website
+### SEO and websites
 
-| Skill | Tên | Làm gì | Cần thêm |
+| Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`phan-tich-search-console`](skills/phan-tich-search-console/) | Phân tích Google Search Console | Kéo 16 tháng dữ liệu Search Console của website bạn, tìm từ khoá hạng 4–20 sắp lên top, trang tụt hạng và ước trần traffic có thể đạt; ra bảng và báo cáo dễ đọc. Có báo cáo tuần, so hai kỳ nhiều site, gửi Telegram. | Python, quyền Search Console của chính bạn |
-| [`lay-luot-tim-tu-khoa`](skills/lay-luot-tim-tu-khoa/) | Lấy lượt tìm từ khoá tiếng Việt | Lấy lượt tìm kiếm thật theo tháng của từ khoá tiếng Việt từ Google Keyword Planner (Google Ads API hoặc tải CSV), gộp các biến thể không dấu, sai dấu để không cộng trùng, phân nhóm theo ý định. Chạy được vài nghìn từ khoá theo lô, có sổ tiến độ. | Python, tài khoản Google Ads |
-| [`do-toc-do-trang-web`](skills/do-toc-do-trang-web/) | Đo tốc độ trang web | Đo LCP, CLS, TTFB của một danh sách trang trên giả lập điện thoại 4G chậm bằng Chrome thật, lấy trung vị ba lần, ra bảng. | Python, Playwright, Chrome |
-| [`canh-website-song`](skills/canh-website-song/) | Canh website còn sống | Cứ 5 phút kiểm vài trang quan trọng như khách thật; hỏng hai lần liền mới báo Telegram, sống lại báo một tin. Canh nhiều site trong một tệp cấu hình, có trang trạng thái HTML. | Python, bot Telegram, lịch chạy nền |
+| [`phan-tich-search-console`](skills/phan-tich-search-console/) | Google Search Console analysis | Pulls 16 months of Search Console data for your website, finds keywords at positions 4-20 that are close to the top, pages that lost rank, and estimates the traffic ceiling you could reach; outputs tables and an easy-to-read report. Weekly report, multi-site two-period comparison, Telegram delivery. | Python, your own Search Console access |
+| [`lay-luot-tim-tu-khoa`](skills/lay-luot-tim-tu-khoa/) | Vietnamese keyword search volume | Gets real monthly search volume for Vietnamese keywords from Google Keyword Planner (Google Ads API or CSV download), merges variants without diacritics or with wrong diacritics so they are not double-counted, groups by intent. Handles several thousand keywords in batches, with a progress log. | Python, Google Ads account |
+| [`do-toc-do-trang-web`](skills/do-toc-do-trang-web/) | Measure page speed | Measures LCP, CLS and TTFB for a list of pages on an emulated phone on slow 4G using real Chrome, takes the median of three runs, outputs a table. | Python, Playwright, Chrome |
+| [`canh-website-song`](skills/canh-website-song/) | Website uptime watch | Every 5 minutes checks a few key pages like a real visitor; alerts on Telegram only after two failures in a row, and sends one message when the site is back. Watches several sites from one config file, with an HTML status page. | Python, Telegram bot, background scheduler |
 
-### Dữ liệu, AI và năng suất
+### Data, AI and productivity
 
-| Skill | Tên | Làm gì | Cần thêm |
+| Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`phan-loai-hang-loat-bang-ai`](skills/phan-loai-hang-loat-bang-ai/) | Phân loại hàng loạt bằng AI | Phân loại hàng trăm, nghìn dòng (bình luận, câu hỏi khách, từ khoá, câu cần kiểm luật) bằng model nhỏ rẻ: chia lô, tắt 'nghĩ', thử 20–30 mẫu so với tự làm trước, chỉ đọc lại ca lưng chừng. Có báo cáo, chạy tiếp được khi dừng giữa chừng. | Python, khoá API hoặc gói Claude |
-| [`chon-model-ai-cho-tung-viec`](skills/chon-model-ai-cho-tung-viec/) | Chọn model AI cho từng việc | Chọn model AI nhỏ, vừa hay lớn cho từng loại việc; cách thử 20 mẫu trước khi giao cả lô và cách ước tính chi phí. | Không cần gì thêm |
-| [`nho-lai-phien-cu`](skills/nho-lai-phien-cu/) | Nhớ lại phiên làm việc cũ | Tìm lại các phiên Claude Code cũ (lệnh, file, câu trả lời) bằng từ khoá, kể cả gõ không dấu. Chỉ mục chỉ nằm trên máy bạn. | Python, Claude Code |
-| [`chay-viec-nen-khong-treo`](skills/chay-viec-nen-khong-treo/) | Chạy việc nền không treo máy | Quy tắc và lệnh mẫu (Mac, Linux, Windows) để chạy việc nặng ở nền: hạn cứng, đo "đứng" bằng CPU, khoá hàng chờ, vòng chờ có hạn. | Python 3.10+; Mac dùng thêm `perl` (có sẵn), Windows dùng PowerShell |
+| [`phan-loai-hang-loat-bang-ai`](skills/phan-loai-hang-loat-bang-ai/) | Bulk classification with AI | Classifies hundreds or thousands of rows (comments, customer questions, keywords, sentences to check against rules) with a small, cheap model: batching, thinking turned off, trying 20-30 samples against your own labels first, re-reading only the borderline cases. Includes a report and can resume after stopping midway. | Python, API key or Claude plan |
+| [`chon-model-ai-cho-tung-viec`](skills/chon-model-ai-cho-tung-viec/) | Choose an AI model per task | How to choose a small, medium or large AI model for each kind of task; how to test 20 samples before handing over the whole batch; how to estimate cost. | Nothing extra |
+| [`nho-lai-phien-cu`](skills/nho-lai-phien-cu/) | Recall old sessions | Finds old Claude Code sessions (commands, files, answers) by keyword, including typing without diacritics. The index stays on your machine only. | Python, Claude Code |
+| [`chay-viec-nen-khong-treo`](skills/chay-viec-nen-khong-treo/) | Background jobs that do not hang | Rules and sample commands (Mac, Linux, Windows) for running heavy work in the background: hard time limits, detecting a stall by CPU use, queue locks, bounded wait loops. | Python 3.10+; on Mac also `perl` (built in), on Windows PowerShell |
 
-### Ảnh và trình duyệt
+### Images and browser
 
-| Skill | Tên | Làm gì | Cần thêm |
+| Skill | Name | What it does | Needs |
 |---|---|---|---|
-| [`anh-chatgpt`](skills/anh-chatgpt/) | Tạo ảnh hàng loạt bằng ChatGPT | Mở ChatGPT, gửi lần lượt từng câu lệnh vẽ ảnh, tải ảnh về đúng tên. Có thể trái điều khoản dịch vụ, xem cảnh báo. | Tài khoản ChatGPT, Playwright |
-| [`dieu-khien-chrome`](skills/dieu-khien-chrome/) | Lái Chrome đang mở (chỉ Mac) | Làm việc trên Chrome đang mở của bạn: điền form, tải tệp, chạy một việc nhiều lần. Chỉ Mac. | Máy Mac, Chrome |
-| [`thiet-ke-kb`](skills/thiet-ke-kb/) | Thiết kế ảnh theo phong cách | Icon, banner, ảnh minh hoạ, landing page theo một phong cách vẽ đã ghi thành luật; sửa theo màu của bạn. | Nên dùng cùng skill Tạo ảnh hàng loạt |
-| [`tach-nen-anh`](skills/tach-nen-anh/) | Tách nền ảnh | Tách nền trắng của ảnh AI vẽ thành PNG hoặc WebP trong suốt, cắt sát, đệm vuông; chỉ xoá vùng trắng nối liền với mép ảnh nên mắt, răng trắng bên trong được giữ. | Python, Pillow, scipy |
+| [`anh-chatgpt`](skills/anh-chatgpt/) | Bulk image generation with ChatGPT | Opens ChatGPT, sends image prompts one by one and downloads the images under the right names. May violate the terms of service; see the warning. | ChatGPT account, Playwright |
+| [`dieu-khien-chrome`](skills/dieu-khien-chrome/) | Drive an open Chrome (Mac only) | Works in the Chrome you already have open: fills forms, downloads files, repeats a task many times. Mac only. | Mac, Chrome |
+| [`thiet-ke-kb`](skills/thiet-ke-kb/) | Design images in a set style | Icons, banners, illustrations and landing pages in a drawing style written down as rules; adapts to your colours. | Best used with the bulk image skill (`anh-chatgpt`) |
+| [`tach-nen-anh`](skills/tach-nen-anh/) | Remove image background | Turns the white background of an AI-drawn image into a transparent PNG or WebP, trimmed tight and padded to a square; only removes white areas connected to the image edge, so white eyes and teeth inside are kept. | Python, Pillow, scipy |
 
-### Tài liệu tập (không phải skill)
+### Practice material (not skills)
 
-| Thư mục | Nội dung |
+| Folder | Contents |
 |---|---|
-| [`tai-lieu-tap/du-lieu-thu/`](tai-lieu-tap/du-lieu-thu/) | Thư mục dữ liệu giả của một công ty nội thất, cố tình bừa bộn (file trùng, "FINAL-sửa-lần-2", ảnh hoá đơn, thư khiếu nại) để tập với các skill văn phòng. Mở `00-BAT-DAU-O-DAY.txt` trước. Mọi tên, số điện thoại, giá, hoá đơn đều là bịa. |
-| [`tai-lieu-tap/to-huong-dan/`](tai-lieu-tap/to-huong-dan/) | Năm tờ hướng dẫn: 13 câu lệnh ăn liền, bật chế độ để AI tự làm, dữ liệu gọn, 7 ngày mỗi ngày 15 phút, lên nấc 3 và nấc 4. |
+| [`tai-lieu-tap/du-lieu-thu/`](tai-lieu-tap/du-lieu-thu/) | A fake data folder for an interior-design company, deliberately messy (duplicate files, "FINAL-edit-2" files, invoice photos, complaint letters) for practising with the office skills. Open `00-BAT-DAU-O-DAY.txt` first. Every name, phone number, price and invoice is made up. |
+| [`tai-lieu-tap/to-huong-dan/`](tai-lieu-tap/to-huong-dan/) | Five guide sheets (in Vietnamese): 13 ready-to-paste prompts, turning on the mode where the AI works on its own, tidy data, 7 days at 15 minutes a day, and moving up to level 3 and level 4. |
 
-## Thay đổi
+## Changelog
 
-- **07/12/2026, thêm skill làm video người que 3D bản 1.1** (`bo-nguoi-que-vi/`, `bo-nguoi-que-en/`): một skill cho Antigravity, Claude Code, Codex; AI viết lời và một file JSON kịch bản, máy dựng video dọc 1080x1920 kiểu nhân vật đầu tròn to áo màu, tay chân que, trong 8 bối cảnh 3D, có giọng, phụ đề khớp từng từ và nhạc nền, chạy trên máy bạn bằng Chrome và ffmpeg. Cài bằng một dòng (Mac `curl ... | bash`, Windows `irm ... | iex`) vào `~/.nguoi-que`, không cần quyền quản trị, không đè skill cùng tên. Bộ cài Windows mới kiểm cú pháp, chưa chạy trên máy Windows nào. Giọng OmniVoice chỉ phi thương mại.
-- **04/12/2026, bộ dựng video v3 lên bản 8**: video thứ hai trong cùng dự án không còn lấy nhầm giọng của video trước (câu có lời đổi được cất sang `giong/cu-<giờ>/` rồi tạo lại, mỗi câu còn một bản theo lời ở `giong/theo-loi/`, thiếu giọng đúng thì dừng và báo); câu lệnh Flow bỏ chữ "9:16" (Flow từng vẽ chữ này lên hình); nói rõ hình mờ Flow (cả gói Pro vẫn có, chỉ gói Ultra 20x không); người dẫn tự động: ghi `"bo"` là tự chèn cảnh sản phẩm của bộ đó, chế độ ảnh tĩnh chỉ dùng ảnh nhân vật mới nhất.
-- **03/12/2026, bộ dựng video v3 lên bản 7**: câu lệnh Google Flow cho người dẫn ảo (loại 3, 4) giữ miệng khép chắc hơn (im lặng suốt clip, môi khép nhẹ, không nói, không mở miệng); đăng nhập Colab không còn ngồi chờ gõ mã trong cửa sổ lệnh của AI: AI chỉ in link, người dùng dán mã vào chat; muốn tự gõ mã trong Terminal/PowerShell thì thêm `--hoi-ma` (bản Anh `--ask-code`).
-- **02/12/2026, bộ dựng video v3 lên bản 6**: cài bằng đúng một dòng (Mac `curl ... | bash`, Windows `irm ... | iex`), tự lấy Python 3.12 (qua uv) và ffmpeg 9.1 bản tĩnh (kiểm sha256) vào `~/.edit-ai`, không cần quyền quản trị, chạy lại an toàn; mọi script dùng ffmpeg trong `~/.edit-ai/bin` trước; thêm giọng OmniVoice trên GPU Colab miễn phí bằng công cụ dòng lệnh Colab chính chủ (`--che-do colab`) và dùng file giọng có sẵn (`--che-do co-san`).
-- **01/12/2026, bộ dựng video v3 lên bản 5** (`bo-video-v3-vi/`, `bo-video-v3-en/`): sửa ba lỗi lặp lại thấy khi chạy thật và dạy máy soát bắt được cả ba.
-  - Dấu `*` thừa trên chữ in lên hình (như "RUN SLOWLY*,"): chữ được tách bằng bộ đọc ký hiệu riêng, markdown AI hay để lọt vào (`**đậm**`, `_nghiêng_`, `` `mã` ``, `#`) bị làm sạch ở mọi chữ in; soát video có mục C5 kiểm chữ máy thật sự vẽ.
-  - Clip lạc chủ đề (clip chạy bộ lọt vào video sofa): clip có "bộ", mỗi video khai `"bo"`, máy từ chối clip ngoài bộ; soát video mục C7.
-  - Cảnh lặp (cùng đoạn clip dùng hai lần gần nhau): giữ cách ít nhất 2 giây trong clip gốc, hết đoạn thì báo lỗi thay vì lặp ngầm; soát video mục C8 (theo dữ liệu cảnh) và C9 (so hình thật).
-  - Chữ trắng đè nền sáng khó đọc: tự vẽ dải nền tối sau chữ khi hình phía sau sáng; soát video mục C6 đo tương phản từ 3:1.
-  - Soát video nay có 18 mục (trước đây 13). Zip tải về: `-v5.zip`. Chi tiết trong mục "Thay đổi" của `README.md` mỗi bộ.
-- **01/12/2026, bản 4**: giọng đọc có ba cách (tự thu, OmniVoice, Gemini), bỏ giọng máy tính; sửa mức âm lượng khi giọng có đỉnh cao.
-- **30/11/2026**: mọi skill miễn phí, gộp bản đầy đủ thành một bản duy nhất, thêm bộ dựng video v3.
+- **7 Dec 2026, stickman 3D video skill version 1.1 added** (`bo-nguoi-que-vi/`, `bo-nguoi-que-en/`): one skill for Antigravity, Claude Code and Codex. The AI writes the narration and one JSON script file, and the machine renders a vertical 1080x1920 video of a character with a big round head, coloured shirt and stick limbs, in 8 3D settings, with voice, word-accurate subtitles and background music, running on your own computer with Chrome and ffmpeg. One-line install (Mac `curl ... | bash`, Windows `irm ... | iex`) into `~/.nguoi-que`, no admin rights, does not overwrite a same-named skill. The Windows installer was only syntax-checked and has not been run on a Windows computer. The OmniVoice voice is non-commercial only. (The skill is called `stickman-3d` in the English pack and `nguoi-que-3d` in the Vietnamese pack.)
+- **4 Dec 2026, video pack v3 version 8**: a second video in the same project no longer picks up the previous video's voice (changed sentences are moved to `giong/cu-<time>/` and regenerated, each sentence keeps one copy matched to its text in `giong/theo-loi/`, and if the right voice is missing it stops and says so); the Flow prompts drop the "9:16" text (Flow had drawn it onto the picture); the Flow watermark is now stated plainly (it still appears on the Pro plan, only the Ultra 20x plan has none); automatic host: setting `"bo"` inserts that pack's product scenes by itself, and still-image mode only uses the newest character image.
+- **3 Dec 2026, video pack v3 version 7**: the Google Flow prompts for the virtual host (types 3 and 4) keep the mouth closed more firmly (silent throughout the clip, lips lightly closed, no speaking, no opening the mouth); Colab sign-in no longer waits for a code typed into the AI's terminal window: the AI only prints a link and the user pastes the code into the chat; to type the code in Terminal/PowerShell yourself, add `--hoi-ma` (`--ask-code` in the English pack).
+- **2 Dec 2026, video pack v3 version 6**: install with exactly one line (Mac `curl ... | bash`, Windows `irm ... | iex`), fetches Python 3.12 (through uv) and static ffmpeg 9.1 (sha256 checked) into `~/.edit-ai`, no admin rights, safe to run again; every script uses the ffmpeg in `~/.edit-ai/bin` first; adds the OmniVoice voice on a free Colab GPU through Google's official Colab command-line tool (`--che-do colab`) and use of ready-made voice files (`--che-do co-san`).
+- **1 Dec 2026, video pack v3 version 5** (`bo-video-v3-vi/`, `bo-video-v3-en/`): fixes three repeated faults seen in real runs and teaches the checker to catch all three.
+  - A stray `*` on on-screen text (like "RUN SLOWLY*,"): text is now split by its own symbol reader, the markdown the AI tends to let through (`**bold**`, `_italic_`, `` `code` ``, `#`) is cleaned out of every printed text; the video check has item C5, which checks the text the machine actually draws.
+  - Clips from the wrong topic (a running clip slipping into a sofa video): clips belong to a "set", each video declares `"bo"`, and the machine refuses clips outside the set; video check item C7.
+  - Repeated shots (the same piece of a clip used twice close together): keeps at least 2 seconds apart within the source clip and reports an error when the clip runs out instead of looping silently; video check items C8 (from scene data) and C9 (by comparing real pictures).
+  - White text over a bright background is hard to read: a dark band is now drawn behind the text when the picture behind it is bright; video check item C6 measures contrast from 3:1.
+  - The video check now has 18 items (13 before). Downloadable zip: `-v5.zip`. Details are in the "Thay đổi" (Changes) section of each pack's `README.md`.
+- **1 Dec 2026, version 4**: voice-over has three options (record it yourself, OmniVoice, Gemini), the computer-generated voice is dropped; fixes the loudness level when the voice has high peaks.
+- **30 Nov 2026**: every skill is free, the full editions are merged into one single edition, and video pack v3 is added.
 
-## Nguyên tắc dùng
+## Ground rules
 
-- **Kiểm lại kết quả của AI**: tiền, ngày tháng, tên người, điều khoản hợp đồng luôn phải tự đối chiếu với nguồn. Phần soát hợp đồng không phải tư vấn pháp lý và không thay luật sư.
-- **Không đưa cho AI** dữ liệu khách thật, mật khẩu, khoá, tài liệu mật. Hãy thử trên dữ liệu giả trước.
-- **Skill lái giao diện web** (ChatGPT, Zalo, Facebook, Chrome) có thể trái điều khoản dịch vụ và khiến tài khoản bị khoá; không dùng chạy hàng loạt trên tài khoản mạng xã hội.
-- **Skill tải hay bóc lời video**: chỉ dùng video của bạn hoặc được phép. **Skill giọng clone**: chỉ clone giọng của chính bạn hoặc người đã đồng ý bằng văn bản.
-- **Skill gọi API trả phí** sẽ ước tính chi phí trước khi chạy; hãy đọc con số đó.
+- **Check the AI's output**: money, dates, people's names and contract terms must always be checked against the source. The contract review is not legal advice and does not replace a lawyer.
+- **Do not give the AI** real customer data, passwords, keys or confidential documents. Try it on fake data first.
+- **Skills that drive web interfaces** (ChatGPT, Zalo, Facebook, Chrome) may violate a service's terms and can get an account locked; do not use them in bulk on social media accounts.
+- **Skills that download or transcribe video**: use only your own videos or ones you have permission for. **Voice-cloning skills**: clone only your own voice or the voice of someone who has agreed in writing.
+- **Skills that call a paid API** estimate the cost before running; read that number.
 
-## Đóng góp và liên hệ
+## Contributing and contact
 
-Gặp lỗi hoặc có góp ý: mở issue trên GitHub, hoặc liên hệ qua [minhdigital.com](https://minhdigital.com).
+Found a bug or have a suggestion: open an issue on GitHub, or get in touch through [minhdigital.com](https://minhdigital.com).
 
-## Giấy phép
+## License
 
-Giấy phép: dùng và sửa cho mình, không được bán lại, xem [LICENSE](LICENSE). Bản quyền thuộc tác giả Quang Minh – minhdigital.com.
-
----
-
-## English (short)
-
-Vietnamese-language skills for AI coding agents (Claude Code and any agent that reads `SKILL.md`): office documents (Word, Excel, slides, quotations, contract comparison), short vertical video, SEO and website checks, and AI-assisted data work. Each skill is a self-contained folder with a `SKILL.md`, Python scripts (3.10+) and fake sample data.
-
-Install: copy a folder from `skills/` into `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`) or into your agent's skill directory, then restart the agent. Each `SKILL.md` lists its dependencies, what has been tested, and its warnings. Skills that automate web UIs may violate a service's terms and can get an account restricted; use them at your own risk. Not legal advice. License: free to use and modify for your own work; no resale (see LICENSE). Contact: minhdigital.com.
-
-Every skill in this repo is free and complete; there is no paid tier. The repo also holds two self-contained video packs (`bo-video-v3-vi/` in Vietnamese, `bo-video-v3-en/` in English). Each ships its own installer (`cai-dat.py`), fonts and ten skills for Antigravity, Claude Code and Codex; the easiest install is one line that brings its own Python and ffmpeg (Mac: `curl -fsSL https://minhdigital.com/cai/edit-videos.sh | bash`; Windows PowerShell: `irm https://minhdigital.com/cai/edit-videos.ps1 | iex`; source in `cai/`), or by hand with `python3 bo-video-v3-en/cai-dat.py --only claude`. The voice-over: record it yourself, your own voice made with OmniVoice on a free Google Colab GPU (Google's official Colab CLI) or on your computer, ready-made voice files, or Gemini (needs a Google AI Studio key from a project with no billing).
-
-Changelog (1 Dec 2026): video pack v3 is now version 5. It fixes three repeated faults and the checker catches them: a stray `*` burned into on-screen text, clips from the wrong topic (set) slipping into a video, and the same piece of a clip used twice; white text over a bright picture now gets a dark band. The checker has 18 checks (13 before).
-
-Changelog (7 Dec 2026): new stickman 3D video skill, version 1.1 (`bo-nguoi-que-vi/` in Vietnamese, `bo-nguoi-que-en/` in English; the skill is called `stickman-3d` in the English pack). The AI writes the script and one JSON file, the machine renders a vertical 1080x1920 MP4 with voice, word-accurate subtitles and music on your own computer with Chrome and ffmpeg: no credits, no watermark. One-line install into `~/.nguoi-que` (Mac: `curl -fsSL https://minhdigital.com/cai/stickman-3d.sh | bash`; Windows PowerShell: `irm https://minhdigital.com/cai/stickman-3d.ps1 | iex`; source in `cai/`). The Windows installer was only syntax-checked, not run on a Windows computer. The OmniVoice voice is non-commercial only.
+Use and modify for your own work, no resale; see [LICENSE](LICENSE) (written in Vietnamese). Copyright belongs to the author, Quang Minh, minhdigital.com.
