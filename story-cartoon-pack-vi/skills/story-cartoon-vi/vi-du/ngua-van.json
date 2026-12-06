@@ -1,0 +1,82 @@
+{
+ "ten": "Vì sao ngựa vằn có sọc",
+ "ngon_ngu": "vi",
+ "nguon_anh": "chatgpt",
+ "tieu_de": "Vì sao ngựa vằn có *sọc*?",
+ "nhan_vat": "Zo, a cute baby foal with big shiny brown eyes, pink inner ears and a small fluffy black mane and tail",
+ "phong_cach": "Cute 3D Pixar-style children's animation, soft warm lighting, rich colors.",
+ "sua_phat_am": {
+  "Zô": "Dô"
+ },
+ "nhac": {
+  "to_nho": 1.0,
+  "ha": 10
+ },
+ "chuyen_canh": "mo",
+ "canh": [
+  {
+   "cau": "Ngày xửa ngày xưa, ở một đồng cỏ châu Phi, có chú ngựa con tên là Zô. Bộ lông của Zô trắng tinh như mây.",
+   "mo_ta_anh": "Zo has a pure white coat with no stripes. He stands in an African savanna at sunrise, acacia trees and golden mist behind him, smiling happily.",
+   "chuyen_dong": "day_vao",
+   "hat": "lap_lanh",
+   "tieu_diem": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "cau": "Mỗi sáng, Zô chạy khắp đồng cỏ. Nhưng bầy ruồi vo ve cứ bay theo, đốt Zô ngứa lắm.",
+   "mo_ta_anh": "Zo, pure white, gallops across the savanna while a swarm of small cartoon flies buzzes around his back; he looks annoyed and itchy.",
+   "chuyen_dong": "lia_trai",
+   "hat": "bui"
+  },
+  {
+   "cau": "Zô buồn lắm, tự hỏi: làm sao để lũ ruồi không tìm thấy mình?",
+   "mo_ta_anh": "Close-up of Zo, pure white, with a sad worried face looking up; a few tiny flies far away; savanna in soft evening light.",
+   "chuyen_dong": "tho",
+   "hat": "khong",
+   "tieu_diem": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "cau": "Bác Cú Mèo thông thái bảo: con hãy thử mặc một chiếc áo thật đặc biệt.",
+   "mo_ta_anh": "A wise cute round owl with big glasses sits on an acacia branch talking kindly to Zo, pure white, golden evening light.",
+   "chuyen_dong": "lia_phai",
+   "hat": "lap_lanh"
+  },
+  {
+   "cau": "Zô chạy qua rừng tre, nắng xuyên qua lá, in lên lông Zô những đường đen thành từng sọc.",
+   "mo_ta_anh": "Zo runs and rolls through dark bamboo shadows; dappled sunlight through the bamboo paints black stripes onto his white coat; magical sparkles.",
+   "chuyen_dong": "cheo",
+   "hat": "lap_lanh"
+  },
+  {
+   "cau": "Lũ ruồi nhìn thấy sọc đen trắng nhấp nháy, hoa cả mắt, liền bay đi nơi khác.",
+   "mo_ta_anh": "A swarm of cute cartoon flies with dizzy spiral eyes flies away from Zo, who is now a baby zebra with black and white stripes; bright sunny savanna.",
+   "chuyen_dong": "giu_rung",
+   "hat": "khong"
+  },
+  {
+   "cau": "Từ đó, ngựa vằn nào cũng có sọc, như chiếc áo thần kỳ giúp các bạn khỏi ruồi.",
+   "mo_ta_anh": "Happy baby zebra Zo with black and white stripes runs together with a herd of striped zebras across the sunny savanna, joyful.",
+   "chuyen_dong": "day_vao",
+   "hat": "bui",
+   "tieu_diem": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "cau": "Còn bạn, bạn có điều gì thật đặc biệt? Hãy tự hào về nó nhé!",
+   "mo_ta_anh": "Zo, the striped baby zebra, smiles proudly at the camera; golden sunset, floating sparkles, savanna background.",
+   "chuyen_dong": "lui_ra",
+   "hat": "lap_lanh",
+   "tieu_diem": [
+    0.5,
+    0.45
+   ]
+  }
+ ]
+}

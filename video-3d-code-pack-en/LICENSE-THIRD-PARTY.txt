@@ -1,0 +1,14 @@
+Third-party components bundled in this skill / Thành phần bên thứ ba kèm trong skill
+
+1. Three.js r170 (khung/three.module.js) - MIT License, copyright the three.js authors (https://threejs.org).
+2. Be Vietnam Pro font (khung/font/*.ttf) - SIL Open Font License 1.1 (see khung/font/OFL.txt)
+
+3. Not bundled, installed by the user inside the project folder (nothing is installed system-wide):
+   Playwright (Apache-2.0), Pillow (HPND), numpy (BSD-3-Clause), ffmpeg (LGPL/GPL depending on build),
+   whisper.cpp (MIT, optional),
+   OmniVoice (code Apache-2.0, MODEL WEIGHTS CC-BY-NC = non-commercial only, optional).
+
+No images, voices or music are bundled: the picture is drawn by code (no AI images, no textures), the music is synthesised by audio.py
+(maths, no samples). The voice you use comes from the tool YOU choose, under ITS terms.
+Không kèm sẵn ảnh, giọng hay nhạc: hình do code vẽ, nhạc do audio.py tự tổng hợp (không dùng mẫu của ai); giọng bạn dùng đến từ công cụ BẠN chọn, theo điều khoản của nó.
+The sample room layout (khung/phong-khach.js, vi-du/spec-blender/*) is original work of this project. Motion, subtitles and the frame engine are original code written for this skill.

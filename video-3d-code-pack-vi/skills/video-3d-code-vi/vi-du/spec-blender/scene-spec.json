@@ -1,0 +1,5963 @@
+{
+ "meta": {
+  "ten": "Video 3 - phòng khách hoàng hôn, robot nhỏ (CB-1, CB-2, CB-3)",
+  "ngay": "2026-12-07",
+  "don_vi": "met",
+  "truc": "Y hướng lên, camera nhìn về -Z (Three.js). Blender (Z lên, camera nhìn +Y): x_t=x_b, y_t=z_b, z_t=-y_b",
+  "xoay": "quat [x,y,z,w] hệ Three.js; R_t = M R_b M^T với M=[[1,0,0],[0,0,1],[0,-1,0]]",
+  "khung": {
+   "rong": 1080,
+   "cao": 1920,
+   "fps": 30
+  },
+  "mat_robot": "mặt robot nằm ở phía -Z cục bộ (Blender -Y) của nút Head/HeadShell: robot yaw 0 nhìn về camera",
+  "rang_nut": "mỗi nút: parent (null = gốc cảnh), pos/quat cục bộ; kind: empty|box|cyl|cone|sph; box dims=[x,y,z]; cyl radius,height trục Y; cone radius(đáy),radius_top,height trục Y; sph radii=[x,y,z]; bevel = bo cạnh (mét)"
+ },
+ "materials": {
+  "Wall": {
+   "color": "#F3D2AE",
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Ceil": {
+   "color": "#C9A07C",
+   "roughness": 1.0,
+   "metallic": 0.0,
+   "specular": 0.05
+  },
+  "Wainscot": {
+   "color": "#E2A276",
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Trim": {
+   "color": "#F8EFE4",
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "FloorWood": {
+   "color": "#C58A56",
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "specular": 0.45,
+   "procedural": "floor_wood"
+  },
+  "Rug1": {
+   "color": "#C9573C",
+   "roughness": 1.0,
+   "metallic": 0.0,
+   "specular": 0.1
+  },
+  "Rug2": {
+   "color": "#F3E3C6",
+   "roughness": 1.0,
+   "metallic": 0.0,
+   "specular": 0.1
+  },
+  "Sofa": {
+   "color": "#2F7F8C",
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "specular": 0.2
+  },
+  "Sofa2": {
+   "color": "#3F93A0",
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "specular": 0.2
+  },
+  "Dark": {
+   "color": "#3B2A22",
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "specular": 0.4
+  },
+  "CushOr": {
+   "color": "#F2A93B",
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "CushPk": {
+   "color": "#EE7D8B",
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "CushCr": {
+   "color": "#F6EAD3",
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Wood": {
+   "color": "#A8683D",
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "specular": 0.4
+  },
+  "WoodL": {
+   "color": "#D6A06A",
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "specular": 0.4
+  },
+  "Curtain": {
+   "color": "#E56B50",
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Leaf1": {
+   "color": "#4FAE6B",
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Leaf2": {
+   "color": "#78C487",
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Pot": {
+   "color": "#D1693F",
+   "roughness": 0.7,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "LampMetal": {
+   "color": "#3A2D28",
+   "roughness": 0.4,
+   "metallic": 0.6,
+   "specular": 0.3
+  },
+  "LampShade": {
+   "color": "#FFE2A6",
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "specular": 0.3,
+   "emission": "#FFD07A",
+   "emission_strength": 3.5
+  },
+  "Mug": {
+   "color": "#FFFFFF",
+   "roughness": 0.3,
+   "metallic": 0.0,
+   "specular": 0.6
+  },
+  "Ball": {
+   "color": "#E8484F",
+   "roughness": 0.35,
+   "metallic": 0.0,
+   "specular": 0.6
+  },
+  "Yellow": {
+   "color": "#F5C542",
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "TealBlock": {
+   "color": "#35BFC4",
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "PinkBlock": {
+   "color": "#F28FA3",
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Book0": {
+   "color": "#E56B50",
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Book1": {
+   "color": "#F2A93B",
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Book2": {
+   "color": "#3F93A0",
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Book3": {
+   "color": "#F6EAD3",
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Book4": {
+   "color": "#7CC6BE",
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Book5": {
+   "color": "#EE7D8B",
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Book6": {
+   "color": "#5B6BBF",
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Book7": {
+   "color": "#8FBF5A",
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "specular": 0.3
+  },
+  "Skyline": {
+   "color": "#8A5483",
+   "roughness": 1.0,
+   "metallic": 0.0,
+   "specular": 0.3,
+   "emission": "#8A5483",
+   "emission_strength": 1.1
+  },
+  "SunDisc": {
+   "color": "#FFD79A",
+   "roughness": 1.0,
+   "metallic": 0.0,
+   "specular": 0.3,
+   "emission": "#FFD79A",
+   "emission_strength": 12.0
+  },
+  "RobotWhite": {
+   "color": "#F6F3EC",
+   "roughness": 0.35,
+   "metallic": 0.0,
+   "specular": 0.5
+  },
+  "RobotOrange": {
+   "color": "#FF8A3D",
+   "roughness": 0.4,
+   "metallic": 0.0,
+   "specular": 0.5
+  },
+  "RobotHand": {
+   "color": "#FF7A1F",
+   "roughness": 0.4,
+   "metallic": 0.0,
+   "specular": 0.5,
+   "emission": "#FF7A1F",
+   "emission_strength": 0.9
+  },
+  "RobotGrey": {
+   "color": "#3C4658",
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "specular": 0.5
+  },
+  "RobotScreen": {
+   "color": "#0B111E",
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "specular": 0.05
+  },
+  "RobotEye": {
+   "color": "#63EBFF",
+   "roughness": 0.3,
+   "metallic": 0.0,
+   "specular": 0.3,
+   "emission": "#63EBFF",
+   "emission_strength": 1.35
+  },
+  "RobotCheek": {
+   "color": "#FF8FA3",
+   "roughness": 0.4,
+   "metallic": 0.0,
+   "specular": 0.3,
+   "emission": "#FF8FA3",
+   "emission_strength": 0.8
+  },
+  "RobotBall": {
+   "color": "#FFC53D",
+   "roughness": 0.3,
+   "metallic": 0.0,
+   "specular": 0.3,
+   "emission": "#FFC53D",
+   "emission_strength": 5.0
+  },
+  "RobotChest": {
+   "color": "#FF8A3D",
+   "roughness": 0.4,
+   "metallic": 0.0,
+   "specular": 0.3,
+   "emission": "#FF8A3D",
+   "emission_strength": 2.5
+  }
+ },
+ "nodes": [
+  {
+   "name": "Floor",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    0,
+    -0.1,
+    2.5
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "FloorWood",
+   "dims": [
+    16,
+    0.2,
+    13
+   ]
+  },
+  {
+   "name": "WallL",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -2.875,
+    1.6,
+    -3.3
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wall",
+   "dims": [
+    8.25,
+    3.2,
+    0.2
+   ]
+  },
+  {
+   "name": "WallR",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    4.775,
+    1.6,
+    -3.3
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wall",
+   "dims": [
+    4.45,
+    3.2,
+    0.2
+   ]
+  },
+  {
+   "name": "WallBelow",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    1.9,
+    0.45,
+    -3.3
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wall",
+   "dims": [
+    1.3,
+    0.9,
+    0.2
+   ]
+  },
+  {
+   "name": "WallAbove",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    1.9,
+    2.85,
+    -3.3
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wall",
+   "dims": [
+    1.3,
+    0.7,
+    0.2
+   ]
+  },
+  {
+   "name": "SideWallL",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -7.1,
+    1.6,
+    2.5
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wall",
+   "dims": [
+    0.2,
+    3.2,
+    13
+   ]
+  },
+  {
+   "name": "SideWallR",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    7.1,
+    1.6,
+    2.5
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wall",
+   "dims": [
+    0.2,
+    3.2,
+    13
+   ]
+  },
+  {
+   "name": "Ceiling",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    0,
+    3.3,
+    2.3
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Ceil",
+   "dims": [
+    15,
+    0.2,
+    11.4
+   ]
+  },
+  {
+   "name": "FrontWall",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    0,
+    1.6,
+    8.0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wall",
+   "dims": [
+    15,
+    3.4,
+    0.2
+   ],
+   "visible_camera": false
+  },
+  {
+   "name": "Wainscot",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    0,
+    0.45,
+    -3.18
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wainscot",
+   "dims": [
+    14,
+    0.9,
+    0.04
+   ],
+   "bevel": 0.01
+  },
+  {
+   "name": "Rail",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    0,
+    0.92,
+    -3.17
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Trim",
+   "dims": [
+    14,
+    0.045,
+    0.06
+   ],
+   "bevel": 0.01
+  },
+  {
+   "name": "Skirting",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    0,
+    0.05,
+    -3.165
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Trim",
+   "dims": [
+    14,
+    0.1,
+    0.05
+   ],
+   "bevel": 0.01
+  },
+  {
+   "name": "Crown",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    0,
+    3.14,
+    -3.15
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Trim",
+   "dims": [
+    14,
+    0.12,
+    0.1
+   ],
+   "bevel": 0.01
+  },
+  {
+   "name": "WinTop",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    1.9,
+    2.535,
+    -3.28
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Trim",
+   "dims": [
+    1.42,
+    0.07,
+    0.14
+   ],
+   "bevel": 0.01
+  },
+  {
+   "name": "WinL",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    1.215,
+    1.7,
+    -3.28
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Trim",
+   "dims": [
+    0.07,
+    1.6,
+    0.14
+   ],
+   "bevel": 0.01
+  },
+  {
+   "name": "WinR",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    2.585,
+    1.7,
+    -3.28
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Trim",
+   "dims": [
+    0.07,
+    1.6,
+    0.14
+   ],
+   "bevel": 0.01
+  },
+  {
+   "name": "WinMullionV",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    1.9,
+    1.7,
+    -3.28
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Trim",
+   "dims": [
+    0.045,
+    1.6,
+    0.1
+   ],
+   "bevel": 0.008
+  },
+  {
+   "name": "WinMullionH",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    1.9,
+    1.7,
+    -3.28
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Trim",
+   "dims": [
+    1.3,
+    0.045,
+    0.1
+   ],
+   "bevel": 0.008
+  },
+  {
+   "name": "Sill",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    1.9,
+    0.925,
+    -3.12
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Trim",
+   "dims": [
+    1.55,
+    0.05,
+    0.26
+   ],
+   "bevel": 0.015
+  },
+  {
+   "name": "CurtainRod",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    1.9,
+    2.78,
+    -3.05
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    -0.707107,
+    0.707107
+   ],
+   "material": "Dark",
+   "dims": {
+    "radius": 0.016,
+    "height": 2.7,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "CurtainL",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    1.03,
+    1.45,
+    -3.05
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Curtain",
+   "dims": [
+    0.38,
+    2.6,
+    0.1
+   ],
+   "bevel": 0.04
+  },
+  {
+   "name": "CurtainR",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    2.77,
+    1.45,
+    -3.05
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Curtain",
+   "dims": [
+    0.38,
+    2.6,
+    0.1
+   ],
+   "bevel": 0.04
+  },
+  {
+   "name": "Sky-20",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -19.57579,
+    -0.3723,
+    -23.39695
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    2.6142831963176736,
+    5.2554082038092895,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky-17",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -17.31534,
+    -0.3364,
+    -23.53573
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    2.714114291512088,
+    5.327200555009732,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky-14",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -14.40588,
+    -0.06913,
+    -22.9102
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    2.9337888963902437,
+    5.861739868551877,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky-11",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -10.80656,
+    -0.04746,
+    -22.12564
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    1.963206967485311,
+    5.905075789354662,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky-8",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -7.84608,
+    0.15419,
+    -23.84669
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    3.567948157437801,
+    6.3083702309264735,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky-5",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.97162,
+    -1.0805,
+    -22.17865
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    2.0834893712522926,
+    3.839001916068973,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky-2",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -2.46992,
+    -0.78547,
+    -23.3918
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    2.1423748730362724,
+    4.429051835529558,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    1.01912,
+    -0.00484,
+    -23.92088
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    2.5929560099819824,
+    5.990310534148183,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky4",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    3.95733,
+    -0.23882,
+    -22.83449
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    2.699591673972225,
+    5.522368782914957,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky7",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    7.34022,
+    0.1944,
+    -24.12343
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    3.595781160833552,
+    6.388798268306117,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky10",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    9.78904,
+    -0.80143,
+    -22.21067
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    2.3674989906279897,
+    4.397131344180554,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky13",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    13.34658,
+    -0.57948,
+    -23.15954
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    3.1793181955387326,
+    4.841039492788076,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky16",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    15.50054,
+    0.0015,
+    -22.62915
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    3.5244762899756643,
+    6.003005410587291,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky19",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    19.48036,
+    -0.48902,
+    -23.19227
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    3.438489470587527,
+    5.021966917635533,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky22",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    22.27851,
+    -0.28171,
+    -22.80933
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    1.9314690189006563,
+    5.436582771808463,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky25",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    25.46408,
+    -0.66764,
+    -24.27412
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    1.9568595570339062,
+    4.664722626204704,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky28",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    27.60105,
+    -0.7797,
+    -22.17968
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    2.0123850229551916,
+    4.440608667122138,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "Sky31",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    31.0593,
+    -0.86902,
+    -23.34227
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Skyline",
+   "dims": [
+    3.234638721319153,
+    4.261963133315752,
+    2.0
+   ],
+   "cast_shadow": false
+  },
+  {
+   "name": "SunDisc",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    7,
+    5.5,
+    -30
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "SunDisc",
+   "dims": {
+    "radii": [
+     2.2,
+     2.2,
+     2.2
+    ],
+    "segments": 32,
+    "rings": 16
+   },
+   "cast_shadow": false
+  },
+  {
+   "name": "FrameOuter",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.0,
+    1.9,
+    -3.175
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": [
+    0.9,
+    0.65,
+    0.04
+   ],
+   "bevel": 0.015
+  },
+  {
+   "name": "FrameInner",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.0,
+    1.9,
+    -3.17
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "CushCr",
+   "dims": [
+    0.78,
+    0.53,
+    0.045
+   ],
+   "bevel": 0.005
+  },
+  {
+   "name": "ArtSun",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    -0.85,
+    2.02,
+    -3.145
+   ],
+   "quat": [
+    0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "material": "RobotOrange",
+   "dims": {
+    "radius": 0.11,
+    "height": 0.01,
+    "segments": 32
+   }
+  },
+  {
+   "name": "ArtHill",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -1.0,
+    1.77,
+    -3.145
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "TealBlock",
+   "dims": {
+    "radii": [
+     0.34,
+     0.12,
+     0.012
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "Rug1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -0.4,
+    0.01,
+    -1.3
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Rug1",
+   "dims": [
+    4.6,
+    0.02,
+    2.8
+   ],
+   "bevel": 0.008
+  },
+  {
+   "name": "Rug2",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -0.4,
+    0.012,
+    -1.3
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Rug2",
+   "dims": [
+    4.3,
+    0.024,
+    2.5
+   ],
+   "bevel": 0.006
+  },
+  {
+   "name": "Rug3",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -0.4,
+    0.014,
+    -1.3
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Rug1",
+   "dims": [
+    4.0,
+    0.028,
+    2.2
+   ],
+   "bevel": 0.006
+  },
+  {
+   "name": "SofaBase",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.0,
+    0.3,
+    -2.55
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Sofa",
+   "dims": [
+    2.4,
+    0.3,
+    0.95
+   ],
+   "bevel": 0.06
+  },
+  {
+   "name": "SofaBack",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.0,
+    0.55,
+    -2.89
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Sofa",
+   "dims": [
+    2.4,
+    0.65,
+    0.28
+   ],
+   "bevel": 0.08
+  },
+  {
+   "name": "SofaArm-1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -2.07,
+    0.425,
+    -2.55
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Sofa",
+   "dims": [
+    0.26,
+    0.55,
+    0.95
+   ],
+   "bevel": 0.08
+  },
+  {
+   "name": "SeatCushion-1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.5,
+    0.54,
+    -2.47
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Sofa2",
+   "dims": [
+    0.98,
+    0.18,
+    0.7
+   ],
+   "bevel": 0.06
+  },
+  {
+   "name": "BackCushion-1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.5,
+    0.86,
+    -2.68
+   ],
+   "quat": [
+    -0.089879,
+    0.0,
+    0.0,
+    0.995953
+   ],
+   "material": "Sofa2",
+   "dims": [
+    0.92,
+    0.5,
+    0.2
+   ],
+   "bevel": 0.07
+  },
+  {
+   "name": "SofaLeg-1-1",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    -2.1,
+    0.075,
+    -2.15
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Dark",
+   "dims": {
+    "radius": 0.035,
+    "height": 0.15,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "SofaLeg-1+1",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    -2.1,
+    0.075,
+    -2.95
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Dark",
+   "dims": {
+    "radius": 0.035,
+    "height": 0.15,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "SofaArm+1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    0.07,
+    0.425,
+    -2.55
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Sofa",
+   "dims": [
+    0.26,
+    0.55,
+    0.95
+   ],
+   "bevel": 0.08
+  },
+  {
+   "name": "SeatCushion+1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -0.5,
+    0.54,
+    -2.47
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Sofa2",
+   "dims": [
+    0.98,
+    0.18,
+    0.7
+   ],
+   "bevel": 0.06
+  },
+  {
+   "name": "BackCushion+1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -0.5,
+    0.86,
+    -2.68
+   ],
+   "quat": [
+    -0.089879,
+    0.0,
+    0.0,
+    0.995953
+   ],
+   "material": "Sofa2",
+   "dims": [
+    0.92,
+    0.5,
+    0.2
+   ],
+   "bevel": 0.07
+  },
+  {
+   "name": "SofaLeg+1-1",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    0.1,
+    0.075,
+    -2.15
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Dark",
+   "dims": {
+    "radius": 0.035,
+    "height": 0.15,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "SofaLeg+1+1",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    0.1,
+    0.075,
+    -2.95
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Dark",
+   "dims": {
+    "radius": 0.035,
+    "height": 0.15,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "PillowOr",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.82,
+    0.8,
+    -2.5
+   ],
+   "quat": [
+    -0.147156,
+    0.172153,
+    0.026018,
+    0.973669
+   ],
+   "material": "CushOr",
+   "dims": [
+    0.36,
+    0.36,
+    0.12
+   ],
+   "bevel": 0.05
+  },
+  {
+   "name": "PillowPk",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -0.15,
+    0.78,
+    -2.5
+   ],
+   "quat": [
+    -0.14776,
+    -0.14776,
+    -0.022332,
+    0.977668
+   ],
+   "material": "CushPk",
+   "dims": [
+    0.34,
+    0.34,
+    0.12
+   ],
+   "bevel": 0.05
+  },
+  {
+   "name": "TableTop",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.0,
+    0.4,
+    -1.35
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "WoodL",
+   "dims": [
+    1.1,
+    0.05,
+    0.6
+   ],
+   "bevel": 0.02
+  },
+  {
+   "name": "TableLeg-1-1",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    -1.5,
+    0.19,
+    -1.1
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": {
+    "radius": 0.025,
+    "height": 0.38,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "TableLeg-1+1",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    -1.5,
+    0.19,
+    -1.6
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": {
+    "radius": 0.025,
+    "height": 0.38,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "TableLeg+1-1",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    -0.5,
+    0.19,
+    -1.1
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": {
+    "radius": 0.025,
+    "height": 0.38,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "TableLeg+1+1",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    -0.5,
+    0.19,
+    -1.6
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": {
+    "radius": 0.025,
+    "height": 0.38,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "Book1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.2,
+    0.4425,
+    -1.4
+   ],
+   "quat": [
+    0.0,
+    0.099833,
+    0.0,
+    0.995004
+   ],
+   "material": "TealBlock",
+   "dims": [
+    0.3,
+    0.035,
+    0.22
+   ],
+   "bevel": 0.01
+  },
+  {
+   "name": "Book2",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.2,
+    0.4775,
+    -1.4
+   ],
+   "quat": [
+    0.0,
+    -0.07493,
+    0.0,
+    0.997189
+   ],
+   "material": "RobotOrange",
+   "dims": [
+    0.27,
+    0.03,
+    0.2
+   ],
+   "bevel": 0.01
+  },
+  {
+   "name": "Book3",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.2,
+    0.5075,
+    -1.4
+   ],
+   "quat": [
+    0.0,
+    0.149438,
+    0.0,
+    0.988771
+   ],
+   "material": "CushCr",
+   "dims": [
+    0.24,
+    0.03,
+    0.18
+   ],
+   "bevel": 0.01
+  },
+  {
+   "name": "Mug",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    -0.72,
+    0.47,
+    -1.3
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Mug",
+   "dims": {
+    "radius": 0.04,
+    "height": 0.09,
+    "segments": 32
+   },
+   "bevel": 0.006
+  },
+  {
+   "name": "Vase",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    -0.95,
+    0.485,
+    -1.25
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "TealBlock",
+   "dims": {
+    "radius": 0.04,
+    "height": 0.12,
+    "segments": 32
+   },
+   "bevel": 0.01
+  },
+  {
+   "name": "Stem",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    -0.95,
+    0.6,
+    -1.25
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radius": 0.004,
+    "height": 0.14,
+    "segments": 32
+   }
+  },
+  {
+   "name": "Flower",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -0.95,
+    0.675,
+    -1.25
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "CushPk",
+   "dims": {
+    "radii": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "Block1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.9,
+    0.07,
+    0.45
+   ],
+   "quat": [
+    0.0,
+    0.099833,
+    0.0,
+    0.995004
+   ],
+   "material": "Yellow",
+   "dims": [
+    0.14,
+    0.14,
+    0.14
+   ],
+   "bevel": 0.015
+  },
+  {
+   "name": "Block2",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.72,
+    0.07,
+    0.4
+   ],
+   "quat": [
+    0.0,
+    0.247404,
+    0.0,
+    0.968912
+   ],
+   "material": "TealBlock",
+   "dims": [
+    0.14,
+    0.14,
+    0.14
+   ],
+   "bevel": 0.015
+  },
+  {
+   "name": "Block3",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -1.82,
+    0.2,
+    0.43
+   ],
+   "quat": [
+    0.0,
+    0.149438,
+    0.0,
+    0.988771
+   ],
+   "material": "PinkBlock",
+   "dims": [
+    0.12,
+    0.12,
+    0.12
+   ],
+   "bevel": 0.015
+  },
+  {
+   "name": "Ball",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.25,
+    0.11,
+    0.5
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Ball",
+   "dims": {
+    "radii": [
+     0.11,
+     0.11,
+     0.11
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantAPot",
+   "kind": "cone",
+   "parent": null,
+   "pos": [
+    1.6,
+    0.184,
+    -1.95
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Pot",
+   "dims": {
+    "radius": 0.22999999999999998,
+    "radius_top": 0.1725,
+    "height": 0.368,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "PlantALeaf0",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.58427,
+    0.53982,
+    -1.82352
+   ],
+   "quat": [
+    0.285096,
+    -0.059248,
+    0.017659,
+    0.956503
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.0805,
+     0.24506121462741126,
+     0.0161
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantALeaf1",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.64988,
+    0.59746,
+    -1.88904
+   ],
+   "quat": [
+    0.141869,
+    0.332385,
+    -0.050648,
+    0.931036
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.0805,
+     0.2783868959833384,
+     0.0161
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantALeaf2",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.70712,
+    0.64744,
+    -1.901
+   ],
+   "quat": [
+    0.155358,
+    0.531091,
+    -0.099775,
+    0.826953
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.0805,
+     0.34165684146514946,
+     0.0161
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantALeaf3",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.70781,
+    0.63688,
+    -2.00017
+   ],
+   "quat": [
+    0.10335,
+    0.827449,
+    -0.162082,
+    0.527614
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.0805,
+     0.33175948796613164,
+     0.0161
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantALeaf4",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.68755,
+    0.62879,
+    -2.04511
+   ],
+   "quat": [
+    0.077093,
+    0.910403,
+    -0.197581,
+    0.355226
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.0805,
+     0.32825334369564146,
+     0.0161
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantALeaf5",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.59461,
+    0.65746,
+    -2.04484
+   ],
+   "quat": [
+    -0.004171,
+    0.988733,
+    -0.146981,
+    -0.028055
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.0805,
+     0.3437696952136698,
+     0.0161
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantALeaf6",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.5467,
+    0.62783,
+    -2.04448
+   ],
+   "quat": [
+    -0.04625,
+    0.951036,
+    -0.176119,
+    -0.249748
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.0805,
+     0.31885931432387465,
+     0.0161
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantALeaf7",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.5214,
+    0.55508,
+    -1.98163
+   ],
+   "quat": [
+    0.106637,
+    -0.813472,
+    0.157859,
+    0.54952
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.0805,
+     0.23844083363966875,
+     0.0161
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantALeaf8",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.48125,
+    0.5586,
+    -1.93203
+   ],
+   "quat": [
+    0.192063,
+    -0.630788,
+    0.165182,
+    0.733439
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.0805,
+     0.25794648581581964,
+     0.0161
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantALeaf9",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    1.53977,
+    0.59002,
+    -1.85961
+   ],
+   "quat": [
+    0.198242,
+    -0.283408,
+    0.060001,
+    0.936365
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.0805,
+     0.2821189320432426,
+     0.0161
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBPot",
+   "kind": "cone",
+   "parent": null,
+   "pos": [
+    -3.2,
+    0.24,
+    -2.7
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Pot",
+   "dims": {
+    "radius": 0.30000000000000004,
+    "radius_top": 0.22500000000000003,
+    "height": 0.48,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "PlantBLeaf0",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -3.1698,
+    0.77748,
+    -2.53739
+   ],
+   "quat": [
+    0.230737,
+    0.089202,
+    -0.021248,
+    0.968686
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.3861856868144921,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf1",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -3.1378,
+    0.74017,
+    -2.62153
+   ],
+   "quat": [
+    0.156174,
+    0.32434,
+    -0.054386,
+    0.931373
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.32312029783890917,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf2",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -3.02619,
+    0.71126,
+    -2.63453
+   ],
+   "quat": [
+    0.250083,
+    0.542046,
+    -0.173038,
+    0.783392
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.33742478496438744,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf3",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -2.97119,
+    0.79985,
+    -2.67146
+   ],
+   "quat": [
+    0.21533,
+    0.634007,
+    -0.190142,
+    0.717993
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.4410607344142324,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf4",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -2.96308,
+    0.76999,
+    -2.80079
+   ],
+   "quat": [
+    0.183317,
+    0.786699,
+    -0.277205,
+    0.520247
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.43232846313996187,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf5",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -3.14083,
+    0.72129,
+    -2.81305
+   ],
+   "quat": [
+    0.052065,
+    0.947709,
+    -0.211755,
+    0.233018
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.3155759522047422,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf6",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -3.16305,
+    0.69738,
+    -2.89794
+   ],
+   "quat": [
+    0.030863,
+    0.938212,
+    -0.333573,
+    0.086806
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.3357610789013974,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf7",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -3.28188,
+    0.82578,
+    -2.8183
+   ],
+   "quat": [
+    -0.054198,
+    0.938623,
+    -0.173538,
+    -0.293145
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.4235576770136029,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf8",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -3.30224,
+    0.73765,
+    -2.75388
+   ],
+   "quat": [
+    0.098086,
+    -0.840644,
+    0.162564,
+    0.507217
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.3263150095148789,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf9",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -3.2877,
+    0.7551,
+    -2.69225
+   ],
+   "quat": [
+    0.10327,
+    -0.668616,
+    0.094546,
+    0.730307
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.3342594505987688,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf10",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -3.38833,
+    0.75023,
+    -2.58522
+   ],
+   "quat": [
+    0.271613,
+    -0.465316,
+    0.152545,
+    0.828515
+   ],
+   "material": "Leaf2",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.3921454523587302,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "PlantBLeaf11",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -3.31095,
+    0.69757,
+    -2.54176
+   ],
+   "quat": [
+    0.310282,
+    -0.284634,
+    0.097942,
+    0.901729
+   ],
+   "material": "Leaf1",
+   "dims": {
+    "radii": [
+     0.10500000000000001,
+     0.33059683190545264,
+     0.021
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "LampBase",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    0.55,
+    0.015,
+    -2.6
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "LampMetal",
+   "dims": {
+    "radius": 0.17,
+    "height": 0.03,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "LampPole",
+   "kind": "cyl",
+   "parent": null,
+   "pos": [
+    0.55,
+    0.73,
+    -2.6
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "LampMetal",
+   "dims": {
+    "radius": 0.014,
+    "height": 1.4,
+    "segments": 32
+   },
+   "bevel": 0.002
+  },
+  {
+   "name": "LampShade",
+   "kind": "cone",
+   "parent": null,
+   "pos": [
+    0.55,
+    1.5,
+    -2.6
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "LampShade",
+   "dims": {
+    "radius": 0.22,
+    "radius_top": 0.1496,
+    "height": 0.3,
+    "segments": 32
+   },
+   "bevel": 0.004,
+   "cast_shadow": false
+  },
+  {
+   "name": "ShelfBack",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.5,
+    1.0,
+    -3.19
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": [
+    1.4,
+    2.0,
+    0.02
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfSideL",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -5.185,
+    1.0,
+    -3.04
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": [
+    0.03,
+    2.0,
+    0.32
+   ],
+   "bevel": 0.006
+  },
+  {
+   "name": "ShelfSideR",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -3.815,
+    1.0,
+    -3.04
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": [
+    0.03,
+    2.0,
+    0.32
+   ],
+   "bevel": 0.006
+  },
+  {
+   "name": "Shelf0.03",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.5,
+    0.045,
+    -3.04
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": [
+    1.4,
+    0.03,
+    0.32
+   ],
+   "bevel": 0.006
+  },
+  {
+   "name": "Shelf0.48",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.5,
+    0.495,
+    -3.04
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": [
+    1.4,
+    0.03,
+    0.32
+   ],
+   "bevel": 0.006
+  },
+  {
+   "name": "Shelf0.93",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.5,
+    0.945,
+    -3.04
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": [
+    1.4,
+    0.03,
+    0.32
+   ],
+   "bevel": 0.006
+  },
+  {
+   "name": "Shelf1.38",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.5,
+    1.395,
+    -3.04
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": [
+    1.4,
+    0.03,
+    0.32
+   ],
+   "bevel": 0.006
+  },
+  {
+   "name": "Shelf1.83",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.5,
+    1.845,
+    -3.04
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "Wood",
+   "dims": [
+    1.4,
+    0.03,
+    0.32
+   ],
+   "bevel": 0.006
+  },
+  {
+   "name": "ShelfBook0",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -5.01914,
+    0.19058,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.00093,
+    0.0,
+    1.0
+   ],
+   "material": "Book5",
+   "dims": [
+    0.0371159451576392,
+    0.26115045304473805,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook1",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.97747,
+    0.1883,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.014414,
+    0.0,
+    0.999896
+   ],
+   "material": "Book7",
+   "dims": [
+    0.03822672432418973,
+    0.256608997187859,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook2",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.92476,
+    0.21507,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.002696,
+    0.0,
+    0.999996
+   ],
+   "material": "Book2",
+   "dims": [
+    0.05919275569370288,
+    0.31013283218162147,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook3",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.86535,
+    0.20145,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.013883,
+    0.0,
+    0.999904
+   ],
+   "material": "Book4",
+   "dims": [
+    0.0516177513961303,
+    0.28289664629188477,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook4",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.64892,
+    0.19913,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.012742,
+    0.0,
+    0.999919
+   ],
+   "material": "Book1",
+   "dims": [
+    0.06056742933308488,
+    0.2782685388355903,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook5",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.58424,
+    0.23401,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.008798,
+    0.0,
+    0.999961
+   ],
+   "material": "Book2",
+   "dims": [
+    0.06079519232031907,
+    0.34802350574992547,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook6",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.52618,
+    0.22111,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.011133,
+    0.0,
+    0.999938
+   ],
+   "material": "Book1",
+   "dims": [
+    0.047314193382653885,
+    0.3222175146400438,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook7",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.46719,
+    0.23181,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.003749,
+    0.0,
+    0.999993
+   ],
+   "material": "Book0",
+   "dims": [
+    0.06266862002059399,
+    0.3436167208849719,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook8",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.40416,
+    0.21653,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.01228,
+    0.0,
+    0.999925
+   ],
+   "material": "Book1",
+   "dims": [
+    0.055393761213389424,
+    0.31306402808926914,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook9",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.35046,
+    0.20497,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.003347,
+    0.0,
+    0.999994
+   ],
+   "material": "Book5",
+   "dims": [
+    0.044002114540284236,
+    0.28994955425996216,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook10",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.29679,
+    0.20643,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.000561,
+    0.0,
+    1.0
+   ],
+   "material": "Book1",
+   "dims": [
+    0.055333350755434135,
+    0.2928626994454463,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook11",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.2422,
+    0.18526,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.008093,
+    0.0,
+    0.999967
+   ],
+   "material": "Book0",
+   "dims": [
+    0.04585822467539448,
+    0.2505278692969294,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook12",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.18907,
+    0.21687,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.007325,
+    0.0,
+    0.999973
+   ],
+   "material": "Book7",
+   "dims": [
+    0.05240377021803048,
+    0.3137403914273961,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook13",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.0217,
+    0.19018,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.0048,
+    0.0,
+    0.999988
+   ],
+   "material": "Book5",
+   "dims": [
+    0.04209010446923831,
+    0.260352858382855,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook14",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -3.96355,
+    0.19962,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.009045,
+    0.0,
+    0.999959
+   ],
+   "material": "Book4",
+   "dims": [
+    0.0662104422111208,
+    0.27923527425952893,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook15",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -3.89484,
+    0.23485,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.003467,
+    0.0,
+    0.999994
+   ],
+   "material": "Book3",
+   "dims": [
+    0.06320959397712379,
+    0.34970654386308064,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook16",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -5.12696,
+    0.63817,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.004478,
+    0.0,
+    0.99999
+   ],
+   "material": "Book7",
+   "dims": [
+    0.04607703955729484,
+    0.25634115916599576,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook17",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -5.08171,
+    0.63385,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.009656,
+    0.0,
+    0.999953
+   ],
+   "material": "Book4",
+   "dims": [
+    0.03642003539869653,
+    0.24769668187201035,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook18",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -5.03375,
+    0.68554,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.003524,
+    0.0,
+    0.999994
+   ],
+   "material": "Book6",
+   "dims": [
+    0.05149730898164734,
+    0.3510878242976192,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook19",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.97474,
+    0.67298,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.00539,
+    0.0,
+    0.999985
+   ],
+   "material": "Book7",
+   "dims": [
+    0.05852515545515722,
+    0.3259531901828513,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook20",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.91911,
+    0.66645,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.002117,
+    0.0,
+    0.999998
+   ],
+   "material": "Book4",
+   "dims": [
+    0.04473432995788021,
+    0.31290654573573623,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook21",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.86139,
+    0.63115,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.002844,
+    0.0,
+    0.999996
+   ],
+   "material": "Book2",
+   "dims": [
+    0.06270297325954859,
+    0.2422936817774047,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook22",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.79508,
+    0.64598,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.008905,
+    0.0,
+    0.99996
+   ],
+   "material": "Book2",
+   "dims": [
+    0.06192245985596177,
+    0.27196949980027285,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook23",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.7406,
+    0.63654,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.013753,
+    0.0,
+    0.999905
+   ],
+   "material": "Book5",
+   "dims": [
+    0.039035669346353614,
+    0.2530824240713992,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook24",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.6961,
+    0.65851,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.006427,
+    0.0,
+    0.999979
+   ],
+   "material": "Book2",
+   "dims": [
+    0.04197694978739562,
+    0.297017076244392,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook25",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.64425,
+    0.63217,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.006829,
+    0.0,
+    0.999977
+   ],
+   "material": "Book3",
+   "dims": [
+    0.053719698339670774,
+    0.24434100077667725,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook26",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.58369,
+    0.66123,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.003195,
+    0.0,
+    0.999995
+   ],
+   "material": "Book2",
+   "dims": [
+    0.059405905031700866,
+    0.30245075359977724,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook27",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.51662,
+    0.63523,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.011102,
+    0.0,
+    0.999938
+   ],
+   "material": "Book6",
+   "dims": [
+    0.06671829449264183,
+    0.25046515918715195,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook28",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.45082,
+    0.6846,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.0015,
+    0.0,
+    0.999999
+   ],
+   "material": "Book6",
+   "dims": [
+    0.05689418614697758,
+    0.34919584304695717,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook29",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.39207,
+    0.67917,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.001089,
+    0.0,
+    0.999999
+   ],
+   "material": "Book5",
+   "dims": [
+    0.052592764034024284,
+    0.33833399529241737,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook30",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.34069,
+    0.67332,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.008601,
+    0.0,
+    0.999963
+   ],
+   "material": "Book1",
+   "dims": [
+    0.04217130276161255,
+    0.3266322781439051,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook31",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.28095,
+    0.68864,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.007143,
+    0.0,
+    0.999974
+   ],
+   "material": "Book5",
+   "dims": [
+    0.0693172602957076,
+    0.3572830226807513,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook32",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.22451,
+    0.66028,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.001773,
+    0.0,
+    0.999998
+   ],
+   "material": "Book0",
+   "dims": [
+    0.03554768217502346,
+    0.3005663100625031,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook33",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.1718,
+    0.65925,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.008451,
+    0.0,
+    0.999964
+   ],
+   "material": "Book0",
+   "dims": [
+    0.06188817232574514,
+    0.2984936990616543,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook34",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.11185,
+    0.63211,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.005597,
+    0.0,
+    0.999984
+   ],
+   "material": "Book5",
+   "dims": [
+    0.05001270065452975,
+    0.24421251580676104,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook35",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.05711,
+    0.68999,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.013372,
+    0.0,
+    0.999911
+   ],
+   "material": "Book7",
+   "dims": [
+    0.05146966964158151,
+    0.3599788682310506,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook36",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -3.99326,
+    0.63516,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.001817,
+    0.0,
+    0.999998
+   ],
+   "material": "Book3",
+   "dims": [
+    0.06822040311334437,
+    0.25032282092378066,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook37",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -3.9231,
+    0.66369,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.000683,
+    0.0,
+    1.0
+   ],
+   "material": "Book2",
+   "dims": [
+    0.06409058928869302,
+    0.3073837393273751,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook38",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -5.11771,
+    1.13403,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.005866,
+    0.0,
+    0.999983
+   ],
+   "material": "Book3",
+   "dims": [
+    0.0645841198448274,
+    0.34806300456175315,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook39",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -5.05438,
+    1.09638,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.008971,
+    0.0,
+    0.99996
+   ],
+   "material": "Book7",
+   "dims": [
+    0.05406492064407399,
+    0.27275548926561094,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook40",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.99705,
+    1.11631,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.00115,
+    0.0,
+    0.999999
+   ],
+   "material": "Book0",
+   "dims": [
+    0.05261109363416398,
+    0.312627329865423,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook41",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.74184,
+    1.08732,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.00573,
+    0.0,
+    0.999984
+   ],
+   "material": "Book1",
+   "dims": [
+    0.06962905671224248,
+    0.2546317143658165,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook42",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.52414,
+    1.13541,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.007612,
+    0.0,
+    0.999971
+   ],
+   "material": "Book4",
+   "dims": [
+    0.06849027773748186,
+    0.35081024802102984,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook43",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.46245,
+    1.13405,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.000749,
+    0.0,
+    1.0
+   ],
+   "material": "Book7",
+   "dims": [
+    0.04688882831617233,
+    0.34810736758922073,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook44",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.41016,
+    1.08176,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.011116,
+    0.0,
+    0.999938
+   ],
+   "material": "Book4",
+   "dims": [
+    0.0496838736655289,
+    0.24352971904749035,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook45",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.36342,
+    1.09165,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.014644,
+    0.0,
+    0.999893
+   ],
+   "material": "Book3",
+   "dims": [
+    0.03579750788395755,
+    0.26329279228049135,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook46",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.31136,
+    1.09467,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.011853,
+    0.0,
+    0.99993
+   ],
+   "material": "Book7",
+   "dims": [
+    0.06032609710423014,
+    0.2693359991488752,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook47",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.25755,
+    1.11063,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.006531,
+    0.0,
+    0.999979
+   ],
+   "material": "Book4",
+   "dims": [
+    0.03929741714013482,
+    0.30125628646331365,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook48",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.20102,
+    1.0814,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.009755,
+    0.0,
+    0.999952
+   ],
+   "material": "Book6",
+   "dims": [
+    0.06575560458218427,
+    0.24279000107264773,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook49",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.13722,
+    1.13183,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.000889,
+    0.0,
+    1.0
+   ],
+   "material": "Book3",
+   "dims": [
+    0.053836426564673474,
+    0.34366068687854556,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook50",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.0781,
+    1.13141,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.012444,
+    0.0,
+    0.999923
+   ],
+   "material": "Book3",
+   "dims": [
+    0.05640988994786563,
+    0.34281170559209495,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook51",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.02231,
+    1.09087,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.011719,
+    0.0,
+    0.999931
+   ],
+   "material": "Book5",
+   "dims": [
+    0.04716585361654843,
+    0.2617361992441479,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook52",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -3.96361,
+    1.09167,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.010982,
+    0.0,
+    0.99994
+   ],
+   "material": "Book1",
+   "dims": [
+    0.062241009622383006,
+    0.263345033425875,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook53",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -3.89827,
+    1.09557,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.001956,
+    0.0,
+    0.999998
+   ],
+   "material": "Book1",
+   "dims": [
+    0.060430177771188726,
+    0.27113970135560533,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook54",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -5.12299,
+    1.57229,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.002917,
+    0.0,
+    0.999996
+   ],
+   "material": "Book3",
+   "dims": [
+    0.05401468670105751,
+    0.3245806772643357,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook55",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -5.07417,
+    1.54206,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.012341,
+    0.0,
+    0.999924
+   ],
+   "material": "Book5",
+   "dims": [
+    0.03562155364723496,
+    0.26411208769968153,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook56",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -5.03284,
+    1.56034,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    8.4e-05,
+    0.0,
+    1.0
+   ],
+   "material": "Book5",
+   "dims": [
+    0.03903935853142223,
+    0.30068171081065675,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook57",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.98852,
+    1.53423,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.01427,
+    0.0,
+    0.999898
+   ],
+   "material": "Book1",
+   "dims": [
+    0.04161525508835562,
+    0.24846625549978635,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook58",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.93548,
+    1.58431,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.010603,
+    0.0,
+    0.999944
+   ],
+   "material": "Book7",
+   "dims": [
+    0.05646772096320131,
+    0.34861213764733867,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook59",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.88217,
+    1.58041,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.012806,
+    0.0,
+    0.999918
+   ],
+   "material": "Book4",
+   "dims": [
+    0.0421369906219632,
+    0.3408257149082666,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook60",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.83852,
+    1.58709,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.012671,
+    0.0,
+    0.99992
+   ],
+   "material": "Book7",
+   "dims": [
+    0.03716807786156058,
+    0.3541793924697926,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook61",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.7916,
+    1.55559,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.002098,
+    0.0,
+    0.999998
+   ],
+   "material": "Book5",
+   "dims": [
+    0.04868095305818018,
+    0.2911732091146294,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook62",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.74552,
+    1.57206,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.009562,
+    0.0,
+    0.999954
+   ],
+   "material": "Book3",
+   "dims": [
+    0.03546361015878782,
+    0.3241236108906963,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook63",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.69335,
+    1.55432,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.003146,
+    0.0,
+    0.999995
+   ],
+   "material": "Book3",
+   "dims": [
+    0.060876698255216966,
+    0.2886362510220967,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook64",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.62755,
+    1.54942,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.009051,
+    0.0,
+    0.999959
+   ],
+   "material": "Book1",
+   "dims": [
+    0.06273222007259442,
+    0.27884360601888747,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook65",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.55962,
+    1.56776,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.002091,
+    0.0,
+    0.999998
+   ],
+   "material": "Book6",
+   "dims": [
+    0.06512561229471812,
+    0.3155263593252777,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook66",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.49533,
+    1.55046,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.006614,
+    0.0,
+    0.999978
+   ],
+   "material": "Book4",
+   "dims": [
+    0.05546152002657808,
+    0.28091694546176915,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook67",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.43309,
+    1.5396,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.011003,
+    0.0,
+    0.999939
+   ],
+   "material": "Book6",
+   "dims": [
+    0.061004205139201725,
+    0.2592044339906946,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook68",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.37166,
+    1.55219,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.007957,
+    0.0,
+    0.999968
+   ],
+   "material": "Book6",
+   "dims": [
+    0.05386058601973919,
+    0.2843841708605913,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook69",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.31058,
+    1.53423,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.005949,
+    0.0,
+    0.999982
+   ],
+   "material": "Book5",
+   "dims": [
+    0.0602922023942218,
+    0.24846619856119126,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook70",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.2434,
+    1.58943,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    -0.008037,
+    0.0,
+    0.999968
+   ],
+   "material": "Book0",
+   "dims": [
+    0.06608168585186677,
+    0.3588694905984807,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook71",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.1772,
+    1.55027,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.002087,
+    0.0,
+    0.999998
+   ],
+   "material": "Book6",
+   "dims": [
+    0.05831327487126234,
+    0.2805378736997078,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook72",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.11973,
+    1.58999,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.006037,
+    0.0,
+    0.999982
+   ],
+   "material": "Book3",
+   "dims": [
+    0.04863579260568644,
+    0.3599864418783143,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook73",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -4.05676,
+    1.53137,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.007164,
+    0.0,
+    0.999974
+   ],
+   "material": "Book1",
+   "dims": [
+    0.06930303488017589,
+    0.24273846129903373,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfBook74",
+   "kind": "box",
+   "parent": null,
+   "pos": [
+    -3.99358,
+    1.53303,
+    -3.02
+   ],
+   "quat": [
+    0.0,
+    0.00444,
+    0.0,
+    0.99999
+   ],
+   "material": "Book3",
+   "dims": [
+    0.04905444787939374,
+    0.24605483182785381,
+    0.22
+   ],
+   "bevel": 0.004
+  },
+  {
+   "name": "ShelfDecor",
+   "kind": "sph",
+   "parent": null,
+   "pos": [
+    -4.1,
+    1.48,
+    -3.0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotOrange",
+   "dims": {
+    "radii": [
+     0.07,
+     0.07,
+     0.07
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "Robot",
+   "kind": "empty",
+   "parent": null,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Head",
+   "kind": "empty",
+   "parent": "Robot",
+   "pos": [
+    0,
+    0.56,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Body",
+   "kind": "box",
+   "parent": "Robot",
+   "pos": [
+    0,
+    0.39,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotWhite",
+   "dims": [
+    0.36,
+    0.34,
+    0.3
+   ],
+   "bevel": 0.08
+  },
+  {
+   "name": "Neck",
+   "kind": "cyl",
+   "parent": "Robot",
+   "pos": [
+    0,
+    0.56,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotGrey",
+   "dims": {
+    "radius": 0.06,
+    "height": 0.06,
+    "segments": 32
+   },
+   "bevel": 0.004
+  },
+  {
+   "name": "Chest",
+   "kind": "cyl",
+   "parent": "Robot",
+   "pos": [
+    0,
+    0.42,
+    0.153
+   ],
+   "quat": [
+    0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "material": "RobotChest",
+   "dims": {
+    "radius": 0.05,
+    "height": 0.012,
+    "segments": 32
+   }
+  },
+  {
+   "name": "HeadShell",
+   "kind": "box",
+   "parent": "Head",
+   "pos": [
+    0,
+    0.22,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotWhite",
+   "dims": [
+    0.58,
+    0.4,
+    0.46
+   ],
+   "bevel": 0.11
+  },
+  {
+   "name": "Screen",
+   "kind": "box",
+   "parent": "Head",
+   "pos": [
+    0,
+    0.225,
+    0.228
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotScreen",
+   "dims": [
+    0.34,
+    0.16,
+    0.02
+   ],
+   "bevel": 0.009
+  },
+  {
+   "name": "EyeL",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    -0.08,
+    0.255,
+    0.24
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.038,
+     0.04,
+     0.01
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "EyeR",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    0.08,
+    0.255,
+    0.24
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.038,
+     0.04,
+     0.01
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "Smile-4",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    -0.05,
+    0.2,
+    0.241
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.0105,
+     0.0105,
+     0.008
+    ],
+    "segments": 12,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Smile-3",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    -0.0375,
+    0.19037,
+    0.241
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.0105,
+     0.0105,
+     0.008
+    ],
+    "segments": 12,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Smile-2",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    -0.025,
+    0.1835,
+    0.241
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.0105,
+     0.0105,
+     0.008
+    ],
+    "segments": 12,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Smile-1",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    -0.0125,
+    0.17937,
+    0.241
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.0105,
+     0.0105,
+     0.008
+    ],
+    "segments": 12,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Smile+0",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    0.0,
+    0.178,
+    0.241
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.0105,
+     0.0105,
+     0.008
+    ],
+    "segments": 12,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Smile+1",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    0.0125,
+    0.17937,
+    0.241
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.0105,
+     0.0105,
+     0.008
+    ],
+    "segments": 12,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Smile+2",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    0.025,
+    0.1835,
+    0.241
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.0105,
+     0.0105,
+     0.008
+    ],
+    "segments": 12,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Smile+3",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    0.0375,
+    0.19037,
+    0.241
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.0105,
+     0.0105,
+     0.008
+    ],
+    "segments": 12,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Smile+4",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    0.05,
+    0.2,
+    0.241
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotEye",
+   "dims": {
+    "radii": [
+     0.0105,
+     0.0105,
+     0.008
+    ],
+    "segments": 12,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Cheek-1",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    -0.135,
+    0.192,
+    0.24
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotCheek",
+   "dims": {
+    "radii": [
+     0.03,
+     0.019,
+     0.008
+    ],
+    "segments": 16,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Ear-1",
+   "kind": "cyl",
+   "parent": "Head",
+   "pos": [
+    -0.31,
+    0.22,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    -0.707107,
+    0.707107
+   ],
+   "material": "RobotOrange",
+   "dims": {
+    "radius": 0.075,
+    "height": 0.05,
+    "segments": 32
+   },
+   "bevel": 0.01
+  },
+  {
+   "name": "Cheek+1",
+   "kind": "sph",
+   "parent": "Head",
+   "pos": [
+    0.135,
+    0.192,
+    0.24
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotCheek",
+   "dims": {
+    "radii": [
+     0.03,
+     0.019,
+     0.008
+    ],
+    "segments": 16,
+    "rings": 8
+   }
+  },
+  {
+   "name": "Ear+1",
+   "kind": "cyl",
+   "parent": "Head",
+   "pos": [
+    0.31,
+    0.22,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    -0.707107,
+    0.707107
+   ],
+   "material": "RobotOrange",
+   "dims": {
+    "radius": 0.075,
+    "height": 0.05,
+    "segments": 32
+   },
+   "bevel": 0.01
+  },
+  {
+   "name": "Antenna",
+   "kind": "empty",
+   "parent": "Head",
+   "pos": [
+    0,
+    0.41,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "AntRod",
+   "kind": "cyl",
+   "parent": "Antenna",
+   "pos": [
+    0,
+    0.055,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotGrey",
+   "dims": {
+    "radius": 0.011,
+    "height": 0.11,
+    "segments": 32
+   },
+   "bevel": 0.002
+  },
+  {
+   "name": "AntBall",
+   "kind": "sph",
+   "parent": "Antenna",
+   "pos": [
+    0,
+    0.125,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotBall",
+   "dims": {
+    "radii": [
+     0.034,
+     0.034,
+     0.034
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "ArmL",
+   "kind": "empty",
+   "parent": "Robot",
+   "pos": [
+    -0.215,
+    0.5,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "ArmLJoint",
+   "kind": "sph",
+   "parent": "ArmL",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotWhite",
+   "dims": {
+    "radii": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "ArmLUpper",
+   "kind": "cyl",
+   "parent": "ArmL",
+   "pos": [
+    0,
+    -0.085,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotWhite",
+   "dims": {
+    "radius": 0.036,
+    "height": 0.17,
+    "segments": 32
+   },
+   "bevel": 0.014
+  },
+  {
+   "name": "ArmLElbow",
+   "kind": "empty",
+   "parent": "ArmL",
+   "pos": [
+    0,
+    -0.17,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "ArmLElbowJ",
+   "kind": "sph",
+   "parent": "ArmLElbow",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotGrey",
+   "dims": {
+    "radii": [
+     0.042,
+     0.042,
+     0.042
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "ArmLFore",
+   "kind": "cyl",
+   "parent": "ArmLElbow",
+   "pos": [
+    0,
+    -0.085,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotWhite",
+   "dims": {
+    "radius": 0.033,
+    "height": 0.17,
+    "segments": 32
+   },
+   "bevel": 0.013
+  },
+  {
+   "name": "ArmLHand",
+   "kind": "sph",
+   "parent": "ArmLElbow",
+   "pos": [
+    0,
+    -0.19,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotHand",
+   "dims": {
+    "radii": [
+     0.06,
+     0.06,
+     0.06
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "ArmR",
+   "kind": "empty",
+   "parent": "Robot",
+   "pos": [
+    0.215,
+    0.5,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "ArmRJoint",
+   "kind": "sph",
+   "parent": "ArmR",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotWhite",
+   "dims": {
+    "radii": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "ArmRUpper",
+   "kind": "cyl",
+   "parent": "ArmR",
+   "pos": [
+    0,
+    -0.085,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotWhite",
+   "dims": {
+    "radius": 0.036,
+    "height": 0.17,
+    "segments": 32
+   },
+   "bevel": 0.014
+  },
+  {
+   "name": "ArmRElbow",
+   "kind": "empty",
+   "parent": "ArmR",
+   "pos": [
+    0,
+    -0.17,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "ArmRElbowJ",
+   "kind": "sph",
+   "parent": "ArmRElbow",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotGrey",
+   "dims": {
+    "radii": [
+     0.042,
+     0.042,
+     0.042
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "ArmRFore",
+   "kind": "cyl",
+   "parent": "ArmRElbow",
+   "pos": [
+    0,
+    -0.085,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotWhite",
+   "dims": {
+    "radius": 0.033,
+    "height": 0.17,
+    "segments": 32
+   },
+   "bevel": 0.013
+  },
+  {
+   "name": "ArmRHand",
+   "kind": "sph",
+   "parent": "ArmRElbow",
+   "pos": [
+    0,
+    -0.19,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotHand",
+   "dims": {
+    "radii": [
+     0.06,
+     0.06,
+     0.06
+    ],
+    "segments": 32,
+    "rings": 16
+   }
+  },
+  {
+   "name": "HipL",
+   "kind": "empty",
+   "parent": "Robot",
+   "pos": [
+    -0.09,
+    0.24,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "HipLLeg",
+   "kind": "cyl",
+   "parent": "HipL",
+   "pos": [
+    0,
+    -0.085,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotGrey",
+   "dims": {
+    "radius": 0.042,
+    "height": 0.17,
+    "segments": 32
+   },
+   "bevel": 0.01
+  },
+  {
+   "name": "HipLFoot",
+   "kind": "box",
+   "parent": "HipL",
+   "pos": [
+    0,
+    -0.205,
+    0.025
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotOrange",
+   "dims": [
+    0.115,
+    0.07,
+    0.17
+   ],
+   "bevel": 0.03
+  },
+  {
+   "name": "HipR",
+   "kind": "empty",
+   "parent": "Robot",
+   "pos": [
+    0.09,
+    0.24,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "HipRLeg",
+   "kind": "cyl",
+   "parent": "HipR",
+   "pos": [
+    0,
+    -0.085,
+    0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotGrey",
+   "dims": {
+    "radius": 0.042,
+    "height": 0.17,
+    "segments": 32
+   },
+   "bevel": 0.01
+  },
+  {
+   "name": "HipRFoot",
+   "kind": "box",
+   "parent": "HipR",
+   "pos": [
+    0,
+    -0.205,
+    0.025
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "material": "RobotOrange",
+   "dims": [
+    0.115,
+    0.07,
+    0.17
+   ],
+   "bevel": 0.03
+  }
+ ],
+ "lights": [
+  {
+   "name": "Sun",
+   "type": "sun",
+   "color": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "strength": 4.0,
+   "angle_deg": 3.0,
+   "pos": [
+    7,
+    5.5,
+    -30
+   ],
+   "direction": [
+    -0.3,
+    -0.4,
+    1.0
+   ],
+   "ghi_chu": "nắng hoàng hôn từ ngoài cửa sổ rọi vào phòng (hướng về +Z Three.js)"
+  },
+  {
+   "name": "LampLight",
+   "type": "point",
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "power_w": 90,
+   "radius": 0.12,
+   "pos": [
+    0.55,
+    1.38,
+    -2.6
+   ]
+  },
+  {
+   "name": "Key",
+   "type": "area",
+   "parent": "camera",
+   "color": [
+    1.0,
+    0.93,
+    0.85
+   ],
+   "power_w": 110,
+   "size": 1.8,
+   "local_pos": [
+    0.5,
+    0.8,
+    0.4
+   ],
+   "ghi_chu": "bám camera; v2 = 190 W (gây cháy màn hình) -> v3 110 W"
+  },
+  {
+   "name": "Rim",
+   "type": "area",
+   "parent": "camera",
+   "color": [
+    0.8,
+    0.92,
+    1.0
+   ],
+   "power_w": 160,
+   "size": 1.5,
+   "local_pos": [
+    -1.0,
+    0.5,
+    -4.5
+   ],
+   "local_rot_deg": [
+    0,
+    180,
+    0
+   ],
+   "ghi_chu": "đèn viền ở phía sau robot, hướng về camera"
+  }
+ ],
+ "world": {
+  "kieu": "bầu trời hoàng hôn dọc theo trục đứng: 0.0 #FFD27A, 0.45 #FF8F4A, 1.0 #B0629A; ánh sáng môi trường 0.45, nền nhìn qua cửa sổ 1.15",
+  "mat_troi_dia": "SunDisc (nút) ở phía ngoài cửa sổ, đường chân trời = các hộp Sky*"
+ },
+ "camera": {
+  "lens_mm": 30,
+  "sensor_fit": "VERTICAL",
+  "sensor_height_mm": 36,
+  "vfov_deg": 61.928,
+  "clip": [
+   0.05,
+   200
+  ],
+  "ghi_chu": "FOV dọc 61,9 độ; khung 1080x1920 nên FOV ngang = 2*atan(tan(vfov/2)*1080/1920)"
+ },
+ "anim": {
+  "robot": {
+   "di_bo": {
+    "x_dau": -3.3,
+    "x_cuoi": 0.2,
+    "khung_dau": 6,
+    "khung_cuoi": 150,
+    "buoc_m": 0.55,
+    "ghi_chu": "x(f) = x0 + (x1-x0)*smoothstep((f-6)/144)"
+   },
+   "yaw_than_khi_di_do": 55,
+   "quay_ve_may": {
+    "khung": [
+     120,
+     165
+    ],
+    "yaw_cuoi_do": 0
+   },
+   "dau_nhin_may": "đầu quay ngược yaw thân 0,8 lần -> mặt luôn hướng gần máy ngay từ 0 giây",
+   "nhin_quanh": {
+    "khung": [
+     180,
+     262
+    ]
+   },
+   "vay_tay": {
+    "khung_bat_dau": 274,
+    "chu_ky_khung": 14,
+    "tay": "ArmR"
+   },
+   "nhay_mat_khung": [
+    40,
+    110,
+    176,
+    232,
+    242,
+    292,
+    338
+   ]
+  },
+  "camera_CB1": {
+   "d_dau_m": 2.4,
+   "d_cuoi_m": 1.95,
+   "cao_m": 0.97,
+   "ghi_chu": "camera bám robot có độ trễ 0,05/khung, điểm ngắm trễ 0,10/khung; dolly-in 150->345"
+  }
+ },
+ "scenes": {
+  "CB-1": {
+   "mo_ta": "Robot đi từ trái sang phải (đi chéo 3/4 mặt, nhìn về máy), dừng giữa phòng, xoay đầu nhìn quanh, vẫy tay; camera bám theo rồi dolly-in nhẹ",
+   "giay": 12,
+   "khung": 360,
+   "fps": 30,
+   "engine": "EEVEE",
+   "floor_roughness": 0.5
+  },
+  "CB-2": {
+   "mo_ta": "Cùng phòng, robot, camera với 6 giây đầu CB-1, vật liệu đất sét, chuyển động từng bước 12 khung/giây",
+   "giay": 6,
+   "khung_render": 72,
+   "fps_render": 12,
+   "fps_xuat": 30,
+   "anh_xa_khung": "k=0..71 -> khung CB-1 f = 1 + floor(k*2.5)",
+   "vat_lieu": "dat_set",
+   "engine": "EEVEE"
+  },
+  "CB-3": {
+   "mo_ta": "Cảnh cận: robot nhìn máy ngay giây 0, vẫy tay, camera đẩy vào mặt, độ sâu trường ảnh nhẹ, phản chiếu mờ trên sàn gỗ; 3 giây đầu trùng pose robot giây 9-12 của CB-1",
+   "giay": 5,
+   "khung": 150,
+   "fps": 30,
+   "engine": "EEVEE",
+   "floor_roughness": 0.28,
+   "floor_bump": 0.04,
+   "node_offsets": {
+    "Rug1": [
+     0,
+     0,
+     -0.6
+    ],
+    "Rug2": [
+     0,
+     0,
+     -0.6
+    ],
+    "Rug3": [
+     0,
+     0,
+     -0.6
+    ]
+   },
+   "node_offsets_ghi_chu": "chỉ CB-3: thảm lùi 0,6 m (về phía tường, -Z) để robot đứng trên sàn gỗ và thấy phản chiếu; CB-1 và CB-2 giữ nguyên vị trí thảm",
+   "dof": {
+    "fstop": 1.4,
+    "lay_net": "Head"
+   },
+   "khung_cb1_tuong_ung": "robot: g=1..90 <-> CB-1 f=270..359; sau đó vẫy tiếp tới g=125 rồi hạ tay",
+   "camera_cuoi": {
+    "d_m": 1.4,
+    "cao_m": 0.66,
+    "diem_ngam_z": 0.8,
+    "x": 0.25
+   }
+  }
+ },
+ "tracks": {}
+}

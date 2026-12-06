@@ -1,0 +1,52 @@
+{
+  "ten": "CB-3: cận mặt robot vẫy tay (5 giây)",
+  "ngon_ngu": "vi",
+  "phong_cach": "toon",
+  "nhac": {
+    "kieu": "binh_yen"
+  },
+  "chuyen_canh": 0,
+  "dan_nhan_vat": {
+    "robo": {
+      "loai": "robot"
+    }
+  },
+  "canh": [
+    {
+      "boi_canh": "phong_khach",
+      "anh_sang": "hoang_hon",
+      "spec": "spec-blender/scene-spec.json",
+      "camera": {
+        "kieu": "khoa"
+      },
+      "nhan_vat": [
+        {
+          "id": "robo",
+          "vi_tri": [
+            0.2,
+            0,
+            0
+          ],
+          "huong": "may",
+          "dau_nhin_may": true,
+          "hanh_dong": [
+            {
+              "t": 0,
+              "kieu": "dung",
+              "huong": "may",
+              "dau_nhin_may": true
+            },
+            {
+              "t": 0.6,
+              "kieu": "vay_tay",
+              "bieu_cam": "vui"
+            }
+          ]
+        }
+      ],
+      "cau": "",
+      "tracks": "spec-blender/tracks-CB-3.json",
+      "thoi_luong": 5
+    }
+  ]
+}

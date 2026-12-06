@@ -4,7 +4,7 @@ Tiếng Việt: [README.vi.md](README.vi.md)
 
 A set of skills for AI coding agents (Claude Code, Antigravity, Codex, and any agent that reads `SKILL.md`): office work, short-form video, SEO and websites, and AI-assisted data work. Each skill is a self-contained folder: one `SKILL.md` with instructions for the AI, plus Python scripts and fake sample data where needed.
 
-**Language note:** most skills were written for Vietnamese users, so their `SKILL.md` instructions, prompts and output are in Vietnamese. The two video packs have full English editions: `video-pack-v3-en/` (video pack v3) and `stickman-3d-pack-en/` (stickman 3D video skill). The Vietnamese editions are `video-pack-v3-vi/` and `stickman-3d-pack-vi/`. The skill descriptions in this README are in English.
+**Language note:** most skills were written for Vietnamese users, so their `SKILL.md` instructions, prompts and output are in Vietnamese. The video packs and the three code-driven video skills have full English editions: `video-pack-v3-en/` (video pack v3), `stickman-3d-pack-en/` (stickman 3D video skill), `video-3d-code-pack-en/` (3D video with code skill) and `story-cartoon-pack-en/` (story cartoon video skill). The Vietnamese editions are `video-pack-v3-vi/`, `stickman-3d-pack-vi/`, `video-3d-code-pack-vi/` and `story-cartoon-pack-vi/`. The skill descriptions in this README are in English.
 
 This repo is compiled by Quang Minh (minhdigital.com) from work done for real, then cleaned up for sharing. Every skill is free, a single complete edition with all features. Use them for your own work; no resale (see LICENSE).
 
@@ -14,7 +14,7 @@ This repo is compiled by Quang Minh (minhdigital.com) from work done for real, t
 - `skills/<name>/scripts/`: Python scripts that run on Python 3.10 or later. Any command that only runs on a Mac is marked "Mac only".
 - `skills/<name>/vi-du/`: made-up sample data for trying a skill before using real data.
 - `practice-docs/`: practice material, not skills (see below).
-- `install/`: source of the one-line installers (`edit-videos*`, `stickman-3d*`) served from minhdigital.com/install/.
+- `install/`: source of the one-line installers (`edit-videos*`, `stickman-3d*`, `video-3d-code*`, `story-cartoon*`) served from minhdigital.com/install/.
 
 Each `SKILL.md` has a **Lưu ý** (Notes) section that states what has been run for real, what has not been tried, and the warnings (terms of service, copyright, privacy).
 
@@ -117,7 +117,7 @@ Read the `README.md` in each folder for the ten skills and the workflow.
 
 One skill, two editions (Vietnamese, English): the AI writes the narration and one JSON script file, and the machine renders a vertical 1080x1920 stickman video in a 3D setting (classroom, park, supermarket, night camping, bedroom, office, kitchen, street) with voice, word-accurate subtitles and soft background music. It runs on your own computer with Chrome and ffmpeg: no credits, no watermark, no video sent anywhere.
 
-**One-line install (version 1)**: fetches its own Python 3.12, libraries and ffmpeg into `~/.nguoi-que` (plus a private Chromium if the computer has neither Chrome nor Edge), needs no admin rights, installs for Antigravity only by default, and does NOT overwrite an existing skill of the same name (if it finds one it stops and prints a command so you can decide). Installer source is in [`install/`](install/).
+**One-line install (version 1.2)**: fetches its own Python 3.12, libraries and ffmpeg into `~/.nguoi-que` (plus a private Chromium if the computer has neither Chrome nor Edge), needs no admin rights, installs for Antigravity only by default, and does NOT overwrite an existing skill of the same name (if it finds one it stops and prints a command so you can decide). Installer source is in [`install/`](install/). Version 1.1 already on the computer: paste the same command again; an unedited 1.1 skill is upgraded (the old copy is kept in `~/.nguoi-que/sao-luu-skill/`), a skill you edited by hand makes the installer stop and ask.
 
 | | Mac (Terminal) | Windows (PowerShell) |
 |---|---|---|
@@ -131,7 +131,62 @@ Manual install (the computer already has Python 3.10+ and ffmpeg):
 | [`stickman-3d-pack-vi/`](stickman-3d-pack-vi/) | Vietnamese | `python3 stickman-3d-pack-vi/cai-dat.py --chi claude` (Windows: `py -3 stickman-3d-pack-vi\cai-dat.py --chi claude`; drop `--chi ...` to install for Antigravity) |
 | [`stickman-3d-pack-en/`](stickman-3d-pack-en/) | English | `python3 stickman-3d-pack-en/cai-dat.py --only claude` |
 
+**Tested so far (7 Dec 2026):** the `.sh` installers on an Apple-silicon Mac in a temporary home folder (fresh install, run again, upgrade from 1.1, stop on a hand-edited skill, a test render). The Windows `.ps1` installer ran for real on one Windows 11 Pro computer (Windows PowerShell 5.1, Ryzen 5 3500, GTX 1660 SUPER, Chrome installed): fresh install 28 s, run again 1 s, English edition 2 s, a 2-scene test render (13.7 s of video) took 77 s, each one run. That run found two problems, fixed in version 1.2: the `irm | iex` line now reports a result code through `$LASTEXITCODE`, and the "Computer:" line names Windows 11 correctly. Not tried: older Windows 10, PowerShell 7, a computer without `curl.exe` or `tar.exe`, a computer with only Edge or with neither Chrome nor Edge (the private Chromium path), OmniVoice/Gemini voices and whisper.cpp on Windows, an Intel Mac, the whole AI flow inside Antigravity.
+
 Voice: recording your own voice is the safest option; OmniVoice is free but its model weights are CC-BY-NC (non-commercial only). Read the `README.md` in each folder.
+
+### 3D video with code skill (Antigravity, Claude Code, Codex)
+
+One skill, two editions (Vietnamese `video-3d-code-vi`, English `video-3d-code`): the AI writes the narration and one JSON script file, and the machine draws a real 3D scene with Three.js in a hidden Chrome on your computer: characters built from primitive shapes with joints (robot, block person, round animal), 16 actions, 10 facial expressions, a sunset living room and 8 other settings, and 5 styles picked with one word (low-poly, toon, clay, paper cut, hand-drawn). It renders a vertical 1080x1920 or landscape 1920x1080 MP4 with voice, word-accurate subtitles and synthesised music: no credits, no watermark, no video sent anywhere, and the picture is not an AI image.
+
+**Project-level install (download, read, then run)**: everything stays in ONE folder you create (the skill in `.agents/skills/`, a private Python and ffmpeg in `.video-3d/`, an `AGENTS.md` with safety rules for the AI). Nothing is written to `~/.gemini`, `~/.claude` or `~/.codex`, no admin rights, and it never overwrites a same-named skill or an existing `AGENTS.md`. Installer source is in [`install/`](install/). Mac (Terminal), one line at a time:
+
+```
+mkdir video-3d && cd video-3d
+curl -fsSL https://minhdigital.com/install/video-3d-code.sh -o install-3d.sh
+less install-3d.sh
+bash install-3d.sh
+```
+
+Windows (PowerShell), one line at a time:
+
+```
+mkdir video-3d; cd video-3d
+irm https://minhdigital.com/install/video-3d-code.ps1 -OutFile install-3d.ps1
+notepad install-3d.ps1
+powershell -ExecutionPolicy Bypass -File .\install-3d.ps1
+```
+
+For the Vietnamese edition use `video-3d-code-vi` in the two web addresses. After the install, open Antigravity, click Add Folder or New Project and pick the `video-3d` folder (the only manual click).
+
+Manual install (the computer already has Python 3.10+ and ffmpeg): inside your project folder run `python3 <path>/video-3d-code-pack-en/install.py --in-project .` (Vietnamese edition: `video-3d-code-pack-vi/install.py --vao-du-an .`).
+
+| Folder | Language |
+|---|---|
+| [`video-3d-code-pack-vi/`](video-3d-code-pack-vi/) | Vietnamese |
+| [`video-3d-code-pack-en/`](video-3d-code-pack-en/) | English |
+
+**Tested so far:** on one Mac M1 Pro: the 5 styles on a standard scene, landscape, an 8-scene story with Vietnamese and English voices, a 16-action demo; checks by numbers found 0 errors in the final renders (landscape alone has one jerk peak). The installer ran in a temporary home folder on the Mac (exit code 0, about 13 s) without touching the real skill folders. Style scores (toon 8.0, low-poly 7.5, paper cut 7.0, clay 6.5, hand-drawn 6.0 out of 10) were given by the AI itself on one scene (n=1), with no second reviewer. **Not tried:** the Windows `.ps1` installer was only syntax-checked and has NOT run on any Windows computer; Antigravity has not run the whole flow (only single scripts and the installer); an Intel Mac; listening to the music and effects by ear. Voice: recording your own is the safest option; OmniVoice is free but its model weights are CC-BY-NC (non-commercial only). Three.js is MIT, the font Be Vietnam Pro is OFL.
+
+### Story cartoon video skill (Antigravity, Claude Code, Codex)
+
+One skill, two editions (Vietnamese `story-cartoon-vi`, English `story-cartoon`): the AI writes the scene script and prints the image prompts, you create the images in ChatGPT and drop them in a folder, and the machine adds light motion (push in, pull out, pan, handheld shake), a voice-over, word-accurate subtitles and your own background music, then renders a vertical 1080x1920 MP4 (landscape 1920x1080 is possible too). The rendering runs on your computer: no Flow credits. The skill does not create images and bundles no images, voices or music; ChatGPT images showed no watermark when measured on 6 Dec 2026 (Google Flow and Gemini images in Vietnam carry a star watermark; the skill only reports a watermark, it never removes one). The terms for using ChatGPT images on a channel that earns money have not been read closely by the author: read the current terms yourself.
+
+**One-line install**: fetches its own Python 3.12, libraries and ffmpeg into `~/.story-cartoon` (plus a private Chromium if the computer has neither Chrome nor Edge), no admin rights, installs for Antigravity only by default, never overwrites a same-named skill (it stops and prints a command so you can decide). Installer source is in [`install/`](install/).
+
+| | Mac (Terminal) | Windows (PowerShell) |
+|---|---|---|
+| Vietnamese | `curl -fsSL https://minhdigital.com/install/story-cartoon-vi.sh \| bash` | `irm https://minhdigital.com/install/story-cartoon-vi.ps1 \| iex` |
+| English | `curl -fsSL https://minhdigital.com/install/story-cartoon.sh \| bash` | `irm https://minhdigital.com/install/story-cartoon.ps1 \| iex` |
+
+Manual install (the computer already has Python 3.10+ and ffmpeg):
+
+| Folder | Language | Install |
+|---|---|---|
+| [`story-cartoon-pack-vi/`](story-cartoon-pack-vi/) | Vietnamese | `python3 story-cartoon-pack-vi/cai-dat.py --chi claude` (Windows: `py -3 story-cartoon-pack-vi\cai-dat.py --chi claude`; drop `--chi ...` to install for Antigravity) |
+| [`story-cartoon-pack-en/`](story-cartoon-pack-en/) | English | `python3 story-cartoon-pack-en/cai-dat.py --only claude` |
+
+**Tested so far:** an 8-scene story video (47 s) rendered on a Mac M1 Pro (99.8 s) and on a Windows 11 computer (156 s; built with the scripts, set up by hand), one run each; the `.sh` installer ran in a temporary home folder on the Mac (fresh install, run again, stop on a hand-edited skill, replace, forced private Chromium path, a 3-scene test render). **Not tried:** the Windows `.ps1` installer was only syntax-checked and has NOT run on any Windows computer; Antigravity has not run the whole flow; an Intel Mac; whisper.cpp on Windows; Gemini voices; the landscape frame with real 16:9 images. Voice: recording your own is the safest option; OmniVoice is free but its model weights are CC-BY-NC (non-commercial only). Music: a track from the YouTube Audio Library, read each track's conditions.
 
 ### SEO and websites
 
@@ -169,8 +224,9 @@ Voice: recording your own voice is the safest option; OmniVoice is free but its 
 
 ## Changelog
 
+- **7 Dec 2026, two new skills and stickman 1.2**: (1) **3D video with code** (`video-3d-code-pack-vi/`, `video-3d-code-pack-en/`; skill `video-3d-code-vi` / `video-3d-code`), project-level install, Three.js 3D scenes, 5 styles; (2) **story cartoon video** (`story-cartoon-pack-vi/`, `story-cartoon-pack-en/`; skill `story-cartoon-vi` / `story-cartoon`), videos from ChatGPT images with voice, subtitles and music. The Windows `.ps1` installers of these two skills have not been run on a Windows computer, and Antigravity has not run their whole flow yet. (3) **Stickman 3D video skill version 1.2**: the Windows installer ran for real on Windows 11 (fresh install 28 s, a 13.7 s test video in 77 s) and two problems it found are fixed (the `irm | iex` line reports a result code through `$LASTEXITCODE`; the "Computer:" line names Windows 11); the installer now upgrades an unedited version 1.1 skill (old copy kept in `~/.nguoi-que/sao-luu-skill/`). The same two fixes are in the new installers. The story cartoon skill uses `~/.story-cartoon` as its private folder.
 - **7 Dec 2026, English names everywhere**: every skill, bundle, installer folder, practice folder and minhdigital.com address was renamed to English (old addresses redirect with a 301). Skills are unchanged apart from their names. Table of old and new names in "Renamed on 07/12/2026" below; why `~/.nguoi-que` and `~/.edit-ai` keep their names is explained there too.
-- **7 Dec 2026, stickman 3D video skill version 1.1 added** (`stickman-3d-pack-vi/`, `stickman-3d-pack-en/`): one skill for Antigravity, Claude Code and Codex. The AI writes the narration and one JSON script file, and the machine renders a vertical 1080x1920 video of a character with a big round head, coloured shirt and stick limbs, in 8 3D settings, with voice, word-accurate subtitles and background music, running on your own computer with Chrome and ffmpeg. One-line install (Mac `curl ... | bash`, Windows `irm ... | iex`) into `~/.nguoi-que`, no admin rights, does not overwrite a same-named skill. The Windows installer was only syntax-checked and has not been run on a Windows computer. The OmniVoice voice is non-commercial only. (The skill is called `stickman-3d` in the English pack and `stickman-3d-vi` in the Vietnamese pack.)
+- **7 Dec 2026, stickman 3D video skill version 1.1 added** (`stickman-3d-pack-vi/`, `stickman-3d-pack-en/`): one skill for Antigravity, Claude Code and Codex. The AI writes the narration and one JSON script file, and the machine renders a vertical 1080x1920 video of a character with a big round head, coloured shirt and stick limbs, in 8 3D settings, with voice, word-accurate subtitles and background music, running on your own computer with Chrome and ffmpeg. One-line install (Mac `curl ... | bash`, Windows `irm ... | iex`) into `~/.nguoi-que`, no admin rights, does not overwrite a same-named skill. At that time the Windows installer had only been syntax-checked; later the same day it ran on Windows 11 and version 1.2 followed (see above). The OmniVoice voice is non-commercial only. (The skill is called `stickman-3d` in the English pack and `stickman-3d-vi` in the Vietnamese pack.)
 - **4 Dec 2026, video pack v3 version 8**: a second video in the same project no longer picks up the previous video's voice (changed sentences are moved to `giong/cu-<time>/` and regenerated, each sentence keeps one copy matched to its text in `giong/theo-loi/`, and if the right voice is missing it stops and says so); the Flow prompts drop the "9:16" text (Flow had drawn it onto the picture); the Flow watermark is now stated plainly (it still appears on the Pro plan, only the Ultra 20x plan has none); automatic host: setting `"bo"` inserts that pack's product scenes by itself, and still-image mode only uses the newest character image.
 - **3 Dec 2026, video pack v3 version 7**: the Google Flow prompts for the virtual host (types 3 and 4) keep the mouth closed more firmly (silent throughout the clip, lips lightly closed, no speaking, no opening the mouth); Colab sign-in no longer waits for a code typed into the AI's terminal window: the AI only prints a link and the user pastes the code into the chat; to type the code in Terminal/PowerShell yourself, add `--hoi-ma` (`--ask-code` in the English pack).
 - **2 Dec 2026, video pack v3 version 6**: install with exactly one line (Mac `curl ... | bash`, Windows `irm ... | iex`), fetches Python 3.12 (through uv) and static ffmpeg 9.1 (sha256 checked) into `~/.edit-ai`, no admin rights, safe to run again; every script uses the ffmpeg in `~/.edit-ai/bin` first; adds the OmniVoice voice on a free Colab GPU through Google's official Colab command-line tool (`--che-do colab`) and use of ready-made voice files (`--che-do co-san`).

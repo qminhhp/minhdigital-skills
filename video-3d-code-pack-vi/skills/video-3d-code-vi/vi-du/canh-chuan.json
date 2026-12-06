@@ -1,0 +1,79 @@
+{
+  "ten": "Cảnh chuẩn: robot đi qua phòng khách hoàng hôn",
+  "ngon_ngu": "vi",
+  "phong_cach": "low_poly",
+  "nhac": {
+    "kieu": "binh_yen"
+  },
+  "chuyen_canh": 0,
+  "dan_nhan_vat": {
+    "robo": {
+      "loai": "robot"
+    }
+  },
+  "canh": [
+    {
+      "boi_canh": "phong_khach",
+      "anh_sang": "hoang_hon",
+      "spec": "spec-blender/scene-spec.json",
+      "camera": {
+        "kieu": "khoa",
+        "dat_nv": {
+          "tu": 5.0,
+          "den": 6.2,
+          "ty_le": 0.68
+        }
+      },
+      "nhan_vat": [
+        {
+          "id": "robo",
+          "vi_tri": [
+            -3.3,
+            0,
+            0
+          ],
+          "huong": 55,
+          "dau_nhin_may": true,
+          "hanh_dong": [
+            {
+              "t": 0,
+              "kieu": "dung",
+              "huong": 55,
+              "dau_nhin_may": true
+            },
+            {
+              "t": 0.17,
+              "kieu": "di",
+              "den": [
+                0.2,
+                0
+              ],
+              "huong": 55,
+              "dau_nhin_may": true
+            },
+            {
+              "t": 4.97,
+              "kieu": "quay",
+              "huong": "may",
+              "thoi_luong": 0.9
+            },
+            {
+              "t": 6.0,
+              "kieu": "xoay_dau",
+              "thoi_luong": 2.7,
+              "goc": 43
+            },
+            {
+              "t": 9.1,
+              "kieu": "vay_tay"
+            }
+          ]
+        }
+      ],
+      "cau": "Chú robot nhỏ đi qua phòng khách lúc hoàng hôn, dừng giữa phòng, nhìn quanh rồi vẫy tay chào bạn.",
+      "phu_de": "Chú *robot* nhỏ đi qua phòng khách lúc *hoàng hôn*, dừng giữa phòng, nhìn quanh rồi vẫy tay chào bạn.",
+      "thoi_luong_toi_thieu": 12,
+      "tracks": "spec-blender/tracks-CB-1.json"
+    }
+  ]
+}

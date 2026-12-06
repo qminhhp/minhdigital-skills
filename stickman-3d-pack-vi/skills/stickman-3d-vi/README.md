@@ -1,6 +1,6 @@
 # Người que 3D: làm video giải thích bằng code, không tốn credit
 
-Bộ skill này cho AI (Antigravity hoặc Claude Code) làm video dọc 1080x1920 kiểu **nhân vật đầu tròn to áo màu, tay chân que, trong bối cảnh 3D** (bản 1.1; vẫn có kiểu người que trắng cũ) (lớp học, công viên, siêu thị, cắm trại ban đêm, phòng ngủ, văn phòng, bếp, đường phố). Bạn chỉ cần nói chủ đề; AI viết lời, tạo giọng, viết một file JSON, máy tự dựng MP4 có **giọng, phụ đề khớp từng từ, nhạc nền nhẹ và hiệu ứng âm thanh**.
+Bộ skill này cho AI (Antigravity hoặc Claude Code) làm video dọc 1080x1920 kiểu **nhân vật đầu tròn to áo màu, tay chân que, trong bối cảnh 3D** (bản 1.2: hình và kịch bản y như bản 1.1, chỉ sửa bộ cài Windows; vẫn có kiểu người que trắng cũ) (lớp học, công viên, siêu thị, cắm trại ban đêm, phòng ngủ, văn phòng, bếp, đường phố). Bạn chỉ cần nói chủ đề; AI viết lời, tạo giọng, viết một file JSON, máy tự dựng MP4 có **giọng, phụ đề khớp từng từ, nhạc nền nhẹ và hiệu ứng âm thanh**.
 
 - Chạy hoàn toàn trên máy bạn (Mac hoặc Windows). **Không tốn credit, không hình mờ, không gửi video đi đâu.**
 - Không có giọng vẫn ra video (phụ đề + nhạc).
@@ -16,7 +16,9 @@ Bộ skill này cho AI (Antigravity hoặc Claude Code) làm video dọc 1080x19
 | whisper.cpp + một model | cho phụ đề khớp từng từ (không có thì máy ước lượng, lệch cỡ 0,1 s) | không |
 | OmniVoice | chỉ khi cần giọng AI **phi thương mại** | không |
 
-**Cách dễ nhất: bộ cài một dòng** (lấy dòng lệnh ở trang hướng dẫn của bộ này). Nó tự lo Python riêng, thư viện, ffmpeg và trình duyệt (nếu máy chưa có Chrome hoặc Edge), tất cả nằm trong `~/.nguoi-que`, không đụng Python hay ffmpeg của máy, không cần mật khẩu quản trị.
+**Cách dễ nhất: bộ cài một dòng** (lấy dòng lệnh ở trang hướng dẫn của bộ này). Nó tự lo Python riêng, thư viện, ffmpeg và trình duyệt (nếu máy chưa có Chrome hoặc Edge), tất cả nằm trong `~/.nguoi-que`, không đụng Python hay ffmpeg của máy, không cần mật khẩu quản trị. Đã có bản 1.1 trên máy: dán lại đúng dòng lệnh là nâng cấp (bản cũ chưa sửa tay được cất sang `~/.nguoi-que/sao-luu-skill`; bản bạn sửa tay thì bộ cài dừng và hỏi, không đè).
+
+**Đã thử thật tới đâu (bộ cài Windows, 07/12/2026):** bộ cài PowerShell đã chạy trên một máy Windows 11 Pro (Windows PowerShell 5.1, Ryzen 5 3500, GTX 1660 SUPER, có Chrome): cài mới 28 giây, chạy lại 1 giây, dựng thử 2 cảnh (13,7 giây video) hết 77 giây, một lần đo (n=1). Chưa thử: Windows 10 cũ, PowerShell 7, máy thiếu `curl.exe` hoặc `tar.exe`, máy chỉ có Edge hoặc không có Chrome/Edge (nhánh tải Chromium riêng), giọng OmniVoice/Gemini và whisper.cpp trên Windows, cả luồng AI trong Antigravity.
 
 Tự cài tay (nếu không muốn dùng bộ cài): cài Python, thư viện vào một thư mục riêng (không đụng Python của máy):
 - Mac: `python3 -m venv ~/.nguoi-que/venv` rồi `~/.nguoi-que/venv/bin/python -m pip install pillow numpy playwright`

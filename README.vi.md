@@ -12,7 +12,7 @@ Kho này do Quang Minh (minhdigital.com) biên soạn từ các việc đã làm
 - `skills/<tên>/scripts/`: script Python chạy được trên Python 3.10 trở lên. Lệnh nào chỉ chạy trên Mac đều ghi rõ "chỉ Mac".
 - `skills/<tên>/vi-du/`: dữ liệu mẫu tự tạo để thử trước khi dùng dữ liệu thật.
 - `practice-docs/`: tài liệu để tập, không phải skill (xem bên dưới).
-- `install/`: mã nguồn các bộ cài một dòng (`edit-videos*`, `stickman-3d*`), phát từ minhdigital.com/install/.
+- `install/`: mã nguồn các bộ cài một dòng (`edit-videos*`, `stickman-3d*`, `video-3d-code*`, `story-cartoon*`), phát từ minhdigital.com/install/.
 
 Tên thư mục skill là tiếng Anh kiểu chữ thường nối gạch (đổi ngày 07/12/2026, xem "Đổi tên ngày 07/12/2026" bên dưới); skill trong các bộ tiếng Việt có đuôi `-vi`.
 
@@ -115,7 +115,7 @@ Cài thủ công (máy đã có Python 3.10+ và ffmpeg):
 
 Một skill, hai bản (Việt, Anh): AI viết lời và một file JSON kịch bản, máy dựng video dọc 1080x1920 kiểu người que trong bối cảnh 3D (lớp học, công viên, siêu thị, cắm trại ban đêm, phòng ngủ, văn phòng, bếp, đường phố) có giọng, phụ đề khớp từng từ, nhạc nền nhẹ. Chạy trên máy bạn bằng Chrome và ffmpeg: không tốn credit, không hình mờ, không gửi video đi đâu.
 
-**Cài một dòng (bản 1)**: tự lấy Python 3.12, thư viện, ffmpeg riêng vào `~/.nguoi-que` (và một Chromium riêng nếu máy chưa có Chrome hoặc Edge), không cần quyền quản trị, mặc định chỉ cài cho Antigravity, KHÔNG đè skill cùng tên đã có (gặp thì dừng, in dòng lệnh để bạn tự quyết). Mã nguồn bộ cài ở [`install/`](install/).
+**Cài một dòng (bản 1.2)**: tự lấy Python 3.12, thư viện, ffmpeg riêng vào `~/.nguoi-que` (và một Chromium riêng nếu máy chưa có Chrome hoặc Edge), không cần quyền quản trị, mặc định chỉ cài cho Antigravity, KHÔNG đè skill cùng tên đã có (gặp thì dừng, in dòng lệnh để bạn tự quyết). Mã nguồn bộ cài ở [`install/`](install/). Đã có bản 1.1 trên máy: dán lại đúng dòng lệnh; skill 1.1 chưa sửa tay được nâng lên (bản cũ cất ở `~/.nguoi-que/sao-luu-skill/`), skill bạn đã sửa tay thì bộ cài dừng và hỏi.
 
 | | Mac (Terminal) | Windows (PowerShell) |
 |---|---|---|
@@ -129,7 +129,62 @@ Cài thủ công (máy đã có Python 3.10+ và ffmpeg):
 | [`stickman-3d-pack-vi/`](stickman-3d-pack-vi/) | Tiếng Việt | `python3 stickman-3d-pack-vi/cai-dat.py --chi claude` (Windows: `py -3 stickman-3d-pack-vi\cai-dat.py --chi claude`; bỏ `--chi ...` để cài cho Antigravity) |
 | [`stickman-3d-pack-en/`](stickman-3d-pack-en/) | English | `python3 stickman-3d-pack-en/cai-dat.py --only claude` |
 
+**Đã thử tới đâu (07/12/2026):** bộ cài `.sh` trên một Mac chip Apple, trong thư mục nhà tạm (cài mới, chạy lại, nâng cấp từ 1.1, gặp skill sửa tay thì dừng, dựng thử). Bộ cài Windows `.ps1` ĐÃ chạy thật trên một máy Windows 11 Pro (Windows PowerShell 5.1, Ryzen 5 3500, GTX 1660 SUPER, có Chrome): cài mới 28 giây, chạy lại 1 giây, bản tiếng Anh 2 giây, dựng thử 2 cảnh (13,7 giây video) hết 77 giây, mỗi số một lần đo. Lần chạy đó tìm ra hai lỗi, đã sửa ở bản 1.2: dòng `irm | iex` nay trả mã kết quả qua `$LASTEXITCODE`, và dòng "Máy:" ghi đúng Windows 11. Chưa thử: Windows 10 cũ, PowerShell 7, máy thiếu `curl.exe` hoặc `tar.exe`, máy chỉ có Edge hoặc không có Chrome/Edge (nhánh Chromium riêng), giọng OmniVoice/Gemini và whisper.cpp trên Windows, Mac Intel, cả luồng AI trong Antigravity.
+
 Giọng đọc: tự thu giọng mình là cách an toàn nhất; OmniVoice miễn phí nhưng trọng số model là CC-BY-NC (chỉ phi thương mại). Đọc `README.md` trong từng thư mục.
+
+### Skill làm video 3D bằng code (Antigravity, Claude Code, Codex)
+
+Một skill, hai bản (Việt `video-3d-code-vi`, Anh `video-3d-code`): AI viết lời và một file JSON kịch bản, máy vẽ cảnh 3D thật bằng Three.js trong Chrome chạy ẩn trên máy bạn: nhân vật ghép từ khối cơ bản có khớp (robot, người khối, thú tròn), 16 hành động, 10 biểu cảm, phòng khách hoàng hôn và 8 bối cảnh khác, 5 phong cách chọn bằng một từ (low-poly, toon, đất sét, giấy cắt, tay vẽ). Ra MP4 dọc 1080x1920 hoặc ngang 1920x1080 có giọng, phụ đề khớp từng từ và nhạc tự tạo: không tốn credit, không hình mờ, không gửi video đi đâu, hình không phải ảnh AI.
+
+**Cài kiểu dự án (tải về, đọc, rồi mới chạy)**: mọi thứ nằm trong MỘT thư mục bạn tạo (skill ở `.agents/skills/`, Python và ffmpeg riêng ở `.video-3d/`, kèm `AGENTS.md` là luật an toàn cho AI). Không ghi vào `~/.gemini`, `~/.claude`, `~/.codex`, không cần quyền quản trị, không đè skill hay `AGENTS.md` đã có. Mã nguồn bộ cài ở [`install/`](install/). Mac (Terminal), dán từng dòng một:
+
+```
+mkdir video-3d && cd video-3d
+curl -fsSL https://minhdigital.com/install/video-3d-code-vi.sh -o install-3d.sh
+less install-3d.sh
+bash install-3d.sh
+```
+
+Windows (PowerShell), dán từng dòng một:
+
+```
+mkdir video-3d; cd video-3d
+irm https://minhdigital.com/install/video-3d-code-vi.ps1 -OutFile install-3d.ps1
+notepad install-3d.ps1
+powershell -ExecutionPolicy Bypass -File .\install-3d.ps1
+```
+
+Bản tiếng Anh: đổi `video-3d-code-vi` thành `video-3d-code` ở hai địa chỉ web. Cài xong, mở Antigravity, bấm Add Folder hoặc New Project rồi chọn thư mục `video-3d` (bước bấm tay duy nhất).
+
+Cài tay (máy đã có Python 3.10+ và ffmpeg): trong thư mục dự án chạy `python3 <đường dẫn>/video-3d-code-pack-vi/install.py --vao-du-an .` (bản Anh: `video-3d-code-pack-en/install.py --in-project .`).
+
+| Thư mục | Ngôn ngữ |
+|---|---|
+| [`video-3d-code-pack-vi/`](video-3d-code-pack-vi/) | Tiếng Việt |
+| [`video-3d-code-pack-en/`](video-3d-code-pack-en/) | English |
+
+**Đã thử tới đâu:** trên một Mac M1 Pro: 5 phong cách trên cảnh chuẩn, khổ ngang, truyện 8 cảnh có giọng tiếng Việt và tiếng Anh, demo 16 hành động; soát bằng số 0 lỗi ở các bản dựng cuối (riêng khổ ngang có một đỉnh giật). Bộ cài chạy trong thư mục nhà tạm trên Mac (mã thoát 0, khoảng 13 giây), không đụng thư mục skill thật. Điểm phong cách (toon 8,0, low-poly 7,5, giấy cắt 7,0, đất sét 6,5, tay vẽ 6,0 trên 10) do chính AI chấm trên một cảnh (n=1), chưa có người chấm thứ hai. **Chưa thử:** bộ cài Windows `.ps1` mới kiểm cú pháp, CHƯA chạy trên máy Windows nào; Antigravity chưa chạy trọn quy trình (mới chạy từng script và bộ cài); Mac Intel; nghe nhạc và hiệu ứng bằng tai. Giọng: tự thu giọng mình là cách an toàn nhất; OmniVoice miễn phí nhưng trọng số model là CC-BY-NC (chỉ phi thương mại). Three.js MIT, phông Be Vietnam Pro OFL.
+
+### Skill làm video hoạt hình kể chuyện (Antigravity, Claude Code, Codex)
+
+Một skill, hai bản (Việt `story-cartoon-vi`, Anh `story-cartoon`): AI viết kịch bản cảnh và in câu lệnh ảnh, bạn tạo ảnh bằng ChatGPT rồi thả vào thư mục, máy thêm chuyển động nhẹ (đẩy vào, lùi ra, lia, rung nhẹ), giọng đọc, phụ đề khớp từng từ và nhạc nền của bạn rồi dựng MP4 dọc 1080x1920 (cũng dựng được khổ ngang 1920x1080). Dựng chạy trên máy bạn: không tốn credit Flow. Skill không tạo ảnh và không kèm ảnh, giọng, nhạc nào; ảnh ChatGPT không có hình mờ khi đo 06/12/2026 (ảnh Google Flow và Gemini ở Việt Nam có hình mờ sao; skill chỉ báo hình mờ, không xoá). Điều khoản dùng ảnh ChatGPT cho kênh kiếm tiền: tác giả chưa đọc kỹ, bạn tự đọc điều khoản hiện hành.
+
+**Cài một dòng**: tự lấy Python 3.12, thư viện, ffmpeg riêng vào `~/.story-cartoon` (và một Chromium riêng nếu máy chưa có Chrome hoặc Edge), không cần quyền quản trị, mặc định chỉ cài cho Antigravity, KHÔNG đè skill cùng tên đã có (gặp thì dừng, in dòng lệnh để bạn tự quyết). Mã nguồn bộ cài ở [`install/`](install/).
+
+| | Mac (Terminal) | Windows (PowerShell) |
+|---|---|---|
+| Tiếng Việt | `curl -fsSL https://minhdigital.com/install/story-cartoon-vi.sh \| bash` | `irm https://minhdigital.com/install/story-cartoon-vi.ps1 \| iex` |
+| English | `curl -fsSL https://minhdigital.com/install/story-cartoon.sh \| bash` | `irm https://minhdigital.com/install/story-cartoon.ps1 \| iex` |
+
+Cài tay (máy đã có Python 3.10+ và ffmpeg):
+
+| Thư mục | Ngôn ngữ | Cài |
+|---|---|---|
+| [`story-cartoon-pack-vi/`](story-cartoon-pack-vi/) | Tiếng Việt | `python3 story-cartoon-pack-vi/cai-dat.py --chi claude` (Windows: `py -3 story-cartoon-pack-vi\cai-dat.py --chi claude`; bỏ `--chi ...` để cài cho Antigravity) |
+| [`story-cartoon-pack-en/`](story-cartoon-pack-en/) | English | `python3 story-cartoon-pack-en/cai-dat.py --only claude` |
+
+**Đã thử tới đâu:** video truyện 8 cảnh (47 giây) dựng trên một Mac M1 Pro (99,8 giây) và trên một máy Windows 11 (156 giây; dựng bằng script, cài tay), mỗi máy một lần đo; bộ cài `.sh` chạy trong thư mục nhà tạm trên Mac (cài mới, chạy lại, gặp skill sửa tay thì dừng, thay, ép đường Chromium riêng, dựng thử 3 cảnh). **Chưa thử:** bộ cài Windows `.ps1` mới kiểm cú pháp, CHƯA chạy trên máy Windows nào; Antigravity chưa chạy trọn quy trình; Mac Intel; whisper.cpp trên Windows; giọng Gemini; khung ngang với ảnh 16:9 thật. Giọng: tự thu giọng mình là cách an toàn nhất; OmniVoice miễn phí nhưng trọng số model là CC-BY-NC (chỉ phi thương mại). Nhạc: bài tải từ thư viện âm thanh của YouTube, đọc điều kiện từng bài.
 
 ### SEO và website
 
@@ -167,8 +222,9 @@ Giọng đọc: tự thu giọng mình là cách an toàn nhất; OmniVoice mi�
 
 ## Thay đổi
 
+- **07/12/2026, hai skill mới và người que 1.2**: (1) **video 3D bằng code** (`video-3d-code-pack-vi/`, `video-3d-code-pack-en/`; skill `video-3d-code-vi` / `video-3d-code`), cài kiểu dự án, cảnh 3D Three.js, 5 phong cách; (2) **video hoạt hình kể chuyện** (`story-cartoon-pack-vi/`, `story-cartoon-pack-en/`; skill `story-cartoon-vi` / `story-cartoon`), video từ ảnh ChatGPT có giọng, phụ đề, nhạc. Bộ cài Windows `.ps1` của hai skill này chưa chạy trên máy Windows nào, và Antigravity chưa chạy trọn quy trình của chúng. (3) **Skill người que 3D bản 1.2**: bộ cài Windows đã chạy thật trên Windows 11 (cài mới 28 giây, dựng thử 13,7 giây video hết 77 giây), hai lỗi tìm thấy đã sửa (dòng `irm | iex` trả mã kết quả qua `$LASTEXITCODE`; dòng "Máy:" ghi đúng Windows 11); bộ cài nay nâng cấp được skill bản 1.1 chưa sửa tay (bản cũ cất ở `~/.nguoi-que/sao-luu-skill/`). Hai bản sửa này cũng nằm trong các bộ cài mới. Skill hoạt hình kể chuyện dùng thư mục riêng `~/.story-cartoon`.
 - **07/12/2026, đặt tên tiếng Anh cho mọi thứ**: mọi skill, bộ, thư mục bộ cài, thư mục tài liệu tập và địa chỉ minhdigital.com đều đổi sang tên tiếng Anh (địa chỉ cũ tự chuyển hướng 301). Skill giữ nguyên, chỉ đổi tên. Bảng tên cũ và mới ở mục "Đổi tên ngày 07/12/2026" bên dưới; lý do `~/.nguoi-que` và `~/.edit-ai` giữ tên cũ cũng nằm ở đó.
-- **07/12/2026, thêm skill làm video người que 3D bản 1.1** (`stickman-3d-pack-vi/`, `stickman-3d-pack-en/`): một skill cho Antigravity, Claude Code, Codex; AI viết lời và một file JSON kịch bản, máy dựng video dọc 1080x1920 kiểu nhân vật đầu tròn to áo màu, tay chân que, trong 8 bối cảnh 3D, có giọng, phụ đề khớp từng từ và nhạc nền, chạy trên máy bạn bằng Chrome và ffmpeg. Cài bằng một dòng (Mac `curl ... | bash`, Windows `irm ... | iex`) vào `~/.nguoi-que`, không cần quyền quản trị, không đè skill cùng tên. Bộ cài Windows mới kiểm cú pháp, chưa chạy trên máy Windows nào. Giọng OmniVoice chỉ phi thương mại.
+- **07/12/2026, thêm skill làm video người que 3D bản 1.1** (`stickman-3d-pack-vi/`, `stickman-3d-pack-en/`): một skill cho Antigravity, Claude Code, Codex; AI viết lời và một file JSON kịch bản, máy dựng video dọc 1080x1920 kiểu nhân vật đầu tròn to áo màu, tay chân que, trong 8 bối cảnh 3D, có giọng, phụ đề khớp từng từ và nhạc nền, chạy trên máy bạn bằng Chrome và ffmpeg. Cài bằng một dòng (Mac `curl ... | bash`, Windows `irm ... | iex`) vào `~/.nguoi-que`, không cần quyền quản trị, không đè skill cùng tên. Lúc đó bộ cài Windows mới kiểm cú pháp; cùng ngày nó đã chạy trên Windows 11 và ra bản 1.2 (xem trên). Giọng OmniVoice chỉ phi thương mại.
 - **04/12/2026, bộ dựng video v3 lên bản 8**: video thứ hai trong cùng dự án không còn lấy nhầm giọng của video trước (câu có lời đổi được cất sang `giong/cu-<giờ>/` rồi tạo lại, mỗi câu còn một bản theo lời ở `giong/theo-loi/`, thiếu giọng đúng thì dừng và báo); câu lệnh Flow bỏ chữ "9:16" (Flow từng vẽ chữ này lên hình); nói rõ hình mờ Flow (cả gói Pro vẫn có, chỉ gói Ultra 20x không); người dẫn tự động: ghi `"bo"` là tự chèn cảnh sản phẩm của bộ đó, chế độ ảnh tĩnh chỉ dùng ảnh nhân vật mới nhất.
 - **03/12/2026, bộ dựng video v3 lên bản 7**: câu lệnh Google Flow cho người dẫn ảo (loại 3, 4) giữ miệng khép chắc hơn (im lặng suốt clip, môi khép nhẹ, không nói, không mở miệng); đăng nhập Colab không còn ngồi chờ gõ mã trong cửa sổ lệnh của AI: AI chỉ in link, người dùng dán mã vào chat; muốn tự gõ mã trong Terminal/PowerShell thì thêm `--hoi-ma` (bản Anh `--ask-code`).
 - **02/12/2026, bộ dựng video v3 lên bản 6**: cài bằng đúng một dòng (Mac `curl ... | bash`, Windows `irm ... | iex`), tự lấy Python 3.12 (qua uv) và ffmpeg 9.1 bản tĩnh (kiểm sha256) vào `~/.edit-ai`, không cần quyền quản trị, chạy lại an toàn; mọi script dùng ffmpeg trong `~/.edit-ai/bin` trước; thêm giọng OmniVoice trên GPU Colab miễn phí bằng công cụ dòng lệnh Colab chính chủ (`--che-do colab`) và dùng file giọng có sẵn (`--che-do co-san`).
@@ -297,3 +353,5 @@ Every skill in this repo is free and complete; there is no paid tier. The repo a
 Changelog (1 Dec 2026): video pack v3 is now version 5. It fixes three repeated faults and the checker catches them: a stray `*` burned into on-screen text, clips from the wrong topic (set) slipping into a video, and the same piece of a clip used twice; white text over a bright picture now gets a dark band. The checker has 18 checks (13 before).
 
 Changelog (7 Dec 2026): new stickman 3D video skill, version 1.1 (`stickman-3d-pack-vi/` in Vietnamese, `stickman-3d-pack-en/` in English; the skill is called `stickman-3d` in the English pack). The AI writes the script and one JSON file, the machine renders a vertical 1080x1920 MP4 with voice, word-accurate subtitles and music on your own computer with Chrome and ffmpeg: no credits, no watermark. One-line install into `~/.nguoi-que` (Mac: `curl -fsSL https://minhdigital.com/install/stickman-3d.sh | bash`; Windows PowerShell: `irm https://minhdigital.com/install/stickman-3d.ps1 | iex`; source in `install/`). The Windows installer was only syntax-checked, not run on a Windows computer. The OmniVoice voice is non-commercial only.
+
+Changelog (7 Dec 2026, later): two new skills, 3D video with code (`video-3d-code-pack-vi/`, `video-3d-code-pack-en/`) and story cartoon video (`story-cartoon-pack-vi/`, `story-cartoon-pack-en/`), plus stickman 3D version 1.2: the Windows installer ran for real on Windows 11 and two small problems were fixed (result code of the `irm | iex` line; the Windows 11 name), and an unedited version 1.1 skill is now upgraded. The Windows `.ps1` installers of the two new skills have not been run on Windows, and Antigravity has not run their whole flow. See README.md (English) for the install commands.

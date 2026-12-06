@@ -1,0 +1,79 @@
+{
+  "name": "Standard scene: a robot walks through the sunset living room",
+  "language": "en",
+  "style": "low_poly",
+  "music": {
+    "kind": "calm"
+  },
+  "transition": 0,
+  "characters": {
+    "robo": {
+      "type": "robot"
+    }
+  },
+  "scenes": [
+    {
+      "setting": "living_room",
+      "lighting": "sunset",
+      "spec": "spec-blender/scene-spec.json",
+      "camera": {
+        "kind": "keyframes",
+        "frame_character": {
+          "from": 5.0,
+          "to": 6.2,
+          "ratio": 0.68
+        }
+      },
+      "people": [
+        {
+          "id": "robo",
+          "position": [
+            -3.3,
+            0,
+            0
+          ],
+          "facing": 55,
+          "head_to_camera": true,
+          "actions": [
+            {
+              "t": 0,
+              "kind": "stand",
+              "facing": 55,
+              "head_to_camera": true
+            },
+            {
+              "t": 0.17,
+              "kind": "walk",
+              "target": [
+                0.2,
+                0
+              ],
+              "facing": 55,
+              "head_to_camera": true
+            },
+            {
+              "t": 4.97,
+              "kind": "turn",
+              "facing": "camera",
+              "duration": 0.9
+            },
+            {
+              "t": 6.0,
+              "kind": "look_around",
+              "duration": 2.7,
+              "angle": 43
+            },
+            {
+              "t": 9.1,
+              "kind": "wave"
+            }
+          ]
+        }
+      ],
+      "say": "The little robot walks through the living room at sunset, stops in the middle, looks around and waves hello.",
+      "subtitle": "The little *robot* walks through the living room at *sunset*, stops in the middle, looks around and waves hello.",
+      "min_duration": 12,
+      "tracks": "spec-blender/tracks-CB-1.json"
+    }
+  ]
+}

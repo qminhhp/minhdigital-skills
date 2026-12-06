@@ -1,6 +1,6 @@
 # Stickman 3D: make explainer videos with code, no credits
 
-This skill pack lets an AI (Antigravity or Claude Code) make vertical 1080x1920 videos in a **big-head, coloured-shirt stick-limb characters in a 3D scene** look (version 1.1; the old white stick figure is still available) (classroom, park, supermarket, night camp, bedroom, office, kitchen, street). You only give a topic; the AI writes the script, makes the voice and writes one JSON file; the machine renders an MP4 with **voice, word-accurate subtitles, soft background music and gentle sound effects**.
+This skill pack lets an AI (Antigravity or Claude Code) make vertical 1080x1920 videos in a **big-head, coloured-shirt stick-limb characters in a 3D scene** look (version 1.2: pictures and scripts are the same as version 1.1, only the Windows installer was fixed; the old white stick figure is still available) (classroom, park, supermarket, night camp, bedroom, office, kitchen, street). You only give a topic; the AI writes the script, makes the voice and writes one JSON file; the machine renders an MP4 with **voice, word-accurate subtitles, soft background music and gentle sound effects**.
 
 - Runs entirely on your own computer (Mac or Windows). **No credits, no watermark, nothing is uploaded.**
 - No voice? It still makes a video (subtitles + music).
@@ -16,7 +16,9 @@ This skill pack lets an AI (Antigravity or Claude Code) make vertical 1080x1920 
 | whisper.cpp + a model | for word-accurate subtitles (without it the machine estimates, ~0.1 s off) | no |
 | OmniVoice | only if you want an AI voice for **non-commercial** use | no |
 
-**Easiest: the one-line installer** (copy the command from this pack's guide page). It sets up a private Python, the libraries, ffmpeg and a browser (only if the computer has neither Chrome nor Edge), all inside `~/.nguoi-que`; it does not touch your own Python or ffmpeg and needs no admin password.
+**Easiest: the one-line installer** (copy the command from this pack's guide page). It sets up a private Python, the libraries, ffmpeg and a browser (only if the computer has neither Chrome nor Edge), all inside `~/.nguoi-que`; it does not touch your own Python or ffmpeg and needs no admin password. If version 1.1 is already on the computer, paste the same command again to upgrade (an unedited old copy is moved to `~/.nguoi-que/sao-luu-skill`; a copy you edited by hand makes the installer stop and ask, it never overwrites).
+
+**How far the Windows installer has been tested (7 Dec 2026):** the PowerShell installer ran on one Windows 11 Pro computer (Windows PowerShell 5.1, Ryzen 5 3500, GTX 1660 SUPER, Chrome installed): fresh install 28 s, run again 1 s, a 2-scene test render (13.7 s of video) took 77 s, one run (n=1). Not tried: older Windows 10, PowerShell 7, a computer without `curl.exe` or `tar.exe`, a computer with only Edge or with neither Chrome nor Edge (the private Chromium download), OmniVoice/Gemini voices and whisper.cpp on Windows, the full AI flow inside Antigravity.
 
 By hand (if you prefer not to use the installer): install Python, then the libraries into their own folder (does not touch your system Python):
 - Mac: `python3 -m venv ~/.nguoi-que/venv` then `~/.nguoi-que/venv/bin/python -m pip install pillow numpy playwright`

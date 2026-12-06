@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>video-3d-code / code-3d-video frame engine</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face{font-family:"BeVietnamPro";font-weight:900;src:url("font/BeVietnamPro-Black.ttf")}
+  @font-face{font-family:"BeVietnamPro";font-weight:700;src:url("font/BeVietnamPro-Bold.ttf")}
+  @font-face{font-family:"BeVietnamPro";font-weight:800;src:url("font/BeVietnamPro-Bold.ttf")}
+  @font-face{font-family:"BeVietnamPro";font-weight:400;src:url("font/BeVietnamPro-Regular.ttf")}
+  html,body{margin:0;padding:0;background:#000;overflow:hidden}
+  #kho{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+  canvas{position:absolute;left:0;top:0;display:block}
+</style>
+</head>
+<body>
+<div id="kho">
+  <canvas id="c3d" width="1080" height="1920"></canvas>
+  <canvas id="ov" width="1080" height="1920"></canvas>
+</div>
+<script type="module" src="may-3d.js"></script>
+</body>
+</html>

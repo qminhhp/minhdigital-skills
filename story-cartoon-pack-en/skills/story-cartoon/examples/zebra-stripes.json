@@ -1,0 +1,80 @@
+{
+ "name": "Why zebras have stripes",
+ "language": "en",
+ "image_source": "chatgpt",
+ "title": "Why do zebras have *stripes*?",
+ "character": "Zo, a cute baby foal with big shiny brown eyes, pink inner ears and a small fluffy black mane and tail",
+ "style": "Cute 3D Pixar-style children's animation, soft warm lighting, rich colors.",
+ "pronunciation_fixes": {},
+ "music": {
+  "volume": 1.0,
+  "duck": 10
+ },
+ "transition": "fade",
+ "scenes": [
+  {
+   "say": "Once upon a time, on an African grassland, there lived a little foal named Zo. Zo's coat was as white as a cloud.",
+   "image_prompt": "Zo has a pure white coat with no stripes. He stands in an African savanna at sunrise, acacia trees and golden mist behind him, smiling happily.",
+   "motion": "push_in",
+   "particles": "sparkle",
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "say": "Every morning Zo ran all over the grassland. But a swarm of buzzing flies followed him and bit him until he itched.",
+   "image_prompt": "Zo, pure white, gallops across the savanna while a swarm of small cartoon flies buzzes around his back; he looks annoyed and itchy.",
+   "motion": "pan_left",
+   "particles": "dust"
+  },
+  {
+   "say": "Zo felt very sad and wondered: how can I hide from the flies?",
+   "image_prompt": "Close-up of Zo, pure white, with a sad worried face looking up; a few tiny flies far away; savanna in soft evening light.",
+   "motion": "breathe",
+   "particles": "none",
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "say": "Wise old Owl said: my dear, try wearing a very special coat.",
+   "image_prompt": "A wise cute round owl with big glasses sits on an acacia branch talking kindly to Zo, pure white, golden evening light.",
+   "motion": "pan_right",
+   "particles": "sparkle"
+  },
+  {
+   "say": "Zo ran through the bamboo forest. Sunlight slipped through the leaves and painted black lines across his coat, one stripe after another.",
+   "image_prompt": "Zo runs and rolls through dark bamboo shadows; dappled sunlight through the bamboo paints black stripes onto his white coat; magical sparkles.",
+   "motion": "diagonal",
+   "particles": "sparkle"
+  },
+  {
+   "say": "The flies saw the black and white stripes flickering, got dizzy, and flew far away.",
+   "image_prompt": "A swarm of cute cartoon flies with dizzy spiral eyes flies away from Zo, who is now a baby zebra with black and white stripes; bright sunny savanna.",
+   "motion": "hold_shake",
+   "particles": "none"
+  },
+  {
+   "say": "Ever since, every zebra has stripes, a magic coat that keeps the flies away.",
+   "image_prompt": "Happy baby zebra Zo with black and white stripes runs together with a herd of striped zebras across the sunny savanna, joyful.",
+   "motion": "push_in",
+   "particles": "dust",
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "say": "And you? What is special about you? Be proud of it!",
+   "image_prompt": "Zo, the striped baby zebra, smiles proudly at the camera; golden sunset, floating sparkles, savanna background.",
+   "motion": "pull_out",
+   "particles": "sparkle",
+   "focus": [
+    0.5,
+    0.45
+   ]
+  }
+ ]
+}

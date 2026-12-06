@@ -11,14 +11,15 @@
 # Options (set before the command):  $env:NGUOI_QUE_THAY="1" (replace a same-named skill)
 #   $env:NGUOI_QUE_CHI="claude" (other assistant)   $env:NGUOI_QUE_HOME="<folder>" (instead of %USERPROFILE%\.nguoi-que)
 # Uninstall: delete the folder %USERPROFILE%\.nguoi-que and the skill folder listed at the end of the install.
+# Result code: $LASTEXITCODE is 0 (installed), 1 (NOT installed, see the message) or 3 (a different same-named skill was found and kept).
 # All non-ASCII text below is written as [char] codes so the script reads the same whatever encoding the web server sends.
 
 function EditAiMain {
 $NGON = "en"
 $SLUG = "stickman-3d"
-$PHIEN = "1.1"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/stickman-3d-v1.1.zip"
-$ZIP_SHA = "e42659a87ed6dfb4502f63c5d1de286db958fcaf6630def6b5a97ee79ac083bd"
+$PHIEN = "1.2"
+$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/stickman-3d-v1.2.zip"
+$ZIP_SHA = "31645dac0b4800ab43971427423c70bb285b8223fe47adff389fd0fe32a54db8"
 $URL_PS1 = "https://minhdigital.com/install/stickman-3d.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"
@@ -32,7 +33,7 @@ function Say($vi, $en) { Write-Host (M $vi $en) }
 function Buoc($n, $vi, $en) { Write-Host ""; Write-Host ("[" + $n + "/7] " + (M $vi $en)) -ForegroundColor Cyan }
 function Loi($vi, $en) { throw ("EDITAI:" + (M $vi $en)) }
 
-$TAM = $null; $KHOA = $null; $CoKhoa = $false
+$TAM = $null; $KHOA = $null; $CoKhoa = $false; $ExitRc = 0
 try {
 $T0 = Get-Date
 $script:TaiByte = 0
@@ -47,7 +48,10 @@ Say "=== C$([char]0x00E0)i skill l$([char]0x00E0)m video ng$([char]0x01B0)$([cha
 Say "M$([char]0x1ECD)i th$([char]0x1EE9) n$([char]0x1EB1)m trong $NHA. Kh$([char]0x00F4)ng c$([char]0x1EA7)n quy$([char]0x1EC1)n qu$([char]0x1EA3)n tr$([char]0x1ECB), kh$([char]0x00F4)ng $([char]0x0111)$([char]0x1EE5)ng Python hay ffmpeg s$([char]0x1EB5)n c$([char]0x00F3) c$([char]0x1EE7)a m$([char]0x00E1)y." "Everything goes into $NHA. No admin rights, the computer's own Python or ffmpeg are not touched."
 if (-not [Environment]::Is64BitOperatingSystem) { Loi "M$([char]0x00E1)y Windows 32-bit kh$([char]0x00F4)ng ch$([char]0x1EA1)y $([char]0x0111)$([char]0x01B0)$([char]0x1EE3)c b$([char]0x1ED9) n$([char]0x00E0)y, c$([char]0x1EA7)n Windows 64-bit." "32-bit Windows is not supported, a 64-bit Windows is needed." }
 $os = [Environment]::OSVersion.Version
-Say "M$([char]0x00E1)y: Windows $($os.Major).$($os.Minor) build $($os.Build)" "Computer: Windows $($os.Major).$($os.Minor) build $($os.Build)"
+# Windows 11 still reports version 10.0 (build 22000 or higher is Windows 11, and a few preview builds below that are too), so ask the system for its product name first
+$osTen = if ($os.Major -eq 10 -and $os.Build -ge 22000) { "11" } elseif ($os.Major -eq 10) { "10" } else { "$($os.Major).$($os.Minor)" }
+try { $cap = "" + (Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop).Caption; if ($cap -match "Windows Server") { $osTen = "Server" } elseif ($cap -match "Windows (\d+)") { $osTen = $Matches[1] } } catch {}
+Say "M$([char]0x00E1)y: Windows $osTen (build $($os.Build))" "Computer: Windows $osTen (build $($os.Build))"
 try {
   $drive = Get-PSDrive -Name ((Split-Path -Qualifier $env:USERPROFILE).TrimEnd(':'))
   $freeMb = [int]($drive.Free / 1MB)
@@ -208,11 +212,13 @@ function GiaiNen($zip, $dir) {
     Say "CH$([char]0x01AF)A CH$([char]0x00C9)P SKILL v$([char]0x00EC) m$([char]0x00E1)y $([char]0x0111)$([char]0x00E3) c$([char]0x00F3) skill c$([char]0x00F9)ng t$([char]0x00EA)n kh$([char]0x00E1)c b$([char]0x1EA3)n (xem $([char]0x0111)$([char]0x01B0)$([char]0x1EDD)ng d$([char]0x1EAB)n $([char]0x1EDF) tr$([char]0x00EA)n). Python, ffmpeg, tr$([char]0x00EC)nh duy$([char]0x1EC7)t $([char]0x0111)$([char]0x00E3) s$([char]0x1EB5)n s$([char]0x00E0)ng." "SKILL NOT COPIED because a same-named skill of another version is already installed (see the path above). Python, ffmpeg and the browser are ready."
     Say "Mu$([char]0x1ED1)n THAY b$([char]0x1EB1)ng b$([char]0x1EA3)n m$([char]0x1EDB)i (b$([char]0x1EA3)n c$([char]0x0169) $([char]0x0111)$([char]0x01B0)$([char]0x1EE3)c c$([char]0x1EA5)t sang .nguoi-que\sao-luu-skill, kh$([char]0x00F4)ng m$([char]0x1EA5)t), d$([char]0x00E1)n d$([char]0x00F2)ng n$([char]0x00E0)y:" "To REPLACE it with the new version (the old one is moved to .nguoi-que\sao-luu-skill, not lost), paste this line:"
     Write-Host ("  `$env:NGUOI_QUE_THAY=`"1`"; irm " + $URL_PS1 + " | iex")
+    $ExitRc = 3
     return
   }
   if ($rc -ne 0) { Loi "B$([char]0x01B0)$([char]0x1EDB)c ch$([char]0x00E9)p skill b$([char]0x00E1)o l$([char]0x1ED7)i (m$([char]0x00E3) $rc, xem d$([char]0x00F2)ng $([char]0x1EDF) tr$([char]0x00EA)n)." "The skill copy step failed (code $rc, see the lines above)." }
 }
 catch {
+  $ExitRc = 1
   $msg = "$($_.Exception.Message)"
   Write-Host ""
   if ($msg -like "EDITAI:*") { Write-Host ((M "CH$([char]0x01AF)A C$([char]0x00C0)I XONG. " "NOT INSTALLED YET. ") + $msg.Substring(7)) -ForegroundColor Yellow }
@@ -224,6 +230,10 @@ finally {
   if ($EncCu) { try { [Console]::OutputEncoding = $EncCu } catch {} }
   if ($TAM -and (Test-Path $TAM)) { Remove-Item -Recurse -Force $TAM -ErrorAction SilentlyContinue }
   if ($CoKhoa -and (Test-Path $KHOA)) { Remove-Item -Recurse -Force $KHOA -ErrorAction SilentlyContinue }
+  # irm | iex runs no process of its own, so hand the result to whoever calls us through $LASTEXITCODE
+  $global:LASTEXITCODE = $ExitRc
 }
 }
 EditAiMain
+# saved file run with -File: also exit with the code (never exits an irm | iex window, there $PSCommandPath is empty)
+if ($PSCommandPath -and $global:LASTEXITCODE -ne 0) { exit $global:LASTEXITCODE }

@@ -1,0 +1,464 @@
+{
+  "name": "The little robot sees a sunset for the first time",
+  "language": "en",
+  "style": "toon",
+  "music": {
+    "kind": "calm"
+  },
+  "characters": {
+    "bi": {
+      "type": "robot"
+    },
+    "mun": {
+      "type": "round_animal",
+      "color": "#c98a52",
+      "color_secondary": "#f1d5ae"
+    },
+    "nam": {
+      "type": "block_person",
+      "color": "#3d8fd6",
+      "color_secondary": "#3b3f58"
+    }
+  },
+  "scenes": [
+    {
+      "setting": "living_room",
+      "lighting": "sunset",
+      "min_duration": 12,
+      "spec": "spec-blender/scene-spec.json",
+      "tracks": "spec-blender/tracks-CB-1.json",
+      "camera": {
+        "kind": "keyframes",
+        "frame_character": {
+          "from": 4.6,
+          "to": 6.6,
+          "ratio": 0.68
+        }
+      },
+      "say": "Bi is a little robot who lives in a warm living room. Every evening he walks through, stops, looks around, and waves hello to you.",
+      "subtitle": "Bi is a little *robot* who lives in a warm living room. Every evening he walks through, stops, looks around, and waves hello to you.",
+      "big_text": {
+        "kind": "hook",
+        "text": "ROBOT'S FIRST\nSUNSET",
+        "t0": 0,
+        "t1": 3
+      },
+      "people": [
+        {
+          "id": "bi",
+          "position": [
+            -3.3,
+            0,
+            0
+          ],
+          "facing": 40,
+          "head_to_camera": true,
+          "actions": [
+            {
+              "t": 0,
+              "kind": "stand",
+              "facing": 40,
+              "head_to_camera": true
+            },
+            {
+              "t": 0.2,
+              "kind": "walk",
+              "target": [
+                0.2,
+                0
+              ],
+              "facing": 40,
+              "head_to_camera": true
+            },
+            {
+              "t": 4.9,
+              "kind": "turn",
+              "facing": "camera",
+              "duration": 1.0
+            },
+            {
+              "t": 6.0,
+              "kind": "look_around",
+              "duration": 2.7,
+              "angle": 43
+            },
+            {
+              "t": 8.9,
+              "kind": "wave"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": "living_room",
+      "lighting": "sunset",
+      "say": "But today, the orange light outside the window makes him curious.",
+      "camera": {
+        "kind": "push_in",
+        "distance": 2.6,
+        "day_vao": 0.5
+      },
+      "people": [
+        {
+          "id": "bi",
+          "position": [
+            1.0,
+            0,
+            -1.0
+          ],
+          "facing": 20,
+          "actions": [
+            {
+              "t": 0,
+              "kind": "stand",
+              "facing": 20,
+              "face": "blank"
+            },
+            {
+              "t": 1.0,
+              "kind": "look_around",
+              "duration": 1.6,
+              "angle": 30,
+              "face": "shocked"
+            },
+            {
+              "t": 3.0,
+              "kind": "point",
+              "point_to": "right",
+              "facing": "camera",
+              "face": "shocked"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": "street",
+      "lighting": "sunset",
+      "say": "So Bi steps outside, for the first time in his life.",
+      "camera": {
+        "kind": "follow",
+        "distance": 3.6
+      },
+      "people": [
+        {
+          "id": "bi",
+          "position": [
+            -2.2,
+            0.12,
+            0.2
+          ],
+          "facing": 40,
+          "actions": [
+            {
+              "t": 0,
+              "kind": "walk",
+              "target": [
+                1.6,
+                0.2
+              ],
+              "facing": 35,
+              "head_to_camera": true,
+              "face": "happy"
+            },
+            {
+              "t": 3.2,
+              "kind": "face_camera",
+              "face": "shocked"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": "park",
+      "lighting": "sunset",
+      "say": "In the park, Bi meets Mun the bear, sitting quietly and watching the sky.",
+      "camera": {
+        "kind": "fixed",
+        "pos": [
+          -0.2,
+          1.1,
+          3.9
+        ],
+        "nhin": [
+          -0.2,
+          0.7,
+          0
+        ]
+      },
+      "people": [
+        {
+          "id": "bi",
+          "position": [
+            -2.2,
+            0,
+            0.4
+          ],
+          "facing": "right",
+          "actions": [
+            {
+              "t": 0,
+              "kind": "walk",
+              "target": [
+                -0.9,
+                0.4
+              ],
+              "facing": 40,
+              "head_to_camera": true,
+              "face": "happy"
+            },
+            {
+              "t": 3.0,
+              "kind": "wave",
+              "facing": "camera"
+            }
+          ]
+        },
+        {
+          "id": "mun",
+          "position": [
+            0.5,
+            0,
+            0.2
+          ],
+          "facing": 25,
+          "actions": [
+            {
+              "t": 0,
+              "kind": "sit"
+            },
+            {
+              "t": 3.0,
+              "kind": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": "park",
+      "lighting": "sunset",
+      "say": "The sun sinks, and the whole sky glows red like a giant lamp.",
+      "camera": {
+        "kind": "orbit",
+        "distance": 3.4,
+        "angle": [
+          -20,
+          20
+        ],
+        "center": [
+          0.2,
+          0,
+          0.3
+        ]
+      },
+      "people": [
+        {
+          "id": "bi",
+          "position": [
+            -0.3,
+            0,
+            0.4
+          ],
+          "facing": "camera",
+          "actions": [
+            {
+              "t": 0,
+              "kind": "point",
+              "point_to": "up",
+              "face": "shocked"
+            }
+          ]
+        },
+        {
+          "id": "mun",
+          "position": [
+            0.9,
+            0,
+            0.2
+          ],
+          "facing": "camera",
+          "actions": [
+            {
+              "t": 0,
+              "kind": "sit",
+              "face": "shocked"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": "park",
+      "lighting": "sunset",
+      "say": "Bi jumps for joy, and Mun squints with a happy smile.",
+      "camera": {
+        "kind": "fixed",
+        "pos": [
+          0.4,
+          1.2,
+          5.4
+        ],
+        "nhin": [
+          0.4,
+          0.8,
+          0
+        ]
+      },
+      "people": [
+        {
+          "id": "bi",
+          "position": [
+            -0.4,
+            0,
+            0.4
+          ],
+          "facing": "camera",
+          "actions": [
+            {
+              "t": 0.4,
+              "kind": "jump",
+              "duration": 0.8,
+              "count": 2
+            },
+            {
+              "t": 1.6,
+              "kind": "jump",
+              "duration": 0.8
+            },
+            {
+              "t": 2.8,
+              "kind": "cheer"
+            }
+          ]
+        },
+        {
+          "id": "mun",
+          "position": [
+            0.9,
+            0,
+            0.2
+          ],
+          "facing": "camera",
+          "actions": [
+            {
+              "t": 0.8,
+              "kind": "jump",
+              "duration": 0.8
+            },
+            {
+              "t": 2.0,
+              "kind": "laugh"
+            }
+          ]
+        },
+        {
+          "id": "nam",
+          "position": [
+            3.2,
+            0,
+            0.5
+          ],
+          "facing": "left",
+          "actions": [
+            {
+              "t": 0,
+              "kind": "walk",
+              "target": [
+                1.5,
+                0.5
+              ],
+              "duration": 3.0
+            },
+            {
+              "t": 3.0,
+              "kind": "wave",
+              "facing": "camera",
+              "face": "laughing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": "bedroom",
+      "lighting": "night",
+      "say": "Back home at night, Bi closes his eyes and tries hard to remember that orange.",
+      "camera": {
+        "kind": "push_in",
+        "distance": 3.0,
+        "day_vao": 0.5,
+        "center": [
+          1.0,
+          0,
+          0.2
+        ]
+      },
+      "people": [
+        {
+          "id": "bi",
+          "position": [
+            0.8,
+            0,
+            0.3
+          ],
+          "facing": "camera",
+          "actions": [
+            {
+              "t": 0,
+              "kind": "stand",
+              "face": "eyes_closed"
+            },
+            {
+              "t": 2.5,
+              "kind": "nod",
+              "face": "eyes_closed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": "living_room",
+      "lighting": "sunset",
+      "say": "From that day on, Bi waits for the sunset every evening. And you, did you watch the sunset today?",
+      "big_text": {
+        "kind": "label",
+        "text": "DID YOU WATCH\nTHE SUNSET?",
+        "t0": 2.6,
+        "t1": 7
+      },
+      "camera": {
+        "kind": "push_in",
+        "distance": 2.7,
+        "day_vao": 0.35
+      },
+      "people": [
+        {
+          "id": "bi",
+          "position": [
+            -0.6,
+            0,
+            0
+          ],
+          "facing": "camera",
+          "actions": [
+            {
+              "t": 0,
+              "kind": "stand",
+              "face": "happy"
+            },
+            {
+              "t": 3.2,
+              "kind": "wave",
+              "face": "laughing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

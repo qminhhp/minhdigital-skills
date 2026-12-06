@@ -1,0 +1,63 @@
+{
+  "ten": "CB-2: robot đi vào phòng khách, đất sét 12 khung/giây (6 giây đầu của cảnh chuẩn)",
+  "ngon_ngu": "vi",
+  "phong_cach": "dat_set",
+  "nhac": {
+    "kieu": "binh_yen"
+  },
+  "chuyen_canh": 0,
+  "dan_nhan_vat": {
+    "robo": {
+      "loai": "robot"
+    }
+  },
+  "canh": [
+    {
+      "boi_canh": "phong_khach",
+      "anh_sang": "hoang_hon",
+      "spec": "spec-blender/scene-spec.json",
+      "camera": {
+        "kieu": "khoa"
+      },
+      "nhan_vat": [
+        {
+          "id": "robo",
+          "vi_tri": [
+            -3.3,
+            0,
+            0
+          ],
+          "huong": 55,
+          "dau_nhin_may": true,
+          "hanh_dong": [
+            {
+              "t": 0,
+              "kieu": "dung",
+              "huong": 55,
+              "dau_nhin_may": true
+            },
+            {
+              "t": 0.17,
+              "kieu": "di",
+              "den": [
+                0.2,
+                0
+              ],
+              "huong": 55,
+              "dau_nhin_may": true
+            },
+            {
+              "t": 4.97,
+              "kieu": "quay",
+              "huong": "may",
+              "thoi_luong": 0.9
+            }
+          ]
+        }
+      ],
+      "cau": "",
+      "tracks": "spec-blender/tracks-CB-2.json",
+      "thoi_luong": 6
+    }
+  ]
+}

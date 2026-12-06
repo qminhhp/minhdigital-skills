@@ -1,0 +1,12 @@
+Third-party components bundled in this skill / Thành phần bên thứ ba kèm trong skill
+
+1. Be Vietnam Pro font (khung/font/*.ttf) - SIL Open Font License 1.1 (see khung/font/OFL.txt)
+
+2. Not bundled, installed by the user (nothing is installed system-wide):
+   Playwright (Apache-2.0), Pillow (HPND), numpy (BSD-3-Clause), ffmpeg (LGPL/GPL depending on build),
+   whisper.cpp (MIT, optional), rembg (MIT code; cut-out MODELS have their own terms, optional),
+   OmniVoice (code Apache-2.0, MODEL WEIGHTS CC-BY-NC = non-commercial only, optional).
+
+No images, voices or music are bundled: the images, voice and music you use come from the tools/libraries YOU choose, under THEIR terms.
+Không kèm sẵn ảnh, giọng hay nhạc: ảnh, giọng và nhạc bạn dùng đến từ công cụ/thư viện BẠN chọn, theo điều khoản của chúng.
+Motion, subtitles and the frame engine are original code written for this skill.

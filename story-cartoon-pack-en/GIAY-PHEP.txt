@@ -1,0 +1,16 @@
+LICENCE FOR THE STORY CARTOON SKILL
+
+Copyright of the code and documents in this folder belongs to the author.
+
+You may:
+- Install and use it for your own work or your company's, including making videos for your channel.
+- Modify it to suit the way you work.
+
+You may not:
+- Resell, rent out, or put this skill up for sale in any form.
+- Claim to be its author when sharing it.
+
+The skill bundles no images, voices or music. The images, voice and music you use come from the tools you choose, under those tools' terms (the machine prints a licence table after every render). The skill adds no watermark to your video and asks for no credit.
+VOICE only: if you use OmniVoice (not bundled) its model weights are CC-BY-NC, non-commercial only; recording your own voice carries nobody's licence. See LICENSE-THIRD-PARTY.txt for third-party parts (Be Vietnam Pro font OFL).
+
+The skill is only a helper. The AI may get facts wrong: read the script yourself before publishing. The author is not liable for damage from using results that were not checked.

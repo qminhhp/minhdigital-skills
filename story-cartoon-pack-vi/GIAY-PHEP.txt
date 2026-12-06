@@ -1,0 +1,16 @@
+GIẤY PHÉP SỬ DỤNG SKILL HOẠT HÌNH KỂ CHUYỆN
+
+Bản quyền của mã và tài liệu trong thư mục này thuộc về tác giả.
+
+Bạn được phép:
+- Cài và dùng cho công việc của chính bạn hoặc của công ty bạn, kể cả làm video đăng kênh.
+- Sửa lại cho hợp với cách làm việc của bạn.
+
+Bạn không được phép:
+- Bán lại, cho thuê, hoặc đem đăng bán skill này dưới bất kỳ hình thức nào.
+- Tự nhận là tác giả khi chia sẻ ra ngoài.
+
+Skill không kèm sẵn ảnh, giọng hay nhạc. Ảnh, giọng và nhạc bạn dùng đến từ công cụ bạn chọn, theo điều khoản của công cụ đó (máy in bảng giấy phép sau mỗi lần dựng). Video bạn dựng ra không có hình mờ do skill thêm, không có yêu cầu ghi nguồn skill.
+Riêng GIỌNG ĐỌC: nếu dùng OmniVoice (không kèm trong skill) thì trọng số model là CC-BY-NC, chỉ phi thương mại; tự thu giọng mình thì không dính giấy phép của ai. Xem LICENSE-THIRD-PARTY.txt cho các thành phần bên thứ ba (phông Be Vietnam Pro OFL).
+
+Skill chỉ là công cụ hỗ trợ. AI có thể viết sai số liệu: bạn phải tự đọc lại lời trước khi đăng. Tác giả không chịu trách nhiệm về thiệt hại phát sinh khi dùng kết quả mà chưa kiểm tra.
