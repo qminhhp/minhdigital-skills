@@ -1,0 +1,16 @@
+LICENCE FOR THE STICKMAN 3D SKILL
+
+Copyright of the code and documents in this folder belongs to the author.
+
+You may:
+- Install and use it for your own work or your company's, including making videos for your channel.
+- Modify it to suit the way you work.
+
+You may not:
+- Resell, rent out, or put this skill up for sale in any form.
+- Claim to be its author when sharing it.
+
+The videos you render are yours. There is no watermark and no credit requirement.
+VOICE only: if you use OmniVoice (not bundled) its model weights are CC-BY-NC, non-commercial only; recording your own voice carries nobody's licence. See LICENSE-THIRD-PARTY.txt for third-party parts (Three.js MIT, Be Vietnam Pro font OFL).
+
+The skill is only a helper. The AI may get facts wrong: read the script yourself before publishing. The author is not liable for damage from using results that were not checked.

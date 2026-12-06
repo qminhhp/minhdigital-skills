@@ -1,0 +1,640 @@
+{
+ "name": "Why you should never shop when you're hungry",
+ "language": "en",
+ "music": {
+  "style": "playful",
+  "bpm": 118
+ },
+ "characters": {
+  "Sam": {
+   "shirt": {
+    "color": "#3f7fd0",
+    "details": [
+     "collar",
+     "badge"
+    ],
+    "label": "SAM"
+   },
+   "accessories": [
+    "baseball_cap",
+    "glasses"
+   ]
+  },
+  "Mia": {
+   "shirt": {
+    "color": "#d6578f",
+    "details": [
+     "name_tag"
+    ],
+    "label": "MIA"
+   },
+   "accessories": [
+    "long_hair",
+    "pencil"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "say": "Why should you never go grocery shopping when you are hungry?",
+   "subtitle": "Why should you *never* go grocery shopping when you are *hungry*?",
+   "setting": "kitchen",
+   "lighting": "sunrise",
+   "big_text": {
+    "kind": "hook",
+    "text": "NEVER SHOP\nHUNGRY",
+    "t0": 0,
+    "t1": 3.6
+   },
+   "people": [
+    {
+     "id": "Sam",
+     "position": [
+      1.9,
+      0,
+      -1.0
+     ],
+     "facing": -1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "slump",
+       "face": "deadpan",
+       "symbol": "?"
+      }
+     ]
+    },
+    {
+     "id": "Mia",
+     "position": [
+      0.5,
+      0,
+      -0.9
+     ],
+     "facing": 1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "talk",
+       "face": "blank"
+      },
+      {
+       "t": 2.6,
+       "do": "point",
+       "face": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "angle": [
+     -4,
+     4
+    ],
+    "zoom": [
+     1.0,
+     1.08
+    ]
+   }
+  },
+  {
+   "say": "It is six in the evening, your stomach is growling, and you rush to the store.",
+   "subtitle": "It is *6 in the evening*, your stomach is growling, and you rush to the store.",
+   "setting": "street",
+   "lighting": "sunset",
+   "big_text": {
+    "kind": "label",
+    "text": "6 PM",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "people": [
+    {
+     "id": "Sam",
+     "position": [
+      -1.6,
+      0.12,
+      -0.3
+     ],
+     "facing": 1,
+     "moves": [
+      {
+       "t": 0,
+       "position": [
+        -1.6,
+        0.12,
+        -0.3
+       ]
+      },
+      {
+       "t": 4.5,
+       "position": [
+        1.0,
+        0.12,
+        -0.3
+       ],
+       "smooth": false
+      }
+     ],
+     "actions": [
+      {
+       "t": 0,
+       "do": "run",
+       "face": "shocked"
+      }
+     ]
+    },
+    {
+     "id": "Mia",
+     "position": [
+      -2.9,
+      0.12,
+      -0.3
+     ],
+     "facing": 1,
+     "moves": [
+      {
+       "t": 0,
+       "position": [
+        -2.9,
+        0.12,
+        -0.3
+       ]
+      },
+      {
+       "t": 4.5,
+       "position": [
+        -0.3,
+        0.12,
+        -0.3
+       ],
+       "smooth": false
+      }
+     ],
+     "actions": [
+      {
+       "t": 0,
+       "do": "run",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   }
+  },
+  {
+   "say": "You only need milk and eggs. But then you walk past the bakery.",
+   "subtitle": "You only need *milk and eggs*. But then you walk past the *bakery*.",
+   "setting": "supermarket",
+   "lighting": "store",
+   "big_text": {
+    "kind": "label",
+    "text": "THE PLAN",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "people": [
+    {
+     "id": "Sam",
+     "position": [
+      -1.5,
+      0,
+      0.25
+     ],
+     "facing": 1,
+     "moves": [
+      {
+       "t": 0,
+       "position": [
+        -1.5,
+        0,
+        0.25
+       ]
+      },
+      {
+       "t": 4.6,
+       "position": [
+        0.9,
+        0,
+        0.25
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "t": 0,
+       "do": "push_cart",
+       "hold": "cart",
+       "face": "blank"
+      }
+     ]
+    },
+    {
+     "id": "Mia",
+     "position": [
+      -2.7,
+      0,
+      0.3
+     ],
+     "facing": 1,
+     "moves": [
+      {
+       "t": 0,
+       "position": [
+        -2.7,
+        0,
+        0.3
+       ]
+      },
+      {
+       "t": 4.6,
+       "position": [
+        -0.3,
+        0,
+        0.3
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "t": 0,
+       "do": "walk",
+       "hold": "basket",
+       "face": "blank"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Suddenly, that donut looks like the best idea of your life.",
+   "subtitle": "Suddenly, that *donut* looks like the best idea of your life.",
+   "setting": "supermarket",
+   "lighting": "store",
+   "big_text": {
+    "kind": "label",
+    "text": "DONUT!",
+    "t0": 0.1,
+    "t1": 2.6
+   },
+   "people": [
+    {
+     "id": "Sam",
+     "position": [
+      0.2,
+      0,
+      0.25
+     ],
+     "facing": 1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "startle",
+       "face": "scared",
+       "symbol": "!"
+      },
+      {
+       "t": 1.6,
+       "do": "stand",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "id": "Mia",
+     "position": [
+      1.5,
+      0,
+      0.3
+     ],
+     "facing": -1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "laugh",
+       "face": "smirk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "angle": [
+     4,
+     -4
+    ],
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   }
+  },
+  {
+   "say": "Studies suggest hungry shoppers tend to buy more, especially snacks and sweets.",
+   "subtitle": "*Studies suggest* hungry shoppers tend to buy more, especially snacks and sweets.",
+   "setting": "supermarket",
+   "lighting": "store",
+   "big_text": {
+    "kind": "label",
+    "text": "BUY MORE",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "people": [
+    {
+     "id": "Sam",
+     "position": [
+      -1.1,
+      0,
+      0.25
+     ],
+     "facing": 1,
+     "moves": [
+      {
+       "t": 0,
+       "position": [
+        -1.1,
+        0,
+        0.25
+       ]
+      },
+      {
+       "t": 5.0,
+       "position": [
+        0.1,
+        0,
+        0.25
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "t": 0,
+       "do": "push_cart",
+       "hold": "cart",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "id": "Mia",
+     "position": [
+      1.0,
+      0,
+      0.2
+     ],
+     "facing": -1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "point",
+       "face": "smirk"
+      },
+      {
+       "t": 3.0,
+       "do": "talk",
+       "face": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "angle": [
+     -5,
+     3
+    ]
+   }
+  },
+  {
+   "say": "Your brain just wants quick energy, and snacks look like the fastest fix.",
+   "setting": "classroom",
+   "lighting": "day",
+   "board_text": "HUNGRY\nBRAIN =\nSNACKS",
+   "big_text": {
+    "kind": "label",
+    "text": "WHY?",
+    "t0": 0.1,
+    "t1": 2.8
+   },
+   "people": [
+    {
+     "id": "Mia",
+     "position": [
+      -0.9,
+      0,
+      -1.1
+     ],
+     "facing": 1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "talk",
+       "face": "happy"
+      },
+      {
+       "t": 3.0,
+       "do": "point",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "id": "Sam",
+     "position": [
+      0.9,
+      0,
+      -0.5
+     ],
+     "facing": -1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "listen",
+       "face": "deadpan"
+      },
+      {
+       "t": 3.8,
+       "do": "nod",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "angle": [
+     0,
+     6
+    ]
+   }
+  },
+  {
+   "say": "So eat a small snack before you go.",
+   "subtitle": "So *eat a small snack* before you go.",
+   "setting": "park",
+   "lighting": "sunny",
+   "big_text": {
+    "kind": "label",
+    "text": "EAT FIRST",
+    "t0": 0.1,
+    "t1": 2.4
+   },
+   "people": [
+    {
+     "id": "Sam",
+     "position": [
+      0.5,
+      0,
+      0.2
+     ],
+     "facing": 1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "eat",
+       "hold": "apple",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "id": "Mia",
+     "position": [
+      -0.9,
+      0,
+      0.2
+     ],
+     "facing": 1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "nod",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "angle": [
+     -5,
+     5
+    ]
+   }
+  },
+  {
+   "say": "And write a short list, then stick to it.",
+   "subtitle": "And write a *short list*, then *stick to it*.",
+   "setting": "office",
+   "lighting": "day",
+   "big_text": {
+    "kind": "label",
+    "text": "MAKE A LIST",
+    "t0": 0.1,
+    "t1": 2.6
+   },
+   "people": [
+    {
+     "id": "Sam",
+     "position": "desk",
+     "facing": 1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "type",
+       "face": "blank"
+      },
+      {
+       "t": 2.4,
+       "do": "type",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "id": "Mia",
+     "position": {
+      "anchor": "in_front_of_desk",
+      "offset": [
+       0,
+       0,
+       -0.45
+      ]
+     },
+     "facing": -1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "talk",
+       "face": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "angle": [
+     6,
+     -4
+    ]
+   }
+  },
+  {
+   "say": "Try it this week, and tell us what happens!",
+   "subtitle": "*Try it this week*, and tell us what happens!",
+   "setting": "park",
+   "lighting": "sunny",
+   "big_text": {
+    "kind": "label",
+    "text": "TRY IT!",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "people": [
+    {
+     "id": "Sam",
+     "position": [
+      -0.7,
+      0,
+      0.2
+     ],
+     "facing": 1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "wave",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "id": "Mia",
+     "position": [
+      0.7,
+      0,
+      0.2
+     ],
+     "facing": -1,
+     "actions": [
+      {
+       "t": 0,
+       "do": "wave",
+       "face": "laughing"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "angle": [
+     -3,
+     3
+    ],
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   }
+  }
+ ]
+}

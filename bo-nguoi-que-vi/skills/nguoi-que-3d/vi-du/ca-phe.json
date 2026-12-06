@@ -1,0 +1,702 @@
+{
+ "ten": "Chuyện gì xảy ra nếu bạn uống 3 ly cà phê mỗi ngày",
+ "ngon_ngu": "vi",
+ "nhac": {
+  "kieu": "vui",
+  "bpm": 100
+ },
+ "dan_nhan_vat": {
+  "Nam": {
+   "ao": {
+    "mau": "#d94f4f",
+    "chi_tiet": [
+     "co",
+     "logo"
+    ],
+    "ten": "NAM"
+   },
+   "phu_kien": [
+    "mu_luoi_trai",
+    "kinh"
+   ]
+  },
+  "Lan": {
+   "ao": {
+    "mau": "#f2b134",
+    "chi_tiet": [
+     "the_ten"
+    ],
+    "ten": "LAN"
+   },
+   "phu_kien": [
+    "toc",
+    "no"
+   ]
+  }
+ },
+ "canh": [
+  {
+   "cau": "Chuyện gì xảy ra nếu bạn uống ba ly cà phê mỗi ngày?",
+   "phu_de": "Chuyện gì xảy ra nếu bạn uống *3 ly cà phê* mỗi ngày?",
+   "boi_canh": "bep",
+   "anh_sang": "binh_minh",
+   "chu_lon": {
+    "kieu": "hook",
+    "noi_dung": "3 LY CÀ PHÊ\nMỖI NGÀY?",
+    "t0": 0,
+    "t1": 3.6
+   },
+   "nhan_vat": [
+    {
+     "id": "Nam",
+     "vi_tri": [
+      2.0,
+      0,
+      -1.1
+     ],
+     "huong": -1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "uong",
+       "vat_cam": "coc",
+       "bieu_cam": "cuoi_deu"
+      }
+     ]
+    },
+    {
+     "id": "Lan",
+     "vi_tri": [
+      0.6,
+      0,
+      -0.9
+     ],
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "lang_nghe",
+       "bieu_cam": "mo_to",
+       "bieu_tuong": "?"
+      },
+      {
+       "t": 2.2,
+       "kieu": "lang_nghe",
+       "bieu_cam": "mo_to",
+       "bieu_tuong": null
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "goc": [
+     -4,
+     4
+    ],
+    "zoom": [
+     1.0,
+     1.08
+    ]
+   }
+  },
+  {
+   "cau": "Ly đầu tiên vào buổi sáng, bạn tỉnh táo và làm việc như một cỗ máy.",
+   "phu_de": "*Ly đầu tiên* vào buổi sáng, bạn tỉnh táo và làm việc như một cỗ máy.",
+   "boi_canh": "van_phong",
+   "anh_sang": "ngay",
+   "chu_lon": {
+    "kieu": "nhan",
+    "noi_dung": "LY 1",
+    "t0": 0.1,
+    "t1": 3.2
+   },
+   "nhan_vat": [
+    {
+     "id": "Nam",
+     "vi_tri": "ban_lam_viec",
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "ngoi_go",
+       "bieu_cam": "ngo"
+      },
+      {
+       "t": 3.6,
+       "kieu": "ngoi_go",
+       "bieu_cam": "vui"
+      }
+     ]
+    },
+    {
+     "id": "Lan",
+     "vi_tri": {
+      "neo": "canh_ke_sach",
+      "dich": [
+       -0.2,
+       0,
+       0.6
+      ]
+     },
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "dua_vat",
+       "vat_cam": "coc",
+       "bieu_cam": "vui"
+      },
+      {
+       "t": 3.0,
+       "kieu": "gio_tay",
+       "bieu_cam": "vui"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "goc": [
+     8,
+     -4
+    ],
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   }
+  },
+  {
+   "cau": "Cà phê chặn tín hiệu buồn ngủ trong não, nên cơn mệt tạm thời biến mất.",
+   "boi_canh": "lop_hoc",
+   "anh_sang": "ngay",
+   "bang_chu": "CÀ PHÊ\nCHẶN\nBUỒN NGỦ",
+   "chu_lon": {
+    "kieu": "nhan",
+    "noi_dung": "VÌ SAO?",
+    "t0": 0.1,
+    "t1": 2.8
+   },
+   "nhan_vat": [
+    {
+     "id": "Lan",
+     "vi_tri": [
+      -0.9,
+      0,
+      -1.1
+     ],
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "noi",
+       "bieu_cam": "vui"
+      },
+      {
+       "t": 2.4,
+       "kieu": "chi",
+       "bieu_cam": "vui"
+      }
+     ]
+    },
+    {
+     "id": "Nam",
+     "vi_tri": [
+      0.9,
+      0,
+      -0.5
+     ],
+     "huong": -1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "lang_nghe",
+       "bieu_cam": "lanh"
+      },
+      {
+       "t": 3.4,
+       "kieu": "gat_dau",
+       "bieu_cam": "vui"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "goc": [
+     0,
+     6
+    ]
+   }
+  },
+  {
+   "cau": "Sang ly thứ hai, tim đập nhanh hơn một chút, và tay bắt đầu run nhẹ.",
+   "phu_de": "Sang *ly thứ hai*, tim đập nhanh hơn một chút, và tay bắt đầu run nhẹ.",
+   "boi_canh": "cong_vien",
+   "anh_sang": "troi_xanh",
+   "chu_lon": {
+    "kieu": "nhan",
+    "noi_dung": "LY 2",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "nhan_vat": [
+    {
+     "id": "Nam",
+     "vi_tri": [
+      0.5,
+      0,
+      0.2
+     ],
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "uong",
+       "vat_cam": "coc",
+       "bieu_cam": "ngo"
+      },
+      {
+       "t": 2.4,
+       "kieu": "giat_minh",
+       "vat_cam": "coc",
+       "bieu_cam": "hoang",
+       "bieu_tuong": "!"
+      }
+     ]
+    },
+    {
+     "id": "Lan",
+     "vi_tri": [
+      -0.9,
+      0,
+      0.2
+     ],
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "lang_nghe",
+       "bieu_cam": "ngo"
+      },
+      {
+       "t": 3.2,
+       "kieu": "cuoi",
+       "bieu_cam": "cuoi"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "goc": [
+     -5,
+     5
+    ]
+   }
+  },
+  {
+   "cau": "Đến ly thứ ba, bạn ghé siêu thị và mua thêm cả một túi cà phê.",
+   "phu_de": "Đến *ly thứ ba*, bạn ghé siêu thị và mua thêm cả một túi cà phê.",
+   "boi_canh": "sieu_thi",
+   "anh_sang": "sieu_thi",
+   "chu_lon": {
+    "kieu": "nhan",
+    "noi_dung": "LY 3",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "nhan_vat": [
+    {
+     "id": "Nam",
+     "vi_tri": [
+      -1.5,
+      0,
+      0.25
+     ],
+     "huong": 1,
+     "di_chuyen": [
+      {
+       "t": 0,
+       "vi_tri": [
+        -1.5,
+        0,
+        0.25
+       ]
+      },
+      {
+       "t": 5.0,
+       "vi_tri": [
+        0.9,
+        0,
+        0.25
+       ]
+      }
+     ],
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "day_xe",
+       "vat_cam": "xe",
+       "bieu_cam": "vui"
+      }
+     ]
+    },
+    {
+     "id": "Lan",
+     "vi_tri": [
+      -2.7,
+      0,
+      0.3
+     ],
+     "huong": 1,
+     "di_chuyen": [
+      {
+       "t": 0,
+       "vi_tri": [
+        -2.7,
+        0,
+        0.3
+       ]
+      },
+      {
+       "t": 5.0,
+       "vi_tri": [
+        -0.3,
+        0,
+        0.3
+       ]
+      }
+     ],
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "di",
+       "vat_cam": "gio",
+       "bieu_cam": "ngo"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   }
+  },
+  {
+   "cau": "Tối đến, cà phê vẫn còn trong người, mắt bạn mở thao láo.",
+   "phu_de": "Tối đến, *cà phê vẫn còn trong người*, mắt bạn mở thao láo.",
+   "boi_canh": "dem_ngoai_troi",
+   "anh_sang": "dem_trang",
+   "chu_lon": {
+    "kieu": "nhan",
+    "noi_dung": "BAN ĐÊM",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "nhan_vat": [
+    {
+     "id": "Nam",
+     "vi_tri": [
+      -0.95,
+      0.12,
+      -0.45
+     ],
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "ngoi",
+       "bieu_cam": "mo_to",
+       "bieu_tuong": "?"
+      }
+     ]
+    },
+    {
+     "id": "Lan",
+     "vi_tri": [
+      0.95,
+      0.12,
+      -0.45
+     ],
+     "huong": -1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "ngoi",
+       "bieu_cam": "nham",
+       "bieu_tuong": "Zzz"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "goc": [
+     -6,
+     6
+    ]
+   }
+  },
+  {
+   "cau": "Nửa đêm, bạn trằn trọc, đếm cừu mà vẫn không ngủ nổi.",
+   "phu_de": "*Nửa đêm*, bạn trằn trọc, đếm cừu mà vẫn không ngủ nổi.",
+   "boi_canh": "phong_ngu",
+   "anh_sang": "dem_xanh",
+   "den_tat": 1.2,
+   "chu_lon": {
+    "kieu": "nhan",
+    "noi_dung": "KHÔNG NGỦ ĐƯỢC",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "nhan_vat": [
+    {
+     "id": "Nam",
+     "vi_tri": "tren_giuong",
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "nam",
+       "bieu_cam": "mo_to",
+       "bieu_tuong": "?"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "goc": [
+     0,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "can": 1.3
+   }
+  },
+  {
+   "cau": "Tin vui là ba ly mỗi ngày thường vẫn nằm trong mức an toàn với người lớn khoẻ mạnh.",
+   "phu_de": "*Tin vui* là *3 ly* mỗi ngày thường vẫn nằm trong mức an toàn với người lớn khoẻ mạnh.",
+   "boi_canh": "bep",
+   "anh_sang": "binh_minh",
+   "chu_lon": {
+    "kieu": "nhan",
+    "noi_dung": "TIN VUI",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "nhan_vat": [
+    {
+     "id": "Lan",
+     "vi_tri": [
+      1.7,
+      0,
+      -0.8
+     ],
+     "huong": -1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "noi",
+       "bieu_cam": "vui"
+      }
+     ]
+    },
+    {
+     "id": "Nam",
+     "vi_tri": [
+      0.3,
+      0,
+      -0.75
+     ],
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "lang_nghe",
+       "vat_cam": "coc",
+       "bieu_cam": "lanh"
+      },
+      {
+       "t": 2.5,
+       "kieu": "gat_dau",
+       "bieu_cam": "cuoi_deu"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "goc": [
+     5,
+     -3
+    ]
+   }
+  },
+  {
+   "cau": "Nhưng đừng uống sau buổi chiều, kẻo đêm đến bạn lại thức trắng.",
+   "phu_de": "Nhưng *đừng uống sau buổi chiều*, kẻo đêm đến bạn lại thức trắng.",
+   "boi_canh": "phong_ngu",
+   "anh_sang": "hoang_hon",
+   "gio": 17,
+   "chu_lon": {
+    "kieu": "nhan",
+    "noi_dung": "ĐỪNG QUÊN",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "nhan_vat": [
+    {
+     "id": "Lan",
+     "vi_tri": [
+      -0.1,
+      0,
+      0.35
+     ],
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "chi",
+       "bieu_cam": "cuoi_deu"
+      }
+     ]
+    },
+    {
+     "id": "Nam",
+     "vi_tri": [
+      1.3,
+      0,
+      0.35
+     ],
+     "huong": -1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "lac_dau",
+       "bieu_cam": "met"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "goc": [
+     -4,
+     4
+    ]
+   }
+  },
+  {
+   "cau": "Mang thai, mất ngủ hay có bệnh tim thì nên hỏi bác sĩ trước nhé.",
+   "phu_de": "Mang thai, mất ngủ hay có bệnh tim thì nên *hỏi bác sĩ* trước nhé.",
+   "boi_canh": "van_phong",
+   "anh_sang": "ngay",
+   "chu_lon": {
+    "kieu": "nhan",
+    "noi_dung": "HỎI BÁC SĨ",
+    "t0": 0.1,
+    "t1": 3.0
+   },
+   "nhan_vat": [
+    {
+     "id": "Lan",
+     "vi_tri": {
+      "neo": "truoc_ban",
+      "dich": [
+       0,
+       0,
+       -0.45
+      ]
+     },
+     "huong": -1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "noi",
+       "bieu_cam": "ngo"
+      }
+     ]
+    },
+    {
+     "id": "Nam",
+     "vi_tri": "ban_lam_viec",
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "ngoi_noi",
+       "bieu_cam": "ngo"
+      },
+      {
+       "t": 2.5,
+       "kieu": "ngoi",
+       "bieu_cam": "vui"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "goc": [
+     6,
+     -4
+    ]
+   }
+  },
+  {
+   "cau": "Còn bạn, mỗi ngày uống mấy ly? Bình luận cho mình biết nhé!",
+   "phu_de": "Còn bạn, mỗi ngày uống *mấy ly*? Bình luận cho mình biết nhé!",
+   "boi_canh": "cong_vien",
+   "anh_sang": "troi_xanh",
+   "chu_lon": {
+    "kieu": "nhan",
+    "noi_dung": "BẠN UỐNG MẤY LY?",
+    "t0": 0.1,
+    "t1": 3.4
+   },
+   "nhan_vat": [
+    {
+     "id": "Nam",
+     "vi_tri": [
+      -0.7,
+      0,
+      0.2
+     ],
+     "huong": 1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "gio_tay",
+       "bieu_cam": "vui"
+      }
+     ]
+    },
+    {
+     "id": "Lan",
+     "vi_tri": [
+      0.7,
+      0,
+      0.2
+     ],
+     "huong": -1,
+     "hanh_dong": [
+      {
+       "t": 0,
+       "kieu": "gio_tay",
+       "bieu_cam": "cuoi"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "goc": [
+     -3,
+     3
+    ],
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   }
+  }
+ ]
+}

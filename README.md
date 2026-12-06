@@ -106,6 +106,26 @@ Cài thủ công (máy đã có Python 3.10+ và ffmpeg):
 
 Đọc `README.md` trong từng thư mục để biết mười skill và luồng làm việc.
 
+### Skill làm video người que 3D (Antigravity, Claude Code, Codex)
+
+Một skill, hai bản (Việt, Anh): AI viết lời và một file JSON kịch bản, máy dựng video dọc 1080x1920 kiểu người que trong bối cảnh 3D (lớp học, công viên, siêu thị, cắm trại ban đêm, phòng ngủ, văn phòng, bếp, đường phố) có giọng, phụ đề khớp từng từ, nhạc nền nhẹ. Chạy trên máy bạn bằng Chrome và ffmpeg: không tốn credit, không hình mờ, không gửi video đi đâu.
+
+**Cài một dòng (bản 1)**: tự lấy Python 3.12, thư viện, ffmpeg riêng vào `~/.nguoi-que` (và một Chromium riêng nếu máy chưa có Chrome hoặc Edge), không cần quyền quản trị, mặc định chỉ cài cho Antigravity, KHÔNG đè skill cùng tên đã có (gặp thì dừng, in dòng lệnh để bạn tự quyết). Mã nguồn bộ cài ở [`cai/`](cai/).
+
+| | Mac (Terminal) | Windows (PowerShell) |
+|---|---|---|
+| Tiếng Việt | `curl -fsSL https://minhdigital.com/cai/nguoi-que-3d.sh \| bash` | `irm https://minhdigital.com/cai/nguoi-que-3d.ps1 \| iex` |
+| English | `curl -fsSL https://minhdigital.com/cai/stickman-3d.sh \| bash` | `irm https://minhdigital.com/cai/stickman-3d.ps1 \| iex` |
+
+Cài thủ công (máy đã có Python 3.10+ và ffmpeg):
+
+| Thư mục | Ngôn ngữ | Cài |
+|---|---|---|
+| [`bo-nguoi-que-vi/`](bo-nguoi-que-vi/) | Tiếng Việt | `python3 bo-nguoi-que-vi/cai-dat.py --chi claude` (Windows: `py -3 bo-nguoi-que-vi\cai-dat.py --chi claude`; bỏ `--chi ...` để cài cho Antigravity) |
+| [`bo-nguoi-que-en/`](bo-nguoi-que-en/) | English | `python3 bo-nguoi-que-en/cai-dat.py --only claude` |
+
+Giọng đọc: tự thu giọng mình là cách an toàn nhất; OmniVoice miễn phí nhưng trọng số model là CC-BY-NC (chỉ phi thương mại). Đọc `README.md` trong từng thư mục.
+
 ### SEO và website
 
 | Skill | Tên | Làm gì | Cần thêm |
@@ -142,6 +162,7 @@ Cài thủ công (máy đã có Python 3.10+ và ffmpeg):
 
 ## Thay đổi
 
+- **07/12/2026, thêm skill làm video người que 3D bản 1.1** (`bo-nguoi-que-vi/`, `bo-nguoi-que-en/`): một skill cho Antigravity, Claude Code, Codex; AI viết lời và một file JSON kịch bản, máy dựng video dọc 1080x1920 kiểu nhân vật đầu tròn to áo màu, tay chân que, trong 8 bối cảnh 3D, có giọng, phụ đề khớp từng từ và nhạc nền, chạy trên máy bạn bằng Chrome và ffmpeg. Cài bằng một dòng (Mac `curl ... | bash`, Windows `irm ... | iex`) vào `~/.nguoi-que`, không cần quyền quản trị, không đè skill cùng tên. Bộ cài Windows mới kiểm cú pháp, chưa chạy trên máy Windows nào. Giọng OmniVoice chỉ phi thương mại.
 - **04/12/2026, bộ dựng video v3 lên bản 8**: video thứ hai trong cùng dự án không còn lấy nhầm giọng của video trước (câu có lời đổi được cất sang `giong/cu-<giờ>/` rồi tạo lại, mỗi câu còn một bản theo lời ở `giong/theo-loi/`, thiếu giọng đúng thì dừng và báo); câu lệnh Flow bỏ chữ "9:16" (Flow từng vẽ chữ này lên hình); nói rõ hình mờ Flow (cả gói Pro vẫn có, chỉ gói Ultra 20x không); người dẫn tự động: ghi `"bo"` là tự chèn cảnh sản phẩm của bộ đó, chế độ ảnh tĩnh chỉ dùng ảnh nhân vật mới nhất.
 - **03/12/2026, bộ dựng video v3 lên bản 7**: câu lệnh Google Flow cho người dẫn ảo (loại 3, 4) giữ miệng khép chắc hơn (im lặng suốt clip, môi khép nhẹ, không nói, không mở miệng); đăng nhập Colab không còn ngồi chờ gõ mã trong cửa sổ lệnh của AI: AI chỉ in link, người dùng dán mã vào chat; muốn tự gõ mã trong Terminal/PowerShell thì thêm `--hoi-ma` (bản Anh `--ask-code`).
 - **02/12/2026, bộ dựng video v3 lên bản 6**: cài bằng đúng một dòng (Mac `curl ... | bash`, Windows `irm ... | iex`), tự lấy Python 3.12 (qua uv) và ffmpeg 9.1 bản tĩnh (kiểm sha256) vào `~/.edit-ai`, không cần quyền quản trị, chạy lại an toàn; mọi script dùng ffmpeg trong `~/.edit-ai/bin` trước; thêm giọng OmniVoice trên GPU Colab miễn phí bằng công cụ dòng lệnh Colab chính chủ (`--che-do colab`) và dùng file giọng có sẵn (`--che-do co-san`).
@@ -181,3 +202,5 @@ Install: copy a folder from `skills/` into `~/.claude/skills/` (Windows: `%USERP
 Every skill in this repo is free and complete; there is no paid tier. The repo also holds two self-contained video packs (`bo-video-v3-vi/` in Vietnamese, `bo-video-v3-en/` in English). Each ships its own installer (`cai-dat.py`), fonts and ten skills for Antigravity, Claude Code and Codex; the easiest install is one line that brings its own Python and ffmpeg (Mac: `curl -fsSL https://minhdigital.com/cai/edit-videos.sh | bash`; Windows PowerShell: `irm https://minhdigital.com/cai/edit-videos.ps1 | iex`; source in `cai/`), or by hand with `python3 bo-video-v3-en/cai-dat.py --only claude`. The voice-over: record it yourself, your own voice made with OmniVoice on a free Google Colab GPU (Google's official Colab CLI) or on your computer, ready-made voice files, or Gemini (needs a Google AI Studio key from a project with no billing).
 
 Changelog (1 Dec 2026): video pack v3 is now version 5. It fixes three repeated faults and the checker catches them: a stray `*` burned into on-screen text, clips from the wrong topic (set) slipping into a video, and the same piece of a clip used twice; white text over a bright picture now gets a dark band. The checker has 18 checks (13 before).
+
+Changelog (7 Dec 2026): new stickman 3D video skill, version 1.1 (`bo-nguoi-que-vi/` in Vietnamese, `bo-nguoi-que-en/` in English; the skill is called `stickman-3d` in the English pack). The AI writes the script and one JSON file, the machine renders a vertical 1080x1920 MP4 with voice, word-accurate subtitles and music on your own computer with Chrome and ffmpeg: no credits, no watermark. One-line install into `~/.nguoi-que` (Mac: `curl -fsSL https://minhdigital.com/cai/stickman-3d.sh | bash`; Windows PowerShell: `irm https://minhdigital.com/cai/stickman-3d.ps1 | iex`; source in `cai/`). The Windows installer was only syntax-checked, not run on a Windows computer. The OmniVoice voice is non-commercial only.

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Stickman 3D</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face{font-family:"BeVietnamPro";font-weight:900;src:url("font/BeVietnamPro-Black.ttf")}
+  @font-face{font-family:"BeVietnamPro";font-weight:700;src:url("font/BeVietnamPro-Bold.ttf")}
+  @font-face{font-family:"BeVietnamPro";font-weight:400;src:url("font/BeVietnamPro-Regular.ttf")}
+  html,body{margin:0;padding:0;background:#000;overflow:hidden}
+  /* khung 1080x1920: cảnh 3D chiếm 1480 px phía trên, dải phụ đề 440 px phía dưới => phụ đề không bao giờ đè lên nhân vật */
+  #kho{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"BeVietnamPro","Helvetica Neue",Arial,"Segoe UI",sans-serif;background:#111}
+  canvas#c3d{position:absolute;left:0;top:0;width:1080px;height:1480px;display:block}
+  #vig{position:absolute;left:0;top:0;width:1080px;height:1480px;pointer-events:none;z-index:2;background:radial-gradient(ellipse 78% 62% at 50% 46%,rgba(0,0,0,0) 55%,rgba(24,10,34,.30) 100%)}
+  #luc{position:absolute;left:0;top:0;width:1080px;height:1480px;pointer-events:none;z-index:1;mix-blend-mode:soft-light}
+  #dai{position:absolute;left:0;top:1480px;width:1080px;height:440px;background:#1a1426;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+  #dai::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;background:#ffe14a}
+  #tien{position:absolute;left:0;top:0;height:8px;width:0;background:#ff9b2f}
+  #phude{position:absolute;left:40px;right:40px;top:22px;bottom:14px;display:flex;align-items:center;justify-content:center;text-align:center;
+         color:#fff;font-weight:900;text-transform:uppercase;font-size:76px;line-height:1.22;letter-spacing:.5px;white-space:pre-line;
+         text-shadow:0 4px 0 rgba(0,0,0,.45)}
+  #phude span{text-wrap:balance}
+  #phude b{color:#ffe14a;font-weight:900}
+  .chu{position:absolute;left:0;width:1080px;text-align:center;color:#fff;font-weight:900;text-transform:uppercase;
+       paint-order:stroke fill;-webkit-text-stroke:16px #111;letter-spacing:1px;pointer-events:none;
+       transform-origin:50% 50%;box-sizing:border-box;padding:0 54px;white-space:pre-line;z-index:3}
+  #hook{top:70px;font-size:138px;line-height:1.02;color:#ffe14a}
+  #nhan{top:80px;font-size:120px;line-height:1.02;color:#ffe14a}
+  #dip{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#000;opacity:0;pointer-events:none;z-index:9}
+</style>
+</head>
+<body>
+<div id="kho">
+  <canvas id="c3d" width="1080" height="1480"></canvas>
+  <div id="luc"></div>
+  <div id="vig"></div>
+  <div id="hook" class="chu" style="display:none"></div>
+  <div id="nhan" class="chu" style="display:none"></div>
+  <div id="dai"><div id="tien"></div><div id="phude" style="display:none"></div></div>
+  <div id="dip"></div>
+</div>
+<script type="module" src="nguoi-que.js"></script>
+</body>
+</html>
