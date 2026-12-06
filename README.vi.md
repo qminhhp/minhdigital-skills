@@ -191,7 +191,7 @@ Gặp lỗi hoặc có góp ý: mở issue trên GitHub, hoặc liên hệ qua [
 
 ## Giấy phép
 
-Giấy phép: dùng và sửa cho mình, không được bán lại, xem [LICENSE](LICENSE). Bản quyền thuộc tác giả Quang Minh – minhdigital.com.
+Giấy phép: dùng và sửa cho mình, không được bán lại, xem [LICENSE](LICENSE) (bản tiếng Anh là bản chính; bản dịch tiếng Việt ở [LICENSE.vi.md](LICENSE.vi.md)). Bản quyền thuộc tác giả Quang Minh – minhdigital.com.
 
 ---
 

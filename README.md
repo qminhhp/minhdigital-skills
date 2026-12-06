@@ -195,4 +195,4 @@ Found a bug or have a suggestion: open an issue on GitHub, or get in touch throu
 
 ## License
 
-Use and modify for your own work, no resale; see [LICENSE](LICENSE) (written in Vietnamese). Copyright belongs to the author, Quang Minh, minhdigital.com.
+Use and modify for your own work, no resale; see [LICENSE](LICENSE) (the English text is the governing version; Vietnamese translation in [LICENSE.vi.md](LICENSE.vi.md)). Copyright belongs to the author, Quang Minh, minhdigital.com.
