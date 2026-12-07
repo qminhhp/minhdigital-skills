@@ -32,7 +32,7 @@
         "dat_nv": {
           "tu": 4.6,
           "den": 6.6,
-          "ty_le": 0.68
+          "ty_le": 0.4
         }
       },
       "cau": "Bi là một chú robot nhỏ, sống trong căn phòng khách ấm áp. Chiều nào cậu cũng đi qua đây, dừng lại, nhìn quanh, rồi vẫy tay chào bạn.",
@@ -96,7 +96,7 @@
       "cau": "Nhưng hôm nay, thứ ánh sáng màu cam ngoài cửa sổ làm cậu tò mò.",
       "camera": {
         "kieu": "day_vao",
-        "khoang_cach": 2.6,
+        "khoang_cach": 3.0,
         "day_vao": 0.5
       },
       "nhan_vat": [
@@ -178,12 +178,12 @@
       "camera": {
         "kieu": "co_dinh",
         "pos": [
-          -0.2,
+          -0.15,
           1.1,
-          3.9
+          4.8
         ],
         "nhin": [
-          -0.2,
+          -0.15,
           0.7,
           0
         ]
@@ -192,7 +192,7 @@
         {
           "id": "bi",
           "vi_tri": [
-            -2.2,
+            -1.0,
             0,
             0.4
           ],
@@ -244,13 +244,13 @@
       "cau": "Mặt trời chìm xuống, cả bầu trời đỏ rực như một chiếc đèn khổng lồ.",
       "camera": {
         "kieu": "quy_dao",
-        "khoang_cach": 3.4,
+        "khoang_cach": 4.6,
         "goc": [
           -20,
           20
         ],
         "tam": [
-          0.2,
+          0.35,
           0,
           0.3
         ]
@@ -298,12 +298,12 @@
       "camera": {
         "kieu": "co_dinh",
         "pos": [
-          0.4,
+          0.8,
           1.2,
-          5.4
+          6.9
         ],
         "nhin": [
-          0.4,
+          0.8,
           0.8,
           0
         ]

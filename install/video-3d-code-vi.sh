@@ -18,9 +18,9 @@ main() {
 set -u
 NGON="vi"
 SLUG="video-3d-code-vi"
-PHIEN="1.1"
-ZIP_URL="https://minhdigital.com/wp-content/uploads/gifts/video-3d-code-vi-v1.1.zip"
-ZIP_SHA="016515f2587ed49e0dae7da851dbd15a503fb10f1d4b98bbbdf872ee6a81893c"
+PHIEN="1.1.1"
+ZIP_URL="https://minhdigital.com/wp-content/uploads/gifts/video-3d-code-vi-v1.1.1.zip"
+ZIP_SHA="df228333e5d4147304bcae9d130fabadb149548fbe63003e3af94fa686cb12dc"
 URL_SH="https://minhdigital.com/install/video-3d-code-vi.sh"
 UV_VER="0.13.8"
 UV_SHA_ARM="6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558"

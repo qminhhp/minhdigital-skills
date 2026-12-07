@@ -15,7 +15,9 @@ from chung import _
 
 CAT_MEP = 0.03       # phần hộp người vượt ra ngoài khung (theo bề ngang/bề cao) coi là bị cắt
 CAT_MEP_DUOI = 0.15  # mép dưới: ảnh cận cố ý cắt chân nên cho rộng hơn
-DE_THAN = 0.10       # phụ đề phủ quá phần này của hộp bao người
+CAT_KEO_DAI = 1.5    # giây: cắt mép ngắn hơn thế coi là đang đi vào/ra khung
+CHAN_BO = 0.35       # phần dưới của hộp người coi là chân, không tính vào chỗ phụ đề đè
+DE_THAN = 0.10       # phụ đề phủ quá phần này của đầu + thân + tay
 DE_DAU = 0.05        # ...hoặc quá phần này của hộp đầu
 
 
@@ -34,7 +36,10 @@ def soat(tam, thong, fps=30):
     loi, mau = [], []
     n_mat, n_ok = 0, 0
     n_cat, n_de = 0, 0
+    cat_ung = []          # (nhân vật, số thứ tự mốc, giây, lỗi): chỉ giữ khi cắt kéo dài, xem bên dưới
+    nmoc = -1
     for r in thong:
+        nmoc += 1
         t = r["t"]
         i = int(round(t * fps))
         f = tam / ("f%05d.jpg" % i)
@@ -52,7 +57,7 @@ def soat(tam, thong, fps=30):
             if x1 > x0 and y1 > y0:
                 dau_trang = float(trang[y0:y1, x0:x1].mean())
         mat = r["mat"][0] if r.get("mat") else None
-        mau.append({"t": t, "trang_ca_khung": round(tong_trang, 4), "trang_trong_dau": None if dau_trang is None else round(dau_trang, 4), "mat_huong_may": None if mat is None else round(mat, 2), "do_lech_chuan": round(sd, 1), "cao_nhan_vat": [round(c, 2) for c in r.get("cao_nv", [])], "chuyen_canh": round(r.get("dip") or 0, 2)})
+        mau.append({"t": t, "trang_ca_khung": round(tong_trang, 4), "trang_trong_dau": None if dau_trang is None else round(dau_trang, 4), "mat_huong_may": None if mat is None else round(mat, 2), "do_lech_chuan": round(sd, 1), "cao_nhan_vat": [round(c, 2) for c in r.get("cao_nv", [])], "hop_nguoi_px": [[round(v) for v in b] for b in (r.get("hop_nv") or [])], "chuyen_canh": round(r.get("dip") or 0, 2)})
         if tong_trang > 0.02:
             loi.append({"giay": t, "loai": "chay_sang", "noi_dung": _("Vùng cháy sáng trắng chiếm %.1f%% khung.", "Blown-out white covers %.1f%% of the frame.") % (tong_trang * 100)})
         if dau_trang is not None and dau_trang > 0.12:
@@ -65,20 +70,23 @@ def soat(tam, thong, fps=30):
             if toi:
                 break
             bw_, bh_ = max(1.0, bx[2] - bx[0]), max(1.0, bx[3] - bx[1])
+            tx, ty = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
+            if not (0.0 <= tx <= kw and 0.0 <= ty <= kh):     # tâm người nằm ngoài khung: đang đi vào/ra (hoặc không nằm trong cảnh quay), không phải bị cắt
+                continue
             cat = {"trai": max(0.0, -bx[0]) / bw_, "phai": max(0.0, bx[2] - kw) / bw_, "tren": max(0.0, -bx[1]) / bh_, "duoi": max(0.0, bx[3] - kh) / bh_}
             xau = [c for c, v in cat.items() if v > (CAT_MEP_DUOI if c == "duoi" else CAT_MEP)]
             if mau:
                 mau[-1].setdefault("cat_mep", []).append({c: round(v, 3) for c, v in cat.items()})
             if xau:
-                n_cat += 1
                 ten = {"trai": _("trái", "left"), "phai": _("phải", "right"), "tren": _("trên", "top"), "duoi": _("dưới", "bottom")}
-                loi.append({"giay": t, "loai": "nhan_vat_cat_mep", "noi_dung": _("Nhân vật %d bị cắt ở mép %s khung (%s). Nếu không cố ý (đi vào/ra khung, ảnh cận) thì lùi máy hoặc dời nhân vật vào trong.",
+                cat_ung.append((k, nmoc, t, {"giay": t, "loai": "nhan_vat_cat_mep", "noi_dung": _("Nhân vật %d bị cắt ở mép %s khung (%s). Nếu không cố ý (đi vào/ra khung, ảnh cận) thì lùi máy hoặc dời nhân vật vào trong.",
                                                                               "Character %d is cut off at the %s edge of the frame (%s). If it is not on purpose (walking in/out, a close-up) move the camera back or the character inward.") % (
-                    k + 1, "/".join(ten[c] for c in xau), ", ".join("%s %.0f%%" % (ten[c], cat[c] * 100) for c in xau))})
+                    k + 1, "/".join(ten[c] for c in xau), ", ".join("%s %.0f%%" % (ten[c], cat[c] * 100) for c in xau))}))
             sp = r.get("hop_phude")
             if sp:
-                ov = _giao(bx, sp) / _dien_tich(bx)
-                hd = (r.get("hop_dau") or [None] * (k + 1))[k]
+                than = [bx[0], bx[1], bx[2], bx[1] + (1.0 - CHAN_BO) * (bx[3] - bx[1])]    # đầu + thân + tay: phụ đề che chân thì không tính (cảnh toàn thường đặt phụ đề ngang chân)
+                ov = _giao(than, sp) / _dien_tich(than)
+                hd = ((r.get("hop_dau_chat") or r.get("hop_dau") or [None] * (k + 1)))[k]
                 ovh = (_giao(hd, sp) / _dien_tich(hd)) if hd else 0.0
                 if mau:
                     mau[-1].setdefault("phu_de_de", []).append({"than": round(ov, 3), "dau": round(ovh, 3)})
@@ -90,6 +98,21 @@ def soat(tam, thong, fps=30):
         if t <= 3.0 and mat is not None:
             n_mat += 1
             n_ok += 1 if mat >= 0.5 else 0
+    # nhân vật đi vào/ra khung chỉ bị cắt thoáng qua; cắt thật thì kéo dài: giữ nhóm mốc liền nhau của cùng một nhân vật kéo dài từ CAT_KEO_DAI giây trở lên
+    nhom = {}
+    for k, nm, tg, e in cat_ung:
+        g = nhom.setdefault(k, [])
+        if g and nm - g[-1][-1][0] == 1:
+            g[-1].append((nm, tg, e))
+        else:
+            g.append([(nm, tg, e)])
+    for k, gs in nhom.items():
+        for g in gs:
+            if g[-1][1] - g[0][1] >= CAT_KEO_DAI:
+                for nm, tg, e in g:
+                    n_cat += 1
+                    loi.append(e)
+    loi.sort(key=lambda e: e["giay"])
     if n_mat and n_ok < max(1, int(0.5 * n_mat + 0.5)):
         loi.append({"giay": 0, "loai": "mat_khong_huong_may", "noi_dung": _("Chỉ %d/%d mốc trong 3 giây đầu có mặt nhân vật hướng về máy (cần nhìn thấy mặt để giữ người xem).", "Only %d/%d samples in the first 3 s show the character facing the camera (the face must be visible to keep viewers).") % (n_ok, n_mat)})
     kq = {"mat_huong_may_3s": "%d/%d" % (n_ok, n_mat), "so_moc_cat_mep": n_cat, "so_moc_phu_de_de": n_de, "loi": loi, "mau": mau}

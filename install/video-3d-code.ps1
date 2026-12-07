@@ -18,9 +18,9 @@
 function EditAiMain {
 $NGON = "en"
 $SLUG = "video-3d-code"
-$PHIEN = "1.1"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/video-3d-code-v1.1.zip"
-$ZIP_SHA = "9626118f7171df92bd25ffcd8be0664737ede55ee9d2f92767a18dccdd005a68"
+$PHIEN = "1.1.1"
+$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/video-3d-code-v1.1.1.zip"
+$ZIP_SHA = "2828b6dd7e3ddd25d24a8ec3255e6fd1f45b8a7d9db712fc3038f46335ab7f93"
 $URL_PS1 = "https://minhdigital.com/install/video-3d-code.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"

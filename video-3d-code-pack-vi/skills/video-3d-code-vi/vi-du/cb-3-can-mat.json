@@ -17,7 +17,12 @@
       "anh_sang": "hoang_hon",
       "spec": "spec-blender/scene-spec.json",
       "camera": {
-        "kieu": "khoa"
+        "kieu": "khoa",
+        "dat_nv": {
+          "tu": 2.0,
+          "den": 4.0,
+          "ty_le": 0.42
+        }
       },
       "nhan_vat": [
         {

@@ -1,4 +1,4 @@
-# 3D-by-code video skill (version 1.1)
+# 3D-by-code video skill (version 1.1.1)
 
 One skill for Antigravity (and Claude Code, Codex): the AI writes a JSON script, the machine draws the 3D scene with Three.js (characters built from blocks, 16 actions, 10 facial expressions, 5 styles: low-poly, toon, clay, paper cut, hand-drawn), adds a voice-over, word-exact subtitles, synthesised music and renders a vertical 1080x1920 or landscape 1920x1080 MP4. Runs on your own computer, no credits, no watermark.
 
@@ -30,10 +30,10 @@ The skill bundles no images, voices or music: the picture is drawn by code, musi
 
 Uninstall: delete the `.video-3d` folder and `.agents/skills/video-3d-code` inside the project.
 
-## Upgrading from version 1.0
-Run the installer again inside the old project folder: an unedited version 1.0 skill is upgraded (the old copy is kept in `.video-3d/sao-luu-skill/<time>/`); a hand-edited skill makes the installer stop (exit code 3), it never overwrites.
+## Upgrading from version 1.0 or 1.1
+Run the installer again inside the old project folder: an unedited version 1.0 or 1.1 skill is upgraded (the old copy is kept in `.video-3d/sao-luu-skill/<time>/`); a hand-edited skill makes the installer stop (exit code 3), it never overwrites.
 
 ## What has and has not been tried
-- Apple-silicon Mac with Chrome (7 Dec 2026, temporary home folder): fresh install, run again, upgrade from 1.0, test renders (three renders gave the same file, same md5), the checker catches a character cut by the frame edge and a subtitle covering the character.
-- Windows 11 Pro (Windows PowerShell 5.1, Ryzen 5 3500, GTX 1660 SUPER, Chrome installed, 7 Dec 2026, temporary home folder): the `.ps1` installer ran for real: version 1.0 installed from the web and upgraded to 1.1 with exit code 0 and no stray NOTE line; 3 test renders with a fresh Chrome profile each time, 0 black frames; the checker gives the same numbers as on Mac. In 2 of 9 renders (three rounds of three) Chrome lost its WebGL context (once in the middle, at second 1.77) and the machine reopened the browser by itself; the videos came out with the same md5 as the others.
+- Apple-silicon Mac with Chrome (7 Dec 2026, temporary home folder): fresh install, run again, upgrade from 1.1, a hand-edited skill stops the installer (exit code 3); the standard scene rendered three times gave the same file (same md5) and 0 marks from the checker; all 7 sample scenes pass the checker with 0 marks; three scenes that are cut or touch the frame edge on purpose are still caught (6, 6 and 6 marks).
+- Windows 11 Pro (Windows PowerShell 5.1, Ryzen 5 3500, GTX 1660 SUPER, Chrome installed, 7 Dec 2026, temporary home folder): the `.ps1` installer ran for real: version 1.1 installed from the web and upgraded to 1.1.1 with exit code 0 (Vietnamese and English), a hand-edited skill stops it with exit code 3, fresh install and run again exit code 0; the standard scene rendered 3 times in the desktop session of the logged-in user: 0 black frames, 0 WebGL losses, 44 to 48 s each, 0 marks from the checker, the 3 renders gave two kinds of file (two identical, one differing by 177 bytes), so on a Windows computer with a GPU do not expect byte-for-byte equality; a scene cut by the edge on purpose was caught (6 marks). Chrome losing WebGL was only seen when running inside a scheduled task of the SYSTEM account (session 0): see Changes in the skill's README.
 - Not tried: older Windows 10, PowerShell 7, an Intel Mac, the real Antigravity making a whole video, listening to the music and effects.

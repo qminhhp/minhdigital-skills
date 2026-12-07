@@ -333,10 +333,16 @@ window.thongTin = function (t) {
     out.hop_dau.push([c0[0] - rr2, c0[1] - rr2, c0[0] + rr2, c0[1] + rr2]);
     const foot = new THREE.Vector3(n.tr.p[0], 0, n.tr.p[2]).project(camera), top = new THREE.Vector3(n.tr.p[0], n.cao, n.tr.p[2]).project(camera);
     out.cao_nv.push(Math.abs((top.y - foot.y) / 2));
-    // hộp bao cả người trên màn hình (px, có thể vượt ra ngoài khung): để soát nhân vật bị cắt mép và phụ đề đè lên thân
-    const bx = new THREE.Box3().setFromObject(n.group); let X0 = 1e9, Y0 = 1e9, X1 = -1e9, Y1 = -1e9;
-    for (const a of [bx.min.x, bx.max.x]) for (const b of [bx.min.y, bx.max.y]) for (const c of [bx.min.z, bx.max.z]) { const q = px(new THREE.Vector3(a, b, c).project(camera)); X0 = Math.min(X0, q[0]); X1 = Math.max(X1, q[0]); Y0 = Math.min(Y0, q[1]); Y1 = Math.max(Y1, q[1]); }
+    // hộp bao cả người trên màn hình (px, có thể vượt ra ngoài khung; setFromObject(.., true) lấy theo từng đỉnh nên hộp chặt): để soát nhân vật bị cắt mép và phụ đề đè lên thân
+    const bx = new THREE.Box3().setFromObject(n.group, true); let X0 = 1e9, Y0 = 1e9, X1 = -1e9, Y1 = -1e9;
+    let sau = false;      // góc hộp nằm sau/sát mặt phẳng máy (máy dí sát nhân vật): phép chiếu hết nghĩa, coi như nhân vật trùm kín khung
+    for (const a of [bx.min.x, bx.max.x]) for (const b of [bx.min.y, bx.max.y]) for (const c of [bx.min.z, bx.max.z]) { const wv = new THREE.Vector3(a, b, c); if (wv.clone().applyMatrix4(camera.matrixWorldInverse).z > -camera.near * 2) sau = true; const q = px(wv.project(camera)); X0 = Math.min(X0, q[0]); X1 = Math.max(X1, q[0]); Y0 = Math.min(Y0, q[1]); Y1 = Math.max(Y1, q[1]); }
+    if (sau) { X0 = W / 2 - 1e4; X1 = W / 2 + 1e4; Y0 = H / 2 - 1e4; Y1 = H / 2 + 1e4; }
     out.hop_nv.push([X0, Y0, X1, Y1]);
+    // hộp chặt của đầu (px, theo từng đỉnh): hop_dau phình rộng gấp đôi nên không dùng để đo phụ đề đè mặt
+    const bh = new THREE.Box3().setFromObject(n.head, true); let H0 = 1e9, G0 = 1e9, H1 = -1e9, G1 = -1e9;
+    for (const a of [bh.min.x, bh.max.x]) for (const b of [bh.min.y, bh.max.y]) for (const c of [bh.min.z, bh.max.z]) { const q = px(new THREE.Vector3(a, b, c).project(camera)); H0 = Math.min(H0, q[0]); H1 = Math.max(H1, q[0]); G0 = Math.min(G0, q[1]); G1 = Math.max(G1, q[1]); }
+    (out.hop_dau_chat = out.hop_dau_chat || []).push([H0, G0, H1, G1]);
   });
   return out;
 };

@@ -53,7 +53,7 @@ Ra `giong/cau-01.wav`... (mỗi cảnh một tệp) và `giong/so.json`. Bảo n
 Quy tắc cảnh đẹp:
 - Mỗi cảnh một câu một góc nhìn; đổi bối cảnh hoặc góc máy theo câu.
 - **Mặt nhân vật hướng về máy trong 3 giây đầu** (`"dau_nhin_may": true`; đi chéo 3/4 bằng `huong` 40 đến 55 thay vì nghiêng hẳn sang bên hay quay lưng). Máy kiểm số này (xem bước 8).
-- **Ảnh cận**: thêm `"dat_nv": {"tu": 4.6, "den": 6.6, "ty_le": 0.68}` vào `camera` để từ giây 4,6 đến 6,6 (đẩy vào dưới 2 giây thì `qa.py` báo đỉnh giật) máy tiến lại cho nhân vật đầu tiên cao 68% khung (0,6 đến 0,8), cả khổ dọc lẫn ngang, rồi giữ tới hết cảnh (`vi_tri_y` tuỳ chọn, mặc định 0,46 từ trên xuống).
+- **Ảnh cận**: thêm `"dat_nv": {"tu": 4.6, "den": 6.6, "ty_le": 0.5}` vào `camera` để từ giây 4,6 đến 6,6 (đẩy vào dưới 2 giây thì `qa.py` báo đỉnh giật) máy tiến lại cho nhân vật đầu tiên cao 50% khung, rồi giữ tới hết cảnh. Khổ dọc: dùng 0,4 đến 0,5; từ 0,55 trở lên đầu hoặc tay giơ ra bắt đầu chạm mép khung và `qa.py` báo "nhân vật cắt mép" (đã đo trên cảnh chuẩn: 0,68 cắt đỉnh đầu 19% và tay vẫy; 0,5 vừa khung). Khổ ngang chịu được 0,6 đến 0,7 (`vi_tri_y` tuỳ chọn, mặc định 0,46 từ trên xuống).
 - Chuyển hành động theo nhịp lời: mốc `t` tính từ đầu cảnh; hành động chạy tới mốc kế (hoặc hết cảnh).
 - Camera: dùng `"kieu": "theo"` (bám nhân vật, mặc định) hoặc `day_vao`, `lui_ra`, `quy_dao`, `lia`, `can_mat`, `co_dinh`. Muốn đúng góc máy của bản Blender: `"kieu": "khoa"` kèm `"tracks": "<tệp tracks>.json"` (và `"spec": "<tệp scene-spec>.json"` cho cảnh dựng từ đặc tả).
 - Phong cách đặt một chỗ cho cả video (`"phong_cach": "toon"` ở đầu JSON) hoặc riêng từng cảnh. Đổi bằng MỘT từ, hoặc ép mọi cảnh bằng cờ `--phong-cach`.
@@ -72,7 +72,7 @@ Quy tắc cảnh đẹp:
 Máy tự in thời gian từng bước. Đo thật 12 giây video ≈ 32 giây xử lý trên M1 Pro (xem `do-luong.md`). Hết hạn giữa chừng: chạy lại **đúng lệnh cũ**, khung đã vẽ được giữ. Nhạc: `"nhac": {"kieu": "binh_yen"}` (vui, binh_yen, ky_bi, hoi_hop, hai), tắt bằng `"nhac": false`; hiệu ứng tự đặt, tắt bằng `"sfx": false`.
 
 ### 8. Soát bằng số và bằng mắt
-Sau khi dựng máy tự soát và in danh sách lỗi theo giây: vùng cháy trắng, khung trống, mặt không hướng về máy trong 3 giây đầu, chữ ra ngoài vùng an toàn (TikTok/Shorts), và (từ bản 1.1) nhân vật chạm/bị cắt mép khung (`nhan_vat_cat_mep`: hộp bao cả người vượt khung quá 3% bề ngang/bề cao, mép dưới cho tới 15% vì ảnh cận hay cắt chân) và phụ đề đè lên nhân vật (`phu_de_de_nhan_vat`: phụ đề phủ hơn 10% hộp bao người hoặc hơn 5% hộp đầu). Hai lỗi này cũng hiện trong `qa.py`; nhân vật cố ý đi vào/ra khung hay ảnh cận thì bỏ qua được, còn lại thì lùi máy, dời chỗ đứng hoặc rút ngắn cụm chữ rồi dựng lại. Rồi soát tiếp bằng số trên chính MP4 (giật, nháy sáng, âm lượng, vùng an toàn chữ) và tự xem:
+Sau khi dựng máy tự soát và in danh sách lỗi theo giây: vùng cháy trắng, khung trống, mặt không hướng về máy trong 3 giây đầu, chữ ra ngoài vùng an toàn (TikTok/Shorts), và (từ bản 1.1) nhân vật chạm/bị cắt mép khung (`nhan_vat_cat_mep`: hộp chặt bao cả người, tính theo từng đỉnh, vượt khung quá 3% bề ngang/bề cao, mép dưới cho tới 15% vì ảnh cận hay cắt chân; nhân vật có tâm nằm ngoài khung, tức đang đi vào/ra, không bị tính) và phụ đề đè lên nhân vật (`phu_de_de_nhan_vat`: phụ đề phủ hơn 10% phần đầu + thân + tay, không tính 35% dưới cùng là chân, hoặc hơn 5% hộp chặt của đầu). Hai lỗi này cũng hiện trong `qa.py`; ảnh cận cố ý cắt mép thì bỏ qua được, còn lại thì lùi máy, dời chỗ đứng hoặc rút ngắn cụm chữ rồi dựng lại. Rồi soát tiếp bằng số trên chính MP4 (giật, nháy sáng, âm lượng, vùng an toàn chữ) và tự xem:
 ```
 <PY> "<S>/scripts/qa.py" ra/<tên>.mp4 --kb tam/kb.json                 # ghi ra/<tên>.soat.json + in lỗi theo giây
 <PY> "<S>/scripts/cham.py" ra/<tên>.mp4 --phong-cach toon           # lưới 12 khung + số đo + bảng tiêu chí
@@ -128,7 +128,7 @@ Thời lượng cảnh tự lấy từ giọng (hoặc `thoi_luong`, hoặc `tho
 | `camera "spec" cần danh sách khoá` | Dùng `"kieu": "khoa"` kèm `tracks`, hoặc `"theo"` |
 | `HẾT HẠN vòng chụp` | Chạy lại đúng lệnh cũ |
 | `Khung ở giây ... vẫn hỏng` | Chrome hoặc GPU lỗi lúc mở trình duyệt lần đầu; máy KHÔNG xuất video. Chạy lại đúng lệnh cũ (khung đã chụp được giữ); vẫn lỗi thì đóng bớt chương trình đang dùng GPU rồi chạy lại |
-| `Chrome mất ngữ cảnh WebGL liên tục` | GPU đang bận hoặc lỗi; máy đã mở lại trình duyệt 8 lần (nghỉ 6 đến 30 giây giữa các lần) và KHÔNG xuất video. Đóng bớt chương trình dùng GPU (trình duyệt khác, game, phần mềm dựng) rồi chạy lại đúng lệnh cũ; khung đã chụp được giữ |
+| `Chrome mất ngữ cảnh WebGL liên tục` | GPU đang bận hoặc lỗi; máy đã mở lại trình duyệt 8 lần (nghỉ 6 đến 30 giây giữa các lần) và KHÔNG xuất video. Đóng bớt chương trình dùng GPU (trình duyệt khác, game, phần mềm dựng) rồi chạy lại đúng lệnh cũ; khung đã chụp được giữ. Trên Windows, chạy lệnh từ cửa sổ dòng lệnh mở trên màn hình đang đăng nhập (đừng chạy từ dịch vụ, tác vụ hẹn giờ của tài khoản SYSTEM hay phiên SSH: ở đó Chrome hay mất WebGL, xem README mục Thay đổi bản 1.1.1) |
 | `Đang có một ffmpeg khác chạy` | Đợi lệnh kia xong |
 | Cảnh báo máy không có GPU cho trình duyệt | Vẫn chạy (vẽ phần mềm) nhưng chậm; chờ lâu hơn, tăng `--han-khung` |
 | `chu_ngoai_vung_an_toan` trong báo cáo | Rút ngắn câu/`phu_de` của cảnh đó |

@@ -1,4 +1,4 @@
-# Skill làm video 3D bằng code (bản 1.1)
+# Skill làm video 3D bằng code (bản 1.1.1)
 
 Một skill cho Antigravity (và Claude Code, Codex): AI viết kịch bản JSON, máy vẽ cảnh 3D bằng Three.js (nhân vật ghép từ khối, 16 hành động, 10 biểu cảm, 5 phong cách: low-poly, toon, đất sét, giấy cắt, tay vẽ), thêm giọng đọc, phụ đề khớp từng từ, nhạc tự tạo và dựng MP4 dọc 1080x1920 hoặc ngang 1920x1080. Chạy trên máy bạn, không tốn credit, không hình mờ.
 
@@ -30,10 +30,10 @@ Skill KHÔNG kèm ảnh, giọng hay nhạc nào: hình do code vẽ, nhạc do 
 
 Gỡ: xoá thư mục `.video-3d` và `.agents/skills/video-3d-code-vi` trong dự án.
 
-## Nâng cấp từ bản 1.0
-Chạy lại đúng bộ cài trong thư mục dự án cũ: skill bản 1.0 chưa sửa tay được nâng lên (bản cũ cất ở `.video-3d/sao-luu-skill/<giờ>/`); skill đã sửa tay thì bộ cài dừng (mã thoát 3), không đè.
+## Nâng cấp từ bản 1.0 hoặc 1.1
+Chạy lại đúng bộ cài trong thư mục dự án cũ: skill bản 1.0 hoặc 1.1 chưa sửa tay được nâng lên (bản cũ cất ở `.video-3d/sao-luu-skill/<giờ>/`); skill đã sửa tay thì bộ cài dừng (mã thoát 3), không đè.
 
 ## Đã thử gì, chưa thử gì
-- Mac chip Apple có Chrome (07/12/2026, thư mục nhà tạm): cài mới, chạy lại, nâng cấp từ bản 1.0, dựng thử ba lần cùng một tệp (cùng md5), máy soát bắt được nhân vật bị cắt mép khung và phụ đề đè nhân vật.
-- Windows 11 Pro (Windows PowerShell 5.1, Ryzen 5 3500, GTX 1660 SUPER, có Chrome, 07/12/2026, thư mục nhà tạm): bộ cài `.ps1` chạy thật: cài bản 1.0 từ web rồi nâng cấp lên 1.1 mã 0, không bị dòng LƯU Ý thừa; dựng thử 3 lần với hồ sơ Chrome mới mỗi lần, 0 khung đen; máy soát cho cùng số đo như trên Mac. Ở 2 trong 9 lần dựng (ba đợt, mỗi đợt 3 lần) Chrome mất ngữ cảnh WebGL (một lần giữa chừng, ở giây 1,77) và máy tự mở lại trình duyệt; video ra cùng md5 với các lần khác.
+- Mac chip Apple có Chrome (07/12/2026, thư mục nhà tạm): cài mới, chạy lại, nâng cấp từ bản 1.1, gặp skill sửa tay thì dừng (mã thoát 3); dựng cảnh chuẩn ba lần ra cùng một tệp (cùng md5) và máy soát 0 mốc; cả 7 ví dụ mẫu qua máy soát với 0 mốc; ba cảnh cố ý cắt hoặc sát mép khung vẫn bị bắt (6, 6 và 6 mốc).
+- Windows 11 Pro (Windows PowerShell 5.1, Ryzen 5 3500, GTX 1660 SUPER, có Chrome, 07/12/2026, thư mục nhà tạm): bộ cài `.ps1` chạy thật: cài bản 1.1 từ web rồi nâng cấp lên 1.1.1 mã 0 (bản Việt và bản Anh), skill sửa tay thì dừng mã 3, cài mới và chạy lại mã 0; dựng cảnh chuẩn 3 lần trong phiên màn hình của người đang đăng nhập: 0 khung đen, 0 lần mất WebGL, 44 đến 48 giây mỗi lần, máy soát 0 mốc, ba lần ra hai kiểu tệp (hai lần giống hệt, một lần khác 177 byte), nên trên Windows có GPU đừng kỳ vọng giống từng byte; cảnh cố ý cắt mép bị bắt (6 mốc). Chrome mất WebGL chỉ gặp khi chạy trong tác vụ hẹn giờ của tài khoản SYSTEM (phiên 0): xem mục Thay đổi trong README của skill.
 - Chưa thử: Windows 10 cũ, PowerShell 7, Mac Intel, Antigravity thật làm trọn một video, nghe nhạc và hiệu ứng bằng tai.

@@ -65,6 +65,8 @@ THU_VIEN = ["pillow", "numpy", "playwright"]
 KNOWN_OLD = {
     "70e3bb542350adb67ed1e30d34cd392dc9f709eceed8e83a9c03f14f991d5202": "1.0 (video-3d-code-vi)",
     "6f9f89f8b0acae0ff1c521f89012489339e4f48edca88205c56e49d2f60c9d4c": "1.0 (video-3d-code)",
+    "1d10d2f24700a2b782a48b0cc6d148037783127bdb56d9dafb7b9abf0179c06d": "1.1 (video-3d-code-vi)",
+    "2ca0745ceeade58790fe8c831f56c278d91b23433d918aaa7f1dcea23eab0095": "1.1 (video-3d-code)",
 }
 
 

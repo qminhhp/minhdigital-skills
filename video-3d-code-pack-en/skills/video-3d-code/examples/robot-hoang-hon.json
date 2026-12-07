@@ -32,7 +32,7 @@
         "frame_character": {
           "from": 4.6,
           "to": 6.6,
-          "ratio": 0.68
+          "ratio": 0.4
         }
       },
       "say": "Bi is a little robot who lives in a warm living room. Every evening he walks through, stops, looks around, and waves hello to you.",
@@ -96,7 +96,7 @@
       "say": "But today, the orange light outside the window makes him curious.",
       "camera": {
         "kind": "push_in",
-        "distance": 2.6,
+        "distance": 3.0,
         "day_vao": 0.5
       },
       "people": [
@@ -178,12 +178,12 @@
       "camera": {
         "kind": "fixed",
         "pos": [
-          -0.2,
+          -0.15,
           1.1,
-          3.9
+          4.8
         ],
         "nhin": [
-          -0.2,
+          -0.15,
           0.7,
           0
         ]
@@ -192,7 +192,7 @@
         {
           "id": "bi",
           "position": [
-            -2.2,
+            -1.0,
             0,
             0.4
           ],
@@ -244,13 +244,13 @@
       "say": "The sun sinks, and the whole sky glows red like a giant lamp.",
       "camera": {
         "kind": "orbit",
-        "distance": 3.4,
+        "distance": 4.6,
         "angle": [
           -20,
           20
         ],
         "center": [
-          0.2,
+          0.35,
           0,
           0.3
         ]
@@ -298,12 +298,12 @@
       "camera": {
         "kind": "fixed",
         "pos": [
-          0.4,
+          0.8,
           1.2,
-          5.4
+          6.9
         ],
         "nhin": [
-          0.4,
+          0.8,
           0.8,
           0
         ]
