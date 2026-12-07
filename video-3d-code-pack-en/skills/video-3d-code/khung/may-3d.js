@@ -101,6 +101,7 @@ async function khoiTao() {
   document.getElementById('kho').style.width = W + 'px'; document.getElementById('kho').style.height = H + 'px';
   try { await Promise.all([900, 800, 700, 400].map(w => document.fonts.load(w + ' 40px BeVietnamPro'))); } catch (e) { /* font thay thế */ }
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  cv.addEventListener('webglcontextlost', () => { window._glLostN = (window._glLostN || 0) + 1; });   // render.py counts these: a frame drawn across a loss is redone
   renderer.setPixelRatio(1); renderer.setSize(W, H, false);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
@@ -252,6 +253,8 @@ function anhSang(sc2, ts, cx2, cz2) {
 
 // ---------------------------------------------------------------- vẽ khung
 function chonCanh(t) { for (let i = 0; i < canh.length; i++) if (t < canh[i].t1) return canh[i]; return canh[canh.length - 1]; }
+// render.py asks this before every capture: a lost WebGL context draws black until it is restored
+window.glMat = function () { try { return renderer.getContext().isContextLost(); } catch (e) { return false; } };
 window.veKhung = function (t) {
   if (!canh.length) return false;
   t = clamp(t, 0, Math.max(0, tong - 1e-4));
@@ -308,10 +311,19 @@ window.veKhung = function (t) {
   return true;
 };
 
+// khung chữ nhật (px) của phụ đề đang hiện ở giây ts trong cảnh sc2 (cùng luật chọn cụm với veKhung), hoặc null
+window.hopPhuDe = function (sc2, ts) {
+  const cs = sc2.cum || [];
+  for (let k = cs.length - 1; k >= 0; k--) {
+    const q = cs[k];
+    if (ts >= q.a - 0.04) { const nx = cs[k + 1], het = nx ? Math.min(nx.a - 0.02, q.b + 0.5) : q.b + 0.3; if (ts <= het) { const f = layoutSub(q.s); return [f.x, f.y, f.x + f.bw, f.y + f.bh]; } return null; }
+  }
+  return null;
+};
 // thông tin để máy soát: mặt hướng máy (cosin), hộp đầu trên màn hình (px), nhân vật cao bao nhiêu phần khung
 window.thongTin = function (t) {
   window.veKhung(t);
-  const sc2 = chonCanh(clamp(t, 0, tong - 1e-4)); const out = { mat: [], hop_dau: [], cao_nv: [], dip: window._dip || 0 };
+  const sc2 = chonCanh(clamp(t, 0, tong - 1e-4)); const out = { mat: [], hop_dau: [], hop_nv: [], hop_phude: window.hopPhuDe(sc2, t - sc2.t0), khung: [W, H], cao_nv: [], dip: window._dip || 0 };
   sc2.nv.forEach(n => {
     out.mat.push(n.matHuongMay(camera.position));
     const hp = n.tamDau(), v = hp.clone().project(camera);
@@ -321,6 +333,10 @@ window.thongTin = function (t) {
     out.hop_dau.push([c0[0] - rr2, c0[1] - rr2, c0[0] + rr2, c0[1] + rr2]);
     const foot = new THREE.Vector3(n.tr.p[0], 0, n.tr.p[2]).project(camera), top = new THREE.Vector3(n.tr.p[0], n.cao, n.tr.p[2]).project(camera);
     out.cao_nv.push(Math.abs((top.y - foot.y) / 2));
+    // hộp bao cả người trên màn hình (px, có thể vượt ra ngoài khung): để soát nhân vật bị cắt mép và phụ đề đè lên thân
+    const bx = new THREE.Box3().setFromObject(n.group); let X0 = 1e9, Y0 = 1e9, X1 = -1e9, Y1 = -1e9;
+    for (const a of [bx.min.x, bx.max.x]) for (const b of [bx.min.y, bx.max.y]) for (const c of [bx.min.z, bx.max.z]) { const q = px(new THREE.Vector3(a, b, c).project(camera)); X0 = Math.min(X0, q[0]); X1 = Math.max(X1, q[0]); Y0 = Math.min(Y0, q[1]); Y1 = Math.max(Y1, q[1]); }
+    out.hop_nv.push([X0, Y0, X1, Y1]);
   });
   return out;
 };

@@ -134,6 +134,7 @@ Report: MP4 path, length, **time of every step**, `lufs_final` (-14 +-0.5 expect
 | `aspect ratio is far from vertical 9:16` | Re-create the image in 9:16 (square/landscape images lose most of the picture) |
 | `Cannot open a browser` | Install Google Chrome (or Edge on Windows) or `python -m playwright install chromium` |
 | `TIME LIMIT in the frame loop` | Run the exact same command again to continue |
+| `The frame at second ... is still bad` | Chrome or the GPU misbehaved on the first browser start; NO video is written. Run the same command again (finished frames are kept); if it still fails, close programs that use the GPU and run it again |
 | `Another ffmpeg has been running` | Wait for the other command; never run two renders at once |
 | `match 0.xx <- LISTEN` | The line was misread: recreate that line (`--only N`), the user listens with their ears |
 | `subtitle timing estimated` | No whisper.cpp or a poor match: install whisper.cpp (see `check.py`) |

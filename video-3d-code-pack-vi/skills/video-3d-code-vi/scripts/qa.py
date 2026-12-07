@@ -101,6 +101,8 @@ def main():
         diem["am_luong"] = 10 if (ok_i and ok_p) else 5
     # vùng an toàn chữ
     sd = mp4.with_suffix(".so-do.json")
+    if not sd.exists() and x.kb and (Path(x.kb).parent / "stats.json").exists():
+        sd = Path(x.kb).parent / "stats.json"        # render.py luôn ghi tam/stats.json: dùng khi không có --so-do
     if sd.exists():
         j = chung.doc_json(sd)
         bad = j.get("chu_ngoai_vung_an_toan")
@@ -109,6 +111,19 @@ def main():
             for b in bad[:8]:
                 loi.append({"giay": None, "loai": "vung_an_toan", "noi_dung": _("Cảnh %d cụm %d: chữ ra ngoài vùng an toàn %s", "Scene %d phrase %d: text outside the safe area %s") % (b["canh"], b["cum"], json.dumps(b))})
             print(_("Vùng an toàn chữ: %s", "Text safe area: %s") % (_("đạt", "OK") if not bad else _("%d cụm lọt ra", "%d phrase(s) outside") % len(bad)))
+        s3 = j.get("soat_3d")
+        if s3 is not None:           # soát riêng của video 3D (render.py ghi vào so-do.json): nhân vật cắt mép, phụ đề đè nhân vật, cháy sáng, khung trống, mặt không hướng máy
+            l3 = s3.get("loi") or []
+            cat = [e for e in l3 if e.get("loai") == "nhan_vat_cat_mep"]
+            de = [e for e in l3 if e.get("loai") == "phu_de_de_nhan_vat"]
+            khac = [e for e in l3 if e.get("loai") not in ("nhan_vat_cat_mep", "phu_de_de_nhan_vat")]
+            diem["nhan_vat_trong_khung"] = 10 if not cat else (7 if len(cat) <= 2 else 4)
+            diem["phu_de_khong_de_nhan_vat"] = 10 if not de else (7 if len(de) <= 2 else 4)
+            diem["soat_3d_khac"] = 10 if not khac else 5
+            loi.extend(l3)
+            print(_("Soát 3D: %d mốc nhân vật cắt mép, %d mốc phụ đề đè nhân vật, %d lỗi khác.", "3D check: %d samples with a character cut at the edge, %d samples with a subtitle over the character, %d other issue(s).") % (len(cat), len(de), len(khac)))
+            for e in l3[:8]:
+                print("  - %ss %s: %s" % (e.get("giay"), e.get("loai"), e.get("noi_dung")))
     ra = Path(x.ra) if x.ra else mp4.with_suffix(".soat.json")
     chung.ghi_json(ra, {"tep": mp4.name, "thong_tin": ti, "diem_do_duoc": diem, "loi": loi,
                         "so_do": {"khung": n, "chenh_trung_vi": round(med, 3), "cap_giong_het": len(dup)},

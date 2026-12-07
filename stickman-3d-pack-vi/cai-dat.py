@@ -66,6 +66,8 @@ THU_VIEN = ["pillow", "numpy", "playwright"]
 KNOWN_OLD = {
     "827c0e4e803dd08efb661ac5975fd470a4aaec743ac5d8d8ed2595b28b88f1f2": "1.1 (stickman-3d-vi)",
     "e9017dec40c7310bc3bc8444aeef209eb93c663465eec9df5884154980b82a1f": "1.1 (stickman-3d)",
+    "fcdf1e3f24cb38bdeef4e16fbdd4797246094d42f60b6c472314305a9c448d40": "1.2 (stickman-3d-vi)",
+    "868e9aa50e60370f96eec62d6f73e2998e2fb206f9a7131348a332d853fc273e": "1.2 (stickman-3d)",
 }
 
 
@@ -192,7 +194,9 @@ def tree_hash(d):
     """Fingerprint of a skill folder: sha256 over every file's relative path and bytes in sorted order (caches ignored)."""
     import hashlib
     h = hashlib.sha256()
-    for p in sorted(Path(d).rglob("*")):
+    # Sort by the POSIX relative path as a plain string: Windows compares Path objects case-insensitively, which put LICENSE/README/SKILL
+    # between data/ and khung/ and gave a different fingerprint than on Mac (found on a real Windows 11 test, 07/12/2026).
+    for p in sorted(Path(d).rglob("*"), key=lambda q: q.relative_to(d).as_posix()):
         if not p.is_file() or "__pycache__" in p.parts or p.name == ".DS_Store" or p.suffix == ".pyc":
             continue
         h.update(p.relative_to(d).as_posix().encode() + b"\0")

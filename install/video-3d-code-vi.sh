@@ -18,9 +18,9 @@ main() {
 set -u
 NGON="vi"
 SLUG="video-3d-code-vi"
-PHIEN="1"
-ZIP_URL="https://minhdigital.com/wp-content/uploads/gifts/video-3d-code-vi-v1.zip"
-ZIP_SHA="047405a0be1c0d8b9a69fd1d6fc228c7fff86a2f20887dc7f480913adc5e3ccf"
+PHIEN="1.1"
+ZIP_URL="https://minhdigital.com/wp-content/uploads/gifts/video-3d-code-vi-v1.1.zip"
+ZIP_SHA="016515f2587ed49e0dae7da851dbd15a503fb10f1d4b98bbbdf872ee6a81893c"
 URL_SH="https://minhdigital.com/install/video-3d-code-vi.sh"
 UV_VER="0.13.8"
 UV_SHA_ARM="6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558"
@@ -179,8 +179,6 @@ buoc 6 "Kiểm lần cuối" "Final check"
 m "  Lần đầu có thể chờ vài phút (macOS kiểm chữ ký thư viện), đừng tắt cửa sổ." "  The first time may take a few minutes (macOS checks the libraries' signature), do not close the window."
 "$NHA/bin/ffmpeg" -hide_banner -f lavfi -i "color=c=black:s=64x64:d=0.2" -f null - >/dev/null 2>&1 && m "  ffmpeg chạy được." "  ffmpeg runs." || m "  !! ffmpeg không chạy thử được." "  !! ffmpeg failed the test run."
 "$VPY" -c 'import PIL, numpy, playwright, sys; print("  Python %d.%d + Pillow %s + numpy %s + Playwright" % (sys.version_info[0], sys.version_info[1], PIL.__version__, numpy.__version__))'
-DT=$(( $(date +%s) - T0 ))
-m "  Thời gian: $((DT/60)) phút $((DT%60)) giây; đã tải $((TAI_BYTE/1048576)) MB (chưa tính Python và thư viện do uv/pip tải)." "  Time: $((DT/60)) min $((DT%60)) s; downloaded $((TAI_BYTE/1048576)) MB (not counting Python and libraries fetched by uv/pip)."
 m "  Cài lại hoặc sửa lỗi: dán lại đúng dòng lệnh này bất cứ lúc nào, thứ đã có không tải lại." "  Reinstall or repair: paste this same command again any time, nothing already here is downloaded again."
 # ---------- 7. chép skill (in CÀI XONG ở cuối)
 buoc 7 "Đang chép skill cho trợ lý AI..." "Copying the skill for the AI assistant..."
@@ -188,6 +186,8 @@ THEM=""
 [ "${VIDEO_3D_THAY:-}" = "1" ] && THEM="--thay"
 VIDEO_3D_HOME="$NHA" "$VPY" "$GOI/$SLUG/install.py" --vao-du-an "$PROJ" --nha "$NHA" --mot-dong $THEM
 RC=$?
+DT=$(( $(date +%s) - T0 ))
+m "  Thời gian (cả 7 bước): $((DT/60)) phút $((DT%60)) giây; đã tải $((TAI_BYTE/1048576)) MB (chưa tính Python và thư viện do uv/pip tải)." "  Time (all 7 steps): $((DT/60)) min $((DT%60)) s; downloaded $((TAI_BYTE/1048576)) MB (not counting Python and libraries fetched by uv/pip)."
 if [ $RC -eq 3 ]; then
   m "" ""
   m "CHƯA CHÉP SKILL vì máy đã có skill cùng tên khác bản (xem đường dẫn ở trên). Python, ffmpeg, trình duyệt đã sẵn sàng." "SKILL NOT COPIED because a same-named skill of another version is already installed (see the path above). Python, ffmpeg and the browser are ready."

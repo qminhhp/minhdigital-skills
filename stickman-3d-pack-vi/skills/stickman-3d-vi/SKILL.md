@@ -130,6 +130,8 @@ Cảnh 3D chiếm 1080x1480 phía trên; dải phụ đề 1080x440 phía dướ
 | `Không mở được trình duyệt` | Cài Google Chrome (hoặc Edge trên Windows) hoặc `python -m playwright install chromium` |
 | `CẢNH BÁO: máy không có GPU cho trình duyệt` | Vẫn chạy nhưng chậm vài khung/giây; chờ lâu hơn, tăng `--han-khung` |
 | `HẾT HẠN vòng chụp` | Chạy lại đúng lệnh cũ để chụp tiếp |
+| `Khung ở giây ... vẫn hỏng` | Chrome hoặc GPU lỗi lúc mở trình duyệt lần đầu; máy KHÔNG xuất video. Chạy lại đúng lệnh cũ (khung đã chụp được giữ); vẫn lỗi thì đóng bớt chương trình đang dùng GPU rồi chạy lại |
+| `Chrome mất ngữ cảnh WebGL liên tục` | GPU đang bận hoặc lỗi; máy đã mở lại trình duyệt 8 lần (nghỉ 6 đến 30 giây giữa các lần) và KHÔNG xuất video. Đóng bớt chương trình dùng GPU (trình duyệt khác, game, phần mềm dựng) rồi chạy lại đúng lệnh cũ; khung đã chụp được giữ |
 | `Đang có một ffmpeg khác chạy` | Đợi lệnh kia xong; đừng chạy hai lệnh dựng cùng lúc |
 | `khớp 0.xx <- NGHE LẠI BẰNG TAI` (voice.py) | Câu đọc sai/sai dấu: tạo lại đúng câu đó, người dùng nghe bằng tai |
 | Phụ đề gãy giữa từ ghép | Thêm `_` giữa các âm tiết trong `phu_de`, hoặc thêm từ vào `<S>/data/tu-ghep-vi.txt` |

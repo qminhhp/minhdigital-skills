@@ -54,6 +54,11 @@ class Loi(Exception):
     """Lỗi có lời nhắn rõ cho người dùng / AI đọc rồi sửa. Error with a clear message."""
 
 
+class GLMat(Loi):
+    """Chrome lost its WebGL context (GPU busy or reset). Everything drawn after that can come out with wrong light/colour, so render.py
+    closes the browser, opens a new one and goes on from the frame it was at (frames already saved were drawn before the loss)."""
+
+
 def run(main):
     try:
         sys.exit(main() or 0)
@@ -62,6 +67,135 @@ def run(main):
         sys.exit(2)
     except KeyboardInterrupt:
         sys.exit(130)
+
+
+# ------------------------------------------------------------------ chụp khung an toàn / safe frame capture
+# 07/12/2026: on a real Windows 11 test the FIRST render after a fresh Chrome start could begin with 0.2-0.5 s of black frames
+# (WebGL context lost / not ready while the GPU was busy) and still print DONE. Now: a warm-up before frame 0, every captured frame is
+# checked, a blank one is redrawn (up to LAN_CHUP_LAI times), and a frame that stays blank stops the render with an error.
+CHUP_LAI = 0          # how many frames had to be captured again in this run
+LAN_CHUP_LAI = 4
+
+
+def do_khung(anh):
+    """(mean, std) of the grey levels of a small thumbnail of a JPEG/PNG; None when Pillow cannot read it."""
+    try:
+        import io
+        from PIL import Image, ImageStat
+        im = Image.open(io.BytesIO(anh))
+        try:
+            im.draft("L", (270, 480))
+        except Exception:
+            pass
+        im = im.convert("L")
+        if im.width > 270:
+            im = im.resize((135, 240))
+        st = ImageStat.Stat(im)
+        return st.mean[0], st.stddev[0]
+    except Exception:
+        return None
+
+
+def khung_trong(anh, den_hop_le=False):
+    """True when the picture is blank: one single colour, or (nearly) black with no content. den_hop_le = the scene is
+    meant to be dark at this instant (a cut dip), so black alone is not a fault."""
+    m = do_khung(anh)
+    if m is None:
+        return False
+    mean, std = m
+    if std < 1.0:
+        return not (den_hop_le and mean < 20)
+    return (mean < 4.0 and std < 3.0) and not den_hop_le
+
+
+def _gl_mat(pg):
+    try:
+        return bool(pg.evaluate("window.glMat ? window.glMat() : false"))
+    except Exception:
+        return False
+
+
+def kiem_mat_gl(pg, t=None):
+    """Raise GLMat when the page has lost its WebGL context at any time (3D pages only; others never raise)."""
+    n = _so_mat_gl(pg)
+    if n or _gl_mat(pg):
+        raise GLMat(_("Chrome mất ngữ cảnh WebGL %d lần%s (GPU bận hoặc vừa reset): hình vẽ sau đó có thể lệch ánh sáng/màu. Máy mở lại trình duyệt và vẽ tiếp.",
+                      "Chrome lost its WebGL context %d time(s)%s (busy or reset GPU): what is drawn afterwards can have wrong light/colour. The browser is reopened and drawing goes on.") % (max(1, n), "" if t is None else _(" ở khung giây %.2f", " at frame second %.2f") % t))
+
+
+def cho_gl(pg, han_s=15.0):
+    """Wait (up to han_s) until the WebGL context is usable (3D pages only; others return at once)."""
+    han = time.time() + han_s
+    while _gl_mat(pg) and time.time() < han:
+        time.sleep(0.3)
+
+
+def lam_nong(pg, t=0.0, toi_da_s=25.0):
+    """Warm-up: draw and screenshot throw-away frames until three in a row come out with content (and the GL context is alive).
+    Output frames are not affected (veKhung(t) draws the same picture for the same t, whatever was drawn before)."""
+    han = time.time() + toi_da_s
+    tot = 0
+    for k in range(60):
+        kiem_mat_gl(pg, t)
+        pg.evaluate("t=>window.veKhung(t)", t)
+        try:
+            b = pg.screenshot(type="jpeg", quality=40)
+        except Exception:
+            b = None
+        if b is not None and not _gl_mat(pg) and not khung_trong(b):
+            tot += 1
+        else:
+            tot = 0
+            time.sleep(0.25)
+        if tot >= 3 and k >= 3:
+            return True
+        if time.time() > han:
+            break
+    print(_("  CẢNH BÁO: khởi động nóng chưa ra khung có hình sau %.0f s (GPU bận?). Vẫn thử dựng, từng khung được kiểm.",
+            "  WARNING: warm-up did not produce a frame with content after %.0f s (busy GPU?). Rendering goes on, every frame is checked.") % toi_da_s)
+    return False
+
+
+def _so_mat_gl(pg):
+    """How many times the page lost its WebGL context so far (window._glLostN, set by the 3D pages; 0 for pages without WebGL)."""
+    try:
+        return int(pg.evaluate("window._glLostN || 0"))
+    except Exception:
+        return 0
+
+
+def chup_khung(pg, t, chat_luong=90, png=False):
+    """Draw frame t and return the screenshot bytes. A blank frame or a screenshot that raises (Chrome: "Unable to capture screenshot")
+    is redone after a short wait, up to LAN_CHUP_LAI times; if it still fails this raises Loi (render.py then exits with code 2 and never
+    prints DONE). If the WebGL context was lost at any time this raises GLMat before anything is saved (render.py reopens the browser)."""
+    global CHUP_LAI
+    loi_cuoi = ""
+    for lan in range(LAN_CHUP_LAI + 1):
+        if lan:
+            CHUP_LAI += 1
+            time.sleep(0.3 * lan)
+        kiem_mat_gl(pg, t)
+        anh = None
+        try:
+            pg.evaluate("t=>window.veKhung(t)", t)
+            anh = pg.screenshot(type="png") if png else pg.screenshot(type="jpeg", quality=chat_luong)
+        except Exception as e:                        # e.g. "Page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot"
+            loi_cuoi = str(e).strip().splitlines()[0][:160] if str(e).strip() else type(e).__name__
+            continue
+        kiem_mat_gl(pg, t)                            # lost while this frame was drawn: the picture is not trustworthy, nothing is saved
+        if not khung_trong(anh):
+            return anh
+        try:
+            dip = float(pg.evaluate("window._dip || 0"))
+        except Exception:
+            dip = 0.0
+        if dip > 0.5 and not khung_trong(anh, True):
+            return anh                               # dark on purpose (cut dip), and it is the dark we expect
+        loi_cuoi = "blank frame"
+    raise Loi(_("Khung ở giây %.3f vẫn hỏng sau %d lần chụp lại (%s). Chrome hoặc GPU đang lỗi, thường do máy bận lúc mở trình duyệt lần đầu. "
+                "KHÔNG xuất video. Chạy lại đúng lệnh này (khung đã chụp xong được giữ); nếu vẫn lỗi, đóng bớt chương trình đang dùng GPU rồi chạy lại.",
+                "The frame at second %.3f is still bad after %d re-captures (%s). Chrome or the GPU is misbehaving, usually a busy machine when the browser starts for the first time. "
+                "NO video was written. Run the same command again (finished frames are kept); if it still fails, close programs that use the GPU and run it again.") % (t, LAN_CHUP_LAI, loi_cuoi))
 
 
 # ------------------------------------------------------------------ thời gian từng bước / timing of each step

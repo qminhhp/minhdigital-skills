@@ -94,3 +94,6 @@ du-an/
 
 ## Giấy phép các thành phần
 Phông Be Vietnam Pro (SIL OFL 1.1, `khung/font/OFL.txt`). Mã dựng và chuyển động trong bộ này do người làm bộ viết. Ảnh, giọng, nhạc là của bạn, theo điều khoản của công cụ/thư viện bạn dùng (máy in bảng giấy phép sau mỗi lần dựng).
+
+## Thay đổi
+- **Bản 1.1 (07/12/2026):** hình và kịch bản y như bản 1.0. Ba chỗ sửa sau lần chạy thật trên Windows 11: (1) bộ cài nâng cấp được từ bản 1.0 (skill chưa sửa tay được nâng lên, bản cũ cất ở `~/.story-cartoon/sao-luu-skill`; skill sửa tay thì dừng như cũ, mã thoát 3); dấu vân tay thư mục sắp theo đường dẫn dạng chữ POSIX nên giống nhau ở Mac và Windows; (2) lần dựng đầu sau khi mở Chrome mới có thể mở đầu bằng vài khung đen mà vẫn báo XONG: nay máy khởi động nóng trước khung 0, kiểm từng khung chụp, chụp lại khung đen/trống hoặc ảnh chụp báo lỗi (tối đa 4 lần), vẫn hỏng thì báo LỖI, thoát mã 2, không xuất video; (3) dòng "Thời gian" của bộ cài tính cả bước chép skill. Dựng cùng đầu vào vẫn ra đúng cùng một tệp MP4 trên Mac (đo: ba lần dựng cùng md5); trên Windows có GPU độ sáng có thể lệch nhẹ giữa các lần dựng.

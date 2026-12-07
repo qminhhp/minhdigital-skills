@@ -1,4 +1,4 @@
-# Skill làm video 3D bằng code (bản 1)
+# Skill làm video 3D bằng code (bản 1.1)
 
 Một skill cho Antigravity (và Claude Code, Codex): AI viết kịch bản JSON, máy vẽ cảnh 3D bằng Three.js (nhân vật ghép từ khối, 16 hành động, 10 biểu cảm, 5 phong cách: low-poly, toon, đất sét, giấy cắt, tay vẽ), thêm giọng đọc, phụ đề khớp từng từ, nhạc tự tạo và dựng MP4 dọc 1080x1920 hoặc ngang 1920x1080. Chạy trên máy bạn, không tốn credit, không hình mờ.
 
@@ -29,3 +29,11 @@ Máy đã có Python 3.10+ và ffmpeg: trong thư mục dự án chạy `python3
 Skill KHÔNG kèm ảnh, giọng hay nhạc nào: hình do code vẽ, nhạc do máy tự tạo. Giọng: tự thu giọng mình là cách an toàn nhất (nhất là kênh kiếm tiền); OmniVoice miễn phí nhưng trọng số model là CC-BY-NC: chỉ phi thương mại. Three.js MIT, phông Be Vietnam Pro OFL. Chi tiết trong `.agents/skills/video-3d-code-vi/README.md`.
 
 Gỡ: xoá thư mục `.video-3d` và `.agents/skills/video-3d-code-vi` trong dự án.
+
+## Nâng cấp từ bản 1.0
+Chạy lại đúng bộ cài trong thư mục dự án cũ: skill bản 1.0 chưa sửa tay được nâng lên (bản cũ cất ở `.video-3d/sao-luu-skill/<giờ>/`); skill đã sửa tay thì bộ cài dừng (mã thoát 3), không đè.
+
+## Đã thử gì, chưa thử gì
+- Mac chip Apple có Chrome (07/12/2026, thư mục nhà tạm): cài mới, chạy lại, nâng cấp từ bản 1.0, dựng thử ba lần cùng một tệp (cùng md5), máy soát bắt được nhân vật bị cắt mép khung và phụ đề đè nhân vật.
+- Windows 11 Pro (Windows PowerShell 5.1, Ryzen 5 3500, GTX 1660 SUPER, có Chrome, 07/12/2026, thư mục nhà tạm): bộ cài `.ps1` chạy thật: cài bản 1.0 từ web rồi nâng cấp lên 1.1 mã 0, không bị dòng LƯU Ý thừa; dựng thử 3 lần với hồ sơ Chrome mới mỗi lần, 0 khung đen; máy soát cho cùng số đo như trên Mac. Ở 2 trong 9 lần dựng (ba đợt, mỗi đợt 3 lần) Chrome mất ngữ cảnh WebGL (một lần giữa chừng, ở giây 1,77) và máy tự mở lại trình duyệt; video ra cùng md5 với các lần khác.
+- Chưa thử: Windows 10 cũ, PowerShell 7, Mac Intel, Antigravity thật làm trọn một video, nghe nhạc và hiệu ứng bằng tai.

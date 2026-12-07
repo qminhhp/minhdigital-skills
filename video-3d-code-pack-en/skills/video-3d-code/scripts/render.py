@@ -27,6 +27,8 @@ from pathlib import Path
 import chung
 from chung import _, Loi
 
+LAN_MO_LAI = 8      # a lost WebGL context: reopen the browser (waiting 6, 12, 18, 24, 30, 30, 30 s in between) before giving up
+
 KHE = 0.30      # khoảng nghỉ sau mỗi câu (giây)
 DAU = 0.12      # giọng bắt đầu trễ so với đầu cảnh (giây): chữ lớn hiện trước một nhịp
 DUOI = 0.90     # đuôi sau câu cuối
@@ -393,80 +395,95 @@ def main():
         sv = dung_may_chu(kb_path)
         port = sv.server_address[1]
         t1 = time.time()
-        with sync_playwright() as p:
-            br, kenh = mo_trinh_duyet(p)
-            do["trinh_duyet"] = kenh
-            try:
-                pg = br.new_page(viewport={"width": KW, "height": KH}, device_scale_factor=1)
-                logs = []
-                pg.on("console", lambda m: logs.append(m.text))
-                pg.on("pageerror", lambda e: logs.append("PAGEERROR " + str(e)))
-                pg.goto("http://127.0.0.1:%d/index.html?kb=/kb.json" % port, wait_until="load")
-                han_nap = time.time() + 120
-                while time.time() < han_nap:
-                    if pg.evaluate("window.san_sang === true"):
-                        break
-                    le = pg.evaluate("window.loi_khung || null")
-                    if le:
-                        raise Loi(_("Lỗi khi dựng cảnh: ", "Error building the scene: ") + str(le)[:700])
-                    time.sleep(0.3)
-                else:
-                    raise Loi(_("Trang không sẵn sàng sau 120 s. ", "Page not ready after 120 s. ") + str(logs[-5:]))
-                gl = pg.evaluate("window.gl_ten()")
-                bad = pg.evaluate("window.kiemChu()")
-                do["chu_ngoai_vung_an_toan"] = bad
-                if bad:
-                    print(_("  CẢNH BÁO: %d cụm phụ đề lọt ngoài vùng an toàn (hoặc quá 3 dòng): %s", "  WARNING: %d subtitle phrase(s) outside the safe area (or over 3 lines): %s") % (len(bad), json.dumps(bad[:3])))
-                do["gl"] = gl
-                print("  GL: %s (%s) | %s %.1f s" % (gl, kenh, _("nạp trang", "page load"), time.time() - t1))
-                if "swiftshader" in str(gl).lower() or "llvmpipe" in str(gl).lower():
-                    print(_("  CẢNH BÁO: máy không có GPU cho trình duyệt (vẽ bằng CPU): sẽ chậm, vài khung/giây.", "  WARNING: no GPU available to the browser (CPU drawing): it will be slow, a few frames per second."))
-                if x.thu:
-                    for old in tam.glob("thu_*.png"):
-                        old.unlink()
-                    def _tg(tok):                        # "12.5" = giây toàn video; "3@2.5" = cảnh 3, giây 2,5 trong cảnh
-                        tok = tok.strip()
-                        if "@" in tok:
-                            a_, b_ = tok.split("@")
-                            return t0_canh[int(a_) - 1] + float(b_)
-                        return float(tok)
-                    for ts in [_tg(s) for s in x.thu.split(",") if s.strip()]:
-                        pg.evaluate("t=>window.veKhung(t)", ts)
-                        f = tam / ("thu_%07.3f.png" % ts)
-                        pg.screenshot(path=str(f), type="png")
-                        print("  thử", f.name)
-                    for l in logs[-8:]:
-                        print("  log:", l)
-                if x.thu:
-                    n = 0
-                han = time.time() + x.han_khung
-                thong = []
-                if not x.khong_soat:
-                    mocs = [round(k * 0.5, 2) for k in range(0, 7)] + [float(k) for k in range(4, int(tong) + 1)]
-                    for ts in sorted(set(m for m in mocs if m < tong - 0.02)):
-                        r = pg.evaluate("t=>window.thongTin(t)", ts); r["t"] = ts; thong.append(r)
-                    chung.ghi_json(tam / "thong-tin.json", thong)
-                    do["thong_ke_ve"] = pg.evaluate("window.thongKe()")
-                done = 0
-                for i in range(n):
-                    f = tam / ("f%05d.jpg" % i)
-                    if f.exists() and f.stat().st_size > 2000:
-                        continue
-                    pg.evaluate("t=>window.veKhung(t)", i / x.fps)
-                    f.write_bytes(pg.screenshot(type="jpeg", quality=x.chat_luong))
-                    done += 1
-                    if done % 200 == 0:
-                        print("  %s %d/%d  %.0f s  (%.1f %s)" % (_("khung", "frame"), i + 1, n, time.time() - t1, done / (time.time() - t1), _("khung/giây", "frames/s")))
-                    if time.time() > han:
-                        raise Loi(_("HẾT HẠN vòng chụp ở khung %d/%d: chạy lại đúng lệnh này để chụp tiếp (khung đã có được giữ).", "TIME LIMIT in the frame loop at %d/%d: run the same command again to continue (finished frames are kept).") % (i, n))
-                do["chup_khung_s"] = round(time.time() - t1, 1); do["so_khung"] = n
-                if thong and not x.thu:
-                    import qa3d
-                    do["soat_3d"] = qa3d.soat(tam, thong, x.fps)
-                for l in logs[-5:]:
-                    print("  log:", l)
-            finally:
-                br.close(); sv.shutdown()
+        try:
+            for _vong in range(LAN_MO_LAI):      # a lost WebGL context means a new browser; frames already saved are kept
+                try:
+                    with sync_playwright() as p:
+                        br, kenh = mo_trinh_duyet(p)
+                        do["trinh_duyet"] = kenh
+                        try:
+                            pg = br.new_page(viewport={"width": KW, "height": KH}, device_scale_factor=1)
+                            logs = []
+                            pg.on("console", lambda m: logs.append(m.text))
+                            pg.on("pageerror", lambda e: logs.append("PAGEERROR " + str(e)))
+                            pg.goto("http://127.0.0.1:%d/index.html?kb=/kb.json" % port, wait_until="load")
+                            han_nap = time.time() + 120
+                            while time.time() < han_nap:
+                                if pg.evaluate("window.san_sang === true"):
+                                    break
+                                le = pg.evaluate("window.loi_khung || null")
+                                if le:
+                                    raise Loi(_("Lỗi khi dựng cảnh: ", "Error building the scene: ") + str(le)[:700])
+                                time.sleep(0.3)
+                            else:
+                                raise Loi(_("Trang không sẵn sàng sau 120 s. ", "Page not ready after 120 s. ") + str(logs[-5:]))
+                            gl = pg.evaluate("window.gl_ten()")
+                            bad = pg.evaluate("window.kiemChu()")
+                            do["chu_ngoai_vung_an_toan"] = bad
+                            if bad:
+                                print(_("  CẢNH BÁO: %d cụm phụ đề lọt ngoài vùng an toàn (hoặc quá 3 dòng): %s", "  WARNING: %d subtitle phrase(s) outside the safe area (or over 3 lines): %s") % (len(bad), json.dumps(bad[:3])))
+                            do["gl"] = gl
+                            print("  GL: %s (%s) | %s %.1f s" % (gl, kenh, _("nạp trang", "page load"), time.time() - t1))
+                            if "swiftshader" in str(gl).lower() or "llvmpipe" in str(gl).lower():
+                                print(_("  CẢNH BÁO: máy không có GPU cho trình duyệt (vẽ bằng CPU): sẽ chậm, vài khung/giây.", "  WARNING: no GPU available to the browser (CPU drawing): it will be slow, a few frames per second."))
+                            chung.lam_nong(pg)                  # warm-up: throw-away frames until the WebGL/Chrome pipeline really draws (first start, busy GPU)
+                            if x.thu:
+                                for old in tam.glob("thu_*.png"):
+                                    old.unlink()
+                                def _tg(tok):                        # "12.5" = giây toàn video; "3@2.5" = cảnh 3, giây 2,5 trong cảnh
+                                    tok = tok.strip()
+                                    if "@" in tok:
+                                        a_, b_ = tok.split("@")
+                                        return t0_canh[int(a_) - 1] + float(b_)
+                                    return float(tok)
+                                for ts in [_tg(s) for s in x.thu.split(",") if s.strip()]:
+                                    f = tam / ("thu_%07.3f.png" % ts)
+                                    f.write_bytes(chung.chup_khung(pg, ts, png=True))
+                                    print("  thử", f.name)
+                                for l in logs[-8:]:
+                                    print("  log:", l)
+                            if x.thu:
+                                n = 0
+                            han = time.time() + x.han_khung
+                            thong = []
+                            if not x.khong_soat:
+                                mocs = [round(k * 0.5, 2) for k in range(0, 7)] + [float(k) for k in range(4, int(tong) + 1)]
+                                for ts in sorted(set(m for m in mocs if m < tong - 0.02)):
+                                    r = pg.evaluate("t=>window.thongTin(t)", ts); r["t"] = ts; thong.append(r)
+                                chung.ghi_json(tam / "thong-tin.json", thong)
+                                do["thong_ke_ve"] = pg.evaluate("window.thongKe()")
+                            done = 0
+                            for i in range(n):
+                                f = tam / ("f%05d.jpg" % i)
+                                if f.exists() and f.stat().st_size > 2000:
+                                    continue
+                                f.write_bytes(chung.chup_khung(pg, i / x.fps, x.chat_luong))
+                                done += 1
+                                if done % 200 == 0:
+                                    print("  %s %d/%d  %.0f s  (%.1f %s)" % (_("khung", "frame"), i + 1, n, time.time() - t1, done / (time.time() - t1), _("khung/giây", "frames/s")))
+                                if time.time() > han:
+                                    raise Loi(_("HẾT HẠN vòng chụp ở khung %d/%d: chạy lại đúng lệnh này để chụp tiếp (khung đã có được giữ).", "TIME LIMIT in the frame loop at %d/%d: run the same command again to continue (finished frames are kept).") % (i, n))
+                            do["chup_khung_s"] = round(time.time() - t1, 1); do["so_khung"] = n
+                            do["khung_chup_lai"] = chung.CHUP_LAI
+                            if chung.CHUP_LAI:
+                                print(_("  Đã chụp lại %d khung đen/trống (Chrome mới mở, GPU bận); từng khung đã được kiểm.", "  Re-captured %d black/blank frame(s) (fresh Chrome, busy GPU); every frame was checked.") % chung.CHUP_LAI)
+                            if thong and not x.thu:
+                                import qa3d
+                                do["soat_3d"] = qa3d.soat(tam, thong, x.fps)
+                            for l in logs[-5:]:
+                                print("  log:", l)
+                        finally:
+                            br.close()
+                    break
+                except chung.GLMat as e:
+                    if _vong == LAN_MO_LAI - 1:
+                        raise Loi(_("Chrome mất ngữ cảnh WebGL liên tục dù đã mở lại trình duyệt %d lần (GPU đang bận hoặc lỗi). KHÔNG xuất video. Đóng bớt chương trình dùng GPU (trình duyệt khác, game, phần mềm dựng) rồi chạy lại đúng lệnh này; khung đã chụp xong được giữ.",
+                                    "Chrome keeps losing its WebGL context although the browser was reopened %d times (busy or faulty GPU). NO video was written. Close programs that use the GPU (other browsers, games, editors) and run the same command again; finished frames are kept.") % LAN_MO_LAI)
+                    print("  " + str(e) + " " + _("Chờ %d giây rồi mở lại.", "Waiting %d s, then reopening.") % min(30, 6 * (_vong + 1)), flush=True)
+                    chung.CHUP_LAI += 1
+                    time.sleep(min(30, 6 * (_vong + 1)))
+        finally:
+            sv.shutdown()
         print("  " + _("Chrome đã đóng.", "Chrome closed."))
     if x.thu:
         luoi_thu(tam, kb.get('ngang'))

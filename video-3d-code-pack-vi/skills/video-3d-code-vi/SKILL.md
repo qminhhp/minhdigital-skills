@@ -72,7 +72,7 @@ Quy tắc cảnh đẹp:
 Máy tự in thời gian từng bước. Đo thật 12 giây video ≈ 32 giây xử lý trên M1 Pro (xem `do-luong.md`). Hết hạn giữa chừng: chạy lại **đúng lệnh cũ**, khung đã vẽ được giữ. Nhạc: `"nhac": {"kieu": "binh_yen"}` (vui, binh_yen, ky_bi, hoi_hop, hai), tắt bằng `"nhac": false`; hiệu ứng tự đặt, tắt bằng `"sfx": false`.
 
 ### 8. Soát bằng số và bằng mắt
-Sau khi dựng máy tự soát và in danh sách lỗi theo giây: vùng cháy trắng, khung trống, mặt không hướng về máy trong 3 giây đầu, chữ ra ngoài vùng an toàn (TikTok/Shorts). Rồi soát tiếp bằng số trên chính MP4 (giật, nháy sáng, âm lượng, vùng an toàn chữ) và tự xem:
+Sau khi dựng máy tự soát và in danh sách lỗi theo giây: vùng cháy trắng, khung trống, mặt không hướng về máy trong 3 giây đầu, chữ ra ngoài vùng an toàn (TikTok/Shorts), và (từ bản 1.1) nhân vật chạm/bị cắt mép khung (`nhan_vat_cat_mep`: hộp bao cả người vượt khung quá 3% bề ngang/bề cao, mép dưới cho tới 15% vì ảnh cận hay cắt chân) và phụ đề đè lên nhân vật (`phu_de_de_nhan_vat`: phụ đề phủ hơn 10% hộp bao người hoặc hơn 5% hộp đầu). Hai lỗi này cũng hiện trong `qa.py`; nhân vật cố ý đi vào/ra khung hay ảnh cận thì bỏ qua được, còn lại thì lùi máy, dời chỗ đứng hoặc rút ngắn cụm chữ rồi dựng lại. Rồi soát tiếp bằng số trên chính MP4 (giật, nháy sáng, âm lượng, vùng an toàn chữ) và tự xem:
 ```
 <PY> "<S>/scripts/qa.py" ra/<tên>.mp4 --kb tam/kb.json                 # ghi ra/<tên>.soat.json + in lỗi theo giây
 <PY> "<S>/scripts/cham.py" ra/<tên>.mp4 --phong-cach toon           # lưới 12 khung + số đo + bảng tiêu chí
@@ -127,6 +127,8 @@ Thời lượng cảnh tự lấy từ giọng (hoặc `thoi_luong`, hoặc `tho
 | `Không mở được trình duyệt` | Cài Google Chrome (hoặc Edge); bộ cài một dòng đã tải Chromium riêng nếu máy chưa có |
 | `camera "spec" cần danh sách khoá` | Dùng `"kieu": "khoa"` kèm `tracks`, hoặc `"theo"` |
 | `HẾT HẠN vòng chụp` | Chạy lại đúng lệnh cũ |
+| `Khung ở giây ... vẫn hỏng` | Chrome hoặc GPU lỗi lúc mở trình duyệt lần đầu; máy KHÔNG xuất video. Chạy lại đúng lệnh cũ (khung đã chụp được giữ); vẫn lỗi thì đóng bớt chương trình đang dùng GPU rồi chạy lại |
+| `Chrome mất ngữ cảnh WebGL liên tục` | GPU đang bận hoặc lỗi; máy đã mở lại trình duyệt 8 lần (nghỉ 6 đến 30 giây giữa các lần) và KHÔNG xuất video. Đóng bớt chương trình dùng GPU (trình duyệt khác, game, phần mềm dựng) rồi chạy lại đúng lệnh cũ; khung đã chụp được giữ |
 | `Đang có một ffmpeg khác chạy` | Đợi lệnh kia xong |
 | Cảnh báo máy không có GPU cho trình duyệt | Vẫn chạy (vẽ phần mềm) nhưng chậm; chờ lâu hơn, tăng `--han-khung` |
 | `chu_ngoai_vung_an_toan` trong báo cáo | Rút ngắn câu/`phu_de` của cảnh đó |

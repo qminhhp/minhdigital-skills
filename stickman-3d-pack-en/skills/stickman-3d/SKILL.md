@@ -130,6 +130,8 @@ The 3D scene fills the top 1080x1480; a 1080x440 subtitle band with a progress b
 | `Cannot open a browser` | Install Google Chrome (or Edge on Windows) or `python -m playwright install chromium` |
 | `WARNING: no GPU available to the browser` | It still runs but slowly, a few frames per second; wait longer, raise `--han-khung` |
 | `TIME LIMIT in the frame loop` | Run the same command again to continue |
+| `The frame at second ... is still bad` | Chrome or the GPU misbehaved on the first browser start; NO video is written. Run the same command again (finished frames are kept); if it still fails, close programs that use the GPU and run it again |
+| `Chrome keeps losing its WebGL context` | The GPU is busy or faulty; the machine reopened the browser 8 times (waiting 6 to 30 s in between) and wrote NO video. Close programs that use the GPU (other browsers, games, editors) and run the same command again; finished frames are kept |
 | `Another ffmpeg has been running` | Wait for the other command; never run two renders at once |
 | `listen ... NN% <- LISTEN` (voice.py) | A sentence was misread: regenerate that sentence, the user listens with their ears |
 | Subtitle splits a compound | Glue words with `_` in `subtitle` |

@@ -15,6 +15,7 @@ const kbUrl = url.searchParams.get('kb') || 'kb.json';
 
 const cv = document.getElementById('c3d');
 const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+cv.addEventListener('webglcontextlost', () => { window._glLostN = (window._glLostN || 0) + 1; });   // render.py counts these: a frame drawn across a loss is redone
 renderer.setPixelRatio(1);
 renderer.setSize(W, VH, false);
 renderer.shadowMap.enabled = true;
@@ -254,6 +255,9 @@ function phuDe(sc2, ts) {
   elPD.firstChild.style.transform = 'scale(' + (0.92 + 0.08 * (1 - Math.pow(1 - p, 3))).toFixed(3) + ')';
 }
 
+// render.py asks this before every capture: a lost WebGL context draws black until it is restored
+window.glMat = function () { try { return renderer.getContext().isContextLost(); } catch (e) { return false; } };
+
 window.veKhung = function (t) {
   if (!canh.length) return false;
   t = clamp(t, 0, Math.max(0, tong - 1e-4));
@@ -283,6 +287,7 @@ window.veKhung = function (t) {
     if (sc2.i < canh.length - 1) dip = Math.max(dip, clamp(1 - (sc2.t1 - t) / (cc / 2), 0, 1));
   }
   elDip.style.opacity = dip.toFixed(3);
+  window._dip = dip;                              // render.py: a dark frame is expected (cut dip) only when this is > 0.5
   return true;
 };
 

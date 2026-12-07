@@ -94,3 +94,6 @@ Reference only: your computer may be slower or faster. Image scaling, voice and 
 
 ## Component licences
 Font Be Vietnam Pro (SIL OFL 1.1, `khung/font/OFL.txt`). The render and motion code in this bundle was written by the maker. Images, voice and music are yours, under the terms of the tools/libraries you use (the tool prints a licence table after every render).
+
+## Changes
+- **Version 1.1 (7 Dec 2026):** pictures and scripts are the same as version 1.0. Three fixes after a real run on Windows 11: (1) the installer can upgrade from version 1.0 (an unedited skill is upgraded and the old copy is kept in `~/.story-cartoon/sao-luu-skill`; a hand-edited skill still stops, exit code 3); the folder fingerprint is sorted by the POSIX path string so it is the same on Mac and Windows; (2) the first render after a fresh Chrome start could begin with a few black frames and still print DONE: the machine now warms up before frame 0, checks every captured frame, captures a black/blank frame or a screenshot that errors again (up to 4 times) and, if it is still bad, prints an ERROR, exits with code 2 and writes no video; (3) the installer's "Time" line now includes the final skill-copy step. The same input still renders the exact same MP4 on Mac (measured: three renders, same md5); on a Windows computer with a GPU the brightness can differ slightly between renders.

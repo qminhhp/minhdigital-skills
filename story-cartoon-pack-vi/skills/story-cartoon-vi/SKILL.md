@@ -134,6 +134,7 @@ Báo: đường dẫn MP4, độ dài, **thời gian từng bước**, `lufs_fin
 | `tỉ lệ ảnh lệch xa khổ dọc` | Tạo lại ảnh khổ 9:16 (ảnh vuông/ngang bị cắt mất phần lớn) |
 | `Không mở được trình duyệt` | Cài Google Chrome (hoặc Edge trên Windows) hoặc `python -m playwright install chromium` |
 | `HẾT HẠN vòng chụp` | Chạy lại đúng lệnh cũ để chụp tiếp |
+| `Khung ở giây ... vẫn hỏng` | Chrome hoặc GPU lỗi lúc mở trình duyệt lần đầu; máy KHÔNG xuất video. Chạy lại đúng lệnh cũ (khung đã chụp được giữ); vẫn lỗi thì đóng bớt chương trình đang dùng GPU rồi chạy lại |
 | `Đang có một ffmpeg khác chạy` | Đợi lệnh kia xong; đừng chạy hai lệnh dựng cùng lúc |
 | `khớp 0.xx <- NGHE LẠI BẰNG TAI` | Câu đọc sai/sai dấu: tạo lại đúng câu đó (`--chi N`), người dùng nghe bằng tai |
 | `phụ đề chỉ ước lượng` | Chưa có whisper.cpp hoặc nghe không khớp: cài whisper.cpp (xem `check.py`) |

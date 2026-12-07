@@ -16,6 +16,8 @@
 Nothing is installed system-wide. A skill with the same name that already exists is NEVER overwritten without --thay:
 the installer stops (exit code 3), copies nothing, and lists the conflicts so you can ask the user.
 A same-named skill whose files are IDENTICAL to this version is not a conflict: it is left as it is (running the installer twice is safe).
+A same-named skill that is an UNEDITED copy of an earlier release of this skill (its files match one of the fingerprints in KNOWN_OLD) is upgraded:
+the old copy is moved to <nha>/sao-luu-skill/<time>/ first, nothing is lost. A copy you edited by hand is never replaced without --thay.
 """
 import filecmp
 import functools
@@ -57,6 +59,13 @@ ASSISTANTS = {
 }
 ROOT_OF = {"antigravity": HOME / ".gemini", "claude": HOME / ".claude", "codex": HOME / ".codex"}
 THU_VIEN = ["pillow", "numpy", "playwright"]
+
+# Fingerprints (see tree_hash) of the skill folders of EARLIER releases of this same skill. A same-named skill folder whose fingerprint is listed here
+# was never edited by hand, so it is safe to upgrade (the old copy is kept in sao-luu-skill). Add the fingerprint of the previous release at every new release.
+KNOWN_OLD = {
+    "70e3bb542350adb67ed1e30d34cd392dc9f709eceed8e83a9c03f14f991d5202": "1.0 (video-3d-code-vi)",
+    "6f9f89f8b0acae0ff1c521f89012489339e4f48edca88205c56e49d2f60c9d4c": "1.0 (video-3d-code)",
+}
 
 
 def chay(lenh, env=None):
@@ -177,6 +186,21 @@ def giong_het(a, b):
         return False
     return all(giong_het(Path(a) / d, Path(b) / d) for d in c.common_dirs)
 
+
+
+def tree_hash(d):
+    """Fingerprint of a skill folder: sha256 over every file's relative path and bytes in sorted order (caches ignored)."""
+    import hashlib
+    h = hashlib.sha256()
+    # Sort by the POSIX relative path as a plain string: Windows compares Path objects case-insensitively, which put LICENSE/README/SKILL
+    # between data/ and khung/ and gave a different fingerprint than on Mac (found on a real Windows 11 test, 07/12/2026).
+    for p in sorted(Path(d).rglob("*"), key=lambda q: q.relative_to(d).as_posix()):
+        if not p.is_file() or "__pycache__" in p.parts or p.name == ".DS_Store" or p.suffix == ".pyc":
+            continue
+        h.update(p.relative_to(d).as_posix().encode() + b"\0")
+        h.update(p.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()
 
 def ten_he():
     return "mac" if sys.platform == "darwin" else ("win" if os.name == "nt" else "linux")
@@ -324,14 +348,15 @@ def main():
         targets = [(a, d) for a, d in targets if not (a == "antigravity" and d.name == "skills" and d.parent.name == "antigravity" and not d.parent.exists())]
     thay = "--thay" in args or "--replace" in args
     same = [(a, d / n) for a, d in targets for n in names if (d / n).exists() and giong_het(skills_src / n, d / n)]
-    conflicts = [(a, d / n) for a, d in targets for n in names if (d / n).exists() and (a, d / n) not in same]
+    old = {(a, d / n): KNOWN_OLD[tree_hash(d / n)] for a, d in targets for n in names if (d / n).exists() and (a, d / n) not in same and tree_hash(d / n) in KNOWN_OLD}
+    conflicts = [(a, d / n) for a, d in targets for n in names if (d / n).exists() and (a, d / n) not in same and (a, d / n) not in old]
     if conflicts and not thay:
         print(_("\nCÓ SKILL CÙNG TÊN ĐÃ CÀI SẴN (%d chỗ). CHƯA CHÉP GÌ, CHƯA ĐÈ GÌ:", "\nA SKILL WITH THE SAME NAME ALREADY EXISTS (%d places). NOTHING COPIED, NOTHING OVERWRITTEN:") % len(conflicts))
         for a, p in conflicts[:30]:
             print("   [%s] %s" % (a, p))
         if mot_dong:
-            print(_("Skill này khác bản bạn đang cài (có thể là bản cũ, hoặc bạn đã sửa). Bộ cài KHÔNG tự thay.",
-                    "This skill differs from the version you are installing (an older version, or you edited it). The installer does NOT replace it by itself."))
+            print(_("Skill này khác bản bạn đang cài và không phải bản cũ nguyên vẹn của bộ này (có thể bạn đã sửa tay). Bộ cài KHÔNG tự thay.",
+                    "This skill differs from the version you are installing and is not an untouched copy of an earlier release (you may have edited it). The installer does NOT replace it by itself."))
             sys.exit(3)
         print(_("HỎI NGƯỜI DÙNG: thay bằng bản mới (chạy lại cùng lệnh kèm --thay), chỉ cài cho một trợ lý (--chi antigravity | claude | codex), hay chép sang thư mục khác (--dich THƯ-MỤC)?",
                 "ASK THE USER: replace with the new version (run the same command with --replace), install for one assistant only (--only antigravity | claude | codex), or copy to another folder (--dest FOLDER)?"))
@@ -374,11 +399,13 @@ def main():
                 bk = nha / "sao-luu-skill" / time.strftime("%Y%m%d-%H%M%S") / ("%s-%s" % (a, d.parent.name if d.name == "skills" else d.name)) / n
                 bk.parent.mkdir(parents=True, exist_ok=True)
                 shutil.move(str(dst), str(bk))
+                if (a, dst) in old:
+                    print(_("  Nâng cấp từ bản %s (chưa sửa tay) lên bản này.", "  Upgrading from version %s (not edited by hand) to this version.") % old[(a, dst)])
                 print(_("  bản cũ của %s cất ở %s", "  the old %s was kept in %s") % (n, bk))
             shutil.copytree(skills_src / n, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
         done.append((a, d))
         print("  [%s] %s%s" % (a, d, (_("  (đã đúng bản này, giữ nguyên)", "  (already this version, left as it is)")) if giu else ""))
-    if str(nha) != str(HOME / ".video-3d"):
+    if str(nha) != str(HOME / ".video-3d") and not (proj is not None and nha.resolve() == (proj / ".video-3d").resolve()):   # project mode uses <project>/.video-3d on its own: nothing for the user to set
         print(_("LƯU Ý: bạn dùng --nha khác mặc định. Trước khi chạy script, đặt biến môi trường VIDEO_3D_HOME=%s.", "NOTE: you used a non-default --nha. Before running the scripts set the environment variable VIDEO_3D_HOME=%s.") % nha)
     hub = (GOC / "HUB.txt").read_text().strip() if (GOC / "HUB.txt").exists() else names[0]
     if proj is not None:

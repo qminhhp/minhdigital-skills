@@ -1,4 +1,4 @@
-# Skill làm video hoạt hình kể chuyện từ ảnh (bản 1)
+# Skill làm video hoạt hình kể chuyện từ ảnh (bản 1.1)
 
 Một skill cho Antigravity (và Claude Code, Codex): AI viết kịch bản cảnh và in câu lệnh ảnh, bạn tạo ảnh bằng ChatGPT rồi thả vào thư mục, máy thêm chuyển động nhẹ, giọng, phụ đề khớp từng từ, nhạc nền của bạn và dựng MP4 dọc 1080x1920. Chạy trên máy bạn, không tốn credit Flow.
 
@@ -19,8 +19,8 @@ Máy đã có Python 3.10+ và ffmpeg: `python3 cai-dat.py` (Windows: `py -3 cai
 
 ## Đã thử gì, chưa thử gì
 - Mac chip Apple có Chrome (07/12/2026): bộ cài chạy trong thư mục nhà tạm (cài mới, chạy lại, gặp skill sửa tay thì dừng, thay bằng `STORY_CARTOON_THAY=1`, ép đường Chromium riêng), dựng thử 3 cảnh 19,1 giây có giọng hết 46,7 giây (một lần đo); khung ngang 16:9 dựng thử bằng ảnh cắt từ ảnh dọc, chưa có ảnh 16:9 thật.
-- Windows: phần dựng video (script) đã chạy trên một máy Windows 11 cài tay (không qua bộ cài), nhưng bộ cài `.ps1` CHƯA chạy thật trên máy Windows nào, mới kiểm cú pháp.
-- Chưa thử: Antigravity thật đọc SKILL.md và làm trọn một video, Mac Intel, Mac chưa có Chrome thật, whisper.cpp trên Windows (không tự cài), giọng Gemini, nghe giọng tiếng Anh.
+- Windows 11 Pro (Windows PowerShell 5.1, Ryzen 5 3500, GTX 1660 SUPER, có Chrome, 07/12/2026, thư mục nhà tạm): bộ cài `.ps1` đã chạy thật: cài bản 1.0 từ web rồi nâng cấp lên 1.1 không cần đặt biến thay, mã 0, bản cũ cất ở `~/.story-cartoon/sao-luu-skill`; dựng thử 3 lần với hồ sơ Chrome mới mỗi lần, 0 khung đen, soát bằng số 0 lỗi. Độ sáng giữa các lần dựng trên máy đó có lệch nhẹ (hai kiểu kết quả luân phiên), chưa rõ nguyên nhân.
+- Chưa thử: Windows 10 cũ, PowerShell 7, Antigravity thật đọc SKILL.md và làm trọn một video, Mac Intel, Mac chưa có Chrome thật, whisper.cpp trên Windows (không tự cài), giọng Gemini, nghe giọng tiếng Anh.
 
 ## Ảnh, giọng đọc và giấy phép
 Skill KHÔNG tạo ảnh và không kèm ảnh, giọng, nhạc nào. Ảnh bạn tạo ở ChatGPT (không hình mờ khi đo 06/12/2026; Google Flow và Gemini ở Việt Nam có hình mờ sao 4 cánh, skill chỉ báo, không xoá). Tự thu giọng mình là cách an toàn nhất (nhất là kênh kiếm tiền); OmniVoice miễn phí nhưng trọng số model là CC-BY-NC: chỉ phi thương mại. Nhạc tải từ thư viện âm thanh của YouTube và đọc điều kiện từng bài. Chi tiết trong `skills/story-cartoon-vi/README.md`.

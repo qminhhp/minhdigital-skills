@@ -72,7 +72,7 @@ Rules for good scenes:
 The tool prints each step's time. Measured: 12 s of video takes about 32 s of processing on an M1 Pro (see `do-luong.md`). If it runs out of time midway, run the **same command again**, finished frames are kept. Music: `"music": {"kind": "calm"}` (cheerful, calm, mysterious, tense, playful), off with `"music": false`; effects are automatic, off with `"sfx": false`.
 
 ### 8. Check by numbers and by eye
-After rendering the tool checks and prints an error list by second: blown-out white, blank frames, face not toward the camera in the first 3 seconds, text outside the safe zone (TikTok/Shorts). Then check the MP4 itself by numbers (judder, flicker, loudness, text safe zone) and look yourself:
+After rendering the tool checks and prints an error list by second: blown-out white, blank frames, face not toward the camera in the first 3 seconds, text outside the safe zone (TikTok/Shorts), and (from version 1.1) a character touching or cut off by the frame edge (`nhan_vat_cat_mep`: the box around the whole figure leaves the frame by more than 3% of its width/height, up to 15% at the bottom because close-ups often cut the legs) and a subtitle covering the character (`phu_de_de_nhan_vat`: the subtitle covers more than 10% of the figure's box or more than 5% of its head box). `qa.py` reports both too; skip them when the character walks in/out on purpose or in a close-up, otherwise move the camera back, change where it stands or shorten the phrase and render again. Then check the MP4 itself by numbers (judder, flicker, loudness, text safe zone) and look yourself:
 ```
 <PY> "<S>/scripts/qa.py" ra/<name>.mp4 --kb tam/kb.json                 # writes ra/<name>.soat.json + prints errors by second
 <PY> "<S>/scripts/cham.py" ra/<name>.mp4 --style toon              # 12-frame sheet + measurements + scoring table
@@ -127,6 +127,8 @@ Scene length comes from the voice (or `duration`, or `min_duration` as a floor).
 | `Could not open a browser` | Install Google Chrome (or Edge); the one-line installer already fetched a private Chromium if the computer had none |
 | `camera "spec" needs a list of keys` | Use `"kind": "keyframes"` with `tracks`, or `"follow"` |
 | `TIME LIMIT in the frame loop` | Run the same command again |
+| `The frame at second ... is still bad` | Chrome or the GPU misbehaved on the first browser start; NO video is written. Run the same command again (finished frames are kept); if it still fails, close programs that use the GPU and run it again |
+| `Chrome keeps losing its WebGL context` | The GPU is busy or faulty; the machine reopened the browser 8 times (waiting 6 to 30 s in between) and wrote NO video. Close programs that use the GPU (other browsers, games, editors) and run the same command again; finished frames are kept |
 | `Another ffmpeg is running` | Wait for the other command |
 | Warning that the computer has no browser GPU | It still runs (software drawing) but slower; wait longer, raise `--frame-limit` |
 | `chu_ngoai_vung_an_toan` in the report | Shorten that scene's line/`subtitle` |

@@ -381,13 +381,13 @@ def main():
                     print(_("  CẢNH BÁO: %d cụm phụ đề lọt ngoài vùng an toàn (hoặc quá 3 dòng): %s", "  WARNING: %d subtitle phrase(s) outside the safe area (or over 3 lines): %s") % (len(bad), json.dumps(bad[:4], ensure_ascii=False)))
                 else:
                     print(_("  Vùng an toàn phụ đề: đạt (mọi cụm nằm trong x %s, y %s, tối đa 3 dòng).", "  Subtitle safe area: OK (every phrase within x %s, y %s, max 3 lines).") % (("150-1770", "740-1020") if ngang else ("90-990", "1310-1600")))
+                chung.lam_nong(pg)                  # warm-up: throw-away frames until the WebGL/Chrome pipeline really draws (first start, busy GPU)
                 if x.thu:
                     for old in tam.glob("thu_*.png"):
                         old.unlink()
                     for ts in [float(s) for s in x.thu.split(",") if s.strip()]:
-                        pg.evaluate("t=>window.veKhung(t)", ts)
                         f = tam / ("thu_%07.3f.png" % ts)
-                        pg.screenshot(path=str(f), type="png")
+                        f.write_bytes(chung.chup_khung(pg, ts, png=True))
                         print("  thử", f.name)
                     for l in logs[-8:]:
                         print("  log:", l)
@@ -399,8 +399,7 @@ def main():
                     f = tam / ("f%05d.jpg" % i)
                     if f.exists() and f.stat().st_size > 2000:
                         continue
-                    pg.evaluate("t=>window.veKhung(t)", i / x.fps)
-                    f.write_bytes(pg.screenshot(type="jpeg", quality=x.chat_luong))
+                    f.write_bytes(chung.chup_khung(pg, i / x.fps, x.chat_luong))
                     done += 1
                     if done % 200 == 0:
                         print("  %s %d/%d  %.0f s  (%.1f %s)" % (_("khung", "frame"), i + 1, n, time.time() - t1, done / (time.time() - t2), _("khung/giây", "frames/s")))
@@ -408,6 +407,9 @@ def main():
                         raise Loi(_("HẾT HẠN vòng chụp ở khung %d/%d: chạy lại đúng lệnh này để chụp tiếp (khung đã có được giữ).", "TIME LIMIT in the frame loop at %d/%d: run the same command again to continue (finished frames are kept).") % (i, n))
                 if n:
                     do["chup_khung_s"] = round(time.time() - t2, 1); do["so_khung"] = n; do["khung_moi_giay"] = round(done / max(0.1, time.time() - t2), 1) if done else None
+                    do["khung_chup_lai"] = chung.CHUP_LAI
+                    if chung.CHUP_LAI:
+                        print(_("  Đã chụp lại %d khung đen/trống (Chrome mới mở, GPU bận); từng khung đã được kiểm.", "  Re-captured %d black/blank frame(s) (fresh Chrome, busy GPU); every frame was checked.") % chung.CHUP_LAI)
                 for l in logs[-5:]:
                     print("  log:", l)
             finally:

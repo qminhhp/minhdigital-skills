@@ -17,9 +17,9 @@
 function EditAiMain {
 $NGON = "en"
 $SLUG = "stickman-3d"
-$PHIEN = "1.2"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/stickman-3d-v1.2.zip"
-$ZIP_SHA = "31645dac0b4800ab43971427423c70bb285b8223fe47adff389fd0fe32a54db8"
+$PHIEN = "1.3"
+$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/stickman-3d-v1.3.zip"
+$ZIP_SHA = "d92e9a3cbf9078dacc08f239699e681c5074f8b7c277152a4804e08b0aa67649"
 $URL_PS1 = "https://minhdigital.com/install/stickman-3d.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"
@@ -191,9 +191,6 @@ function GiaiNen($zip, $dir) {
   & $FFE -hide_banner -f lavfi -i "color=c=black:s=64x64:d=0.2" -f null - *> $null
   if ($LASTEXITCODE -eq 0) { Say "  ffmpeg ch$([char]0x1EA1)y $([char]0x0111)$([char]0x01B0)$([char]0x1EE3)c." "  ffmpeg runs." } else { Say "  !! ffmpeg kh$([char]0x00F4)ng ch$([char]0x1EA1)y th$([char]0x1EED) $([char]0x0111)$([char]0x01B0)$([char]0x1EE3)c." "  !! ffmpeg failed the test run." }
   & $VPY -c "import PIL, numpy, playwright, sys; print('  Python %d.%d + Pillow %s + numpy %s + Playwright' % (sys.version_info[0], sys.version_info[1], PIL.__version__, numpy.__version__))"
-  $dt = [int]((Get-Date) - $T0).TotalSeconds
-  $mb = [int]($script:TaiByte / 1MB)
-  Say "  Th$([char]0x1EDD)i gian: $([int][Math]::Floor($dt / 60)) ph$([char]0x00FA)t $($dt % 60) gi$([char]0x00E2)y; $([char]0x0111)$([char]0x00E3) t$([char]0x1EA3)i $mb MB (ch$([char]0x01B0)a t$([char]0x00ED)nh Python v$([char]0x00E0) th$([char]0x01B0) vi$([char]0x1EC7)n do uv/pip t$([char]0x1EA3)i)." "  Time: $([int][Math]::Floor($dt / 60)) min $($dt % 60) s; downloaded $mb MB (not counting Python and libraries fetched by uv/pip)."
   Say "  C$([char]0x00E0)i l$([char]0x1EA1)i ho$([char]0x1EB7)c s$([char]0x1EED)a l$([char]0x1ED7)i: d$([char]0x00E1)n l$([char]0x1EA1)i $([char]0x0111)$([char]0x00FA)ng d$([char]0x00F2)ng l$([char]0x1EC7)nh n$([char]0x00E0)y b$([char]0x1EA5)t c$([char]0x1EE9) l$([char]0x00FA)c n$([char]0x00E0)o, th$([char]0x1EE9) $([char]0x0111)$([char]0x00E3) c$([char]0x00F3) kh$([char]0x00F4)ng t$([char]0x1EA3)i l$([char]0x1EA1)i." "  Reinstall or repair: paste this same command again any time, nothing already here is downloaded again."
 
   # ---------- 7. copy the skill (prints the final summary)
@@ -207,6 +204,9 @@ function GiaiNen($zip, $dir) {
   $rc = $LASTEXITCODE
   $env:NGUOI_QUE_HOME = $env:NGUOI_QUE_HOME_CU; Remove-Item Env:\NGUOI_QUE_HOME_CU -ErrorAction SilentlyContinue
   try { [Console]::OutputEncoding = $oldEnc } catch {}
+  $dt = [int]((Get-Date) - $T0).TotalSeconds
+  $mb = [int]($script:TaiByte / 1MB)
+  Say "  Th$([char]0x1EDD)i gian (c$([char]0x1EA3) 7 b$([char]0x01B0)$([char]0x1EDB)c): $([int][Math]::Floor($dt / 60)) ph$([char]0x00FA)t $($dt % 60) gi$([char]0x00E2)y; $([char]0x0111)$([char]0x00E3) t$([char]0x1EA3)i $mb MB (ch$([char]0x01B0)a t$([char]0x00ED)nh Python v$([char]0x00E0) th$([char]0x01B0) vi$([char]0x1EC7)n do uv/pip t$([char]0x1EA3)i)." "  Time (all 7 steps): $([int][Math]::Floor($dt / 60)) min $($dt % 60) s; downloaded $mb MB (not counting Python and libraries fetched by uv/pip)."
   if ($rc -eq 3) {
     Write-Host ""
     Say "CH$([char]0x01AF)A CH$([char]0x00C9)P SKILL v$([char]0x00EC) m$([char]0x00E1)y $([char]0x0111)$([char]0x00E3) c$([char]0x00F3) skill c$([char]0x00F9)ng t$([char]0x00EA)n kh$([char]0x00E1)c b$([char]0x1EA3)n (xem $([char]0x0111)$([char]0x01B0)$([char]0x1EDD)ng d$([char]0x1EAB)n $([char]0x1EDF) tr$([char]0x00EA)n). Python, ffmpeg, tr$([char]0x00EC)nh duy$([char]0x1EC7)t $([char]0x0111)$([char]0x00E3) s$([char]0x1EB5)n s$([char]0x00E0)ng." "SKILL NOT COPIED because a same-named skill of another version is already installed (see the path above). Python, ffmpeg and the browser are ready."
