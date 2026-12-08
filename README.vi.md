@@ -220,6 +220,17 @@ Cài tay (máy đã có Python 3.10+ và ffmpeg):
 | [`practice-docs/sample-data/`](practice-docs/sample-data/) | Thư mục dữ liệu giả của một công ty nội thất, cố tình bừa bộn (file trùng, "FINAL-sửa-lần-2", ảnh hoá đơn, thư khiếu nại) để tập với các skill văn phòng. Mở `00-BAT-DAU-O-DAY.txt` trước. Mọi tên, số điện thoại, giá, hoá đơn đều là bịa. |
 | [`practice-docs/guide-sheet/`](practice-docs/guide-sheet/) | Năm tờ hướng dẫn: 13 câu lệnh ăn liền, bật chế độ để AI tự làm, dữ liệu gọn, 7 ngày mỗi ngày 15 phút, lên nấc 3 và nấc 4. |
 
+## Bài hướng dẫn liên quan
+
+Các bài từng bước trên minhdigital.com đi kèm các skill này. Mỗi bài có bản tiếng Việt và bản tiếng Anh (English edition).
+
+| Chủ đề | Skill liên quan | Bài viết |
+|---|---|---|
+| Dựng video ngắn bằng AI | [`video-pack-v3-vi/`](video-pack-v3-vi/) | [Edit video miễn phí bằng Antigravity](https://minhdigital.com/posts/edit-video-mien-phi-bang-antigravity/) ([English](https://minhdigital.com/en/posts/edit-videos-free-antigravity/)); [Dựng video bằng AI cho người mới hoàn toàn](https://minhdigital.com/posts/dung-video-bang-ai-cho-nguoi-moi/) ([English](https://minhdigital.com/en/posts/edit-videos-with-ai-for-complete-beginners/)) |
+| Giọng của chính mình để đọc lời video | [`voice-clone`](skills/voice-clone/) | [Mình tạo giọng đọc cho video bằng chính giọng của mình](https://minhdigital.com/posts/tao-giong-doc-cho-video-bang-giong-cua-minh/) ([English](https://minhdigital.com/en/posts/clone-your-own-voice-for-video-narration/)) |
+| Video 3D bằng AI | [`video-3d-code-pack-vi/`](video-3d-code-pack-vi/) | [Làm hoạt hình 3D bằng Claude và Blender](https://minhdigital.com/posts/lam-hoat-hinh-3d-bang-claude-va-blender/) ([English](https://minhdigital.com/en/posts/make-3d-animation-with-claude-and-blender/)); [Claude làm được 3D thật: 5 nấc dựng phim hoạt hình](https://minhdigital.com/posts/claude-lam-duoc-3d-5-nac-dung-phim-hoat-hinh/) ([English](https://minhdigital.com/en/posts/claude-can-do-real-3d-animated-film-five-rungs/)) |
+| Cho AI làm việc với file, leo từ chat lên | [`practice-docs/`](practice-docs/) và các skill văn phòng | [Đừng chỉ chat với AI: làm từng bước trên bản sao](https://minhdigital.com/posts/cho-ai-lam-viec-tren-ban-sao-thu-muc/) ([English](https://minhdigital.com/en/posts/let-ai-work-on-a-copy-of-your-folder/)); [Leo trình dùng AI: 4 nấc từ Chat đến Quy trình](https://minhdigital.com/posts/leo-trinh-su-dung-ai/) ([English](https://minhdigital.com/en/posts/level-up-your-ai-use/)) |
+
 ## Thay đổi
 
 - **08/12/2026, bản vá: người que 3D 1.3.1** (các gói `stickman-3d-pack-vi|en`; bộ cài mới `install/stickman-3d*.sh|ps1`). 1.3.1: sửa lỗi kiểu đầu to vẽ thêm một vòng thứ hai bên trong viền đầu. Viền đầu trước đây vẽ theo đường của lớp bóng mặt nên mọi nhân vật đầu to có một vòng viền dày cộng một vòng nữa lệch vào trong; nay viền vẽ theo đúng hình tròn của đầu, lớp bóng mặt vẫn còn. Đã kiểm bằng cách dựng lại hai video người que: hình giống bản cũ trừ phần đầu (viền và bóng đầu đổ xuống sàn), âm thanh và độ dài không đổi, nhân vật quay trái cũng đã đúng, còn kiểu người que trắng cũ (`que-trang`) dựng ra giống từng byte. Bộ cài nâng cấp skill 1.3 chưa sửa tay tại chỗ (bản cũ cất ở `~/.nguoi-que/sao-luu-skill/`).

@@ -132,5 +132,9 @@ Luồng chung: quản lý clip → đọc clip tiết kiệm → một skill d�
 ## Luật nội dung của video mẫu
 Không tên công ty, khách, nhân viên; không logo. Video nội thất: không nói giá, %, "miễn phí", trả góp, phong thuỷ, đồ thờ (bật bằng `"luat": ["noi-that"]`). Người dẫn ảo: không chỉ tay vào máy quay, mặc kín, không chữ "AI" trên hình. Bạn có thể thêm luật riêng vào `luat-noi-dung.txt`.
 
+## Bài hướng dẫn
+- [Edit video miễn phí bằng Antigravity](https://minhdigital.com/posts/edit-video-mien-phi-bang-antigravity/) ([English](https://minhdigital.com/en/posts/edit-videos-free-antigravity/))
+- [Dựng video bằng AI cho người mới hoàn toàn](https://minhdigital.com/posts/dung-video-bang-ai-cho-nguoi-moi/) ([English](https://minhdigital.com/en/posts/edit-videos-with-ai-for-complete-beginners/))
+
 ## Giấy phép
 Xem `GIAY-PHEP.txt`: dùng thoải mái, không được bán lại. Font Be Vietnam Pro theo giấy phép OFL (`font/OFL.txt`).

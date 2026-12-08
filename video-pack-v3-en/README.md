@@ -130,5 +130,9 @@ General flow: manage clips → analyse clips → one build skill → check video
 ## Content rules of the sample videos
 No company, customer or employee names; no logos. Interior videos: no prices, %, "free", installments, feng shui, altar furniture (turn on with `"rules": ["noi-that"]`). Virtual host: never points at the camera, modest clothing, no "AI" text on screen. You can add your own rules in `content-rules.txt`.
 
+## Tutorials
+- [Edit videos free with Antigravity](https://minhdigital.com/en/posts/edit-videos-free-antigravity/) ([in Vietnamese](https://minhdigital.com/posts/edit-video-mien-phi-bang-antigravity/))
+- [Edit videos with AI for complete beginners](https://minhdigital.com/en/posts/edit-videos-with-ai-for-complete-beginners/) ([in Vietnamese](https://minhdigital.com/posts/dung-video-bang-ai-cho-nguoi-moi/))
+
 ## Licence
 See `GIAY-PHEP.txt`: free to use, may not be resold. The Be Vietnam Pro font is under the OFL licence (`font/OFL.txt`).

@@ -30,6 +30,10 @@ Skill KHÔNG kèm ảnh, giọng hay nhạc nào: hình do code vẽ, nhạc do 
 
 Gỡ: xoá thư mục `.video-3d` và `.agents/skills/video-3d-code-vi` trong dự án.
 
+## Bài liên quan
+- [Làm hoạt hình 3D bằng Claude và Blender](https://minhdigital.com/posts/lam-hoat-hinh-3d-bang-claude-va-blender/) ([English](https://minhdigital.com/en/posts/make-3d-animation-with-claude-and-blender/))
+- [Claude làm được 3D thật: 5 nấc dựng phim hoạt hình](https://minhdigital.com/posts/claude-lam-duoc-3d-5-nac-dung-phim-hoat-hinh/) ([English](https://minhdigital.com/en/posts/claude-can-do-real-3d-animated-film-five-rungs/))
+
 ## Nâng cấp từ bản 1.0 hoặc 1.1
 Chạy lại đúng bộ cài trong thư mục dự án cũ: skill bản 1.0 hoặc 1.1 chưa sửa tay được nâng lên (bản cũ cất ở `.video-3d/sao-luu-skill/<giờ>/`); skill đã sửa tay thì bộ cài dừng (mã thoát 3), không đè.
 

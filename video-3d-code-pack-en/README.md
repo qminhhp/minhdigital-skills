@@ -30,6 +30,10 @@ The skill bundles no images, voices or music: the picture is drawn by code, musi
 
 Uninstall: delete the `.video-3d` folder and `.agents/skills/video-3d-code` inside the project.
 
+## Related articles
+- [Make 3D animation with Claude and Blender](https://minhdigital.com/en/posts/make-3d-animation-with-claude-and-blender/) ([in Vietnamese](https://minhdigital.com/posts/lam-hoat-hinh-3d-bang-claude-va-blender/))
+- [Claude can do real 3D: five rungs of animated film](https://minhdigital.com/en/posts/claude-can-do-real-3d-animated-film-five-rungs/) ([in Vietnamese](https://minhdigital.com/posts/claude-lam-duoc-3d-5-nac-dung-phim-hoat-hinh/))
+
 ## Upgrading from version 1.0 or 1.1
 Run the installer again inside the old project folder: an unedited version 1.0 or 1.1 skill is upgraded (the old copy is kept in `.video-3d/sao-luu-skill/<time>/`); a hand-edited skill makes the installer stop (exit code 3), it never overwrites.
 

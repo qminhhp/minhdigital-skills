@@ -222,6 +222,17 @@ Manual install (the computer already has Python 3.10+ and ffmpeg):
 | [`practice-docs/sample-data/`](practice-docs/sample-data/) | A fake data folder for an interior-design company, deliberately messy (duplicate files, "FINAL-edit-2" files, invoice photos, complaint letters) for practising with the office skills. Open `00-BAT-DAU-O-DAY.txt` first. Every name, phone number, price and invoice is made up. |
 | [`practice-docs/guide-sheet/`](practice-docs/guide-sheet/) | Five guide sheets (in Vietnamese): 13 ready-to-paste prompts, turning on the mode where the AI works on its own, tidy data, 7 days at 15 minutes a day, and moving up to level 3 and level 4. |
 
+## Tutorials and related articles
+
+Step-by-step articles on minhdigital.com that go with these skills. Each has an English edition and a Vietnamese edition.
+
+| Topic | Related skills | Articles |
+|---|---|---|
+| Edit short videos with AI | [`video-pack-v3-en/`](video-pack-v3-en/) | [Edit videos free with Antigravity](https://minhdigital.com/en/posts/edit-videos-free-antigravity/) ([in Vietnamese](https://minhdigital.com/posts/edit-video-mien-phi-bang-antigravity/)); [Edit videos with AI for complete beginners](https://minhdigital.com/en/posts/edit-videos-with-ai-for-complete-beginners/) ([in Vietnamese](https://minhdigital.com/posts/dung-video-bang-ai-cho-nguoi-moi/)) |
+| Your own voice for narration | [`voice-clone`](skills/voice-clone/) | [Clone your own voice for video narration](https://minhdigital.com/en/posts/clone-your-own-voice-for-video-narration/) ([in Vietnamese](https://minhdigital.com/posts/tao-giong-doc-cho-video-bang-giong-cua-minh/)) |
+| 3D video with AI | [`video-3d-code-pack-en/`](video-3d-code-pack-en/) | [Make 3D animation with Claude and Blender](https://minhdigital.com/en/posts/make-3d-animation-with-claude-and-blender/) ([in Vietnamese](https://minhdigital.com/posts/lam-hoat-hinh-3d-bang-claude-va-blender/)); [Claude can do real 3D: five rungs of animated film](https://minhdigital.com/en/posts/claude-can-do-real-3d-animated-film-five-rungs/) ([in Vietnamese](https://minhdigital.com/posts/claude-lam-duoc-3d-5-nac-dung-phim-hoat-hinh/)) |
+| Working with AI on files and moving up from chat | [`practice-docs/`](practice-docs/) and the office skills | [Let AI work on a copy of your folder](https://minhdigital.com/en/posts/let-ai-work-on-a-copy-of-your-folder/) ([in Vietnamese](https://minhdigital.com/posts/cho-ai-lam-viec-tren-ban-sao-thu-muc/)); [Level up your AI use](https://minhdigital.com/en/posts/level-up-your-ai-use/) ([in Vietnamese](https://minhdigital.com/posts/leo-trinh-su-dung-ai/)) |
+
 ## Changelog
 
 - **8 Dec 2026, patch release: stickman 3D 1.3.1** (packs `stickman-3d-pack-vi|en`; new installers `install/stickman-3d*.sh|ps1`). 1.3.1: fix the big-head style drawing a second ring inside the head outline. The head outline was stroked along the path of the face shading, so every big-head character had a thick ring plus a second ring slightly inside it; it is now stroked along the head circle itself and the face shading is kept. Checked by rendering the same two stickman videos again: the pictures match the old ones except for the head (outline and the head's shadow on the floor), audio and length are unchanged, characters facing left are fixed too, and the old white stick figure (`plain_stick`) renders byte for byte the same. The installer upgrades an unedited 1.3 skill in place (the old copy is kept in `~/.nguoi-que/sao-luu-skill/`).
