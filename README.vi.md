@@ -2,6 +2,8 @@ English: [README.md](README.md)
 
 # minhdigital-skills
 
+**Tệp dự án (không phải skill):** `blender-noahs-ark-vi/` và `blender-noahs-ark-en/` có câu lệnh, `noah.py` và `assemble.py` do AI viết cho phim ngắn 3D "Nôê và con tàu" làm bằng Blender + AI (08/12/2026).
+
 Bộ skill tiếng Việt cho trợ lý AI lập trình (Claude Code và các agent đọc được `SKILL.md`): làm việc văn phòng, dựng video ngắn, SEO và website, xử lý dữ liệu bằng AI. Mỗi skill là một thư mục tự chứa: một file `SKILL.md` hướng dẫn cho AI, kèm script Python và dữ liệu mẫu giả nếu cần.
 
 Kho này do Quang Minh (minhdigital.com) biên soạn từ các việc đã làm thật hằng ngày, rồi làm sạch để chia sẻ. Mọi skill đều miễn phí, một bản duy nhất, đầy đủ tính năng. Dùng cho việc của riêng bạn; không được bán lại (xem LICENSE).

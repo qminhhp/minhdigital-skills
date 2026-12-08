@@ -6,6 +6,8 @@ A set of skills for AI coding agents (Claude Code, Antigravity, Codex, and any a
 
 **Language note:** most skills were written for Vietnamese users, so their `SKILL.md` instructions, prompts and output are in Vietnamese. The video packs and the three code-driven video skills have full English editions: `video-pack-v3-en/` (video pack v3), `stickman-3d-pack-en/` (stickman 3D video skill), `video-3d-code-pack-en/` (3D video with code skill) and `story-cartoon-pack-en/` (story cartoon video skill). The Vietnamese editions are `video-pack-v3-vi/`, `stickman-3d-pack-vi/`, `video-3d-code-pack-vi/` and `story-cartoon-pack-vi/`. The skill descriptions in this README are in English.
 
+**Project files (not skills):** `blender-noahs-ark-en/` and `blender-noahs-ark-vi/` hold the prompts, the AI-written `noah.py` and `assemble.py` for the 3D short film "Noah's Ark" made with Blender + AI (8 Dec 2026).
+
 This repo is compiled by Quang Minh (minhdigital.com) from work done for real, then cleaned up for sharing. Every skill is free, a single complete edition with all features. Use them for your own work; no resale (see LICENSE).
 
 ## What is in this repo
