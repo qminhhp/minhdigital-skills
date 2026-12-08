@@ -650,7 +650,7 @@ export class NguoiQue {
       ctx.translate(j.head[0], j.head[1]); ctx.rotate(rad(j.angHead));
       ctx.beginPath(); ctx.arc(0, 0, RR.head, 0, PI2); ctx.fillStyle = DA; ctx.fill();
       ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(80,80,130,.15)'; ctx.beginPath(); ctx.arc(0, 0, RR.head + 2, 0, PI2); ctx.arc(-15, -13, RR.head + 2, 0, PI2, true); ctx.fill('evenodd'); ctx.restore();
-      ctx.lineWidth = 11; ctx.strokeStyle = DEN2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, RR.head, 0, PI2); ctx.lineWidth = 11; ctx.strokeStyle = DEN2; ctx.stroke();   // 1.3.1: dựng lại đường đầu, trước đây viền vẽ theo đường bóng mặt nên ra 2 vòng
       ctx.save(); ctx.scale(1.12, 1.12); matMoi(ctx, bc, t, this.seed, pose.mom || 0); phuKienMoi(ctx, this.pk, false); ctx.restore();
       ctx.restore();
       duongCong(ctx, j.armL, 12);

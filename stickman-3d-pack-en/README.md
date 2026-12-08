@@ -1,4 +1,4 @@
-# Stickman 3D video skill (version 1.3)
+# Stickman 3D video skill (version 1.3.1)
 
 One skill for Antigravity (and Claude Code, Codex): the AI writes the script and one JSON file, the machine renders a vertical 1080x1920 MP4 with voice, word-accurate subtitles and soft background music. Runs on your own computer, no credits, no watermark.
 

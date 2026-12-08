@@ -1,4 +1,4 @@
-# Skill làm video người que 3D (bản 1.3)
+# Skill làm video người que 3D (bản 1.3.1)
 
 Một skill cho Antigravity (và Claude Code, Codex): AI viết lời, một file JSON kịch bản, máy dựng MP4 dọc 1080x1920 có giọng, phụ đề khớp từng từ, nhạc nền nhẹ. Chạy trên máy bạn, không tốn credit, không hình mờ.
 

@@ -68,6 +68,8 @@ KNOWN_OLD = {
     "e9017dec40c7310bc3bc8444aeef209eb93c663465eec9df5884154980b82a1f": "1.1 (stickman-3d)",
     "fcdf1e3f24cb38bdeef4e16fbdd4797246094d42f60b6c472314305a9c448d40": "1.2 (stickman-3d-vi)",
     "868e9aa50e60370f96eec62d6f73e2998e2fb206f9a7131348a332d853fc273e": "1.2 (stickman-3d)",
+    "0ab46c2cefe5438d92e8ad8d643a71229cb71fcfa74f60d56f1831957acbb4bc": "1.3 (stickman-3d-vi)",
+    "415608313ecc4afe8252a657396baebe3c5f319384827b15a231d5c9bc7d9a05": "1.3 (stickman-3d)",
 }
 
 

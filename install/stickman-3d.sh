@@ -17,9 +17,9 @@ main() {
 set -u
 NGON="en"
 SLUG="stickman-3d"
-PHIEN="1.3"
-ZIP_URL="https://minhdigital.com/wp-content/uploads/gifts/stickman-3d-v1.3.zip"
-ZIP_SHA="d92e9a3cbf9078dacc08f239699e681c5074f8b7c277152a4804e08b0aa67649"
+PHIEN="1.3.1"
+ZIP_URL="https://minhdigital.com/wp-content/uploads/gifts/stickman-3d-v1.3.1.zip"
+ZIP_SHA="eea474613207557699e8c49214a18f387fd1eee26b563cbbf7c7a7c9ad2a8bcb"
 URL_SH="https://minhdigital.com/install/stickman-3d.sh"
 UV_VER="0.13.8"
 UV_SHA_ARM="6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558"

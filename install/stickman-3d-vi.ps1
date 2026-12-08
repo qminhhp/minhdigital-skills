@@ -17,9 +17,9 @@
 function EditAiMain {
 $NGON = "vi"
 $SLUG = "stickman-3d-vi"
-$PHIEN = "1.3"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/stickman-3d-vi-v1.3.zip"
-$ZIP_SHA = "f3dbe63875f4b8aa0615fbe1251a11d036b398f2d3c205d79f6557ae2ae17c0a"
+$PHIEN = "1.3.1"
+$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/stickman-3d-vi-v1.3.1.zip"
+$ZIP_SHA = "8a49b876e89ada97f8307c6a86f16eab58107ce06676f287f565a8a4298c105c"
 $URL_PS1 = "https://minhdigital.com/install/stickman-3d-vi.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"
