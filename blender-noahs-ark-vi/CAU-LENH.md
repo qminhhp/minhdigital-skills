@@ -1,4 +1,4 @@
-# 7 câu lệnh (dán trong Antigravity ngày 08/12/2026)
+# Các câu lệnh (dán trong Antigravity ngày 08 và 09/12/2026)
 Buổi quay dán bản tiếng Anh (thư mục blender-noahs-ark-en). Bản tiếng Việt dưới đây dán cũng được. Dán theo đúng thứ tự, trong cùng một cuộc trò chuyện. Đổi đường dẫn Blender nếu máy bạn khác (Windows: thư mục có blender.exe).
 
 ## Câu lệnh 1: Kiểm Blender, dựng thử một ảnh (Bước 3)
@@ -90,6 +90,42 @@ Tự kiểm cả hai tệp: độ dài, ảnh lưới 12 khung mỗi tệp, và 
 
 ```text
 Giờ làm bản dọc. Bản dựng dọc đủ khung nằm ở renders/9x16/shot1.mp4 tới shot6.mp4 (1080x1920). Dùng assemble.py theo cùng cách để làm film-vi-vertical.mp4 và film-en-vertical.mp4 khổ 1080x1920, cùng giọng, nhạc, tựa và thẻ cuối, giữ phụ đề và tựa ở trên 20% dưới cùng của hình. Kiểm cả hai tệp: độ dài, ảnh lưới 12 khung, âm lượng và đỉnh thật.
+```
+
+## Vòng 3 (09/12/2026): cỏ và con tàu
+
+Phim đã đăng rồi thì mình làm thêm một vòng, vì cỏ trông như tấm thảm xanh phẳng và con tàu trông như đồ chơi. Câu lệnh 8 gửi Claude Opus 5.5 trong một cuộc trò chuyện mới; sau 22 phút nó dùng hết phần còn lại của hạn mức tuần, khi việc mới xong một nửa. Mình đổi sang Gemini 4 Neon (High) và gửi câu lệnh 8b, rồi thêm một vòng nữa là câu lệnh 9. Tệp `noah.py` trong thư mục này là bản sau câu lệnh 9.
+
+## Câu lệnh 8: Vòng sửa 3, cỏ và con tàu (Bước 6b)
+
+```text
+Dự án này có noah.py, dựng 6 cảnh phim Nôê và con tàu bằng code (chạy bằng /Applications/Blender.app/Contents/MacOS/Blender -b -P noah.py), và tools/contact_sheet.py để làm ảnh lưới thử. Vòng ba: phim đã chạy được, nhưng còn hai thứ trông rẻ tiền. Giữ nguyên mọi thứ khác (chuyển động máy quay, thời lượng, bầu trời, biển, bồ câu, cầu vồng, các biến ASPECT/SHOT/FRAMES/RES_PCT/OUT).
+
+1. Cỏ ở cảnh 1 và 2 là một mặt xanh phẳng, trơn. Làm cỏ thật: dùng Geometry Nodes (hoặc hạt tóc) rải hàng nghìn ngọn cỏ trên đồi gần máy quay, có chiều cao thật, các sắc xanh hơi khác nhau và ngọn hơi vàng khô, đung đưa nhẹ theo gió theo thời gian. Ở xa thì dùng vân cỏ rẻ hơn cũng được. Thêm hoa dại, vài hòn đá và bụi thấp ở tiền cảnh để mặt đất có chiều sâu. Ở cảnh 2 cỏ phải trông ướt và rạp nhiều hơn trong gió bão.
+2. Con tàu trông như đồ chơi. Làm cho nó trông khổng lồ và đóng bằng tay. Giữ tỉ lệ Sáng Thế Ký 6:15 (dài 300, rộng 50, cao 30 cu-đê) với 3 tầng, cửa bên hông và một hàng cửa sổ cao sát mái. Cho thân tàu thấy rõ ván gỗ có thớ, mép ván và đường ghép, lớp chai (nhựa đen bóng) ở thân dưới, vệt bẩn, rêu và vết nước gần đáy. Mái phải có độ dày thật và chìa ra. Thêm vật để so tầm vóc cạnh con tàu ở cảnh 1: giàn giáo gỗ dọc một bên, một cái thang dài hoặc cầu dốc lên cửa, đống gỗ súc đã cắt, và vài con thú nhỏ đang đi về phía cầu dốc ở xa (hình đơn giản cũng được, không có người ở gần).
+3. Ánh sáng: thêm đèn viền để đường viền con tàu tách khỏi bầu trời, ambient occlusion, và một lớp sương mỏng trên mặt đất ở xa cho có chiều sâu.
+4. Cảnh 5 quanh giây 10,3: bồ câu bay sát máy quay đến mức bụng và chân nó che kín khung nửa giây. Dời đường bay ra xa máy quay một chút để nó không bao giờ chiếm quá khoảng nửa khung.
+
+Tốc độ quan trọng: bản dựng đủ chạy trên một PC card GTX 1660 SUPER, ở đó mỗi khung Full HD phải dưới khoảng 6 giây. Giữ số ngọn cỏ và thông số volume ở mức hợp lý, và in ra số giây mỗi khung.
+
+Rồi dựng lại 18 khung thử như cũ ở RES_PCT=50, làm ảnh lưới, tự xem kỹ cảnh 1 và 2 và sửa mọi chỗ còn trông giả trước khi đưa mình xem. Cho mình biết số giây mỗi khung.
+```
+
+## Câu lệnh 8b: Làm nốt sau khi hết hạn mức (Bước 6b)
+
+```text
+Model trước hết hạn mức sau khi đã sửa noah.py (+417 dòng) nhưng trước khi làm xong hay chạy thử gì. Mình đã đổi sang bạn. Hãy làm nốt tin nhắn trước của mình từ chỗ nó dừng: đọc noah.py, kiểm xem ý 1 đến 4 đã làm được gì, làm phần còn lại, bảo đảm tệp chạy không lỗi, rồi dựng lại 18 khung thử như cũ ở RES_PCT=50, làm ảnh lưới, xem kỹ cảnh 1 và 2 và sửa mọi chỗ còn trông giả (cỏ phẳng, tàu như đồ chơi) trước khi đưa mình xem. Giữ nguyên máy quay 16:9, 9:16 và thời lượng. Cho mình biết số giây mỗi khung.
+```
+
+## Câu lệnh 9: Vòng 3b, ánh sáng, cỏ mảnh hơn, thú (Bước 6b)
+
+```text
+Tiến bộ tốt: ngọn cỏ thật, giàn giáo, cầu dốc và gỗ súc đều được. Vòng 3b, chỉ cảnh 1 và 2, giữ nguyên mọi thứ khác:
+1. Cảnh 1 bị quá tối và đục. Đưa lại nắng vàng ấm, thấp, chiếu từ bên trái lên thân tàu và ngọn cỏ như trước, với bóng dài và mềm. Con tàu phải là thứ sáng nhất, ấm nhất trong khung.
+2. Cỏ trông như một tấm thảm đều toàn lá to. Làm ngọn mảnh và nhỏ hơn, mọc thành khóm cao thấp khác nhau, có mảng thấp hơn, một lối mòn đất dẫn tới cầu dốc, hoa dại nhìn thấy rõ (trắng, vàng, một chút tím), vài bụi thấp và hàng cây như trước ở hai bên. Ở xa ít ngọn hơn cũng được.
+3. Mình không thấy con thú nào. Cho hai hoặc ba cặp thú đi lên lối mòn gần chân cầu dốc, nhỏ nhưng nhìn ra được trong 4 giây cuối cảnh 1.
+4. Cảnh 2: giữ cơn bão, nhưng cho chớp loé soi sáng chốc lát cỏ ướt và con tàu để thấy các chi tiết mới.
+Dựng khung thử cảnh 1 và 2 (1, 144, 288) ở RES_PCT=50 cộng khung 288 của cảnh 1 ở RES_PCT=100, làm ảnh lưới, xem và sửa trước khi đưa mình xem. Cho mình biết số giây mỗi khung.
 ```
 
 Buổi quay có thêm một câu ngắn sau câu lệnh 3, vì máy quay huỷ nhầm lần gửi đầu:
