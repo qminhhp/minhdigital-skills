@@ -3,6 +3,7 @@
 Everything you need to repeat the video "Blender + AI: a 3D Bible film from prompts" (8 Dec 2026, fix round 3 on 9 Dec): the 10 prompts, the `noah.py` the AI wrote (builds all 6 shots from an empty Blender scene, code only, no downloaded models or textures) and the `assemble.py` that edits the film in Blender's own Video Sequence Editor.
 
 - Step-by-step post: https://minhdigital.com/en/posts/blender-ai-noahs-ark-film/
+- Tutorial video (with fix round 3): https://youtu.be/WaeOVVDfwYY · 75-second version: https://youtube.com/shorts/rih7yrApR_M
 - Vietnamese edition: [../blender-noahs-ark-vi/](../blender-noahs-ark-vi/)
 
 ## Files

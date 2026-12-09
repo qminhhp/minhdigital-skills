@@ -3,6 +3,7 @@
 Đủ mọi thứ để làm lại video "Blender + AI: phim 3D Kinh Thánh từ câu lệnh" (08/12/2026, vòng sửa 3 ngày 09/12): 10 câu lệnh, tệp `noah.py` do AI viết (dựng cả 6 cảnh từ cảnh Blender trống, chỉ bằng code, không tải mô hình hay ảnh vân), và `assemble.py` ghép phim bằng Video Sequence Editor có sẵn trong Blender.
 
 - Bài hướng dẫn từng bước: https://minhdigital.com/posts/lam-phim-3d-noe-bang-blender-va-ai/
+- Video hướng dẫn (có vòng sửa 3): https://youtu.be/yHn_-ekRKpM · bản 1 phút: https://youtube.com/shorts/hoXYdp5pdLs
 - Bản tiếng Anh (bản chính, câu lệnh đã dán khi quay): [../blender-noahs-ark-en/](../blender-noahs-ark-en/)
 
 ## Có gì
