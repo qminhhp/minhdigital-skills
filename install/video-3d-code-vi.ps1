@@ -1,6 +1,6 @@
 # Skill lam video 3D bang code (Three.js) cho tro ly AI, cai kieu du an (minhdigital.com), ban tieng Viet
 # One-line installer for Windows (PowerShell). Read it before you run it:
-#   mkdir video-3d; cd video-3d; irm https://minhdigital.com/install/video-3d-code-vi.ps1 -OutFile install-3d.ps1   (download, READ it, then run: powershell -ExecutionPolicy Bypass -File .\install-3d.ps1)
+#   mkdir video-3d; cd video-3d; irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code-vi.ps1 -OutFile install-3d.ps1   (download, READ it, then run: powershell -ExecutionPolicy Bypass -File .\install-3d.ps1)
 # What it does (NO admin rights, does NOT touch the computer's Python/ffmpeg, does NOT change PATH or any profile, does NOT write to ~/.gemini ~/.claude ~/.codex):
 #   Run it INSIDE your project folder (make a folder of its own, e.g. video-3d, and cd into it). Everything stays in that folder:
 #   1. download the skill (zip), check sha256                      -> <project>\.video-3d\goi\
@@ -19,9 +19,9 @@ function EditAiMain {
 $NGON = "vi"
 $SLUG = "video-3d-code-vi"
 $PHIEN = "1.1.1"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/video-3d-code-vi-v1.1.1.zip"
+$ZIP_URL = "https://github.com/qminhhp/minhdigital-skills/releases/download/video-3d-code-vi-v1.1.1/video-3d-code-vi-v1.1.1.zip"
 $ZIP_SHA = "df228333e5d4147304bcae9d130fabadb149548fbe63003e3af94fa686cb12dc"
-$URL_PS1 = "https://minhdigital.com/install/video-3d-code-vi.ps1"
+$URL_PS1 = "https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code-vi.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"
 $FF_VER = "9.1"

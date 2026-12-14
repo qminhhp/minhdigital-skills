@@ -9,14 +9,14 @@ Bộ skill này cho AI (Antigravity, Claude Code, Codex) làm video **3D vẽ b�
 Mac (Terminal):
 ```
 mkdir video-3d && cd video-3d
-curl -fsSL https://minhdigital.com/install/video-3d-code-vi.sh -o install-3d.sh
+curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code-vi.sh -o install-3d.sh
 less install-3d.sh
 bash install-3d.sh
 ```
 Windows (PowerShell):
 ```
 mkdir video-3d; cd video-3d
-irm https://minhdigital.com/install/video-3d-code-vi.ps1 -OutFile install-3d.ps1
+irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code-vi.ps1 -OutFile install-3d.ps1
 notepad install-3d.ps1
 powershell -ExecutionPolicy Bypass -File .\install-3d.ps1
 ```

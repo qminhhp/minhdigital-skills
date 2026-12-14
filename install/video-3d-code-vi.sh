@@ -1,7 +1,7 @@
 #!/bin/bash
 # Skill làm video 3D bằng code (Three.js) cho trợ lý AI, cài kiểu dự án (minhdigital.com)
 # Bộ cài MỘT DÒNG cho Mac / One-line installer for Mac. Đọc trước khi chạy / read it before you run it.
-#   mkdir video-3d && cd video-3d && curl -fsSL https://minhdigital.com/install/video-3d-code-vi.sh -o install-3d.sh   (tải về, ĐỌC, rồi chạy: bash install-3d.sh)
+#   mkdir video-3d && cd video-3d && curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code-vi.sh -o install-3d.sh   (tải về, ĐỌC, rồi chạy: bash install-3d.sh)
 # Làm gì / what it does (KHÔNG cần mật khẩu quản trị, KHÔNG đụng Python/ffmpeg của máy, KHÔNG sửa tệp cấu hình shell, KHÔNG ghi vào ~/.gemini ~/.claude ~/.codex):
 #   Chạy TRONG thư mục dự án của bạn (tạo một thư mục riêng, ví dụ video-3d, rồi cd vào). Mọi thứ nằm trong thư mục đó:
 #   1. tải skill (zip) và kiểm mã sha256              -> <dự-án>/.video-3d/goi/
@@ -19,9 +19,9 @@ set -u
 NGON="vi"
 SLUG="video-3d-code-vi"
 PHIEN="1.1.1"
-ZIP_URL="https://minhdigital.com/wp-content/uploads/gifts/video-3d-code-vi-v1.1.1.zip"
+ZIP_URL="https://github.com/qminhhp/minhdigital-skills/releases/download/video-3d-code-vi-v1.1.1/video-3d-code-vi-v1.1.1.zip"
 ZIP_SHA="df228333e5d4147304bcae9d130fabadb149548fbe63003e3af94fa686cb12dc"
-URL_SH="https://minhdigital.com/install/video-3d-code-vi.sh"
+URL_SH="https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code-vi.sh"
 UV_VER="0.13.8"
 UV_SHA_ARM="6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558"
 UV_SHA_X86="a04c2ffeac28b2003a2c13caf538ab425fcd7def3e4a41571f4a8fb370a66af3"

@@ -1,0 +1,17 @@
+{
+  "ten": "chay-bo-va-giay-chay",
+  "loai": "tuong-thuat",
+  "cau_hash": "0123456789abcdef",
+  "de_nghi_sua_tu": {"trậm": "chậm", "dày": "giày"},
+  "phai_doi_cau": [
+    {"cau": 8, "id": "clip#9", "nho": "Thậm chí 42km, một cách ngon lại nhanh nha", "medium": "thậm chí 42 km một cách ngon lành nha nha", "ly_do": "lệch nhiều (giống 63%): BẮT BUỘC đổi sang câu khác"}
+  ],
+  "khac_do_dai": [
+    {"cau": 4, "id": "clip#7", "nho": "tôi nặng bảy sáu kg", "medium": "tôi nặng bảy mươi sáu ki lô gam", "ly_do": "khác số từ (5 và 7)"}
+  ],
+  "can_hoi_nguoi_dung": [
+    {"cau": 1, "tu": "P845", "ly_do": "mã số/số liệu"},
+    {"cau": 9, "tu": "rội", "ly_do": "không có trong kho âm tiết (có thể nghe sai, tên riêng hoặc từ mượn)"}
+  ],
+  "tung_cau": []
+}

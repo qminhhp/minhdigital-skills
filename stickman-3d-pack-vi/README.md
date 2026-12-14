@@ -6,11 +6,11 @@ Một skill cho Antigravity (và Claude Code, Codex): AI viết lời, một fil
 
 Mac (Terminal):
 ```
-curl -fsSL https://minhdigital.com/install/stickman-3d-vi.sh | bash
+curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/stickman-3d-vi.sh | bash
 ```
 Windows (PowerShell):
 ```
-irm https://minhdigital.com/install/stickman-3d-vi.ps1 | iex
+irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/stickman-3d-vi.ps1 | iex
 ```
 Bộ cài tự lấy Python 3.12, thư viện, ffmpeg và (nếu máy chưa có Chrome hoặc Edge) một Chromium riêng, tất cả nằm trong `~/.nguoi-que`; không cần mật khẩu quản trị; mặc định chỉ cài skill cho Antigravity; KHÔNG đè skill cùng tên đã có (gặp thì dừng, in dòng lệnh để bạn tự quyết). Mở lại Antigravity rồi gõ: "Dùng skill stickman-3d-vi, kiểm máy giúp tôi rồi làm video người que".
 

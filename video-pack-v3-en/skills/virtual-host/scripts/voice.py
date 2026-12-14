@@ -141,9 +141,9 @@ def omni_python():
 
 def omni_cai_lenh():
     if os.name == "nt":
-        return ('irm https://minhdigital.com/wp-content/uploads/tao-giong/cai-win-v3b.ps1 -OutFile "$env:TEMP\\cai-tao-giong.ps1"; '
+        return ('irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/voice-setup/cai-win-v3b.ps1 -OutFile "$env:TEMP\\cai-tao-giong.ps1"; '
                 'powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\\cai-tao-giong.ps1"')
-    return "curl -fsSL https://minhdigital.com/wp-content/uploads/tao-giong/cai-v3.sh -o /tmp/cai-tao-giong.sh && bash /tmp/cai-tao-giong.sh"
+    return "curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/voice-setup/cai-v3.sh -o /tmp/cai-tao-giong.sh && bash /tmp/cai-tao-giong.sh"
 
 
 def omnivoice_all(files, ss, lang, out, tam, redo):

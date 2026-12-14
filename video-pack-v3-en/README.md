@@ -9,17 +9,17 @@ This pack helps a beginner make **4 kinds of video**, each exported in **vertica
 
 How it **saves quota** on the free plan: **scripts do the heavy work** (cutting, joining, drawing text, mixing music, measuring -14 LUFS loudness); the AI only looks at a few sparse contact sheets and fills in a small plan file. Works on Mac and Windows, with Antigravity, Claude Code or Codex.
 
-## Install: paste exactly ONE line (version 8)
+## Install: paste exactly ONE line (version 9)
 
 No need to install Python or ffmpeg first, no computer password. The line puts everything into **one private folder `~/.edit-ai`** (Windows: `C:\Users\<your name>\.edit-ai`), leaves the computer's own Python and ffmpeg alone and edits no configuration file. By default it installs the skills for **Antigravity** only.
 
 **Mac**: open the **Terminal** app (Command + Space, type Terminal, Enter), paste this line and press Enter:
 ```
-curl -fsSL https://minhdigital.com/install/edit-videos.sh | bash
+curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos.sh | bash
 ```
 **Windows**: press the Windows key, type **PowerShell**, open it (no "Run as administrator" needed), paste this line and press Enter:
 ```
-irm https://minhdigital.com/install/edit-videos.ps1 | iex
+irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos.ps1 | iex
 ```
 
 Read the script before you run it (open that same link in a browser to see all of it). It does 6 stages and prints each one:
@@ -32,7 +32,7 @@ Read the script before you run it (open that same link in a browser to see all o
 
 **Measured on 2 Dec 2026** (home fibre, simulated clean machine): Apple-silicon Mac about 15-20 s, about 100 MB downloaded, about 270 MB on disk; the Intel-Mac branch about 45 s, about 110 MB; 64-bit Windows 10 about 35 s, about 155 MB downloaded (the Windows ffmpeg is bigger), about 350 MB on disk. A slower connection takes proportionally longer (e.g. 10 Mbps: about 2-3 minutes).
 
-**Safe to run again**: paste the same line any time (reinstall, repair, the network dropped half way). Nothing already there is downloaded again; skills already at this version are left as they are. **It never overwrites a same-named skill of another version**: it stops, copies nothing, lists them and prints the line to replace them if you want (when replaced, the old copy is kept in `~/.edit-ai/sao-luu-skill/`) (Mac: `curl -fsSL https://minhdigital.com/install/edit-videos.sh | EDIT_AI_THAY=1 bash`; Windows: `$env:EDIT_AI_THAY="1"; irm https://minhdigital.com/install/edit-videos.ps1 | iex`).
+**Safe to run again**: paste the same line any time (reinstall, repair, the network dropped half way). Nothing already there is downloaded again; skills already at this version are left as they are. **It never overwrites a same-named skill of another version**: it stops, copies nothing, lists them and prints the line to replace them if you want (when replaced, the old copy is kept in `~/.edit-ai/sao-luu-skill/`) (Mac: `curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos.sh | EDIT_AI_THAY=1 bash`; Windows: `$env:EDIT_AI_THAY="1"; irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos.ps1 | iex`).
 
 For another assistant: on Mac add `EDIT_AI_CHI=claude` (or `codex`, `antigravity,claude`) right before the word `bash`; on Windows run `$env:EDIT_AI_CHI="claude"` before the `irm` line.
 
@@ -46,11 +46,11 @@ Your computer must already have Python 3.10 or newer and ffmpeg (you install the
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/gifts/edit-videos-with-antigravity-v8.zip && unzip -oq edit-videos-with-antigravity-v8.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
+cd ~/Downloads && curl -fsSLO https://github.com/qminhhp/minhdigital-skills/releases/download/edit-videos-with-antigravity-v9/edit-videos-with-antigravity-v9.zip && unzip -oq edit-videos-with-antigravity-v9.zip && python3 edit-videos-with-antigravity/cai-dat.py --only antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/gifts/edit-videos-with-antigravity-v8.zip -OutFile edit-videos-with-antigravity-v8.zip; Expand-Archive -Force edit-videos-with-antigravity-v8.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
+cd $HOME\Downloads; iwr https://github.com/qminhhp/minhdigital-skills/releases/download/edit-videos-with-antigravity-v9/edit-videos-with-antigravity-v9.zip -OutFile edit-videos-with-antigravity-v9.zip; Expand-Archive -Force edit-videos-with-antigravity-v9.zip .; py -3 edit-videos-with-antigravity\cai-dat.py --only antigravity
 ```
 Drop `--only antigravity` to install for every assistant found (Antigravity, Claude Code, Codex); `--only claude` or `--only codex` picks one. A same-named skill of another version makes the installer stop and ask: replace (`--replace`), one assistant only (`--only ...`), or another folder (`--dest FOLDER`). Other options: `--home FOLDER` (where the private Python environment and the font go, default `~/.edit-ai`; if you change it, set `EDIT_AI_HOME` to match), `--copy-only`, `--check-only`, `--install-ffmpeg` (Windows: download ffmpeg for your user only).
 
@@ -103,6 +103,9 @@ General flow: manage clips → analyse clips → one build skill → check video
 - Google's prices and limits were read on 30 Nov 2026 and may change.
 
 ## What changed
+
+**Version 9 (14 Dec 2026): every download and install link now points to GitHub.**
+- The install commands, the zip and the voice-app installer (`voice-setup/`) come from github.com/qminhhp/minhdigital-skills, so a browser, an antivirus or an AI agent no longer has to trust an unfamiliar domain. The skills themselves are unchanged.
 
 **Version 8 (4 Dec 2026): no more mixed-up voices between videos, cleaner Flow prompts.**
 - **The right voice for each video**: making a second video in the same project with different lines used to keep the previous video's `cau-01.wav`... and build with the wrong voice. Now any line whose text changed has its old file moved to an old folder (not deleted) and made again; every line also keeps a copy named by its text, so an old video can be rebuilt with its own voice; if the right voice is missing the build stops and says so.

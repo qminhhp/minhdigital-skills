@@ -7,14 +7,14 @@ One skill for Antigravity (and Claude Code, Codex): the AI writes a JSON script,
 Mac (Terminal): make a folder of its own and run the lines inside it.
 ```
 mkdir video-3d && cd video-3d
-curl -fsSL https://minhdigital.com/install/video-3d-code.sh -o install-3d.sh
+curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code.sh -o install-3d.sh
 less install-3d.sh      (read it, press q; to run it, go to the next step)
 bash install-3d.sh
 ```
 Windows (PowerShell):
 ```
 mkdir video-3d; cd video-3d
-irm https://minhdigital.com/install/video-3d-code.ps1 -OutFile install-3d.ps1
+irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code.ps1 -OutFile install-3d.ps1
 notepad install-3d.ps1   (read it, close it; to run it, go to the next step)
 powershell -ExecutionPolicy Bypass -File .\install-3d.ps1
 ```

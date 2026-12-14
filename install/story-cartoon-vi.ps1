@@ -1,6 +1,6 @@
 # Skill lam video hoat hinh ke chuyen tu anh bang AI (minhdigital.com), ban tieng Viet
 # One-line installer for Windows (PowerShell). Read it before you run it:
-#   irm https://minhdigital.com/install/story-cartoon-vi.ps1 | iex
+#   irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon-vi.ps1 | iex
 # What it does (NO admin rights, does NOT touch the computer's Python/ffmpeg, does NOT change PATH or any profile):
 #   1. download the skill (zip), check sha256                      -> %USERPROFILE%\.story-cartoon\goi\
 #   2. download uv 0.13.8 (astral.sh, GitHub), check sha256      -> %USERPROFILE%\.story-cartoon\bin\uv.exe
@@ -18,9 +18,9 @@ function EditAiMain {
 $NGON = "vi"
 $SLUG = "story-cartoon-vi"
 $PHIEN = "1.1"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/story-cartoon-vi-v1.1.zip"
+$ZIP_URL = "https://github.com/qminhhp/minhdigital-skills/releases/download/story-cartoon-vi-v1.1/story-cartoon-vi-v1.1.zip"
 $ZIP_SHA = "0309ee15989566fbde87c510a12f5433a11ac3543577024d839625e4ae0c4552"
-$URL_PS1 = "https://minhdigital.com/install/story-cartoon-vi.ps1"
+$URL_PS1 = "https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon-vi.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"
 $FF_VER = "9.1"

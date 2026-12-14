@@ -1,7 +1,7 @@
 #!/bin/bash
 # Stickman 3D video skill for AI assistants (minhdigital.com)
 # Bộ cài MỘT DÒNG cho Mac / One-line installer for Mac. Đọc trước khi chạy / read it before you run it.
-#   curl -fsSL https://minhdigital.com/install/stickman-3d.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/stickman-3d.sh | bash
 # Làm gì / what it does (KHÔNG cần mật khẩu quản trị, KHÔNG đụng Python/ffmpeg của máy, KHÔNG sửa tệp cấu hình shell):
 #   1. tải skill (zip) và kiểm mã sha256              -> ~/.nguoi-que/goi/
 #   2. tải uv 0.13.8 (astral.sh, GitHub) kiểm sha256 -> ~/.nguoi-que/bin/uv
@@ -18,9 +18,9 @@ set -u
 NGON="en"
 SLUG="stickman-3d"
 PHIEN="1.3.1"
-ZIP_URL="https://minhdigital.com/wp-content/uploads/gifts/stickman-3d-v1.3.1.zip"
+ZIP_URL="https://github.com/qminhhp/minhdigital-skills/releases/download/stickman-3d-v1.3.1/stickman-3d-v1.3.1.zip"
 ZIP_SHA="eea474613207557699e8c49214a18f387fd1eee26b563cbbf7c7a7c9ad2a8bcb"
-URL_SH="https://minhdigital.com/install/stickman-3d.sh"
+URL_SH="https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/stickman-3d.sh"
 UV_VER="0.13.8"
 UV_SHA_ARM="6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558"
 UV_SHA_X86="a04c2ffeac28b2003a2c13caf538ab425fcd7def3e4a41571f4a8fb370a66af3"

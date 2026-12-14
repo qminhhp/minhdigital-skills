@@ -16,7 +16,9 @@ This repo is compiled by Quang Minh (minhdigital.com) from work done for real, t
 - `skills/<name>/scripts/`: Python scripts that run on Python 3.10 or later. Any command that only runs on a Mac is marked "Mac only".
 - `skills/<name>/vi-du/`: made-up sample data for trying a skill before using real data.
 - `practice-docs/`: practice material, not skills (see below).
-- `install/`: source of the one-line installers (`edit-videos*`, `stickman-3d*`, `video-3d-code*`, `story-cartoon*`) served from minhdigital.com/install/.
+- [`DOWNLOADS.md`](DOWNLOADS.md): a zip of every skill, attached to a [GitHub Release](https://github.com/qminhhp/minhdigital-skills/releases).
+- `legacy/`: the frozen first video pack (`video-antigravity-legacy-vi`), kept for people who already use it.
+- `install/`: source of the one-line installers (`edit-videos*`, `stickman-3d*`, `video-3d-code*`, `story-cartoon*`) served straight from this repo through raw.githubusercontent.com (the old minhdigital.com/install/ addresses still work).
 
 Each `SKILL.md` has a **Lưu ý** (Notes) section that states what has been run for real, what has not been tried, and the warnings (terms of service, copyright, privacy).
 
@@ -99,12 +101,12 @@ Skill folder names are in English kebab-case (renamed on 07/12/2026; see "Rename
 
 Two self-contained packs, each with its own installer (`cai-dat.py`), fonts and ten skills. They make 4 kinds of video, each in vertical 9:16 and horizontal 16:9, and save free-plan quota (scripts do the heavy work, the AI only fills in a small plan). Voice-over: record it yourself with a phone; your own voice generated with OmniVoice on a free Google Colab GPU (Google's official Colab command-line tool, easiest for beginners) or on your own computer; ready-made voice files such as `cau-01.wav`...; or Gemini (needs a Google AI Studio key from a project with no billing).
 
-**One-line install (version 8, recommended)**: fetches its own Python 3.12 and ffmpeg into `~/.edit-ai`, needs no admin rights, installs for Antigravity only by default. Installer source is in [`install/`](install/).
+**One-line install (version 9, recommended)**: fetches its own Python 3.12 and ffmpeg into `~/.edit-ai`, needs no admin rights, installs for Antigravity only by default. Installer source is in [`install/`](install/).
 
 | | Mac (Terminal) | Windows (PowerShell) |
 |---|---|---|
-| Vietnamese | `curl -fsSL https://minhdigital.com/install/edit-videos-vi.sh \| bash` | `irm https://minhdigital.com/install/edit-videos-vi.ps1 \| iex` |
-| English | `curl -fsSL https://minhdigital.com/install/edit-videos.sh \| bash` | `irm https://minhdigital.com/install/edit-videos.ps1 \| iex` |
+| Vietnamese | `curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos-vi.sh \| bash` | `irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos-vi.ps1 \| iex` |
+| English | `curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos.sh \| bash` | `irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos.ps1 \| iex` |
 
 Manual install (the computer already has Python 3.10+ and ffmpeg):
 
@@ -123,8 +125,8 @@ One skill, two editions (Vietnamese, English): the AI writes the narration and o
 
 | | Mac (Terminal) | Windows (PowerShell) |
 |---|---|---|
-| Vietnamese | `curl -fsSL https://minhdigital.com/install/stickman-3d-vi.sh \| bash` | `irm https://minhdigital.com/install/stickman-3d-vi.ps1 \| iex` |
-| English | `curl -fsSL https://minhdigital.com/install/stickman-3d.sh \| bash` | `irm https://minhdigital.com/install/stickman-3d.ps1 \| iex` |
+| Vietnamese | `curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/stickman-3d-vi.sh \| bash` | `irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/stickman-3d-vi.ps1 \| iex` |
+| English | `curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/stickman-3d.sh \| bash` | `irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/stickman-3d.ps1 \| iex` |
 
 Manual install (the computer already has Python 3.10+ and ffmpeg):
 
@@ -145,7 +147,7 @@ One skill, two editions (Vietnamese `video-3d-code-vi`, English `video-3d-code`)
 
 ```
 mkdir video-3d && cd video-3d
-curl -fsSL https://minhdigital.com/install/video-3d-code.sh -o install-3d.sh
+curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code.sh -o install-3d.sh
 less install-3d.sh
 bash install-3d.sh
 ```
@@ -154,7 +156,7 @@ Windows (PowerShell), one line at a time:
 
 ```
 mkdir video-3d; cd video-3d
-irm https://minhdigital.com/install/video-3d-code.ps1 -OutFile install-3d.ps1
+irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code.ps1 -OutFile install-3d.ps1
 notepad install-3d.ps1
 powershell -ExecutionPolicy Bypass -File .\install-3d.ps1
 ```
@@ -178,8 +180,8 @@ One skill, two editions (Vietnamese `story-cartoon-vi`, English `story-cartoon`)
 
 | | Mac (Terminal) | Windows (PowerShell) |
 |---|---|---|
-| Vietnamese | `curl -fsSL https://minhdigital.com/install/story-cartoon-vi.sh \| bash` | `irm https://minhdigital.com/install/story-cartoon-vi.ps1 \| iex` |
-| English | `curl -fsSL https://minhdigital.com/install/story-cartoon.sh \| bash` | `irm https://minhdigital.com/install/story-cartoon.ps1 \| iex` |
+| Vietnamese | `curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon-vi.sh \| bash` | `irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon-vi.ps1 \| iex` |
+| English | `curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon.sh \| bash` | `irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon.ps1 \| iex` |
 
 Manual install (the computer already has Python 3.10+ and ffmpeg):
 
@@ -243,6 +245,7 @@ Step-by-step articles on minhdigital.com that go with these skills. Each has an 
 - **7 Dec 2026, two new skills and stickman 1.2**: (1) **3D video with code** (`video-3d-code-pack-vi/`, `video-3d-code-pack-en/`; skill `video-3d-code-vi` / `video-3d-code`), project-level install, Three.js 3D scenes, 5 styles; (2) **story cartoon video** (`story-cartoon-pack-vi/`, `story-cartoon-pack-en/`; skill `story-cartoon-vi` / `story-cartoon`), videos from ChatGPT images with voice, subtitles and music. The Windows `.ps1` installers of these two skills have not been run on a Windows computer, and Antigravity has not run their whole flow yet. (3) **Stickman 3D video skill version 1.2**: the Windows installer ran for real on Windows 11 (fresh install 28 s, a 13.7 s test video in 77 s) and two problems it found are fixed (the `irm | iex` line reports a result code through `$LASTEXITCODE`; the "Computer:" line names Windows 11); the installer now upgrades an unedited version 1.1 skill (old copy kept in `~/.nguoi-que/sao-luu-skill/`). The same two fixes are in the new installers. The story cartoon skill uses `~/.story-cartoon` as its private folder.
 - **7 Dec 2026, English names everywhere**: every skill, bundle, installer folder, practice folder and minhdigital.com address was renamed to English (old addresses redirect with a 301). Skills are unchanged apart from their names. Table of old and new names in "Renamed on 07/12/2026" below; why `~/.nguoi-que` and `~/.edit-ai` keep their names is explained there too.
 - **7 Dec 2026, stickman 3D video skill version 1.1 added** (`stickman-3d-pack-vi/`, `stickman-3d-pack-en/`): one skill for Antigravity, Claude Code and Codex. The AI writes the narration and one JSON script file, and the machine renders a vertical 1080x1920 video of a character with a big round head, coloured shirt and stick limbs, in 8 3D settings, with voice, word-accurate subtitles and background music, running on your own computer with Chrome and ffmpeg. One-line install (Mac `curl ... | bash`, Windows `irm ... | iex`) into `~/.nguoi-que`, no admin rights, does not overwrite a same-named skill. At that time the Windows installer had only been syntax-checked; later the same day it ran on Windows 11 and version 1.2 followed (see above). The OmniVoice voice is non-commercial only. (The skill is called `stickman-3d` in the English pack and `stickman-3d-vi` in the Vietnamese pack.)
+- **14 Dec 2026, video pack v3 version 9 and GitHub-only downloads**: every download and install link on minhdigital.com now points to this repo (GitHub Releases for the zips, raw.githubusercontent.com for the installers); the voice-app installer moved to `voice-setup/`; the first video pack is kept in `legacy/`; see [DOWNLOADS.md](DOWNLOADS.md).
 - **4 Dec 2026, video pack v3 version 8**: a second video in the same project no longer picks up the previous video's voice (changed sentences are moved to `giong/cu-<time>/` and regenerated, each sentence keeps one copy matched to its text in `giong/theo-loi/`, and if the right voice is missing it stops and says so); the Flow prompts drop the "9:16" text (Flow had drawn it onto the picture); the Flow watermark is now stated plainly (it still appears on the Pro plan, only the Ultra 20x plan has none); automatic host: setting `"bo"` inserts that pack's product scenes by itself, and still-image mode only uses the newest character image.
 - **3 Dec 2026, video pack v3 version 7**: the Google Flow prompts for the virtual host (types 3 and 4) keep the mouth closed more firmly (silent throughout the clip, lips lightly closed, no speaking, no opening the mouth); Colab sign-in no longer waits for a code typed into the AI's terminal window: the AI only prints a link and the user pastes the code into the chat; to type the code in Terminal/PowerShell yourself, add `--hoi-ma` (`--ask-code` in the English pack).
 - **2 Dec 2026, video pack v3 version 6**: install with exactly one line (Mac `curl ... | bash`, Windows `irm ... | iex`), fetches Python 3.12 (through uv) and static ffmpeg 9.1 (sha256 checked) into `~/.edit-ai`, no admin rights, safe to run again; every script uses the ffmpeg in `~/.edit-ai/bin` first; adds the OmniVoice voice on a free Colab GPU through Google's official Colab command-line tool (`--che-do colab`) and use of ready-made voice files (`--che-do co-san`).
@@ -330,7 +333,7 @@ Web addresses:
 
 | Old URL | New URL |
 |---|---|
-| `https://minhdigital.com/cai/...` | `https://minhdigital.com/install/...` |
+| `https://minhdigital.com/cai/...` | `https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/...` |
 | `https://minhdigital.com/qua/<old-name>/` | `https://minhdigital.com/gifts/<new-name>/` (English pages: `/en/gifts/...`) |
 | `https://minhdigital.com/wp-content/uploads/qua/le/<old-name>-vN.zip` | `https://minhdigital.com/wp-content/uploads/gifts/<new-name>-vN.zip` |
 

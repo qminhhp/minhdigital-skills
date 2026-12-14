@@ -6,11 +6,11 @@ Một skill cho Antigravity (và Claude Code, Codex): AI viết kịch bản c�
 
 Mac (Terminal):
 ```
-curl -fsSL https://minhdigital.com/install/story-cartoon-vi.sh | bash
+curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon-vi.sh | bash
 ```
 Windows (PowerShell):
 ```
-irm https://minhdigital.com/install/story-cartoon-vi.ps1 | iex
+irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon-vi.ps1 | iex
 ```
 Bộ cài tự lấy Python 3.12, thư viện, ffmpeg và (nếu máy chưa có Chrome hoặc Edge) một Chromium riêng, tất cả nằm trong `~/.story-cartoon`; không cần mật khẩu quản trị; mặc định chỉ cài skill cho Antigravity; KHÔNG đè skill cùng tên đã có (gặp thì dừng, in dòng lệnh để bạn tự quyết). Mac: lần đầu nạp numpy/Pillow macOS có thể kiểm chữ ký vài phút, đừng tắt cửa sổ. Mở lại Antigravity rồi gõ: "Dùng skill story-cartoon-vi, kiểm máy giúp tôi rồi làm video hoạt hình kể chuyện".
 

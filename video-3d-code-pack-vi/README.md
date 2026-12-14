@@ -7,14 +7,14 @@ Một skill cho Antigravity (và Claude Code, Codex): AI viết kịch bản JSO
 Mac (Terminal): tạo một thư mục riêng rồi dán dòng lệnh vào trong đó.
 ```
 mkdir video-3d && cd video-3d
-curl -fsSL https://minhdigital.com/install/video-3d-code-vi.sh -o install-3d.sh
+curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code-vi.sh -o install-3d.sh
 less install-3d.sh      (đọc rồi bấm q; muốn chạy thì bước kế)
 bash install-3d.sh
 ```
 Windows (PowerShell):
 ```
 mkdir video-3d; cd video-3d
-irm https://minhdigital.com/install/video-3d-code-vi.ps1 -OutFile install-3d.ps1
+irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/video-3d-code-vi.ps1 -OutFile install-3d.ps1
 notepad install-3d.ps1   (đọc rồi đóng; muốn chạy thì bước kế)
 powershell -ExecutionPolicy Bypass -File .\install-3d.ps1
 ```

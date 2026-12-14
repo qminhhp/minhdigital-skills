@@ -1,6 +1,6 @@
 # Skill lam video nguoi que 3D bang AI (minhdigital.com), ban tieng Viet
 # One-line installer for Windows (PowerShell). Read it before you run it:
-#   irm https://minhdigital.com/install/stickman-3d-vi.ps1 | iex
+#   irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/stickman-3d-vi.ps1 | iex
 # What it does (NO admin rights, does NOT touch the computer's Python/ffmpeg, does NOT change PATH or any profile):
 #   1. download the skill (zip), check sha256                      -> %USERPROFILE%\.nguoi-que\goi\
 #   2. download uv 0.13.8 (astral.sh, GitHub), check sha256      -> %USERPROFILE%\.nguoi-que\bin\uv.exe
@@ -18,9 +18,9 @@ function EditAiMain {
 $NGON = "vi"
 $SLUG = "stickman-3d-vi"
 $PHIEN = "1.3.1"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/stickman-3d-vi-v1.3.1.zip"
+$ZIP_URL = "https://github.com/qminhhp/minhdigital-skills/releases/download/stickman-3d-vi-v1.3.1/stickman-3d-vi-v1.3.1.zip"
 $ZIP_SHA = "8a49b876e89ada97f8307c6a86f16eab58107ce06676f287f565a8a4298c105c"
-$URL_PS1 = "https://minhdigital.com/install/stickman-3d-vi.ps1"
+$URL_PS1 = "https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/stickman-3d-vi.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"
 $FF_VER = "9.1"

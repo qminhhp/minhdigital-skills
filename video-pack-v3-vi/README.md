@@ -1,6 +1,6 @@
 # Bộ skill dựng video v3 (Antigravity và Claude Code)
 
-> **English:** This is the Vietnamese edition of video skill pack v3 (version 8) for Antigravity, Claude Code and Codex: ten skills that make 4 kinds of video (running clips, interior videos with a voice-over, with a virtual host, and an automated virtual host) in vertical 9:16 and horizontal 16:9, with scripts doing the heavy work to save free-plan quota. The skills' instructions and prompts are in Vietnamese; the English edition is in [`../video-pack-v3-en/`](../video-pack-v3-en/). Vietnamese text follows below.
+> **English:** This is the Vietnamese edition of video skill pack v3 (version 9) for Antigravity, Claude Code and Codex: ten skills that make 4 kinds of video (running clips, interior videos with a voice-over, with a virtual host, and an automated virtual host) in vertical 9:16 and horizontal 16:9, with scripts doing the heavy work to save free-plan quota. The skills' instructions and prompts are in Vietnamese; the English edition is in [`../video-pack-v3-en/`](../video-pack-v3-en/). Vietnamese text follows below.
 
 Bộ skill này giúp người mới làm **4 loại video**, mỗi loại ra cả **khổ dọc 9:16** và **khổ ngang 16:9**:
 
@@ -11,17 +11,17 @@ Bộ skill này giúp người mới làm **4 loại video**, mỗi loại ra c�
 
 Cách làm để **tiết kiệm hạn mức** của gói miễn phí: **script làm phần nặng** (cắt, ghép, vẽ chữ, trộn nhạc, đo âm lượng -14 LUFS), AI chỉ nhìn vài tấm lưới ảnh thưa và điền một tệp kế hoạch nhỏ. Chạy được trên Mac và Windows. Dùng với Antigravity, Claude Code hoặc Codex.
 
-## Cài đặt: dán đúng MỘT dòng (bản 8)
+## Cài đặt: dán đúng MỘT dòng (bản 9)
 
 Không cần cài Python hay ffmpeg trước, không cần mật khẩu máy. Dòng lệnh tự lấy mọi thứ vào **một thư mục riêng `~/.edit-ai`** (Windows: `C:\Users\<tên bạn>\.edit-ai`), không đụng Python hay ffmpeg sẵn có của máy, không sửa tệp cấu hình nào. Mặc định chỉ cài skill cho **Antigravity**.
 
 **Mac**: mở ứng dụng **Terminal** (bấm Command + Space, gõ Terminal, Enter), dán dòng này rồi bấm Enter:
 ```
-curl -fsSL https://minhdigital.com/install/edit-videos-vi.sh | bash
+curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos-vi.sh | bash
 ```
 **Windows**: bấm phím Windows, gõ **PowerShell**, mở nó (không cần "Run as administrator"), dán dòng này rồi bấm Enter:
 ```
-irm https://minhdigital.com/install/edit-videos-vi.ps1 | iex
+irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos-vi.ps1 | iex
 ```
 
 Nên đọc dòng lệnh trước khi chạy (mở đúng link đó trong trình duyệt là thấy toàn bộ script). Nó làm 6 chặng và in từng chặng bằng tiếng Việt:
@@ -34,7 +34,7 @@ Nên đọc dòng lệnh trước khi chạy (mở đúng link đó trong trình
 
 **Đo thật 02/12/2026** (mạng cáp quang nhà, máy sạch giả lập): Mac chip Apple khoảng 15-20 giây, tải khoảng 100 MB, chiếm khoảng 270 MB ổ; nhánh Mac chip Intel khoảng 45 giây, tải khoảng 110 MB; Windows 10 64-bit khoảng 35 giây, tải khoảng 155 MB (ffmpeg Windows nặng hơn), chiếm khoảng 350 MB ổ. Mạng chậm thì lâu hơn theo tỉ lệ (ví dụ mạng 10 Mbps: khoảng 2-3 phút).
 
-**Chạy lại an toàn**: dán lại đúng dòng đó bất cứ lúc nào (cài lại, sửa lỗi, mạng rớt giữa chừng). Thứ đã có không tải lại; skill đã đúng bản này thì giữ nguyên. **Không bao giờ đè skill cùng tên khác bản**: gặp thì dừng, không chép gì, in danh sách và dòng lệnh để thay nếu bạn muốn (khi thay, bản cũ được cất ở `~/.edit-ai/sao-luu-skill/`) (Mac: `curl -fsSL https://minhdigital.com/install/edit-videos-vi.sh | EDIT_AI_THAY=1 bash`; Windows: `$env:EDIT_AI_THAY="1"; irm https://minhdigital.com/install/edit-videos-vi.ps1 | iex`).
+**Chạy lại an toàn**: dán lại đúng dòng đó bất cứ lúc nào (cài lại, sửa lỗi, mạng rớt giữa chừng). Thứ đã có không tải lại; skill đã đúng bản này thì giữ nguyên. **Không bao giờ đè skill cùng tên khác bản**: gặp thì dừng, không chép gì, in danh sách và dòng lệnh để thay nếu bạn muốn (khi thay, bản cũ được cất ở `~/.edit-ai/sao-luu-skill/`) (Mac: `curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos-vi.sh | EDIT_AI_THAY=1 bash`; Windows: `$env:EDIT_AI_THAY="1"; irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos-vi.ps1 | iex`).
 
 Cài cho trợ lý khác: Mac thêm `EDIT_AI_CHI=claude` (hoặc `codex`, `antigravity,claude`) ngay trước chữ `bash`; Windows chạy `$env:EDIT_AI_CHI="claude"` trước dòng `irm`.
 
@@ -48,11 +48,11 @@ Máy phải có sẵn Python 3.10 trở lên và ffmpeg (bạn tự cài). Mac c
 
 Mac:
 ```
-cd ~/Downloads && curl -fsSLO https://minhdigital.com/wp-content/uploads/gifts/edit-videos-with-antigravity-vi-v8.zip && unzip -oq edit-videos-with-antigravity-vi-v8.zip && python3 edit-videos-with-antigravity-vi/cai-dat.py --chi antigravity
+cd ~/Downloads && curl -fsSLO https://github.com/qminhhp/minhdigital-skills/releases/download/edit-videos-with-antigravity-vi-v9/edit-videos-with-antigravity-vi-v9.zip && unzip -oq edit-videos-with-antigravity-vi-v9.zip && python3 edit-videos-with-antigravity-vi/cai-dat.py --chi antigravity
 ```
 Windows (PowerShell):
 ```
-cd $HOME\Downloads; iwr https://minhdigital.com/wp-content/uploads/gifts/edit-videos-with-antigravity-vi-v8.zip -OutFile edit-videos-with-antigravity-vi-v8.zip; Expand-Archive -Force edit-videos-with-antigravity-vi-v8.zip .; py -3 edit-videos-with-antigravity-vi\cai-dat.py --chi antigravity
+cd $HOME\Downloads; iwr https://github.com/qminhhp/minhdigital-skills/releases/download/edit-videos-with-antigravity-vi-v9/edit-videos-with-antigravity-vi-v9.zip -OutFile edit-videos-with-antigravity-vi-v9.zip; Expand-Archive -Force edit-videos-with-antigravity-vi-v9.zip .; py -3 edit-videos-with-antigravity-vi\cai-dat.py --chi antigravity
 ```
 Bỏ `--chi antigravity` để cài cho mọi trợ lý tìm thấy (Antigravity, Claude Code, Codex); `--chi claude` hoặc `--chi codex` để chọn một. Gặp skill cùng tên khác bản thì bộ cài dừng và hỏi: thay (`--thay`), chỉ cài cho một trợ lý (`--chi ...`), hay chép sang thư mục khác (`--dich THƯ-MỤC`). Tuỳ chọn khác: `--nha THƯ-MỤC` (nơi đặt môi trường Python riêng và font, mặc định `~/.edit-ai`; đổi thì đặt biến `EDIT_AI_HOME` cho khớp), `--chi-chep`, `--chi-kiem`, `--cai-ffmpeg` (Windows: tải ffmpeg riêng cho tài khoản của bạn).
 
@@ -105,6 +105,9 @@ Luồng chung: quản lý clip → đọc clip tiết kiệm → một skill d�
 - Dữ liệu giá và giới hạn của Google đọc ngày 30/11/2026, có thể đổi.
 
 ## Thay đổi
+
+**Bản 9 (14/12/2026): mọi link tải và cài đều trỏ GitHub.**
+- Câu lệnh cài, file zip và bộ cài ứng dụng giọng (`voice-setup/`) lấy từ github.com/qminhhp/minhdigital-skills, để trình duyệt, phần mềm diệt virus hay AI không phải tin một tên miền lạ. Bản thân các skill không đổi.
 
 **Bản 8 (04/12/2026): không lấy nhầm giọng giữa các video, câu lệnh Flow sạch chữ hơn.**
 - **Giọng đúng video**: làm video thứ hai trong cùng dự án với lời khác, trước đây máy giữ `cau-01.wav`... của video trước và dựng ra nhầm giọng. Nay câu nào lời đổi thì file cũ được cất sang `giong/cu-<giờ>/` (không xoá) rồi tạo lại; mỗi câu còn một bản theo lời trong `giong/theo-loi/` để dựng lại video cũ vẫn đúng giọng; thiếu giọng đúng thì máy dừng và báo, không dựng nhầm.

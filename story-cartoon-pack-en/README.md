@@ -6,11 +6,11 @@ One skill for Antigravity (and Claude Code, Codex): the AI writes the scene scri
 
 Mac (Terminal):
 ```
-curl -fsSL https://minhdigital.com/install/story-cartoon.sh | bash
+curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon.sh | bash
 ```
 Windows (PowerShell):
 ```
-irm https://minhdigital.com/install/story-cartoon.ps1 | iex
+irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon.ps1 | iex
 ```
 The installer fetches Python 3.12, the libraries, ffmpeg and (only if the computer has neither Chrome nor Edge) a private Chromium, all inside `~/.story-cartoon`; no admin password; by default it installs the skill for Antigravity only; it NEVER overwrites a same-named skill (it stops and prints a command so you can decide). Mac: the first time numpy/Pillow load, macOS may check signatures for a few minutes, do not close the window. Reopen Antigravity and type: "Use the story-cartoon skill, check my computer and then make a story cartoon video".
 

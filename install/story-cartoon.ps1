@@ -1,6 +1,6 @@
 # Story cartoon video skill for AI assistants (minhdigital.com), English
 # One-line installer for Windows (PowerShell). Read it before you run it:
-#   irm https://minhdigital.com/install/story-cartoon.ps1 | iex
+#   irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon.ps1 | iex
 # What it does (NO admin rights, does NOT touch the computer's Python/ffmpeg, does NOT change PATH or any profile):
 #   1. download the skill (zip), check sha256                      -> %USERPROFILE%\.story-cartoon\goi\
 #   2. download uv 0.13.8 (astral.sh, GitHub), check sha256      -> %USERPROFILE%\.story-cartoon\bin\uv.exe
@@ -18,9 +18,9 @@ function EditAiMain {
 $NGON = "en"
 $SLUG = "story-cartoon"
 $PHIEN = "1.1"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/story-cartoon-v1.1.zip"
+$ZIP_URL = "https://github.com/qminhhp/minhdigital-skills/releases/download/story-cartoon-v1.1/story-cartoon-v1.1.zip"
 $ZIP_SHA = "efcf94ce12644bf5769f12b692ded5e1dcfe3acd0dfa921f539d0af3adf19c46"
-$URL_PS1 = "https://minhdigital.com/install/story-cartoon.ps1"
+$URL_PS1 = "https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/story-cartoon.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"
 $FF_VER = "9.1"

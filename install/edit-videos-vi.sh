@@ -1,7 +1,7 @@
 #!/bin/bash
 # Bộ skill dựng video bằng Antigravity (minhdigital.com)
 # Bộ cài MỘT DÒNG cho Mac / One-line installer for Mac. Đọc trước khi chạy / read it before you run it.
-#   curl -fsSL https://minhdigital.com/install/edit-videos-vi.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos-vi.sh | bash
 # Làm gì / what it does (KHÔNG cần mật khẩu quản trị, KHÔNG đụng Python/ffmpeg của máy, KHÔNG sửa tệp cấu hình shell):
 #   1. tải bộ skill (zip) và kiểm mã sha256           -> ~/.edit-ai/goi/
 #   2. tải uv 0.13.8 (astral.sh, GitHub) kiểm sha256 -> ~/.edit-ai/bin/uv
@@ -16,10 +16,10 @@ main() {
 set -u
 NGON="vi"
 SLUG="edit-videos-with-antigravity-vi"
-PHIEN="8"
-ZIP_URL="https://minhdigital.com/wp-content/uploads/gifts/edit-videos-with-antigravity-vi-v8.zip"
-ZIP_SHA="c8c72101ae83bb44d55932f330076eb329a1a3785baac703d16abd673b2d9ffb"
-URL_SH="https://minhdigital.com/install/edit-videos-vi.sh"
+PHIEN="9"
+ZIP_URL="https://github.com/qminhhp/minhdigital-skills/releases/download/edit-videos-with-antigravity-vi-v9/edit-videos-with-antigravity-vi-v9.zip"
+ZIP_SHA="1b799fc3dca60664d02d22ecf5469519fd71d4d7230f3752e8670f30267a348e"
+URL_SH="https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos-vi.sh"
 UV_VER="0.13.8"
 UV_SHA_ARM="6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558"
 UV_SHA_X86="a04c2ffeac28b2003a2c13caf538ab425fcd7def3e4a41571f4a8fb370a66af3"

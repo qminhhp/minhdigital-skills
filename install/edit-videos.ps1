@@ -1,6 +1,6 @@
 # Edit videos with Antigravity, skill pack (minhdigital.com), English
 # One-line installer for Windows (PowerShell). Read it before you run it:
-#   irm https://minhdigital.com/install/edit-videos.ps1 | iex
+#   irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos.ps1 | iex
 # What it does (NO admin rights, does NOT touch the computer's Python/ffmpeg, does NOT change PATH or any profile):
 #   1. download the skill pack (zip), check sha256                 -> %USERPROFILE%\.edit-ai\goi\
 #   2. download uv 0.13.8 (astral.sh, GitHub), check sha256      -> %USERPROFILE%\.edit-ai\bin\uv.exe
@@ -15,10 +15,10 @@
 function EditAiMain {
 $NGON = "en"
 $SLUG = "edit-videos-with-antigravity"
-$PHIEN = "8"
-$ZIP_URL = "https://minhdigital.com/wp-content/uploads/gifts/edit-videos-with-antigravity-v8.zip"
-$ZIP_SHA = "4665e9d790fe1e678b470e6608f78dbc1a6e8607f1d415c948740db1f0144d99"
-$URL_PS1 = "https://minhdigital.com/install/edit-videos.ps1"
+$PHIEN = "9"
+$ZIP_URL = "https://github.com/qminhhp/minhdigital-skills/releases/download/edit-videos-with-antigravity-v9/edit-videos-with-antigravity-v9.zip"
+$ZIP_SHA = "a99a77086afe17063015f1dec46ac682c2f7a480d1f3e3be5121665fd54356a9"
+$URL_PS1 = "https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/edit-videos.ps1"
 $UV_VER = "0.13.8"
 $UV_SHA = "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8"
 $FF_VER = "9.1"
