@@ -1,0 +1,147 @@
+{
+ "name": "vi-sao-mot-gio-co-60-phut",
+ "language": "vi",
+ "style": "flat-essay",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "calm"
+ },
+ "scenes": [
+  {
+   "shot": "hook",
+   "move": "slide",
+   "say": "Một giờ có sáu mươi phút. Sao không tròn một trăm cho gọn?",
+   "subtitle": "Một giờ có *sáu mươi phút*. | Sao không tròn *một trăm* cho gọn?",
+   "kicker": "CÂU HỎI",
+   "note": "1 giờ = 60 phút = 3.600 giây",
+   "labels": [
+    "VÌ SAO 60 PHÚT",
+    "TRONG MỘT *GIỜ*?",
+    "60",
+    "100",
+    "?"
+   ],
+   "sync": {
+    "hundred": "trăm"
+   }
+  },
+  {
+   "shot": "mesopotamia",
+   "move": "slide",
+   "say": "Hơn bốn nghìn năm trước, người Lưỡng Hà đã đếm theo cơ số sáu mươi.",
+   "subtitle": "Hơn *4.000 năm trước*, người *Lưỡng Hà* | đã đếm theo cơ số *sáu mươi*.",
+   "kicker": "THÓI QUEN CỔ",
+   "note": "Lưỡng Hà = vùng đất giữa hai sông Tigris và Euphrates",
+   "labels": [
+    "ĐẾM THEO",
+    "*SÁU MƯƠI*",
+    "LƯỠNG HÀ",
+    "TIGRIS",
+    "EUPHRATES",
+    "HƠN 4.000 NĂM TRƯỚC",
+    "CƠ SỐ 60",
+    "TA DÙNG 10"
+   ],
+   "sync": {
+    "map": "Lưỡng",
+    "sixties": "sáu"
+   }
+  },
+  {
+   "shot": "many_ways",
+   "move": "rise",
+   "say": "Sáu mươi chia đều được rất nhiều kiểu: cho hai, ba, bốn, năm, sáu, mười, mười hai, mười lăm, hai mươi và ba mươi.",
+   "subtitle": "Sáu mươi chia đều được rất nhiều kiểu: | cho *2, 3, 4, 5, 6, 10, 12, 15, 20* và *30*.",
+   "kicker": "VÌ SAO LÀ 60",
+   "note": "Chia đều: 60 = 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60.  10 = 1, 2, 5, 10.",
+   "labels": [
+    "CHIA ĐỀU",
+    "ĐƯỢC *12* KIỂU",
+    "60",
+    "10",
+    "12 kiểu",
+    "4 kiểu"
+   ],
+   "sync": {
+    "sixty": "sáu",
+    "two": "hai",
+    "three": "ba",
+    "four": "bốn",
+    "five": "năm",
+    "six": "sáu",
+    "ten": "mười",
+    "twelve": "mười",
+    "fifteen": "mười",
+    "twenty": "hai",
+    "thirty": "ba"
+   }
+  },
+  {
+   "shot": "fractions",
+   "move": "slide",
+   "say": "Nên nửa giờ là ba mươi phút, một phần ba là hai mươi, một phần tư là mười lăm.",
+   "subtitle": "Nên *nửa giờ* là 30 phút, | *một phần ba* là 20, *một phần tư* là 15.",
+   "kicker": "CHIA PHÂN SỐ DỄ",
+   "note": "Không thừa phút lẻ: 60 ÷ 2 = 30, 60 ÷ 3 = 20, 60 ÷ 4 = 15",
+   "labels": [
+    "KHÔNG THỪA",
+    "*PHÚT LẺ*",
+    "1/2",
+    "30 phút",
+    "60 ÷ 2 = 30",
+    "1/3",
+    "20 phút",
+    "60 ÷ 3 = 20",
+    "1/4",
+    "15 phút",
+    "60 ÷ 4 = 15"
+   ],
+   "sync": {
+    "half": "nửa",
+    "third": "ba",
+    "quarter": "tư"
+   }
+  },
+  {
+   "shot": "history",
+   "move": "rise",
+   "say": "Về sau, các nhà thiên văn giữ thói quen ấy, chia vòng tròn và thời gian thành sáu mươi phần, rồi đồng hồ hiện chúng.",
+   "subtitle": "Về sau, *nhà thiên văn* giữ thói quen ấy, | chia vòng tròn và thời gian thành *sáu mươi phần*, | rồi *đồng hồ* hiện chúng.",
+   "kicker": "TRUYỀN LẠI",
+   "note": "\"Minute\" (phút) có gốc La-tinh pars minuta prima: phần nhỏ thứ nhất.",
+   "labels": [
+    "THÓI QUEN",
+    "*CỨ Ở LẠI*",
+    "BABYLON",
+    "đếm theo cơ số 60",
+    "NHÀ THIÊN VĂN",
+    "vòng tròn = 6 × 60 = 360°",
+    "ĐỒNG HỒ",
+    "hiện số phút",
+    "360°"
+   ],
+   "sync": {
+    "astronomers": "thiên",
+    "clocks": "đồng"
+   }
+  },
+  {
+   "shot": "close",
+   "move": "slide",
+   "say": "Vậy một giờ có sáu mươi phút nhờ thói quen đếm xưa, giúp chia thời gian thật dễ.",
+   "subtitle": "Vậy một giờ có *sáu mươi phút* nhờ thói quen đếm xưa, | giúp chia thời gian *thật dễ*.",
+   "kicker": "ĐÁP ÁN",
+   "note": "60 chia được thành nửa, ba, tư, năm và sáu phần.",
+   "labels": [
+    "60 PHÚT:",
+    "CHIA *THẬT DỄ*",
+    "1 GIỜ = 60 PHÚT",
+    "thói quen xưa, vẫn hữu ích"
+   ],
+   "sync": {
+    "sixty": "sáu",
+    "share": "dễ"
+   }
+  }
+ ]
+}

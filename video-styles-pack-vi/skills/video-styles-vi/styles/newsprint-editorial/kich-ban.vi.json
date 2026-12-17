@@ -1,0 +1,158 @@
+{
+ "name": "vi-sao-can-nam-nhuan",
+ "language": "vi",
+ "style": "newsprint-editorial",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "cheerful"
+ },
+ "scenes": [
+  {
+   "shot": "front_page",
+   "mast": "BÁO NGÀY GIẢI THÍCH",
+   "kicker": "KHOA HỌC · 1/6",
+   "source": "Chuyên đề · Khoa học về lịch",
+   "turn": "flip",
+   "say": "Cứ bốn năm, tháng Hai thêm một ngày. Vì sao cần năm nhuận?",
+   "subtitle": "Cứ bốn năm, tháng Hai *thêm một ngày*. | Vì sao cần *năm nhuận*?",
+   "labels": [
+    "GIẢI THÍCH KHOA HỌC",
+    "VÌ SAO CẦN",
+    "NĂM NHUẬN?",
+    "NĂM NHUẬN",
+    "THÁNG HAI",
+    "29",
+    "?"
+   ],
+   "sync": {
+    "leap": "nhuận"
+   }
+  },
+  {
+   "shot": "year_length",
+   "mast": "BÁO NGÀY GIẢI THÍCH",
+   "kicker": "KHOA HỌC · 2/6",
+   "source": "Năm chí tuyến trung bình: khoảng 365,2422 ngày",
+   "turn": "flip",
+   "say": "Một vòng quanh Mặt Trời mất hơn ba trăm sáu mươi lăm ngày, dư gần sáu giờ.",
+   "subtitle": "Một vòng quanh *Mặt Trời* mất hơn *365 ngày*, | dư gần *sáu giờ*.",
+   "labels": [
+    "CHUYẾN ĐI CỦA TRÁI ĐẤT",
+    "QUANH MẶT TRỜI",
+    "MẶT TRỜI",
+    "NGÀY MỖI NĂM",
+    "+5 giờ 49 phút",
+    "DƯ RA MỖI NĂM"
+   ],
+   "sync": {
+    "sun": "mặt",
+    "six": "giờ"
+   }
+  },
+  {
+   "shot": "drift_chart",
+   "mast": "BÁO NGÀY GIẢI THÍCH",
+   "kicker": "KHOA HỌC · 3/6",
+   "source": "0,2422 ngày mỗi năm × 100 năm ≈ 24 ngày",
+   "turn": "slide",
+   "say": "Thiếu ngày nhuận, lịch lệch một ngày sau bốn năm. Một thế kỷ lệch hai mươi bốn ngày.",
+   "subtitle": "Thiếu ngày nhuận, lịch *lệch* một ngày sau bốn năm. | Một *thế kỷ* lệch *24 ngày*.",
+   "labels": [
+    "KHÔNG NGÀY NHUẬN?",
+    "LỊCH SẼ LỆCH",
+    "LỆCH",
+    "SỐ NGÀY LỆCH",
+    "NĂM",
+    "4 NĂM: 1 NGÀY",
+    "100 NĂM: ≈ 24 NGÀY"
+   ],
+   "sync": {
+    "slips": "lệch",
+    "day": "ngày",
+    "century": "thế"
+   }
+  },
+  {
+   "shot": "bars_fix",
+   "mast": "BÁO NGÀY GIẢI THÍCH",
+   "kicker": "KHOA HỌC · 4/6",
+   "source": "0,2422 ngày × 24 giờ ≈ 5,8 giờ mỗi năm",
+   "turn": "flip",
+   "say": "Giờ dư tích lại, nên bốn năm thêm ngày hai mươi chín tháng Hai. Năm trung bình dài 365,25 ngày.",
+   "subtitle": "Giờ dư *tích lại*, nên *bốn năm* thêm ngày *29 tháng Hai*. | Năm trung bình dài *365,25 ngày*.",
+   "labels": [
+    "GIỜ DƯ TÍCH LẠI",
+    "RỒI: 29 THÁNG HAI!",
+    "29 THÁNG HAI",
+    "NĂM 1",
+    "5,8 giờ",
+    "11,6 giờ",
+    "17,4 giờ",
+    "23,3 giờ",
+    "1 NGÀY = 24 giờ",
+    "TRUNG BÌNH: 365,25 NGÀY",
+    "NĂM 2",
+    "NĂM 3",
+    "NĂM 4"
+   ],
+   "sync": {
+    "four": "bốn",
+    "feb": "hai",
+    "pile": "tích"
+   }
+  },
+  {
+   "shot": "rule_cards",
+   "mast": "BÁO NGÀY GIẢI THÍCH",
+   "kicker": "KHOA HỌC · 5/6",
+   "source": "Quy tắc của lịch Gregory",
+   "turn": "slide",
+   "say": "Cứ bốn năm hơi dư. Nên năm tròn thế kỷ bị bỏ, trừ khi chia hết cho bốn trăm.",
+   "subtitle": "Cứ *bốn năm* hơi dư. | Nên năm tròn *thế kỷ* bị bỏ, *trừ khi* chia hết cho 400.",
+   "labels": [
+    "QUY TẮC NĂM NHUẬN",
+    "GỒM 3 BƯỚC",
+    "3 BƯỚC",
+    "CHIA HẾT CHO 4",
+    "NHUẬN",
+    "2024, 2028",
+    "NHƯNG CHO 100",
+    "KHÔNG NHUẬN",
+    "1900, 2100",
+    "TRỪ KHI CHO 400",
+    "NHUẬN",
+    "2000"
+   ],
+   "sync": {
+    "c1": "bốn",
+    "c2": "thế",
+    "c3": "trừ"
+   }
+  },
+  {
+   "shot": "final_result",
+   "mast": "BÁO NGÀY GIẢI THÍCH",
+   "kicker": "KHOA HỌC · 6/6",
+   "source": "97 năm nhuận trong 400 năm = 365,2425 ngày",
+   "turn": "flip",
+   "say": "Chỉnh nhỏ ấy giữ các mùa đúng hẹn, chỉ lệch một ngày sau khoảng ba nghìn năm.",
+   "subtitle": "Chỉnh nhỏ ấy giữ các *mùa đúng hẹn*, | chỉ lệch *một ngày* sau khoảng *3.000 năm*.",
+   "labels": [
+    "CHỈNH NHỎ,",
+    "MÙA ĐÚNG HẸN",
+    "ĐÚNG HẸN",
+    "LỊCH CỦA TA",
+    "97 NĂM NHUẬN MỖI 400 NĂM",
+    "MẶT TRỜI",
+    "NĂM THẬT CỦA TRÁI ĐẤT",
+    "LỆCH 1 NGÀY SAU ≈ 3.000 NĂM",
+    "≈"
+   ],
+   "sync": {
+    "seasons": "mùa",
+    "calendar": "chỉnh",
+    "off": "lệch"
+   }
+  }
+ ]
+}

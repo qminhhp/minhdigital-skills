@@ -1,0 +1,22 @@
+{
+ "style": "blueprint-explainer",
+ "score": 7.5,
+ "pass": true,
+ "n": 1,
+ "rated_by": "the AI itself, one sample video per language (n=1), no second rater; looked at every 0.5 s sheet (EN 3 sheets, VI 4 sheets) and at a 160 px strip",
+ "reasons": [
+  "160 px test: navy sheet with fine grid, thin white/pale-blue lines, orange boxed counter and arrows, monospace type: nameable and clearly different from stick-world / xray-cutaway / whiteboard-marker and from newsprint-editorial",
+  "Counter changes number on the spoken word (40,075 km at 'forty', 25,046,875 at 'lands'); hook flickers unknown digits; every dimension arrow and label comes from JSON (labels, tag, note, sync)",
+  "Arithmetic on the sheets checked: 40,075 km = 40,075,000 m; /1.6 m = 25,046,875; /1.7 m = 23.57 M (shown 23.6 million); Shanghai 24.9 M (2020 census)",
+  "No object passes through another, nothing cut by the frame edge, no text over text, no empty or black frame; Vietnamese diacritics render correctly (mono cells with Be Vietnam Pro fallback)",
+  "Cut = orange scan line sweeping down (0.72 s), no black dip"
+ ],
+ "remaining_flaws": [
+  "First 1-2 s of scenes 2-6 show only the typed title on an empty grid (the drawing starts after the title)",
+  "Stick figures and the ring of 44 people are simple; at 160 px the ring reads as a dotted circle, not as people",
+  "Some labels are only 36 px ('PEOPLE NEEDED', note text in the title block is 32 px): legible on a phone but at the lower limit",
+  "Dark navy (by brief) is less bright than the other styles; sheet is vertical only (landscape not tuned)",
+  "VI is 42.5 s because Vietnamese counts one word per syllable; EN is 36.6 s"
+ ],
+ "date": ""
+}

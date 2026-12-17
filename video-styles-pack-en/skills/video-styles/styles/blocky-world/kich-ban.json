@@ -1,0 +1,95 @@
+{
+  "name": "why-triangle-roofs",
+  "language": "en",
+  "style": "blocky-world",
+  "scene_code": "canh.js",
+  "music": {
+    "kind": "playful"
+  },
+  "scenes": [
+    {
+      "shot": "hook_flyin",
+      "say": "Why does almost every house wear a triangle on top? Let's find out!",
+      "subtitle": "Why does almost every house wear a *triangle* on top? | Let's find out!",
+      "big_text": {
+        "kind": "hook",
+        "text": "WHY A TRIANGLE\nROOF?",
+        "t0": 0,
+        "t1": 2.4
+      },
+      "min_duration": 5.5
+    },
+    {
+      "shot": "rain_test",
+      "say": "First, rain. A flat roof has nowhere to send the water, so it pools up. A sloped roof lets it slide right off.",
+      "subtitle": "First, *rain*. A flat roof has nowhere to send the water, | so it *pools up*. A sloped roof lets it *slide off*.",
+      "chip": "REASON 1: RAIN",
+      "labels": [
+        "water pools up",
+        "water slides off"
+      ],
+      "min_duration": 8,
+      "cue": [
+        "nowhere",
+        "sloped",
+        "slide"
+      ]
+    },
+    {
+      "shot": "wind_frames",
+      "say": "Second, strength. Push a rectangle and it wobbles. Add one slanted beam to make two triangles, and it stays firm.",
+      "subtitle": "Second, *strength*. A rectangle *wobbles*. | One slanted beam makes two *triangles*: it stays firm.",
+      "chip": "REASON 2: STRENGTH",
+      "labels": [
+        "rectangle: wobbles",
+        "triangles: firm"
+      ],
+      "min_duration": 8,
+      "cue": [
+        "triang",
+        "slanted"
+      ]
+    },
+    {
+      "shot": "truss_flow",
+      "say": "Third, weight. Wooden triangles called trusses spread the roof's weight down into the walls.",
+      "subtitle": "Third, *weight*. Wooden triangles called *trusses* | spread the roof's weight into the walls.",
+      "chip": "REASON 3: WEIGHT",
+      "labels": [
+        "truss",
+        "weight goes to the walls"
+      ],
+      "min_duration": 7,
+      "cue": [
+        "weight"
+      ]
+    },
+    {
+      "shot": "climate_flight",
+      "say": "That is why rainy lands build steep roofs, while dry deserts can keep them flat.",
+      "subtitle": "That is why *rainy* lands build *steep* roofs, | while *dry* deserts can keep them flat.",
+      "chip": "BONUS: WEATHER",
+      "labels": [
+        "rainy land: steep roof",
+        "dry land: flat is fine"
+      ],
+      "min_duration": 6.5,
+      "cue": [
+        "steep",
+        "dry"
+      ]
+    },
+    {
+      "shot": "village_payoff",
+      "say": "So a triangle roof keeps rain out, stays strong, and even leaves room for an attic. Not bad for three sides!",
+      "subtitle": "A triangle roof keeps *rain out*, stays *strong*, | and leaves room for an *attic*. Not bad for three sides!",
+      "labels": [
+        "TRIANGLES ROCK!"
+      ],
+      "min_duration": 7,
+      "cue": [
+        "not"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+LICENCE FOR THE VIDEO STYLES SKILL (video-styles)
+
+Copyright of the code and documents in this folder belongs to the author.
+
+You may:
+- Install and use it for your own work or your company's, including making videos for your channel.
+- Modify it and add styles of your own.
+
+You may not:
+- Resell, rent out, or put this skill up for sale in any form.
+- Claim to be its author when sharing it.
+
+The skill bundles no images, voices or music: the picture is drawn by code and the music is synthesised. The voice you use comes from the tool you choose, under that tool's terms (the machine prints a licence table after every render). The skill adds no watermark and asks for no credit.
+When you make a style from reference videos: learn only the general look; do not copy other people's characters, logos, channel names or music. See LICENSE-THIRD-PARTY.txt (Three.js MIT, Be Vietnam Pro and Patrick Hand fonts OFL).
+
+The skill is only a helper. The AI may get facts wrong: read the script yourself before publishing. The author is not liable for damage from using results that were not checked.

@@ -1,0 +1,84 @@
+{
+ "name": "thirsty-crow-and-the-pitcher",
+ "language": "en",
+ "style": "shadow-theater",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "calm"
+ },
+ "scenes": [
+  {
+   "shot": "crow_arrives",
+   "say": "A thirsty crow finds a pitcher with a little water at the bottom. Can it reach?",
+   "subtitle": "A *thirsty crow* finds a pitcher | with a little water at the bottom. *Can it reach?*",
+   "big_text": {
+    "kind": "hook",
+    "text": "CAN THE CROW\nREACH THE WATER?",
+    "t0": 0,
+    "t1": 2.4
+   },
+   "labels": [
+    "thirsty crow",
+    "little water"
+   ],
+   "min_duration": 6.6
+  },
+  {
+   "shot": "cant_reach",
+   "say": "Its beak is too short, and the water is too low. The crow cannot reach it.",
+   "subtitle": "Its beak is too short, | and the water is *too low*.",
+   "labels": [
+    "water",
+    "too far!"
+   ],
+   "min_duration": 6.8
+  },
+  {
+   "shot": "idea",
+   "say": "Then a bright idea pops up! It spots a pile of pebbles nearby.",
+   "subtitle": "Then a bright *idea* pops up! | It spots a pile of *pebbles* nearby.",
+   "labels": [
+    "idea!",
+    "pebbles"
+   ],
+   "cues": {
+    "idea": "idea"
+   },
+   "min_duration": 7.0
+  },
+  {
+   "shot": "drop_stones",
+   "say": "One by one, it drops stones into the pitcher, and the water climbs higher.",
+   "subtitle": "One by one, it drops *stones* into the pitcher, | and the water *climbs higher*.",
+   "labels": [
+    "stones: {n}",
+    "water rises"
+   ],
+   "min_duration": 8.2
+  },
+  {
+   "shot": "why_rises",
+   "say": "Why? A stone takes up space, so the water has to move up to make room.",
+   "subtitle": "Why? A stone takes up *space*, | so the water has to *move up* to make room.",
+   "labels": [
+    "a stone takes up space",
+    "water must go up",
+    "same space"
+   ],
+   "cues": {
+    "space": "space"
+   },
+   "min_duration": 7.2
+  },
+  {
+   "shot": "drink_happy",
+   "say": "Now the crow can drink! Scientists have seen real crows use this trick too.",
+   "subtitle": "Now the crow can *drink*! | Scientists have seen *real crows* use this trick too.",
+   "labels": [
+    "reached it!",
+    "real crows do this too"
+   ],
+   "min_duration": 7.6
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+  "name": "ben-trong-got-but-chi",
+  "language": "vi",
+  "style": "glossy-satisfying",
+  "scene_code": "canh.js",
+  "music": {
+    "kind": "calm"
+  },
+  "scenes": [
+    {
+      "shot": "hook_peel",
+      "say": "Bên trong cái gọt bút chì có gì? Hãy xem một vỏ bào gỗ mỏng cuộn ra.",
+      "subtitle": "Bên *trong* cái gọt bút chì có gì? | Xem một vỏ bào gỗ mỏng *cuộn* ra.",
+      "big_text": {
+        "kind": "hook",
+        "text": "BÊN TRONG\nGỌT BÚT CHÌ",
+        "t0": 0,
+        "t1": 2.4
+      },
+      "min_duration": 5.5
+    },
+    {
+      "shot": "parts_assemble",
+      "say": "Mở ra bạn chỉ thấy ba bộ phận: một lỗ hình nón, một lưỡi dao thép và một con ốc nhỏ.",
+      "subtitle": "Chỉ có *ba bộ phận*: một lỗ hình nón, | một *lưỡi dao thép* và một con *ốc* nhỏ.",
+      "labels": [
+        "lỗ hình nón",
+        "lưỡi dao thép",
+        "ốc nhỏ"
+      ],
+      "cue": [
+        "nón",
+        "thép",
+        "nhỏ"
+      ],
+      "min_duration": 7
+    },
+    {
+      "shot": "slice_open",
+      "say": "Cắt đôi ra, lỗ có hình nón: rộng ở miệng, hẹp dần về phía đáy.",
+      "subtitle": "Cắt đôi ra, lỗ là một *hình nón*: | *rộng* ở miệng, *hẹp* dần về đáy.",
+      "labels": [
+        "miệng rộng",
+        "đầu hẹp"
+      ],
+      "cue": [
+        "cắt",
+        "rộng",
+        "hẹp"
+      ],
+      "min_duration": 6.5
+    },
+    {
+      "shot": "pencil_in",
+      "say": "Đẩy bút chì vào, lỗ nón giữ bút thật vững, còn lưỡi dao nghiêng đợi sẵn sát lớp gỗ.",
+      "subtitle": "Lỗ nón giữ bút *thật vững*, | còn *lưỡi dao nghiêng* đợi sẵn sát lớp gỗ.",
+      "labels": [
+        "lưỡi dao đặt nghiêng"
+      ],
+      "cue": [
+        "nghiêng"
+      ],
+      "min_duration": 7
+    },
+    {
+      "shot": "slow_peel",
+      "say": "Xoay bút, lưỡi dao bào ra một vỏ gỗ mỏng cuộn tròn. Quay chậm lại sẽ thấy đầu bút thon dần thành hình nón.",
+      "subtitle": "Xoay bút, lưỡi dao *bào* ra vỏ gỗ mỏng cuộn tròn. | Quay chậm: đầu bút thon dần thành *hình nón*.",
+      "labels": [
+        "CHẬM 4 LẦN",
+        "CHẬM 16 LẦN",
+        "bào hết vòng này đến vòng khác"
+      ],
+      "min_duration": 8
+    },
+    {
+      "shot": "sharp_payoff",
+      "say": "Khi đầu bút khớp với hình nón thì không còn gì để bào. Còn ruột chì ấy à? Thật ra là than chì trộn đất sét.",
+      "subtitle": "Đầu bút *khớp hình nón* thì hết gì để bào. | Ruột chì thật ra là *than chì* trộn đất sét.",
+      "labels": [
+        "than chì + đất sét"
+      ],
+      "cue": [
+        "than"
+      ],
+      "min_duration": 8
+    }
+  ]
+}

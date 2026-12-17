@@ -1,0 +1,93 @@
+{
+ "name": "thap-nuoc-tao-ap-luc-cho-voi-nuoc",
+ "language": "vi",
+ "style": "isometric-infographic",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "cheerful"
+ },
+ "scenes": [
+  {
+   "shot": "town_rise",
+   "say": "Tháp nước làm thế nào để vòi nước nhà bạn có áp lực?",
+   "subtitle": "*Tháp nước* làm thế nào để vòi nước nhà bạn có *áp lực*?",
+   "labels": [
+    "THÁP NƯỚC",
+    "ÁP LỰC VÒI?"
+   ],
+   "min_duration": 5.5
+  },
+  {
+   "shot": "tank_up",
+   "say": "Nước được chứa trên cao, trong một bể lớn đặt trên những chân tháp cao.",
+   "subtitle": "Nước được chứa *trên cao*, trong một *bể* lớn | đặt trên những chân tháp cao.",
+   "labels": [
+    "BỂ NƯỚC",
+    "CHÂN CAO",
+    "ĐỘ CAO"
+   ],
+   "sync": {
+    "high": "cao",
+    "tank": "bể",
+    "legs": "chân"
+   }
+  },
+  {
+   "shot": "pressure_stack",
+   "say": "Cứ mười mét chiều cao lại thêm khoảng một bar áp suất cho đường ống.",
+   "subtitle": "Cứ *mười mét* chiều cao lại thêm khoảng *một bar* | áp suất cho đường ống.",
+   "labels": [
+    "10 m = 1 BAR",
+    "1 BAR",
+    "2 BAR",
+    "3 BAR"
+   ],
+   "sync": {
+    "ten": "mười",
+    "one": "một",
+    "pressure": "áp"
+   }
+  },
+  {
+   "shot": "pipes_to_houses",
+   "say": "Áp suất đó chạy theo đường ống đến từng nhà trên phố.",
+   "subtitle": "Áp suất đó chạy theo *đường ống* | đến *từng nhà* trên phố.",
+   "labels": [
+    "ĐƯỜNG ỐNG",
+    "TỪNG NHÀ"
+   ],
+   "sync": {
+    "pipes": "đường",
+    "house": "nhà"
+   }
+  },
+  {
+   "shot": "pump_refill",
+   "say": "Khi mọi người dùng ít nước, máy bơm đẩy nước lên để đổ đầy lại bể.",
+   "subtitle": "Khi mọi người dùng *ít nước*, máy bơm đẩy nước lên | để *đổ đầy* lại bể.",
+   "labels": [
+    "MÁY BƠM",
+    "ĐỔ ĐẦY",
+    "DÙNG ÍT"
+   ],
+   "sync": {
+    "pumps": "máy",
+    "refill": "đổ",
+    "less": "ít"
+   }
+  },
+  {
+   "shot": "tap_open",
+   "say": "Vậy nên ở vòi nhà bạn, trọng lực lo việc đẩy nước, còn máy bơm chỉ đổ đầy lại bể.",
+   "subtitle": "Vậy nên ở vòi nhà bạn, *trọng lực* lo việc đẩy nước, | còn máy bơm chỉ *đổ đầy* lại bể.",
+   "labels": [
+    "TRỌNG LỰC",
+    "VÒI NƯỚC"
+   ],
+   "sync": {
+    "tap": "vòi",
+    "gravity": "trọng"
+   }
+  }
+ ]
+}

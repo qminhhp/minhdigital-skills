@@ -1,0 +1,95 @@
+{
+  "name": "vi-sao-mai-nha-hinh-tam-giac",
+  "language": "vi",
+  "style": "blocky-world",
+  "scene_code": "canh.js",
+  "music": {
+    "kind": "playful"
+  },
+  "scenes": [
+    {
+      "shot": "hook_flyin",
+      "say": "Vì sao nhà nào cũng đội hình tam giác trên đầu? Cùng xem nhé!",
+      "subtitle": "Vì sao nhà nào cũng đội hình *tam giác* trên đầu? | Cùng xem nhé!",
+      "big_text": {
+        "kind": "hook",
+        "text": "VÌ SAO MÁI\nHÌNH TAM GIÁC?",
+        "t0": 0,
+        "t1": 2.4
+      },
+      "min_duration": 5.0
+    },
+    {
+      "shot": "rain_test",
+      "say": "Đầu tiên là mưa. Mái bằng làm nước đọng thành vũng. Mái dốc cho nước trượt đi hết.",
+      "subtitle": "Đầu tiên là *mưa*. Mái bằng làm nước *đọng thành vũng*. | Mái dốc cho nước *trượt đi* hết.",
+      "chip": "LÝ DO 1: MƯA",
+      "labels": [
+        "nước đọng thành vũng",
+        "nước trượt đi hết"
+      ],
+      "cue": [
+        "đọng",
+        "dốc",
+        "trượt"
+      ],
+      "min_duration": 7.5
+    },
+    {
+      "shot": "wind_frames",
+      "say": "Thứ hai là độ vững. Hình chữ nhật dễ lắc. Thêm thanh chéo thành hai tam giác là vững.",
+      "subtitle": "Thứ hai là *độ vững*. Hình chữ nhật dễ *lắc*. | Thêm thanh chéo thành hai *tam giác* là vững.",
+      "chip": "LÝ DO 2: ĐỘ VỮNG",
+      "labels": [
+        "hình chữ nhật: lắc",
+        "hai tam giác: vững"
+      ],
+      "cue": [
+        "tam",
+        "chéo"
+      ],
+      "min_duration": 7.5
+    },
+    {
+      "shot": "truss_flow",
+      "say": "Thứ ba là sức nặng. Những tam giác gỗ gọi là vì kèo, dàn sức nặng của mái xuống tường.",
+      "subtitle": "Thứ ba là *sức nặng*. Tam giác gỗ gọi là *vì kèo*, | dàn sức nặng của mái xuống tường.",
+      "chip": "LÝ DO 3: SỨC NẶNG",
+      "labels": [
+        "vì kèo",
+        "sức nặng dồn xuống tường"
+      ],
+      "cue": [
+        "nặng"
+      ],
+      "min_duration": 6.5
+    },
+    {
+      "shot": "climate_flight",
+      "say": "Vì thế vùng mưa xây mái dốc đứng, còn sa mạc khô có thể để mái bằng.",
+      "subtitle": "Vì thế vùng *mưa* xây mái *dốc đứng*, | còn sa mạc *khô* có thể để mái bằng.",
+      "chip": "THÊM: THỜI TIẾT",
+      "labels": [
+        "vùng mưa: mái dốc",
+        "vùng khô: mái bằng cũng được"
+      ],
+      "cue": [
+        "dốc",
+        "khô"
+      ],
+      "min_duration": 6.0
+    },
+    {
+      "shot": "village_payoff",
+      "say": "Mái tam giác che mưa, chịu lực tốt, lại có gác mái. Quá tuyệt với ba cạnh!",
+      "subtitle": "Mái tam giác *che mưa*, *chịu lực* tốt, | lại có *gác mái*. Quá tuyệt với ba cạnh!",
+      "labels": [
+        "TAM GIÁC QUÁ ĐỈNH!"
+      ],
+      "cue": [
+        "quá"
+      ],
+      "min_duration": 6.5
+    }
+  ]
+}

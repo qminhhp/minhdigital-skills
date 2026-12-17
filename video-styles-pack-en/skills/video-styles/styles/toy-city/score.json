@@ -1,0 +1,19 @@
+{
+ "style": "toy-city",
+ "score": 8.0,
+ "pass": true,
+ "n": 1,
+ "rated_by": "the building agent itself (Sonnet 5.5), n = 1 sample video per language, no second rater, scored 17/12/2026 from the 0.5 s grids (luoi-0.5s-en-a/b/c.png, luoi-0.5s-vi-a/b/c.png) plus 0.2 s zoom frames around the closest car approaches",
+ "reasons": [
+  "Blurred top and bottom with a sharp middle band, pastel blocks and round trees, small coloured cars on grey roads with painted arrows, white info pins: it reads as a miniature toy town in the 200 px grid cells and differs from the other styles by the tilt-shift blur. Cars come from a deterministic simulation that checks itself (oriented-box overlap at 30 Hz with a 0.15 m margin): 0 overlapping frames in both cuts (EN seed b, VI seed a); closest approaches were also checked by eye at 0.2 s steps. qa.py: EN 40.4 s and VI 50.5 s, no judder peak, no flash, no blown-out white, loudness -14 LUFS, no error. Round 3 fixes: the sweep between the two districts (an image jump 15-24x the median) became a soft light dip, road paint and pin cards lowered below 250, shadows lightened, the last scene pulled back less."
+ ],
+ "remaining_flaws": [
+  "A pin card sometimes covers a car for 0.5-1 s (scene 4, 24-25 s in EN; the pin placed over the ring at the top right).",
+  "Scene 6 and the hook are wide: cars are 20-30 px long; at 160 px they are dots, so the town reads more than the traffic.",
+  "Scene 2: the waiting car waits 3.3-4.4 s, which is long next to the voice; it is the intended 'give way' beat but the 3rd line of the voice ends before the car goes.",
+  "The crossroads conflict dots are drawn at plausible places (16 crossing + 8 merging + 8 splitting); they are a diagram, not measured positions.",
+  "The VI cut is 50.5 s (EN 40.4 s), longer than the 30-45 s target, because the Vietnamese lines are longer.",
+  "Tilt-shift is one blur pass by screen height, so tall roofs near the top edge blur like the ground."
+ ],
+ "date": ""
+}

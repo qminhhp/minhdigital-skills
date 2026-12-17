@@ -1,0 +1,22 @@
+{
+ "style": "newsprint-editorial",
+ "score": 8.0,
+ "pass": true,
+ "n": 1,
+ "rated_by": "the AI itself, one sample video per language (n=1), no second rater; looked at every 0.5 s sheet (EN 4 sheets, VI 4 sheets) and at a 160 px strip",
+ "reasons": [
+  "160 px test: cream newsprint, double-rule masthead, bold serif headline with a yellow highlighter bar, cut-paper shapes with shadows: nameable, bright, and different from the three v1 styles and from blueprint-explainer",
+  "Highlighter bar lands on the key word as it is spoken (LEAP YEAR, SUN, SLIPS, FEB 29, 3 STEPS, ON TIME); charts draw themselves (line chart, bars growing in order, rule cards); two page changes (fold-away turn and slide-over) alternate",
+  "Every figure is checkable and has a source line: year 365.2422 d (+5 h 49 min), 0.2422 d x 100 y = 24 d, 5.8/11.6/17.4/23.3 h bars (0.2422 x 24 x n), 97 leap years per 400 y = 365.2425, about 1 day in 3,000 years",
+  "No object passes through another, nothing cut by the edge, no text over text, no blown-out white (cards use #FBF6E6, edge #FFFAEC), no empty frame; Vietnamese serif and sans render correctly (DejaVu Serif has full Vietnamese)",
+  "VI video (49.3 s) re-rendered after trimming the lines; bars now appear in order in both languages, last counter finishes 2 s before the end"
+ ],
+ "remaining_flaws": [
+  "Charts are plain (one colour line, flat bars); a simple map is described in STYLE.md but not shown in the sample",
+  "First ~1.5 s of every page is the headline inking in on an empty page; page 1 holds still from 4 s to 5.5 s waiting for the word 'leap'",
+  "Serif is DejaVu Serif Bold: wider and heavier than a newspaper face, headlines shrink to fit 920 px (Vietnamese headlines shrink to about 60 px)",
+  "VI video is 49.3 s, above the 30-45 s brief, because Vietnamese counts one word per syllable; EN is 43.1 s",
+  "Page turn shows only the front of the old page"
+ ],
+ "date": ""
+}

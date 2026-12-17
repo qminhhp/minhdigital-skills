@@ -1,0 +1,158 @@
+{
+ "name": "why-do-we-need-a-leap-year",
+ "language": "en",
+ "style": "newsprint-editorial",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "cheerful"
+ },
+ "scenes": [
+  {
+   "shot": "front_page",
+   "mast": "THE DAILY EXPLAINER",
+   "kicker": "SCIENCE · 1 OF 6",
+   "source": "Feature · Calendar science",
+   "turn": "flip",
+   "say": "Every four years, February gains a day. Why a leap year?",
+   "subtitle": "Every four years, February gains a *day*. | Why a *leap year*?",
+   "labels": [
+    "SCIENCE EXPLAINED",
+    "WHY DO WE NEED",
+    "A LEAP YEAR?",
+    "LEAP YEAR",
+    "FEBRUARY",
+    "29",
+    "?"
+   ],
+   "sync": {
+    "leap": "leap"
+   }
+  },
+  {
+   "shot": "year_length",
+   "mast": "THE DAILY EXPLAINER",
+   "kicker": "SCIENCE · 2 OF 6",
+   "source": "Mean tropical year: about 365.2422 days",
+   "turn": "flip",
+   "say": "Earth takes a bit over three hundred sixty-five days to circle the Sun, about six extra hours.",
+   "subtitle": "Earth takes a bit over *365 days* to circle the Sun, | about *six extra hours*.",
+   "labels": [
+    "EARTH'S TRIP",
+    "AROUND THE SUN",
+    "SUN",
+    "DAYS PER YEAR",
+    "+5 h 49 min",
+    "EXTRA EVERY YEAR"
+   ],
+   "sync": {
+    "sun": "sun",
+    "six": "six"
+   }
+  },
+  {
+   "shot": "drift_chart",
+   "mast": "THE DAILY EXPLAINER",
+   "kicker": "SCIENCE · 3 OF 6",
+   "source": "0.2422 days a year × 100 years ≈ 24 days",
+   "turn": "slide",
+   "say": "Without leap days, the calendar slips one day every four years. After a century, it is twenty-four days off.",
+   "subtitle": "Without leap days, the calendar *slips* one day every four years. | After a *century*, it is *24 days* off.",
+   "labels": [
+    "NO LEAP DAYS?",
+    "THE CALENDAR SLIPS",
+    "SLIPS",
+    "DAYS OFF",
+    "YEARS",
+    "4 YEARS: 1 DAY",
+    "100 YEARS: ≈ 24 DAYS"
+   ],
+   "sync": {
+    "slips": "slips",
+    "day": "day",
+    "century": "century"
+   }
+  },
+  {
+   "shot": "bars_fix",
+   "mast": "THE DAILY EXPLAINER",
+   "kicker": "SCIENCE · 4 OF 6",
+   "source": "0.2422 days × 24 hours ≈ 5.8 hours per year",
+   "turn": "flip",
+   "say": "Spare hours pile up, so every fourth year gets February twenty-ninth. The average year lasts 365.25 days.",
+   "subtitle": "Spare hours *pile up*, so every *fourth year* gets *February 29*. | The average year lasts *365.25 days*.",
+   "labels": [
+    "SPARE HOURS PILE UP",
+    "THEN: FEB 29!",
+    "FEB 29",
+    "YEAR 1",
+    "5.8 h",
+    "11.6 h",
+    "17.4 h",
+    "23.3 h",
+    "1 DAY = 24 h",
+    "AVERAGE: 365.25 DAYS",
+    "YEAR 2",
+    "YEAR 3",
+    "YEAR 4"
+   ],
+   "sync": {
+    "four": "four",
+    "feb": "february",
+    "pile": "pile"
+   }
+  },
+  {
+   "shot": "rule_cards",
+   "mast": "THE DAILY EXPLAINER",
+   "kicker": "SCIENCE · 5 OF 6",
+   "source": "The Gregorian calendar rule",
+   "turn": "slide",
+   "say": "Four years is slightly too generous. So century years skip it, unless divisible by four hundred.",
+   "subtitle": "*Four years* is slightly too generous. | So *century* years skip it, *unless* divisible by 400.",
+   "labels": [
+    "THE LEAP-YEAR",
+    "RULE IN 3 STEPS",
+    "3 STEPS",
+    "DIVISIBLE BY 4",
+    "LEAP",
+    "2024, 2028",
+    "BUT BY 100",
+    "NOT LEAP",
+    "1900, 2100",
+    "UNLESS BY 400",
+    "LEAP",
+    "2000"
+   ],
+   "sync": {
+    "c1": "four",
+    "c2": "century",
+    "c3": "unless"
+   }
+  },
+  {
+   "shot": "final_result",
+   "mast": "THE DAILY EXPLAINER",
+   "kicker": "SCIENCE · 6 OF 6",
+   "source": "97 leap years in every 400 years = 365.2425 days",
+   "turn": "flip",
+   "say": "That tiny fix keeps the seasons on time, off by only one day in about three thousand years.",
+   "subtitle": "That tiny fix keeps the *seasons on time*, | off by only *one day* in about *3,000 years*.",
+   "labels": [
+    "SMALL FIX,",
+    "SEASONS ON TIME",
+    "ON TIME",
+    "OUR CALENDAR",
+    "97 LEAP YEARS PER 400",
+    "THE SUN",
+    "EARTH'S REAL YEAR",
+    "OFF BY 1 DAY IN ≈ 3,000 YEARS",
+    "≈"
+   ],
+   "sync": {
+    "seasons": "seasons",
+    "calendar": "that",
+    "off": "off"
+   }
+  }
+ ]
+}

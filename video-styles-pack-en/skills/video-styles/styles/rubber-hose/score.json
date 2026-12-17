@@ -1,0 +1,19 @@
+{
+ "style": "rubber-hose",
+ "score": 8.5,
+ "pass": true,
+ "n": 1,
+ "rated_by": "AI self-score, n=1 sample (EN + VI render of the same scene file), no second rater; graded after LOOKING at all four 0.5 s grids (EN 0-40.5 s, VI 0-50 s) and 1 s zooms of scenes 2, 3, 4, 5",
+ "reasons": [
+  "thick ink outline, noodle limbs, white mitts, big shoes, pastel sunburst + checker floor read at thumbnail size",
+  "qa.py: EN 0 errors, VI 0 errors (all 7 scores 10)",
+  "Vietnamese marks correct in ribbons, title plate and subtitles (checked on the VI grids)"
+ ],
+ "remaining_flaws": [
+  "scene 5: the 'hot oven!' ribbon still touches the oven's left edge (no longer covers the dial)",
+  "the look is closer to a modern cute mascot than a true 1930s drawing: boil is only a 15 fps wobble, no travelling walk cycles",
+  "last 0.4 s of every scene is an iris wipe to a small dot (one dark frame at each cut, intended)",
+  "VI video is 50.1 s (longer text), EN 40.6 s"
+ ],
+ "date": "2026-12-17"
+}

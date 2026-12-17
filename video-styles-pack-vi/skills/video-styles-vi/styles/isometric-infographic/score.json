@@ -1,0 +1,18 @@
+{
+ "style": "isometric-infographic",
+ "score": 8.0,
+ "pass": true,
+ "n": 1,
+ "rated_by": "n=1, graded by the building agent from the 0.5 s contact sheets (criteria: recognisable at 160 px, nothing passes through anything, nothing cut at the edge, no text over text); no second rater",
+ "reasons": [
+  "Reads as the style at 160 px: pastel isometric blocks (lilac tower legs, peach roof, mint/butter/rose houses) on a pale blue floor with a glowing cyan pipe flow, white label cards and measured dimension arrows. Round 3 fixes: lit floor and cards were pure white (qa blown-out white 2-6 % of frame) so floor/background/cards were darkened below 250; stacked pressure bands were all collapsed to the floor by a grow() position bug, now stand one on top of the other beside the tower; the close-up subject box no longer reports the house cut by the right edge. qa.py EN and VI: every criterion 10/10, no listed faults."
+ ],
+ "remaining_flaws": [
+  "Scene 6 opens very close: a large plain grey floor area fills the upper left (intended close-up, a little empty)",
+  "Whole picture is pale (low contrast) at 160 px; recognisable by shape and the cyan pipe glow, not by strong colour",
+  "Machine subtitle card sits over the lower floor/houses in scenes 2-5 (qa: no overlap with the main subject box)",
+  "Pipes are straight pieces with round joints; glow is a shader, not true bloom",
+  "Audio and music are the engine defaults, checked by numbers only (-14 LUFS), not by ear"
+ ],
+ "date": "2026-12-17"
+}

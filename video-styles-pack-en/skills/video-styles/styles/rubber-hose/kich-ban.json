@@ -1,0 +1,27 @@
+{
+  "name": "why-does-bread-rise",
+  "language": "en",
+  "style": "rubber-hose",
+  "scene_code": "canh.js",
+  "music": {"kind": "playful"},
+  "scenes": [
+    {"shot": "hook", "say": "Why does bread rise, puffing up like a happy balloon? The secret is tiny, and it is alive.",
+     "subtitle": "Why does bread *rise*, puffing up like a balloon? | The secret is *tiny*, and *alive*.",
+     "labels": ["WHY DOES", "BREAD RISE?"], "min_duration": 6.2},
+    {"shot": "mix", "say": "Dough is just flour and water, plus a pinch of yeast. Yeast is a tiny living fungus.",
+     "subtitle": "Dough is just *flour and water*, | plus a pinch of *yeast*, a tiny living fungus.",
+     "labels": ["flour + water", "yeast!"], "sync": ["flour", "yeast"]},
+    {"shot": "eat", "say": "Yeast loves sugar. It eats the sugars in the dough, then burps out carbon dioxide gas.",
+     "subtitle": "Yeast loves *sugar*. It eats it, | then burps out *carbon dioxide* gas.",
+     "labels": ["inside the dough", "yeast eats sugar", "burps CO2 gas!"], "sync": ["sugar", "burps"]},
+    {"shot": "grow", "say": "Stretchy dough traps that gas in thousands of tiny bubbles, so the whole dough grows.",
+     "subtitle": "Stretchy dough *traps* the gas in tiny bubbles, | so the whole dough *grows*.",
+     "labels": ["trapped gas bubbles", "dough grows!"], "sync": ["traps", "grows"]},
+    {"shot": "oven", "say": "In the hot oven the trapped gas expands even more, then the crust sets and holds the shape.",
+     "subtitle": "In the *hot oven* the gas *expands* even more, | then the *crust* sets.",
+     "labels": ["hot oven!", "gas expands!", "crust sets!"], "sync": ["hot", "expands", "crust"]},
+    {"shot": "end", "say": "That is why bread is soft and full of tiny holes. Thank you, yeast!",
+     "subtitle": "That is why bread is soft and full of *tiny holes*. | Thank you, *yeast*!",
+     "labels": ["THANKS, YEAST!", "tiny gas holes"], "sync": ["yeast", "holes"], "min_duration": 5.0}
+  ]
+}

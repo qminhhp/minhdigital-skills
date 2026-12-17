@@ -1,0 +1,21 @@
+{
+ "style": "paper-parallax",
+ "score": 7.8,
+ "pass": true,
+ "n": 1,
+ "rated_by": "the AI itself (Sonnet 5.5), n = 1 sample video per language, no second rater, re-scored 17/12/2026 (round 4) after LOOKING at every 0.5 s grid cell of EN (luoi-0.5s-a..d.png, 44 s) and VI (luoi-vi-0.5s-a..e.png, 56.1 s)",
+ "reasons": [
+  "Layered watercolour hills with ink outlines, paper tags, a paper-cut kid with hinged limbs, a cut-away soil panel and page-turn cuts read as a picture book in the 200 px grid cells; parallax visible between foreground leaves, flowers and hills. Round 4: VI re-rendered with the current canh.js (the scene 6 checker box `hop` fix is now in the picture): the 3 'cut at the right edge' warnings at 53-55 s are gone (qa.py VI: 0 errors, 56.1 s); in the VI grid the kid walks into the forest from the right at 53.0-53.5 s and is whole from 53.5 s. EN re-rendered too with the same canh.js: qa.py 0 errors (43.78 s). Page-turn cuts at 6.5/13.5/21/27.5/36 s (EN) show one cream frame at the cut by design."
+ ],
+ "remaining_flaws": [
+  "Scene 2 (the first 2 s): the seed hangs near the top of the frame before it falls, and the soil panel fills most of the picture with brown.",
+  "Scene 3: the shoot is a plain tall tube until the leaves open; the four true leaves appear stuck on in pairs.",
+  "The squirrel is small and its head and body are two simple pieces; when it digs the shapes overlap.",
+  "Tree crowns show faint round highlight blotches (watercolour effect) that read as bubbles at full size.",
+  "Foreground leaves cover the top corners and sometimes the sun or a label.",
+  "Scene 6 trees repeat 6 tree pictures, so the forest looks regular.",
+  "VI video is 56.1 s, longer than the 30-45 s target (EN 43.78 s): Vietnamese words need longer minimum durations; not changed in round 4.",
+  "At the page-turn cuts (EN 6.5/13.5/21/27.5/36 s; VI about 8/17/25.5/35.5/45 s) the 0.5 s grid can land on a nearly all-cream frame (paper sheet), by design and not flagged by qa.py."
+ ],
+ "date": "2026-12-17"
+}

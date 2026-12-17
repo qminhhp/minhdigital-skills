@@ -1,0 +1,27 @@
+{
+  "name": "vi-sao-banh-mi-no",
+  "language": "vi",
+  "style": "rubber-hose",
+  "scene_code": "canh.js",
+  "music": {"kind": "playful"},
+  "scenes": [
+    {"shot": "hook", "say": "Vì sao bánh mì nở phồng lên như quả bóng vui vẻ? Bí mật nằm ở thứ bé xíu mà đang sống.",
+     "subtitle": "Vì sao bánh mì *nở phồng* như quả bóng? | Bí mật là thứ *bé xíu* mà đang *sống*.",
+     "labels": ["VÌ SAO", "BÁNH MÌ NỞ?"], "min_duration": 6.4},
+    {"shot": "mix", "say": "Bột nhào chỉ là bột mì và nước, thêm một nhúm men. Men là một loại nấm bé xíu còn sống.",
+     "subtitle": "Bột nhào chỉ là *bột và nước*, | thêm một nhúm *men*, một loại nấm bé xíu.",
+     "labels": ["bột + nước", "men nở!"], "sync": ["bột", "men"]},
+    {"shot": "eat", "say": "Men rất mê đường. Nó ăn đường trong bột, rồi ợ ra khí cacbonic.",
+     "subtitle": "Men rất mê *đường*. Nó ăn đường trong bột, | rồi ợ ra khí *cacbonic*.",
+     "labels": ["bên trong khối bột", "men ăn đường", "ợ ra khí CO2!"], "sync": ["đường", "ợ"]},
+    {"shot": "grow", "say": "Bột dẻo giữ chặt khí đó trong hàng nghìn bong bóng nhỏ, nên cả khối bột phồng to lên.",
+     "subtitle": "Bột dẻo *giữ chặt* khí trong bong bóng nhỏ, | nên cả khối bột *phồng to*.",
+     "labels": ["khí bị giữ lại", "bột nở to!"], "sync": ["giữ", "phồng"]},
+    {"shot": "oven", "say": "Trong lò nóng, khí bị giữ nở ra nhiều hơn nữa, rồi vỏ bánh săn lại và giữ nguyên hình.",
+     "subtitle": "Trong *lò nóng*, khí *nở ra* nhiều hơn, | rồi *vỏ bánh* săn lại giữ hình.",
+     "labels": ["lò nóng!", "khí nở ra!", "vỏ bánh săn lại!"], "sync": ["nóng", "nở", "vỏ"]},
+    {"shot": "end", "say": "Vì thế bánh mì mềm và đầy những lỗ khí li ti. Cảm ơn men nhé!",
+     "subtitle": "Vì thế bánh mì mềm, đầy *lỗ khí li ti*. | Cảm ơn *men* nhé!",
+     "labels": ["CẢM ƠN MEN!", "lỗ khí li ti"], "sync": ["men", "lỗ"], "min_duration": 5.2}
+  ]
+}

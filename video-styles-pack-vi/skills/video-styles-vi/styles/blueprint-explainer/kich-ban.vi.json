@@ -1,0 +1,122 @@
+{
+ "name": "bao-nhieu-nguoi-nam-tay-vong-quanh-trai-dat",
+ "language": "vi",
+ "style": "blueprint-explainer",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "calm"
+ },
+ "scenes": [
+  {
+   "shot": "hook_globe",
+   "tag": "TRÁI ĐẤT / TAY",
+   "sheet_word": "BẢN",
+   "note": "CÂU HỎI: BAO NHIÊU NGƯỜI?",
+   "say": "Cần bao nhiêu người nắm tay nhau để vòng quanh cả Trái Đất?",
+   "subtitle": "Cần bao nhiêu người *nắm tay nhau* | để *vòng quanh Trái Đất*?",
+   "labels": [
+    "BAO NHIÊU NGƯỜI",
+    "VÒNG QUANH TRÁI ĐẤT?",
+    "SỐ NGƯỜI CẦN",
+    "XÍCH ĐẠO"
+   ],
+   "sync": {
+    "circle": "vòng"
+   }
+  },
+  {
+   "shot": "equator_len",
+   "tag": "TRÁI ĐẤT / XÍCH ĐẠO",
+   "sheet_word": "BẢN",
+   "note": "XÍCH ĐẠO ≈ 40.075 km (LÀM TRÒN)",
+   "say": "Trước hết là quãng đường: một vòng xích đạo dài khoảng bốn mươi nghìn ki-lô-mét.",
+   "subtitle": "Trước hết là quãng đường: | một vòng *xích đạo* dài khoảng *40.075 km*.",
+   "labels": [
+    "QUÃNG ĐƯỜNG",
+    "d ≈ 12.756 km",
+    "C = π × d",
+    "MỘT VÒNG XÍCH ĐẠO"
+   ],
+   "sync": {
+    "equator": "xích",
+    "forty": "bốn"
+   }
+  },
+  {
+   "shot": "one_person",
+   "tag": "NGƯỜI / SẢI TAY",
+   "sheet_word": "BẢN",
+   "note": "SẢI TAY ≈ CHIỀU CAO ≈ 1,6 m (LÀM TRÒN)",
+   "say": "Nắm tay nhau, mỗi người thêm một sải tay, khoảng một phẩy sáu mét.",
+   "subtitle": "Nắm tay nhau, mỗi người thêm | một *sải tay*, khoảng *1,6 mét*.",
+   "labels": [
+    "MỘT NGƯỜI",
+    "NẮM TAY",
+    "≈ 1,6 m",
+    "1 NGƯỜI ≈ 1,6 m"
+   ],
+   "sync": {
+    "holding": "nắm",
+    "one": "một"
+   }
+  },
+  {
+   "shot": "to_metres",
+   "tag": "ĐƠN VỊ / KM RA M",
+   "sheet_word": "BẢN",
+   "note": "1 KI-LÔ-MÉT = 1.000 MÉT",
+   "say": "Đổi ra mét, quãng đường thành bốn mươi triệu không trăm bảy mươi lăm nghìn mét.",
+   "subtitle": "Đổi ra *mét*, | quãng đường thành *40.075.000 m*.",
+   "labels": [
+    "KM → MÉT",
+    "40.075 km",
+    "× 1.000 m mỗi km",
+    "= 40.075.000 m",
+    "1 km = 1.000 m",
+    "0"
+   ],
+   "sync": {
+    "metres": "mét",
+    "forty": "bốn"
+   }
+  },
+  {
+   "shot": "divide",
+   "tag": "TOÁN / PHÉP CHIA",
+   "sheet_word": "BẢN",
+   "note": "40.075.000 ÷ 1,6 = 25.046.875",
+   "say": "Chia cho sải tay một người, bộ đếm dừng gần hai mươi lăm triệu người.",
+   "subtitle": "*Chia* cho sải tay một người, | bộ đếm dừng gần *25 triệu người*.",
+   "labels": [
+    "QUÃNG ĐƯỜNG ÷ SẢI TAY",
+    "40.075.000 m",
+    "1,6 m",
+    "NGƯỜI",
+    "≈ 25 TRIỆU",
+    "1,7 m → 23,6 triệu"
+   ],
+   "sync": {
+    "divide": "chia",
+    "lands": "dừng"
+   }
+  },
+  {
+   "shot": "ring_final",
+   "tag": "KẾT QUẢ / VÒNG TAY",
+   "sheet_word": "BẢN",
+   "note": "THƯỢNG HẢI: 24,9 TRIỆU DÂN (2020)",
+   "say": "Con số ấy xấp xỉ dân số Thượng Hải. Có điều, qua đại dương thì phải đi thuyền!",
+   "subtitle": "Xấp xỉ dân số *Thượng Hải*. | Có điều, qua đại dương thì phải đi *thuyền*!",
+   "labels": [
+    "TAY NẮM TAY",
+    "≈ 25 TRIỆU NGƯỜI",
+    "≈ THƯỢNG HẢI: 24,9 TR (2020)",
+    "THUYỀN!"
+   ],
+   "sync": {
+    "shanghai": "thượng",
+    "boats": "thuyền"
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "vi-sao-meo-tiep-dat-bang-chan",
+  "language": "vi",
+  "style": "pixel-retro",
+  "scene_code": "canh.js",
+  "music": {"kind": "playful"},
+  "scenes": [
+    {"shot": "wall_hop", "say": "Vì sao mèo luôn tiếp đất bằng bốn chân, kể cả khi nó lộn ngược người?",
+     "subtitle": "Vì sao mèo luôn tiếp đất bằng *bốn chân*, | kể cả khi nó *lộn ngược* người?",
+     "labels": ["VÌ SAO MÈO LUÔN TIẾP ĐẤT BẰNG CHÂN?"], "min_duration": 5.5},
+    {"shot": "inner_ear", "say": "Sâu trong tai mèo có một bộ cảm biến thăng bằng nhỏ xíu, báo cho não biết đâu là phía trên.",
+     "subtitle": "Sâu trong tai mèo có *cảm biến thăng bằng* nhỏ xíu, | báo cho não biết đâu là *phía trên*.",
+     "labels": ["TAI TRONG", "ĐÂU LÀ PHÍA TRÊN?"]},
+    {"shot": "twist_fall", "say": "Rồi mèo xoay nửa người phía trước trước, nửa người phía sau xoay theo sau.",
+     "subtitle": "Rồi mèo xoay *nửa người phía trước* trước, | nửa *phía sau* xoay theo.",
+     "labels": ["NỬA TRƯỚC XOAY TRƯỚC", "RỒI ĐẾN NỬA SAU"]},
+    {"shot": "x_ray", "say": "Cột sống rất dẻo và xương đòn nhỏ nằm tự do giúp thân mèo vặn và co lại dễ dàng.",
+     "subtitle": "Cột sống *rất dẻo* và *xương đòn* nhỏ nằm tự do | giúp thân mèo vặn và co lại dễ dàng.",
+     "labels": ["CỘT SỐNG DẺO", "XƯƠNG ĐÒN TỰ DO", "X-QUANG"]},
+    {"shot": "spring_landing", "say": "Sát lúc chạm đất, chân mèo gập như lò xo, còn cái đuôi giúp giữ thăng bằng.",
+     "subtitle": "Sát lúc chạm đất, chân mèo gập như *lò xo*, | còn cái *đuôi* giúp giữ thăng bằng.",
+     "labels": ["CHÂN LÒ XO", "ĐUÔI LÀ BÁNH LÁI", "BỘP!"]},
+    {"shot": "level_clear", "say": "Vậy đó không phải phép màu, mà là phản xạ nhanh từ đôi tai, xương và cơ rất dẻo!",
+     "subtitle": "Vậy đó không phải phép màu, mà là *phản xạ* nhanh | từ đôi tai, xương và *cơ rất dẻo*!",
+     "labels": ["QUA MÀN!", "MỞ KHOÁ PHẢN XẠ"]}
+  ]
+}

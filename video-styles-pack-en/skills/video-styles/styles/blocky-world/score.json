@@ -1,0 +1,21 @@
+{
+ "style": "blocky-world",
+ "score": 7.5,
+ "pass": true,
+ "n": 1,
+ "rated_by": "Tu cham n=1 (mot de mau, mot nguoi cham), khong phai so do khach quan.",
+ "reasons": [
+  "The gioi khoi voxel ban ngay (troi xanh, co khoi, nha mai do, bien chunky, bong do mem) nhan ra ngay o 160 px, khac stick-world/xray/whiteboard; nhan vat tu thiet ke (ao do/xanh, mu vang/cam), khong giong nhan vat tro choi co ban quyen.",
+  "Soat luoi 0,5 s (EN va VI, 6 luoi): nuoc mua chi bam tren mat mai, ho nuoc nam trong vien, khung go khong xuyen nhau, vi keo ngoi tren tuong, khoi dong chay di truoc dam, nhan vat trong khung, bien khong che vat chinh.",
+  "qa.py: nhay sang, am luong, vung an toan chu, nhan vat trong khung, phu de khong de nhan vat: deu 10/10."
+ ],
+ "remaining_flaws": [
+  "qa.py: 8 canh bao 'giat' o canh 5 (EN 32,97-33,2 s; VI 35,07-35,3 s): may bay tu nha mua sang sa mac mot doan 24 m trong ~0,5 s, nhanh nhung khong rung.",
+  "Nha, cay o mep canh dau bi cat nhe (co y, de vao khong khi lang nhin); mot so khung (EN 42-44,5 s) nhan vat nho vi may lui ra.",
+  "Mai ngoi, tam tren hom va vi keo chi la hop don gian, khong co moi ghep thuc.",
+  "Giot mua la hop, ho nuoc la tam phang dang len, khong phai chat long.",
+  "Nhan vat cung dang: khong quay mat theo chieu sau, khong di tren doc.",
+  "Ban VI dai 47,3 s (EN 44,9 s), vuot muc 45 s mot chut."
+ ],
+ "date": "2026-12-17"
+}

@@ -1,0 +1,122 @@
+{
+ "name": "people-holding-hands-around-the-earth",
+ "language": "en",
+ "style": "blueprint-explainer",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "calm"
+ },
+ "scenes": [
+  {
+   "shot": "hook_globe",
+   "tag": "EARTH / HANDS",
+   "sheet_word": "SHEET",
+   "note": "QUESTION: HOW MANY PEOPLE?",
+   "say": "How many people holding hands would it take to circle the entire Earth?",
+   "subtitle": "How many people *holding hands* | would it take to *circle the Earth*?",
+   "labels": [
+    "HOW MANY PEOPLE",
+    "CIRCLE THE EARTH?",
+    "PEOPLE NEEDED",
+    "EQUATOR"
+   ],
+   "sync": {
+    "circle": "circle"
+   }
+  },
+  {
+   "shot": "equator_len",
+   "tag": "EARTH / EQUATOR",
+   "sheet_word": "SHEET",
+   "note": "EQUATOR ≈ 40,075 km (ROUNDED)",
+   "say": "First, the trip. Around the equator, our planet measures about forty thousand kilometres.",
+   "subtitle": "First, the trip. Around the *equator*, | our planet measures about *40,075 km*.",
+   "labels": [
+    "THE TRIP",
+    "d ≈ 12,756 km",
+    "C = π × d",
+    "AROUND THE EQUATOR"
+   ],
+   "sync": {
+    "equator": "equator",
+    "forty": "forty"
+   }
+  },
+  {
+   "shot": "one_person",
+   "tag": "PERSON / ARM SPAN",
+   "sheet_word": "SHEET",
+   "note": "ARM SPAN ≈ HEIGHT ≈ 1.6 m (ROUNDED)",
+   "say": "Now the helpers. Holding hands, each person adds one arm span, about one point six metres.",
+   "subtitle": "Now the helpers. Holding hands, | each person adds one *arm span*, about *1.6 metres*.",
+   "labels": [
+    "ONE PERSON",
+    "HANDS",
+    "≈ 1.6 m",
+    "1 PERSON ≈ 1.6 m"
+   ],
+   "sync": {
+    "holding": "holding",
+    "one": "one"
+   }
+  },
+  {
+   "shot": "to_metres",
+   "tag": "UNITS / KM TO M",
+   "sheet_word": "SHEET",
+   "note": "1 KILOMETRE = 1,000 METRES",
+   "say": "Turn kilometres into metres, and that trip becomes forty million seventy-five thousand metres.",
+   "subtitle": "Turn kilometres into *metres*, | and the trip becomes *40,075,000 m*.",
+   "labels": [
+    "KM → METRES",
+    "40,075 km",
+    "× 1,000 m per km",
+    "= 40,075,000 m",
+    "1 km = 1,000 m",
+    "0"
+   ],
+   "sync": {
+    "metres": "metres",
+    "forty": "forty"
+   }
+  },
+  {
+   "shot": "divide",
+   "tag": "MATH / DIVISION",
+   "sheet_word": "SHEET",
+   "note": "40,075,000 ÷ 1.6 = 25,046,875",
+   "say": "Divide the trip by one person's reach, and the counter lands near twenty-five million people.",
+   "subtitle": "*Divide* the trip by one person's reach, | and the counter lands near *25 million people*.",
+   "labels": [
+    "TRIP ÷ ONE REACH",
+    "40,075,000 m",
+    "1.6 m",
+    "PEOPLE",
+    "≈ 25 MILLION",
+    "1.7 m → 23.6 million"
+   ],
+   "sync": {
+    "divide": "divide",
+    "lands": "lands"
+   }
+  },
+  {
+   "shot": "ring_final",
+   "tag": "RESULT / THE RING",
+   "sheet_word": "SHEET",
+   "note": "SHANGHAI: 24.9 MILLION (2020 CENSUS)",
+   "say": "That is about as many people as live in Shanghai. Oceans would need boats, though!",
+   "subtitle": "About as many people as live in *Shanghai*. | Oceans would need *boats*, though!",
+   "labels": [
+    "HAND IN HAND",
+    "≈ 25 MILLION PEOPLE",
+    "≈ SHANGHAI: 24.9 M (2020)",
+    "BOATS!"
+   ],
+   "sync": {
+    "shanghai": "shanghai",
+    "boats": "boats"
+   }
+  }
+ ]
+}

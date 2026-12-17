@@ -1,0 +1,93 @@
+{
+ "name": "how-a-water-tower-gives-your-tap-pressure",
+ "language": "en",
+ "style": "isometric-infographic",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "cheerful"
+ },
+ "scenes": [
+  {
+   "shot": "town_rise",
+   "say": "How does a water tower give your tap its pressure?",
+   "subtitle": "How does a *water tower* give your tap its *pressure*?",
+   "labels": [
+    "WATER TOWER",
+    "TAP PRESSURE?"
+   ],
+   "min_duration": 5.5
+  },
+  {
+   "shot": "tank_up",
+   "say": "The water is stored high up in a big tank, on top of tall legs.",
+   "subtitle": "The water is stored *high up* in a big *tank*, | on top of tall legs.",
+   "labels": [
+    "TANK",
+    "TALL LEGS",
+    "HEIGHT"
+   ],
+   "sync": {
+    "high": "high",
+    "tank": "tank",
+    "legs": "legs"
+   }
+  },
+  {
+   "shot": "pressure_stack",
+   "say": "Every ten metres of height adds about one bar of pressure to the pipes.",
+   "subtitle": "Every *ten metres* of height adds about *one bar* | of pressure to the pipes.",
+   "labels": [
+    "10 m = 1 BAR",
+    "1 BAR",
+    "2 BAR",
+    "3 BAR"
+   ],
+   "sync": {
+    "ten": "ten",
+    "one": "one",
+    "pressure": "pressure"
+   }
+  },
+  {
+   "shot": "pipes_to_houses",
+   "say": "That pressure travels through pipes to every house on the street.",
+   "subtitle": "That pressure travels through *pipes* | to *every house* on the street.",
+   "labels": [
+    "PIPES",
+    "EVERY HOUSE"
+   ],
+   "sync": {
+    "pipes": "pipes",
+    "house": "house"
+   }
+  },
+  {
+   "shot": "pump_refill",
+   "say": "When people use less water, pumps lift fresh water up to refill the tank.",
+   "subtitle": "When people use *less water*, pumps lift fresh water | up to *refill* the tank.",
+   "labels": [
+    "PUMP",
+    "REFILL",
+    "LOW USE"
+   ],
+   "sync": {
+    "pumps": "pumps",
+    "refill": "refill",
+    "less": "less"
+   }
+  },
+  {
+   "shot": "tap_open",
+   "say": "So at your tap, gravity does the pushing, and the pump only refills the tank.",
+   "subtitle": "So at your tap, *gravity* does the pushing, | and the pump only *refills* the tank.",
+   "labels": [
+    "GRAVITY",
+    "TAP"
+   ],
+   "sync": {
+    "tap": "tap",
+    "gravity": "gravity"
+   }
+  }
+ ]
+}

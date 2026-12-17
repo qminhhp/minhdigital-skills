@@ -1,0 +1,27 @@
+{
+  "name": "ben-trong-o-to-day-cot",
+  "language": "vi",
+  "style": "xray-cutaway",
+  "scene_code": "canh.js",
+  "music": {"kind": "cheerful"},
+  "scenes": [
+    {"shot": "turntable", "say": "Chiếc xe nhỏ này không hề có pin. Vậy cái gì làm nó chạy vèo vèo?",
+     "subtitle": "Chiếc xe nhỏ này *không hề có pin*. | Vậy cái gì làm nó *chạy vèo vèo*?",
+     "big_text": {"kind": "hook", "text": "KHÔNG PIN?", "t0": 0, "t1": 2.4}},
+    {"shot": "xray_scan", "say": "Bật X-quang lên, nhìn xuyên qua lớp vỏ bóng loáng nào.",
+     "subtitle": "Bật *X-quang* lên, | nhìn xuyên qua lớp vỏ bóng loáng nào.",
+     "labels": ["dây cót", "bánh răng đồng"], "min_duration": 5.2},
+    {"shot": "wind_spring", "say": "Vặn chìa khoá là cuộn một lá thép mỏng chặt dần, cất năng lượng vào đó.",
+     "subtitle": "Vặn chìa khoá là cuộn một lá thép mỏng chặt dần, | *cất năng lượng* vào đó.",
+     "labels": ["năng lượng tích trữ"]},
+    {"shot": "gear_train", "say": "Buông tay, dây cót bung ra, đẩy bánh răng đồng lớn quay vòng vòng.",
+     "subtitle": "Buông tay, dây cót *bung ra*, | đẩy *bánh răng đồng lớn* quay vòng vòng.",
+     "labels": ["bánh lớn: chậm, khoẻ", "bánh nhỏ: nhanh"]},
+    {"shot": "slow_motion", "say": "Bánh răng càng nhỏ quay càng nhanh. Quay chậm lại để thấy răng đổi lực lấy tốc độ.",
+     "subtitle": "Bánh răng càng nhỏ quay *càng nhanh*. | Xem răng *đổi lực lấy tốc độ*.",
+     "labels": ["CHẬM 4 LẦN", "CHẬM 16 LẦN", "1 vòng = 3 vòng"], "min_duration": 6.5},
+    {"shot": "wheels_go", "say": "Cuối cùng trục quay bánh xe, và xe lao đi. Chỉ cần dây cót và bánh răng.",
+     "subtitle": "Cuối cùng trục quay bánh xe, | và xe lao đi! *Dây cót + bánh răng.*",
+     "labels": ["KHÔNG CẦN PIN!"]}
+  ]
+}

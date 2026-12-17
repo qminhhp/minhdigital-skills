@@ -1,0 +1,23 @@
+{
+ "style": "flat-essay",
+ "score": 7.8,
+ "pass": true,
+ "n": 1,
+ "rated_by": "the AI itself, one sample video per language (n=1), no second rater; looked at every 0.5 s sheet (EN 3 sheets, VI 4 sheets) and at a 160 px overview strip",
+ "reasons": [
+  "160 px test: cool light-grey page, one huge pale colour disc, solid red and deep-blue tiles, flat clock or map, bold sans title with one red word, 4-block colour strip at the bottom: nameable, and different from stick-world (3D world, ink outlines), whiteboard-marker (cream paper, wobbling marker) and newsprint-editorial (cream paper, serif, cut paper shadows)",
+  "Page change is the signature: camera zooms out to the desk, glides to the next page (right or below, alternating), zooms in; no black or blank frame; rail progress bars and page numbers stay consistent",
+  "Items appear on the spoken word (hundred, Mesopotamia, sixty, each divisor, half/third/quarter, astronomers, clocks); wedges fill while minute hands turn; no object passes through another; nothing cut by the edge",
+  "Facts are checkable: 60 has 12 divisors (1,2,3,4,5,6,10,12,15,20,30,60), 10 has 4; 60/2=30, 60/3=20, 60/4=15; 3,600 s per hour; 360 = 6 x 60; history is hedged (more than 4,000 years ago, a system built on sixty, 'later, astronomers kept the habit'); 'minute' from Latin pars minuta prima",
+  "Vietnamese diacritics render correctly (Be Vietnam Pro), labels at 34 px or more, subtitles inside the safe band"
+ ],
+ "remaining_flaws": [
+  "qa.py judder score 7 in both languages: the 0.9 s zoom-glide page changes are big camera moves (by design), 5 of them per video",
+  "Subtitle card (engine look 'classic') is grey translucent, a little muddy next to the flat palette; discs were moved above y 1330 so the card never sits on yellow",
+  "Pages 5 and 6 leave about 150 px empty between the art and the subtitle band; the page 1 and 4 art sits high",
+  "Estimated word times (no voice) are not perfectly aligned with the subtitle phrases: the divisor chips 10..30 can show a moment before the subtitle says them (a 0.5 s lag was added); with a real voice the sync words follow the speech",
+  "VI video is 50.9 s (above the 30-45 s brief) because Vietnamese reads each number as several syllables; EN is 40.6 s",
+  "Stick person has a few fixed poses (idle, wave, present, point) and is small on pages 2 and 4; the map is abstract"
+ ],
+ "date": ""
+}

@@ -1,0 +1,28 @@
+{
+  "name": "hat-giong-thanh-rung",
+  "language": "vi",
+  "style": "paper-parallax",
+  "scene_code": "canh.js",
+  "music": {"kind": "calm"},
+  "scenes": [
+    {"shot": "seed_hook", "say": "Một hạt giống bé xíu làm sao thành cả một khu rừng? Cùng theo dõi từng bước nhé.",
+     "subtitle": "Một *hạt giống* bé xíu làm sao thành *cả khu rừng*? | Cùng theo dõi từng bước nhé.",
+     "big_text": {"kind": "hook", "text": "MỘT HẠT GIỐNG\nTHÀNH CẢ KHU RỪNG?", "t0": 0, "t1": 2.4},
+     "labels": ["hạt giống bé xíu", "cả khu rừng?"], "min_duration": 6.8},
+    {"shot": "underground", "say": "Đầu tiên, hạt rơi xuống đất. Mưa làm hạt nở ra, và một chiếc rễ mọc xuống để uống nước.",
+     "subtitle": "Đầu tiên, hạt *rơi* xuống đất. | Mưa làm hạt nở ra, và *rễ* mọc xuống uống nước.",
+     "labels": ["hạt", "nước mưa", "rễ"], "cues": {"drop": "rơi", "rain": "mưa", "root": "rễ"}, "min_duration": 7.2},
+    {"shot": "sprout", "say": "Tiếp theo, một mầm xanh vươn lên phía ánh sáng, và những chiếc lá đầu tiên xòe ra đón nắng.",
+     "subtitle": "Tiếp theo, một *mầm xanh* vươn lên phía ánh sáng, | và những *chiếc lá* đầu tiên xòe ra đón nắng.",
+     "labels": ["mầm", "lá đầu tiên", "ánh nắng"], "cues": {"leaves": "lá", "light": "nắng"}, "min_duration": 7.2},
+    {"shot": "years_pass", "say": "Năm này qua năm khác, nó cao lớn và to khỏe dần, cho tới khi mầm non thành một cái cây vững chãi.",
+     "subtitle": "*Năm này qua năm khác*, nó cao lớn và to khỏe dần, | cho tới khi mầm non thành *cái cây vững chãi*.",
+     "labels": ["Năm 1", "Năm 10", "Năm 30"], "min_duration": 7.0},
+    {"shot": "seeds_travel", "say": "Rồi cây tạo ra hạt. Gió thổi bay một số hạt, còn sóc chôn những hạt khác và quên mất vài hạt.",
+     "subtitle": "Rồi cây tạo ra *hạt*. | Gió thổi bay một số hạt, còn *sóc* chôn những hạt khác.",
+     "labels": ["hạt mới", "gió", "chôn rồi!", "quên mất!"], "cues": {"seeds": "hạt", "squirrels": "sóc"}, "min_duration": 8.4},
+    {"shot": "forest_final", "say": "Mỗi hạt bị quên lại bắt đầu hành trình ấy, và đủ thời gian, hạt của một cây sẽ phủ kín cả khu rừng.",
+     "subtitle": "Mỗi hạt bị quên lại bắt đầu hành trình ấy, | và đủ thời gian, hạt của một cây phủ kín *cả khu rừng*.",
+     "labels": ["một hạt", "cả khu rừng!"], "min_duration": 7.8}
+  ]
+}

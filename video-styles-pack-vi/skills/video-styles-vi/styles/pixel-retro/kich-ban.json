@@ -1,0 +1,27 @@
+{
+  "name": "why-do-cats-land-on-their-feet",
+  "language": "en",
+  "style": "pixel-retro",
+  "scene_code": "canh.js",
+  "music": {"kind": "playful"},
+  "scenes": [
+    {"shot": "wall_hop", "say": "Why do cats land on their feet, even when they tumble upside down?",
+     "subtitle": "Why do cats land on their *feet*, | even when they tumble *upside down*?",
+     "labels": ["WHY DO CATS LAND ON THEIR FEET?"], "min_duration": 5.5},
+    {"shot": "inner_ear", "say": "Deep in a cat's ear, a tiny balance sensor tells its brain which way is up.",
+     "subtitle": "Deep in a cat's ear, a tiny *balance sensor* | tells its brain which way is *up*.",
+     "labels": ["INNER EAR", "WHICH WAY IS UP?"]},
+    {"shot": "twist_fall", "say": "Then the cat twists its front half first, and the back half follows.",
+     "subtitle": "Then the cat twists its *front half* first, | and the *back half* follows.",
+     "labels": ["FRONT HALF FIRST", "THEN THE BACK"]},
+    {"shot": "x_ray", "say": "A very bendy spine and tiny floating collarbones let a cat's body twist and squeeze.",
+     "subtitle": "A very *bendy spine* and tiny *floating collarbones* | let a cat's body twist and squeeze.",
+     "labels": ["BENDY SPINE", "FLOATING COLLARBONES", "X-RAY"]},
+    {"shot": "spring_landing", "say": "At the last moment its legs bend like springs, and its tail helps keep the balance.",
+     "subtitle": "At the last moment its legs bend like *springs*, | and its *tail* helps keep the balance.",
+     "labels": ["SPRING LEGS", "TAIL = STEERING", "BOING!"]},
+    {"shot": "level_clear", "say": "So it is not magic, it is a quick reflex built from ears, bones and bendy muscles!",
+     "subtitle": "So it is not magic, it is a quick *reflex* | built from ears, bones and *bendy muscles*!",
+     "labels": ["LEVEL CLEAR!", "REFLEX UNLOCKED"]}
+  ]
+}

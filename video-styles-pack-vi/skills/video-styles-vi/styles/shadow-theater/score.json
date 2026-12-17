@@ -1,0 +1,19 @@
+{
+ "style": "shadow-theater",
+ "score": 8.0,
+ "pass": true,
+ "n": 1,
+ "rated_by": "the AI itself (Sonnet 5.5), n = 1 sample video per language, no second rater, scored 17/12/2026 from the 0.5 s grids (luoi-0.5s-a/b/c.png)",
+ "reasons": [
+  "Bright orange paper screen, black jointed silhouettes with lace holes, teal water film, scalloped valance and wood frame are obvious even in the 200 px grid cells. Water level is computed from the pitcher width and stone area, and stays above the stone pile in every frame of scene 4. Cuts are warm light flashes (0.3 s), no black frame. qa.py: 0 errors in EN and VI (EN 43.4 s, VI 47.7 s; VI has 3 mild judder peaks in the first-pass check, none flagged in the final one)."
+ ],
+ "remaining_flaws": [
+  "Scene 1 (3.5-6 s): the standing crow's head almost touches the pitcher handle; the silhouettes fuse into one black shape there.",
+  "Scene 3 (18-20 s): the crow's body overlaps the stone pile at ground level, so the beak and the top stone are hard to tell apart.",
+  "The held stone in the beak is drawn about the same size as the stones in the pitcher, so the beak looks very large for it.",
+  "Tags (46 px at 1080 wide) are small when the video is viewed at thumbnail size.",
+  "Scene 5 draws the 5th stone again after 8 stones were shown in scene 4 (it is a close-up replay with 4 stones already inside); explained by the zoom but not labelled as a replay.",
+  "Only one animal puppet (a crow) is baked; other animals need new parts."
+ ],
+ "date": ""
+}

@@ -1,0 +1,27 @@
+{
+  "name": "how-a-roundabout-keeps-traffic-moving",
+  "language": "en",
+  "style": "toy-city",
+  "scene_code": "canh.js",
+  "music": {"kind": "cheerful"},
+  "scenes": [
+    {"shot": "hook_town", "say": "Why can this little circle keep cars moving without any red light?",
+     "subtitle": "Why can this little circle keep cars moving | without any *red light*?",
+     "big_text": {"kind": "hook", "text": "NO RED LIGHT?", "t0": 0, "t1": 2.3}, "min_duration": 5.0},
+    {"shot": "yield", "say": "Cars entering must give way to the traffic already inside the circle.",
+     "subtitle": "Entering cars must *give way* | to traffic already *inside*.",
+     "labels": ["give way", "cars inside go first"], "min_duration": 6.0},
+    {"shot": "compare", "say": "Everyone circles the same way, so paths merge and split instead of crossing: eight risky spots, not thirty-two.",
+     "subtitle": "Paths *merge and split* instead of crossing: | *8* risky spots, not *32*.",
+     "labels": ["crossroads: 32 conflict points", "roundabout: 8"], "min_duration": 8.0},
+    {"shot": "curve", "say": "The curve keeps speeds low, so any bump is a gentle sideswipe, not a head-on crash.",
+     "subtitle": "The curve keeps speeds *low*: a bump is a | gentle *sideswipe*, not a head-on crash.",
+     "labels": ["slow curve", "no head-on hits"], "min_duration": 6.0},
+    {"shot": "flow", "say": "A red light makes cars stop and wait, but here they just slow down, slip in and flow on.",
+     "subtitle": "A *red light* makes cars wait, but here | they *slip in and flow on*.",
+     "labels": ["red light: wait", "roundabout: flow"], "min_duration": 7.0},
+    {"shot": "wide_end", "say": "Give way, circle one way, keep rolling. That is how a roundabout keeps traffic moving.",
+     "subtitle": "*Give way*, circle *one way*, keep *rolling*.",
+     "labels": ["give way", "one way round", "keep rolling"], "min_duration": 6.0}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "inside-a-wind-up-toy-car",
+  "language": "en",
+  "style": "xray-cutaway",
+  "scene_code": "canh.js",
+  "music": {"kind": "cheerful"},
+  "scenes": [
+    {"shot": "turntable", "say": "This little car has no battery at all. So what makes it zoom across the floor?",
+     "subtitle": "This little car has *no battery* at all. | So what makes it *zoom*?",
+     "big_text": {"kind": "hook", "text": "NO BATTERY?", "t0": 0, "t1": 2.4}},
+    {"shot": "xray_scan", "say": "Let's switch on the x-ray and look right through the shiny shell.",
+     "subtitle": "Let's switch on the *x-ray* | and look right through the shell.",
+     "labels": ["flat spring", "brass gears"], "min_duration": 5.2},
+    {"shot": "wind_spring", "say": "Turning the key coils a flat steel spring tighter and tighter, storing energy.",
+     "subtitle": "Turning the key coils a flat steel spring | tighter and tighter, *storing energy*.",
+     "labels": ["energy stored"]},
+    {"shot": "gear_train", "say": "Let go, and the spring unwinds, pushing a big brass gear around and around.",
+     "subtitle": "Let go, and the spring *unwinds*, | pushing a big *brass gear* around.",
+     "labels": ["big gear: slow, strong", "small gear: fast"]},
+    {"shot": "slow_motion", "say": "Each smaller gear spins faster. Slow it down and watch the teeth trade force for speed.",
+     "subtitle": "Each smaller gear spins *faster*. | Watch the teeth trade *force for speed*.",
+     "labels": ["SLOW-MO 4x", "SLOW-MO 16x", "1 turn = 3 turns"], "min_duration": 6.5},
+    {"shot": "wheels_go", "say": "Finally the axle turns the wheels, and off it goes. Just a spring and some gears.",
+     "subtitle": "Finally the axle turns the wheels, | and off it goes! *Spring + gears.*",
+     "labels": ["NO BATTERY!"]}
+  ]
+}

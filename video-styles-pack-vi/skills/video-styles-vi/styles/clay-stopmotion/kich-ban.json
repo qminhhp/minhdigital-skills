@@ -1,0 +1,71 @@
+{
+ "name": "why-does-popcorn-pop",
+ "language": "en",
+ "style": "clay-stopmotion",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "cheerful"
+ },
+ "scenes": [
+  {
+   "shot": "hook_pot",
+   "say": "Why does a hard little corn kernel suddenly burst into a fluffy white snack?",
+   "subtitle": "Why does a *hard little kernel* | suddenly *burst* into a fluffy snack?",
+   "big_text": {
+    "kind": "hook",
+    "text": "WHY POP?",
+    "t0": 0,
+    "t1": 2.2
+   },
+   "min_duration": 5.5
+  },
+  {
+   "shot": "cut_open",
+   "say": "Look inside: a tough shell wraps a starchy middle, and that middle holds a little water.",
+   "subtitle": "Inside: a *tough shell*, a *starchy middle* | and a little *water*.",
+   "labels": [
+    "hard shell",
+    "soft starch",
+    "water drops"
+   ]
+  },
+  {
+   "shot": "heat_up",
+   "say": "Heat turns that water into steam, and steam needs far more room than water does.",
+   "subtitle": "Heat turns the water into *steam*, | and steam needs *far more room*.",
+   "labels": [
+    "180 °C",
+    "water becomes steam"
+   ]
+  },
+  {
+   "shot": "pressure",
+   "say": "Trapped behind the shell, the steam pushes harder, up to about nine times normal air pressure.",
+   "subtitle": "Trapped steam pushes harder: | about *9 times* normal air pressure.",
+   "labels": [
+    "steam pushes out",
+    "about 9x air pressure"
+   ]
+  },
+  {
+   "shot": "pop",
+   "say": "At about one hundred eighty degrees the shell gives way. Pop! The soft starch puffs out and sets.",
+   "subtitle": "At about *180 degrees* the shell gives way. | *Pop!* The starch puffs out and sets.",
+   "labels": [
+    "POP!",
+    "starch foam"
+   ],
+   "min_duration": 6.0,
+   "pop_word": "pop"
+  },
+  {
+   "shot": "bowl_end",
+   "say": "So a popping kernel is just water, steam and a shell that finally gives up.",
+   "subtitle": "Just *water*, *steam* and a shell | that *finally gives up*!",
+   "labels": [
+    "water + heat = steam",
+    "= popcorn!"
+   ]
+  }
+ ]
+}

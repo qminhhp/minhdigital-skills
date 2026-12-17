@@ -1,0 +1,84 @@
+{
+ "name": "qua-khat-nuoc-va-binh-nuoc",
+ "language": "vi",
+ "style": "shadow-theater",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "calm"
+ },
+ "scenes": [
+  {
+   "shot": "crow_arrives",
+   "say": "Một chú quạ khát nước tìm thấy cái bình chỉ còn chút nước dưới đáy. Liệu quạ có uống được không?",
+   "subtitle": "Một chú *quạ khát nước* tìm thấy cái bình | chỉ còn chút nước dưới đáy. *Uống được không?*",
+   "big_text": {
+    "kind": "hook",
+    "text": "QUẠ CÓ UỐNG\nĐƯỢC NƯỚC KHÔNG?",
+    "t0": 0,
+    "t1": 2.4
+   },
+   "labels": [
+    "quạ khát nước",
+    "nước còn ít"
+   ],
+   "min_duration": 7.0
+  },
+  {
+   "shot": "cant_reach",
+   "say": "Mỏ quạ quá ngắn, còn nước thì ở quá thấp. Quạ không thể chạm tới nước.",
+   "subtitle": "Mỏ quạ quá ngắn, | còn nước thì ở *quá thấp*.",
+   "labels": [
+    "nước",
+    "xa quá!"
+   ],
+   "min_duration": 7.0
+  },
+  {
+   "shot": "idea",
+   "say": "Rồi một ý hay chợt nảy ra! Quạ thấy một đống sỏi ngay gần đó.",
+   "subtitle": "Rồi một *ý hay* chợt nảy ra! | Quạ thấy một đống *sỏi* ngay gần đó.",
+   "labels": [
+    "ý hay!",
+    "sỏi"
+   ],
+   "cues": {
+    "idea": "ý"
+   },
+   "min_duration": 7.0
+  },
+  {
+   "shot": "drop_stones",
+   "say": "Từng viên một, quạ thả sỏi vào bình, và mực nước cứ dâng lên cao dần.",
+   "subtitle": "Từng viên một, quạ thả *sỏi* vào bình, | và mực nước *dâng lên cao dần*.",
+   "labels": [
+    "sỏi: {n}",
+    "nước dâng"
+   ],
+   "min_duration": 8.2
+  },
+  {
+   "shot": "why_rises",
+   "say": "Vì sao? Viên sỏi chiếm một chỗ, nên nước phải dâng lên để nhường chỗ cho nó.",
+   "subtitle": "Vì sao? Viên sỏi *chiếm chỗ*, | nên nước phải *dâng lên* để nhường chỗ.",
+   "labels": [
+    "sỏi chiếm chỗ",
+    "nước phải dâng",
+    "cùng một chỗ"
+   ],
+   "cues": {
+    "space": "chiếm"
+   },
+   "min_duration": 7.4
+  },
+  {
+   "shot": "drink_happy",
+   "say": "Giờ thì quạ uống được rồi! Các nhà khoa học còn thấy quạ thật dùng đúng mẹo này.",
+   "subtitle": "Giờ quạ *uống được* rồi! | Các nhà khoa học thấy *quạ thật* dùng đúng mẹo này.",
+   "labels": [
+    "chạm tới rồi!",
+    "quạ thật cũng làm vậy"
+   ],
+   "min_duration": 7.6
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "vong-xoay-giu-xe-chay-the-nao",
+  "language": "vi",
+  "style": "toy-city",
+  "scene_code": "canh.js",
+  "music": {"kind": "cheerful"},
+  "scenes": [
+    {"shot": "hook_town", "say": "Vòng xoay nhỏ này giữ xe chạy liên tục mà không cần đèn đỏ bằng cách nào?",
+     "subtitle": "Vòng xoay nhỏ này giữ xe chạy liên tục | mà không cần *đèn đỏ*?",
+     "big_text": {"kind": "hook", "text": "KHÔNG ĐÈN ĐỎ?", "t0": 0, "t1": 2.3}, "min_duration": 5.0},
+    {"shot": "yield", "say": "Xe đi vào vòng phải nhường cho xe đã ở trong vòng xoay.",
+     "subtitle": "Xe vào vòng phải *nhường đường* | cho xe đã *ở trong vòng*.",
+     "labels": ["nhường đường", "xe trong vòng đi trước"], "min_duration": 6.0},
+    {"shot": "compare", "say": "Ai cũng chạy cùng một chiều nên đường xe nhập vào hay tách ra thay vì cắt nhau: tám điểm nguy hiểm, không phải ba mươi hai.",
+     "subtitle": "Đường xe *nhập vào hay tách ra* thay vì cắt nhau: | *8* điểm nguy hiểm, không phải *32*.",
+     "labels": ["ngã tư: 32 điểm xung đột", "vòng xoay: 8"], "min_duration": 8.0},
+    {"shot": "curve", "say": "Đường cong giữ tốc độ thấp, nên nếu có va chạm cũng chỉ là cạ nhẹ, không đâm trực diện.",
+     "subtitle": "Đường cong giữ tốc độ *thấp*: va chạm chỉ là | *cạ nhẹ*, không đâm trực diện.",
+     "labels": ["cua chậm", "không đâm trực diện"], "min_duration": 6.0},
+    {"shot": "flow", "say": "Đèn đỏ bắt xe dừng chờ, còn ở đây xe chỉ giảm tốc, chen vào rồi chảy tiếp.",
+     "subtitle": "*Đèn đỏ* bắt xe chờ, còn ở đây | xe *chen vào rồi chảy tiếp*.",
+     "labels": ["đèn đỏ: chờ", "vòng xoay: chảy"], "min_duration": 7.0},
+    {"shot": "wide_end", "say": "Nhường đường, chạy cùng một chiều, cứ thế lăn bánh. Vòng xoay giữ xe di chuyển như vậy.",
+     "subtitle": "*Nhường đường*, đi *cùng một chiều*, cứ *lăn bánh*.",
+     "labels": ["nhường đường", "cùng một chiều", "cứ lăn bánh"], "min_duration": 6.0}
+  ]
+}

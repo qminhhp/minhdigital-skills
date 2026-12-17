@@ -1,0 +1,79 @@
+{
+  "name": "cai-cay-lam-tu-khong-khi",
+  "language": "vi",
+  "style": "whiteboard-marker",
+  "scene_code": "canh.js",
+  "music": {
+    "kind": "calm"
+  },
+  "scenes": [
+    {
+      "shot": "tree_air",
+      "say": "Một cái cây khổng lồ được làm chủ yếu từ không khí. Nghe vô lý đúng không?",
+      "subtitle": "Một cái cây khổng lồ làm chủ yếu từ *không_khí*. | Nghe vô lý đúng không?",
+      "labels": [
+        "CÁI CÂY LÀM TỪ...",
+        "KHÍ?!",
+        "khí"
+      ]
+    },
+    {
+      "shot": "leaf_co2",
+      "say": "Lá cây hít vào khí cacbonic, loại khí luôn bay quanh chúng ta.",
+      "subtitle": "Lá cây hít vào *khí cacbonic*, | loại khí luôn bay quanh chúng ta.",
+      "labels": [
+        "CO2 từ không khí",
+        "",
+        "cacbonic"
+      ]
+    },
+    {
+      "shot": "roots_water",
+      "say": "Rễ cây hút nước từ đất rồi đưa lên tận thân cây.",
+      "subtitle": "Rễ cây hút *nước* từ đất | rồi đưa lên tận thân cây.",
+      "labels": [
+        "nước",
+        "H2O",
+        "rễ",
+        "thân"
+      ],
+      "min_duration": 5.0
+    },
+    {
+      "shot": "sun_energy",
+      "say": "Ánh nắng cho năng lượng để ghép cacbon và nước lại với nhau.",
+      "subtitle": "*Ánh nắng* cho năng lượng | để ghép cacbon và nước lại với nhau.",
+      "labels": [
+        "năng lượng!",
+        "cacbon + nước",
+        "năng"
+      ],
+      "min_duration": 5.2
+    },
+    {
+      "shot": "equation",
+      "say": "Kết quả là đường để cây lớn lên, cộng thêm khí oxy cho chúng ta thở.",
+      "subtitle": "Kết quả là *đường* để cây lớn lên, | cộng thêm khí *oxy* cho chúng ta thở.",
+      "labels": [
+        "CO2 + H2O + nắng",
+        "đường",
+        "đường",
+        "để lớn",
+        "oxy",
+        "ta hít thở"
+      ]
+    },
+    {
+      "shot": "tree_final",
+      "say": "Vậy mỗi cái cây bạn thấy chủ yếu là không khí, nước và nắng, nén thành gỗ.",
+      "subtitle": "Mỗi cái cây chủ yếu là *không khí, nước và nắng*, | nén thành gỗ.",
+      "labels": [
+        "KHÍ",
+        "NƯỚC",
+        "NẮNG",
+        "khí",
+        "nắng"
+      ]
+    }
+  ]
+}

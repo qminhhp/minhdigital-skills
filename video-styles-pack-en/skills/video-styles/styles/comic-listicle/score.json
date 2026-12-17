@@ -1,0 +1,19 @@
+{
+ "style": "comic-listicle",
+ "score": 8.5,
+ "pass": true,
+ "n": 1,
+ "rated_by": "AI self-score, n=1 sample (EN + VI render of the same scene file), no second rater; graded after LOOKING at the 0.5 s grids (all of EN and VI) and 0.1 s / 0.5 s zooms of the fixed spots",
+ "reasons": [
+  "flat bright page colour, yellow starburst #N badge, skewed banner, thick shaky outlines, comic panels with simple faces read at thumbnail size",
+  "qa.py: EN 0 errors, VI 0 errors (all 7 scores 10; the EN jerk at 27.33 s is gone)",
+  "Vietnamese marks correct in banners, captions, bubbles and subtitles on the VI grids"
+ ],
+ "remaining_flaws": [
+  "the yellow 'OOPS!' sticker in the hook overlaps the banner's bottom-right corner and touches the top of card #3 (decorative sticker, left as designed)",
+  "the thrown chips/popcorn pass over the POP!/CRUNCH! bursts (small particles, no face involved)",
+  "about 4-5 s of each item scene show only panel A before panel B fades in (pacing)",
+  "VI video is 48.9 s (longer text), EN 39.2 s"
+ ],
+ "date": "2026-12-17"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "why-is-the-sky-blue",
+  "language": "en",
+  "style": "stick-world",
+  "scene_code": "canh.js",
+  "music": {"kind": "playful"},
+  "scenes": [
+    {"shot": "walk_look_up", "say": "Why is the sky blue, when sunlight looks almost white to us?",
+     "subtitle": "Why is the sky *blue*, | when sunlight looks almost *white*?",
+     "big_text": {"kind": "hook", "text": "WHY IS THE SKY\nBLUE?", "t0": 0, "t1": 2.4}, "min_duration": 5.5},
+    {"shot": "sunlight_split", "say": "Sunlight is really every colour mixed together. A prism splits it into a rainbow.",
+     "subtitle": "Sunlight is really *every colour* mixed together. | A prism splits it into a *rainbow*.",
+     "labels": ["white sunlight", "every colour!"]},
+    {"shot": "air_bounce", "say": "When that light reaches our air, it bumps into tiny gas molecules, millions of them.",
+     "subtitle": "When that light reaches our air, | it bumps into tiny *gas molecules*."},
+    {"shot": "short_long_waves", "say": "Blue light travels in short, choppy waves, so it bounces around far more than red.",
+     "subtitle": "Blue light travels in *short* waves, | so it bounces around far more than *red*.",
+     "labels": ["red: long waves", "blue: short waves"]},
+    {"shot": "blue_from_everywhere", "say": "That scattered blue reaches your eyes from every part of the sky at once.",
+     "subtitle": "That scattered *blue* reaches your eyes | from *every part* of the sky."},
+    {"shot": "sunset_wave", "say": "At sunset the light crosses much more air, so the reds and oranges win the race.",
+     "subtitle": "At sunset the light crosses more air, | so *reds and oranges* win!"}
+  ]
+}

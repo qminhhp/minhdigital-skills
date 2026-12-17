@@ -1,0 +1,102 @@
+{
+  "name": "3-thu-quen-thuoc-ra-doi-tinh-co",
+  "language": "vi",
+  "style": "comic-listicle",
+  "scene_code": "canh.js",
+  "music": {
+    "kind": "cheerful"
+  },
+  "scenes": [
+    {
+      "shot": "hook",
+      "say": "Ba thứ quen thuộc mỗi ngày được phát minh hoàn toàn tình cờ. Bạn đoán ra chưa?",
+      "subtitle": "*Ba* thứ quen thuộc được phát minh *tình cờ*. | Bạn đoán ra chưa?",
+      "labels": [
+        "3 THỨ QUEN THUỘC",
+        "RA ĐỜI NHỜ",
+        "MAY MẮN TÌNH CỜ!",
+        "#1",
+        "#2",
+        "#3",
+        "ỐI!"
+      ],
+      "sync": [
+        "đoán"
+      ],
+      "min_duration": 5.8
+    },
+    {
+      "shot": "microwave",
+      "say": "Số một, lò vi sóng. Theo chuyện phổ biến, thanh kẹo của một kỹ sư radar chảy trong túi, nên ông thử bắp rang!",
+      "subtitle": "Số một, *lò vi sóng*. Theo chuyện phổ biến, | *thanh kẹo* của kỹ sư radar chảy trong túi, | nên ông thử *bắp rang*!",
+      "labels": [
+        "#1",
+        "LÒ VI SÓNG",
+        "Phòng radar, thập niên 1940",
+        "Hôm sau",
+        "Ủa? Thanh kẹo chảy rồi!",
+        "Thử bắp rang xem!",
+        "BỐP!"
+      ],
+      "sync": [
+        "kẹo",
+        "bắp"
+      ]
+    },
+    {
+      "shot": "sticky",
+      "say": "Số hai, giấy note dán. Một nhà khoa học 3M định làm keo siêu chắc nhưng ra keo yếu. Nhiều năm sau, nó giữ dấu trang.",
+      "subtitle": "Số hai, *giấy note dán*. Nhà khoa học định làm *keo siêu chắc* | nhưng ra keo *yếu*. Nhiều năm sau, nó giữ *dấu trang*.",
+      "labels": [
+        "#2",
+        "GIẤY NOTE DÁN",
+        "Đang làm keo siêu chắc...",
+        "Nhiều năm sau",
+        "Ối, dính yếu quá!",
+        "Hợp để đánh dấu trang!",
+        "DÍNH!"
+      ],
+      "sync": [
+        "keo",
+        "dấu"
+      ]
+    },
+    {
+      "shot": "chips",
+      "say": "Số ba, khoai tây chiên lát. Theo chuyện phổ biến, khách trả lại khoai chiên, nên đầu bếp thái mỏng như giấy. Ai cũng mê!",
+      "subtitle": "Số ba, *khoai tây chiên lát*. Theo chuyện phổ biến, | khách trả lại *khoai chiên*, đầu bếp thái *mỏng như giấy*.",
+      "labels": [
+        "#3",
+        "KHOAI CHIÊN LÁT",
+        "Nhà hàng, thập niên 1800",
+        "Đầu bếp đáp lại",
+        "Dày quá! Lại nữa!",
+        "Giòn quá! Cho thêm!",
+        "RỐP!"
+      ],
+      "sync": [
+        "khoai",
+        "mỏng"
+      ]
+    },
+    {
+      "shot": "recap",
+      "say": "Ba sự tình cờ may mắn. Đôi khi một lỗi lầm chỉ là ý tưởng hay đang cải trang.",
+      "subtitle": "Ba *tình cờ may mắn*. | Một lỗi nhỏ có thể là *ý tưởng hay* cải trang.",
+      "labels": [
+        "TÌNH CỜ MAY MẮN!",
+        "#1",
+        "#2",
+        "#3",
+        "Lỗi nhỏ thành ý hay!",
+        "LÒ VI SÓNG",
+        "GIẤY NOTE",
+        "KHOAI CHIÊN"
+      ],
+      "sync": [
+        "lỗi"
+      ],
+      "min_duration": 5.8
+    }
+  ]
+}

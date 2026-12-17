@@ -1,0 +1,102 @@
+{
+  "name": "3-everyday-things-invented-by-accident",
+  "language": "en",
+  "style": "comic-listicle",
+  "scene_code": "canh.js",
+  "music": {
+    "kind": "cheerful"
+  },
+  "scenes": [
+    {
+      "shot": "hook",
+      "say": "Three everyday things were invented by pure accident. Can you guess which ones?",
+      "subtitle": "*Three* everyday things were invented by *accident*. | Can you guess which ones?",
+      "labels": [
+        "3 EVERYDAY THINGS",
+        "INVENTED BY",
+        "HAPPY ACCIDENT!",
+        "#1",
+        "#2",
+        "#3",
+        "OOPS!"
+      ],
+      "sync": [
+        "guess"
+      ],
+      "min_duration": 5.6
+    },
+    {
+      "shot": "microwave",
+      "say": "Number one, the microwave oven. The popular story says a radar engineer's candy bar melted in his pocket, so he tried popcorn next!",
+      "subtitle": "Number one, the *microwave*. | The popular story says a radar engineer's *candy bar* melted, | so he tried *popcorn* next!",
+      "labels": [
+        "#1",
+        "MICROWAVE OVEN",
+        "Radar lab, 1940s",
+        "Next day",
+        "Huh? My candy bar melted!",
+        "Let's try popcorn!",
+        "POP!"
+      ],
+      "sync": [
+        "candy",
+        "popcorn"
+      ]
+    },
+    {
+      "shot": "sticky",
+      "say": "Number two, sticky notes. A 3M scientist tried to make super strong glue, but made a weak one. Years later, it held bookmarks.",
+      "subtitle": "Number two, *sticky notes*. A scientist tried to make *super strong glue* | but made a *weak* one. Years later, it held *bookmarks*.",
+      "labels": [
+        "#2",
+        "STICKY NOTES",
+        "Making super glue...",
+        "Years later",
+        "Oops, barely sticky!",
+        "Perfect for bookmarks!",
+        "STUCK!"
+      ],
+      "sync": [
+        "glue",
+        "bookmarks"
+      ]
+    },
+    {
+      "shot": "chips",
+      "say": "Number three, potato chips. The popular story says a customer kept sending fries back, so the chef sliced them paper thin. Everyone loved them!",
+      "subtitle": "Number three, *potato chips*. The popular story says | a customer sent *fries* back, so the chef sliced them *paper thin*.",
+      "labels": [
+        "#3",
+        "POTATO CHIPS",
+        "Restaurant, 1800s",
+        "The chef's reply",
+        "Too thick! Again!",
+        "Crunchy! More please!",
+        "CRUNCH!"
+      ],
+      "sync": [
+        "fries",
+        "thin"
+      ]
+    },
+    {
+      "shot": "recap",
+      "say": "Three happy accidents. Sometimes a mistake is just a great idea in disguise.",
+      "subtitle": "Three *happy accidents*. | A mistake can be a *great idea* in disguise.",
+      "labels": [
+        "HAPPY ACCIDENTS!",
+        "#1",
+        "#2",
+        "#3",
+        "Mistakes can be brilliant!",
+        "MICROWAVE",
+        "STICKY NOTE",
+        "CHIPS"
+      ],
+      "sync": [
+        "mistake"
+      ],
+      "min_duration": 5.6
+    }
+  ]
+}

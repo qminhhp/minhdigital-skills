@@ -1,0 +1,27 @@
+{
+  "name": "a-tree-is-built-from-air",
+  "language": "en",
+  "style": "whiteboard-marker",
+  "scene_code": "canh.js",
+  "music": {"kind": "calm"},
+  "scenes": [
+    {"shot": "tree_air", "say": "A giant tree is built mostly out of thin air. Sounds impossible, right?",
+     "subtitle": "A giant tree is built mostly out of *thin air*. | Sounds impossible, right?",
+     "labels": ["A TREE IS MADE OF...", "AIR?!", "air"]},
+    {"shot": "leaf_co2", "say": "Its leaves breathe in carbon dioxide, a gas floating in the air all around us.",
+     "subtitle": "Its leaves breathe in *carbon dioxide*, | a gas floating all around us.",
+     "labels": ["CO2 from the air", "", "carbon"]},
+    {"shot": "roots_water", "say": "Its roots drink water from the soil and send it all the way up the trunk.",
+     "subtitle": "Its roots drink *water* from the soil | and send it up the trunk.",
+     "labels": ["water", "H2O", "roots", "trunk"]},
+    {"shot": "sun_energy", "say": "Sunlight gives the power to snap the carbon and the water together.",
+     "subtitle": "*Sunlight* gives the power | to snap carbon and water together.",
+     "labels": ["energy!", "carbon + water", "power"], "min_duration": 5.2},
+    {"shot": "equation", "say": "The result is sugar, the tree's building block, plus fresh oxygen for us to breathe.",
+     "subtitle": "The result is *sugar*, the tree's building block, | plus fresh *oxygen* for us.",
+     "labels": ["CO2 + H2O + light", "sugar", "sugar", "to grow", "oxygen", "we breathe it"]},
+    {"shot": "tree_final", "say": "So every tree you see is mostly air, water and sunshine, packed into wood.",
+     "subtitle": "So every tree is mostly *air, water and sunshine*, | packed into wood.",
+     "labels": ["AIR", "WATER", "LIGHT", "air", "sunshine"]}
+  ]
+}

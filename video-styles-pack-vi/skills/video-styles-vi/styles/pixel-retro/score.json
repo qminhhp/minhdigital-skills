@@ -1,0 +1,18 @@
+{
+ "style": "pixel-retro",
+ "score": 8.5,
+ "pass": true,
+ "n": 1,
+ "rated_by": "n=1, graded by the building agent from the 0.5 s contact sheets (criteria: recognisable at 160 px, nothing passes through anything, nothing cut at the edge, no text over text); no second rater",
+ "reasons": [
+  "Unmistakable at 160 px: hard square pixels from a 180x320 canvas scaled 6x with no blur, 16 flat colours, an orange cat sprite with outline and 2-4 animation frames on a three-layer scrolling meadow, chunky game windows and a 5x7 pixel font (Vietnamese marks render correctly in the VI cut). Round 3 fixes: pure white palette entry replaced by cream (#fff7e6) so qa blown-out white no longer triggers; the final banner dissolves in with an ordered-dither mask instead of sliding (removed the single big image jump); cat now strolls on the bale instead of standing still; ghost number chips moved clear of the labels."
+ ],
+ "remaining_flaws": [
+  "qa giat 7 in both cuts: many identical consecutive frames because sprites step at 3-8 fps on purpose (pixel look), no real jerk peaks listed",
+  "At 16-17 s (scene 3) the ghost number chip '2' is partly tucked under the label 'THEN THE BACK'",
+  "VI cut: true peak -0.4 dBTP (qa am_luong 5, limit -1.0): comes from the engine music/voice mix, not from canh.js; EN cut is 10",
+  "Bottom third is a plain dirt band by design (holds the subtitles), only tiny gems and bones in it",
+  "Machine subtitles stay smooth type, not pixel font; the bitmap font has capitals only"
+ ],
+ "date": "2026-12-17"
+}

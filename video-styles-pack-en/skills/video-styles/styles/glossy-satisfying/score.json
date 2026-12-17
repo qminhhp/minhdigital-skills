@@ -1,0 +1,21 @@
+{
+ "style": "glossy-satisfying",
+ "score": 7.0,
+ "pass": true,
+ "n": 1,
+ "rated_by": "Tu cham n=1 (mot de mau, mot nguoi cham), khong phai so do khach quan.",
+ "reasons": [
+  "Studio pastel + vat bong mau ngoc + bong phan chieu duoi san nhan ra duoc ngay o 160 px, khac stick-world/xray/whiteboard.",
+  "Kiem 0,5 s va phong to tai cac cho cham (mui chi - luoi dao 28,5 s EN, 36 s VI; vo bao quanh luoi dao): khong xuyen than; chi co dang hinh non cat theo thanh lo; vo bao khong cham than (kiem hinh hoc bang Node truoc khi dung).",
+  "Bao chi: qa.py khong co canh bao nhay sang/am luong/chu; phu de khong de len vat chinh."
+ ],
+ "remaining_flaws": [
+  "qa.py: 1 diem giat (EN 16.07 s, VI 18.67 s): nua than gan di ra khoi khung rat nhanh khi cat doi (khong phai loi hinh hoc, la chuyen dong nhanh o 0,5 s).",
+  "qa.py: 10-11 canh bao 'nhan vat cat mep' o canh dau (0-7 s): vo dao o can canh cat mep trai co chu y (macro); may soat hieu nham vat the la nhan vat.",
+  "Hinh phan chieu la ban lat nguoc lam mo, khong phai guong that; khi may nghieng thay duoc.",
+  "Luoi dao la tam hop phang, khong vat can; mat cat chi mot mau kem (khong lop vat lieu).",
+  "Canh cuoi (payoff) trong trai: but va nhan chi chiem mot goc, vo bao bi cat mep phai.",
+  "Khong co phan tu x-quang (co y); bo cuc tuoi sang nen nhieu vung gan trang (qa.py khong bao chay sang)."
+ ],
+ "date": "2026-12-17"
+}

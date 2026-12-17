@@ -1,0 +1,24 @@
+{
+  "name": "vi-sao-troi-mau-xanh",
+  "language": "vi",
+  "style": "stick-world",
+  "scene_code": "canh.js",
+  "music": {"kind": "playful"},
+  "scenes": [
+    {"shot": "walk_look_up", "say": "Vì sao bầu trời màu xanh, trong khi ánh nắng gần như màu trắng?",
+     "subtitle": "Vì sao bầu trời *màu xanh*, | khi ánh nắng gần như *màu trắng*?",
+     "big_text": {"kind": "hook", "text": "VÌ SAO TRỜI\nMÀU XANH?", "t0": 0, "t1": 2.4}, "min_duration": 5.5},
+    {"shot": "sunlight_split", "say": "Ánh nắng thật ra là mọi màu trộn lại. Lăng kính tách nó thành cầu vồng.",
+     "subtitle": "Ánh nắng thật ra là *mọi màu* trộn lại. | Lăng kính tách nó thành *cầu vồng*.",
+     "labels": ["ánh nắng trắng", "đủ mọi màu!"]},
+    {"shot": "air_bounce", "say": "Khi ánh sáng vào không khí, nó va vào hàng triệu phân tử khí li ti.",
+     "subtitle": "Khi ánh sáng vào không khí, | nó va vào hàng triệu *phân tử khí*."},
+    {"shot": "short_long_waves", "say": "Ánh sáng xanh đi thành sóng ngắn, nên bị dội tung toé nhiều hơn màu đỏ.",
+     "subtitle": "Ánh sáng xanh đi thành *sóng ngắn*, | nên bị dội nhiều hơn *màu đỏ*.",
+     "labels": ["đỏ: sóng dài", "xanh: sóng ngắn"]},
+    {"shot": "blue_from_everywhere", "say": "Màu xanh bị dội đó đến mắt bạn từ khắp mọi phía bầu trời.",
+     "subtitle": "Màu *xanh* bị dội đó đến mắt bạn | từ *khắp mọi phía* bầu trời."},
+    {"shot": "sunset_wave", "say": "Lúc hoàng hôn, ánh sáng đi qua nhiều không khí hơn, nên đỏ và cam thắng thế.",
+     "subtitle": "Lúc hoàng hôn, ánh sáng đi qua nhiều không khí hơn, | nên *đỏ và cam* thắng thế!"}
+  ]
+}

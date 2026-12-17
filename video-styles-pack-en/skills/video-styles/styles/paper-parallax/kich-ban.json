@@ -1,0 +1,28 @@
+{
+  "name": "tiny-seed-to-forest",
+  "language": "en",
+  "style": "paper-parallax",
+  "scene_code": "canh.js",
+  "music": {"kind": "calm"},
+  "scenes": [
+    {"shot": "seed_hook", "say": "How does one tiny seed become a whole forest? Let's follow it, step by step.",
+     "subtitle": "How does one *tiny seed* become a *whole forest*? | Let's follow it, step by step.",
+     "big_text": {"kind": "hook", "text": "ONE TINY SEED\nA WHOLE FOREST?", "t0": 0, "t1": 2.4},
+     "labels": ["a tiny seed", "a whole forest?"], "min_duration": 6.4},
+    {"shot": "underground", "say": "First, the seed lands in soil. Rain makes it swell, and a root grows down to drink.",
+     "subtitle": "First, the seed *lands* in soil. | Rain makes it swell, and a *root* grows down to drink.",
+     "labels": ["seed", "rain water", "root"], "cues": {"drop": "lands", "rain": "rain", "root": "root"}, "min_duration": 7.2},
+    {"shot": "sprout", "say": "Next, a green shoot pushes up toward the light, and its first leaves open to catch sunshine.",
+     "subtitle": "Next, a green *shoot* pushes up toward the light, | and its first *leaves* open to catch sunshine.",
+     "labels": ["shoot", "first leaves", "sunlight"], "cues": {"leaves": "leaves", "light": "sunshine"}, "min_duration": 7.2},
+    {"shot": "years_pass", "say": "Year after year, it grows taller and thicker, until the little sprout is a mighty tree.",
+     "subtitle": "*Year after year*, it grows taller and thicker, | until the little sprout is a *mighty tree*.",
+     "labels": ["Year 1", "Year 10", "Year 30"], "min_duration": 6.8},
+    {"shot": "seeds_travel", "say": "Then the tree makes seeds. Wind blows some away, and squirrels bury others, forgetting a few.",
+     "subtitle": "Then the tree makes *seeds*. | Wind blows some away, and *squirrels* bury others.",
+     "labels": ["new seeds", "wind", "buried!", "forgotten!"], "cues": {"seeds": "seeds", "squirrels": "squirrels"}, "min_duration": 8.4},
+    {"shot": "forest_final", "say": "Each of those seeds starts the same journey, and given time, one tree's seeds fill a whole forest.",
+     "subtitle": "Each seed starts the same journey, | and given time, one tree's seeds fill a *whole forest*.",
+     "labels": ["one seed", "a whole forest!"], "min_duration": 7.6}
+  ]
+}

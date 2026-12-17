@@ -1,0 +1,16 @@
+{
+ "style": "xray-cutaway",
+ "score": 8.0,
+ "pass": true,
+ "n": 1,
+ "rated_by": "n=1, graded by the building agent from the 0.5 s contact sheets (criteria: recognisable at 160 px, nothing passes through anything, nothing cut at the edge, no text over text)",
+ "reasons": [
+  "Studio-bright blue/white glass shell, red toy car, brass gears that mesh, cyan energy, callout cards and SLOW-MO chips: recognisable at 160 px. Round 3 fix: cut dip is a light flash (#e8f0fa), no more dark grey frames on a bright studio. Gears mesh without teeth passing through each other in the sampled frames; qa.py all 10."
+ ],
+ "remaining_flaws": [
+  "Close-up slow-mo scenes (24-30 s) crop the big gears at the frame edge on purpose",
+  "Car drives out of the frame on the right in the last second (cut by the edge, intended)",
+  "Callout text is small (about 22 px at 1080 wide): legible on a phone only at full size"
+ ],
+ "date": "2026-12-17"
+}

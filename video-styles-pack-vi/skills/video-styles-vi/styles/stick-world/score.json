@@ -1,0 +1,18 @@
+{
+ "style": "stick-world",
+ "score": 8.5,
+ "pass": true,
+ "n": 1,
+ "rated_by": "n=1, graded by the building agent after LOOKING at the 0.5 s contact sheets (criteria: recognisable at 160 px, nothing passes through anything, nothing cut at the edge, no text over text); no second rater",
+ "reasons": [
+  "Reads as the style at a 160 px thumbnail: ink stick person (white face, thick black limbs) in a flat-colour outlined 3D meadow, yellow pop-word subtitles. qa.py 0 errors on EN and VI (phu_de_khong_de_nhan_vat 10 on both, was 7). Round 4 fixes: (1) scene 5 'blue_from_everywhere': camera aims lower so the figure stands higher and the two-line subtitle no longer covers the legs; the sun is moved out of that shot so its rays and the blue arrows no longer cross the head or raised arms (28-29 s EN, 33-34 s VI); (2) scene 6 'sunset_wave': same lower camera aim so the subtitle no longer crosses the legs."
+ ],
+ "remaining_flaws": [
+  "Scene 1 (0-5 s): the figure's head/arm are in front of the sun and its rays touch the head ring (occlusion, not an intersection)",
+  "Scene 6 (34-36.5 s EN, 40-42 s VI): the head overlaps the left cloud",
+  "VI scene 4 (21-27 s): the short subtitle sits over the board posts and the figure's feet at the far left",
+  "Every scene cut is a 0.16 s flat pale-blue frame (design choice of the dip; no black)",
+  "Scene 3-4 particles are simple spheres: reads as 'gas' only thanks to the subtitle"
+ ],
+ "date": "2026-12-17"
+}

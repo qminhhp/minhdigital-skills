@@ -1,0 +1,71 @@
+{
+ "name": "tai-sao-bap-rang-no",
+ "language": "vi",
+ "style": "clay-stopmotion",
+ "scene_code": "canh.js",
+ "music": {
+  "kind": "cheerful"
+ },
+ "scenes": [
+  {
+   "shot": "hook_pot",
+   "say": "Sao một hạt bắp cứng nhỏ xíu lại bất ngờ nổ tung thành bắp rang bông trắng xốp?",
+   "subtitle": "Sao hạt bắp *cứng nhỏ xíu* | lại bất ngờ *nổ tung* thành bắp rang?",
+   "big_text": {
+    "kind": "hook",
+    "text": "SAO NỔ?",
+    "t0": 0,
+    "t1": 2.2
+   },
+   "min_duration": 5.5
+  },
+  {
+   "shot": "cut_open",
+   "say": "Nhìn vào trong nhé: lớp vỏ cứng bao lấy phần tinh bột, và trong đó có một ít nước.",
+   "subtitle": "Bên trong: *vỏ cứng*, phần *tinh bột mềm* | và một ít *nước*.",
+   "labels": [
+    "vỏ cứng",
+    "tinh bột mềm",
+    "giọt nước"
+   ]
+  },
+  {
+   "shot": "heat_up",
+   "say": "Nóng lên, chỗ nước đó hoá thành hơi nước, mà hơi nước cần chỗ rộng hơn nước rất nhiều.",
+   "subtitle": "Nóng lên, nước hoá thành *hơi nước*, | mà hơi nước cần *chỗ rộng hơn nhiều*.",
+   "labels": [
+    "180 °C",
+    "nước thành hơi"
+   ]
+  },
+  {
+   "shot": "pressure",
+   "say": "Bị nhốt sau lớp vỏ, hơi nước đẩy ngày càng mạnh, tới khoảng chín lần áp suất không khí thường.",
+   "subtitle": "Hơi nước bị nhốt đẩy mạnh dần: | khoảng *9 lần* áp suất không khí thường.",
+   "labels": [
+    "hơi nước đẩy ra",
+    "khoảng 9 lần áp suất"
+   ]
+  },
+  {
+   "shot": "pop",
+   "say": "Đến khoảng một trăm tám mươi độ, vỏ nứt ra. Bụp! Tinh bột mềm phồng lên rồi cứng lại.",
+   "subtitle": "Tới khoảng *180 độ*, vỏ nứt ra. | *Bụp!* Tinh bột phồng lên rồi cứng lại.",
+   "labels": [
+    "BỤP!",
+    "bọt tinh bột"
+   ],
+   "min_duration": 6.0,
+   "pop_word": "bụp"
+  },
+  {
+   "shot": "bowl_end",
+   "say": "Vậy hạt bắp nổ chỉ là nước, hơi nước và lớp vỏ cuối cùng chịu thua.",
+   "subtitle": "Chỉ là *nước*, *hơi nước* và lớp vỏ | *cuối cùng chịu thua*!",
+   "labels": [
+    "nước + nóng = hơi",
+    "= bắp rang!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "low_poly": {
+  "diem": 7.5,
+  "dat": true,
+  "ly_do": "Mặt phẳng vát sắc, màu đậm, không viền; thu nhỏ 160 px vẫn thấy đầu robot nhiều cạnh; yếu: bóng đổ nhạt, không độ sâu trường ảnh",
+  "trang_thai_vi": "ĐẠT 7.5/10: Mặt phẳng vát sắc, màu đậm, không viền; thu nhỏ 160 px vẫn thấy đầu robot nhiều cạnh; yếu: bóng đổ nhạt, không độ sâu trường ảnh",
+  "trang_thai_en": "PASS 7.5/10: Sharp bevelled flat faces, saturated colour, no outline; the multi-faced robot head still reads at 160 px; weak: faint shadows, no depth of field"
+ },
+ "toon": {
+  "diem": 8.0,
+  "dat": true,
+  "ly_do": "Tô phẳng 3 dải, viền ĐEN dày, màu bão hoà: nhận ra ngay là hoạt hình; yếu: dải sáng của sàn thành mảng lớn",
+  "trang_thai_vi": "ĐẠT 8.0/10: Tô phẳng 3 dải, viền ĐEN dày, màu bão hoà: nhận ra ngay là hoạt hình; yếu: dải sáng của sàn thành mảng lớn",
+  "trang_thai_en": "PASS 8.0/10: Flat 3-band fill, thick BLACK outline, saturated colour: reads instantly as a cartoon; weak: floor light bands become big patches"
+ },
+ "dat_set": {
+  "diem": 6.5,
+  "dat": true,
+  "ly_do": "Mập hơn, màu phấn, mép nhoè và rung 12 khung/giây, hạt mịn như len/đất; yếu: giống len nỉ hơn đất sét bóng, chưa có bóng tiếp xúc thật",
+  "trang_thai_vi": "ĐẠT 6.5/10: Mập hơn, màu phấn, mép nhoè và rung 12 khung/giây, hạt mịn như len/đất; yếu: giống len nỉ hơn đất sét bóng, chưa có bóng tiếp xúc thật",
+  "trang_thai_en": "PASS 6.5/10: Plumper shapes, chalky colour, soft wobbling edges at 12 fps, fine grain like wool or clay; weak: looks more like felt than glossy clay, no real contact shadows"
+ },
+ "giay_cat": {
+  "diem": 7.0,
+  "dat": true,
+  "ly_do": "Mảng màu phẳng, đường cắt mảnh quanh từng tờ, bóng đổ lệch giữa các tầng, đinh bấm vàng ở khớp, vân giấy; yếu: nền còn là tờ lớn, chưa thấy nhiều tầng khi nhân vật chiếm gần hết khung",
+  "trang_thai_vi": "ĐẠT 7.0/10: Mảng màu phẳng, đường cắt mảnh quanh từng tờ, bóng đổ lệch giữa các tầng, đinh bấm vàng ở khớp, vân giấy; yếu: nền còn là tờ lớn, chưa thấy nhiều tầng khi nhân vật chiếm gần hết khung",
+  "trang_thai_en": "PASS 7.0/10: Flat colour areas, thin cut line around each sheet, offset drop shadows between layers, gold brass fasteners at the joints, paper grain; weak: the background is still a few big sheets, few layers visible when the character fills the frame"
+ },
+ "tay_ve": {
+  "diem": 6.0,
+  "dat": true,
+  "ly_do": "Giấy kem, nét viền dày run đứt quãng, màu loang, gạch bóng thưa; khác rõ 4 kiểu kia nhưng tông xám nâu xỉn, gạch bóng khó thấy ở ảnh nhỏ: đạt sát ngưỡng",
+  "trang_thai_vi": "ĐẠT 6.0/10: Giấy kem, nét viền dày run đứt quãng, màu loang, gạch bóng thưa; khác rõ 4 kiểu kia nhưng tông xám nâu xỉn, gạch bóng khó thấy ở ảnh nhỏ: đạt sát ngưỡng",
+  "trang_thai_en": "PASS 6.0/10: Cream paper, thick wobbling broken outline, colour wash, sparse hatching; clearly different from the other four but the tone is a dull grey-brown and the hatching is hard to see at thumbnail size: passes just above the threshold"
+ }
+}

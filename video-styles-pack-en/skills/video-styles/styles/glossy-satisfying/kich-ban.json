@@ -1,0 +1,89 @@
+{
+  "name": "inside-a-pencil-sharpener",
+  "language": "en",
+  "style": "glossy-satisfying",
+  "scene_code": "canh.js",
+  "music": {
+    "kind": "calm"
+  },
+  "scenes": [
+    {
+      "shot": "hook_peel",
+      "say": "What really happens inside a pencil sharpener? Watch one thin curl of wood peel away.",
+      "subtitle": "What really happens *inside* a pencil sharpener? | Watch one thin *curl* peel away.",
+      "big_text": {
+        "kind": "hook",
+        "text": "INSIDE A\nSHARPENER",
+        "t0": 0,
+        "t1": 2.4
+      },
+      "min_duration": 5.5
+    },
+    {
+      "shot": "parts_assemble",
+      "say": "Open one up and you find just three parts: a cone-shaped hole, a steel blade, and a tiny screw.",
+      "subtitle": "Just *three parts*: a cone-shaped hole, | a *steel blade*, and a tiny *screw*.",
+      "labels": [
+        "cone-shaped hole",
+        "steel blade",
+        "tiny screw"
+      ],
+      "min_duration": 7,
+      "cue": [
+        "cone",
+        "steel",
+        "tiny"
+      ]
+    },
+    {
+      "shot": "slice_open",
+      "say": "Slice it open and the hole is a cone, wide at the mouth and narrow at the end.",
+      "subtitle": "Slice it open: the hole is a *cone*, | *wide* at the mouth, *narrow* at the end.",
+      "labels": [
+        "wide mouth",
+        "narrow end"
+      ],
+      "min_duration": 6.5,
+      "cue": [
+        "slice",
+        "wide",
+        "narrow"
+      ]
+    },
+    {
+      "shot": "pencil_in",
+      "say": "Push a pencil in and the cone holds it steady, while the angled blade waits against the wood.",
+      "subtitle": "The cone holds the pencil *steady* | while the *angled blade* waits against the wood.",
+      "labels": [
+        "blade sits at an angle"
+      ],
+      "min_duration": 7,
+      "cue": [
+        "angled"
+      ]
+    },
+    {
+      "shot": "slow_peel",
+      "say": "Twist, and the blade peels off a thin curl of wood. Slow it down and watch the tip narrow into a cone.",
+      "subtitle": "Twist, and the blade *peels* a thin curl of wood. | Slowed down, the tip narrows into a *cone*.",
+      "labels": [
+        "SLOW-MO 4x",
+        "SLOW-MO 16x",
+        "curl after curl"
+      ],
+      "min_duration": 8
+    },
+    {
+      "shot": "sharp_payoff",
+      "say": "When the tip matches the cone, nothing is left to cut. And that pencil lead? It is really graphite mixed with clay.",
+      "subtitle": "When the tip *matches the cone*, nothing is left to cut. | The pencil lead is *graphite* and clay.",
+      "labels": [
+        "graphite + clay"
+      ],
+      "min_duration": 8,
+      "cue": [
+        "graphite"
+      ]
+    }
+  ]
+}

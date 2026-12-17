@@ -1,0 +1,19 @@
+{
+ "style": "clay-stopmotion",
+ "score": 7.5,
+ "pass": true,
+ "n": 1,
+ "rated_by": "the building agent itself (Sonnet 5.5), n = 1 sample video per language, no second rater, scored 17/12/2026 from the 0.5 s grids (luoi-0.5s-en-a/b/c.png, luoi-0.5s-vi-a/b/c.png)",
+ "reasons": [
+  "Lumpy round clay with fingerprint bump, a clay buddy, wooden desk and painted cardboard wall in soft daylight read as plasticine in the 200 px grid cells; motion changes at 12 steps a second (held 2-3 frames, 255 pairs of identical neighbouring frames in the EN cut, which qa.py reports as a judder score of 7 on purpose). EN 39.1 s, VI 49.7 s, both rendered on Giakhanh (GTX 1660 SUPER) in about 150 s. EN qa.py: no flash, loudness -14.0 LUFS, no blown-out white. Round 2 fixes: the drops shared one material with the buddy's body (the body turned white after the steam scene), landing spots moved inside the frame, camera lowered in scenes 5 and 6 so the subtitle no longer covers the bowl."
+ ],
+ "remaining_flaws": [
+  "Scene 1 and scene 5: a popped corn that lands next to the pan touches the rim and, in scene 1, the pot handle is cut by the right frame edge for about 3 s (qa: 'cut off at the right edge 4-8%').",
+  "Scene 5: the 3 s of rattling before the pop is subtle at 160 px (the kernels hop a few cm); the pop itself is clear.",
+  "Scene 4 (VI, 8.8 s): the top arrows touch the top frame edge while the kernel swells.",
+  "Scene 6: the popcorn heap hides most of the buddy's blue body; qa reports the subtitle over 13-24% of the heap box at 38-40 s.",
+  "Popcorn pieces in the heap overlap each other and the bowl rim by design (a pile), so 'nothing passes through anything' is 7, not higher.",
+  "The crack on the kernel in scene 4 is small (a dark zigzag of 4 segments)."
+ ],
+ "date": ""
+}

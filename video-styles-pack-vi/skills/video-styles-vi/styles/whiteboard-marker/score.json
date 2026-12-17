@@ -1,0 +1,18 @@
+{
+ "style": "whiteboard-marker",
+ "score": 8.2,
+ "pass": true,
+ "n": 1,
+ "rated_by": "n=1, graded by the building agent (Sonnet 5.5) on 17/12/2026, round 4, after LOOKING at every cell of the 0.5 s contact sheets (EN 36 s: vong4-luoi-0.5s-a..c.png; VI 40.5 s: vong4-vi-luoi-0.5s-a..d.png); criteria: recognisable at 160 px, nothing passes through anything, nothing cut at the edge, no text over text",
+ "reasons": [
+  "Cream paper, hand lettering and lines that draw themselves with a moving marker: recognisable at 160 px. Round 4 fixes: (1) frame 0.0 s is no longer an empty page: the title starts 0.3 s before the scene (at: -0.3), so 0.0 s already shows 'A TREE IS' being written with the pen (EN and VI 'CAI CAY'); (2) scene 4 label 'energy!' / 'nang luong!' moved from beside the red lightning bolt to above it (x 780, y 260, fit 440): in the 22-25 s cells it no longer touches the bolt, leaf or sun, and stays inside the page. Page-slide transition, no black frames; qa.py giat 7 only because the drawing pauses (identical frames while the pen is idle), all other 10."
+ ],
+ "remaining_flaws": [
+  "Marker body sometimes covers the lettering it is writing ('CO2 from the air', 11 s; 'H2O' 17.5 s)",
+  "Subtitle card and hand lettering use two different fonts (machine subtitle vs hand): intended but a little busy",
+  "Scene 4 label now sits close to the right margin (about 5% of the width left) in the 22-25 s cells, VI and EN; not cut",
+  "qa.py 'giat' 7/10 in both languages: identical frames while the pen is idle (by design of drawing pauses)"
+ ],
+ "date": "2026-12-17",
+ "score_vi": 8.0
+}
