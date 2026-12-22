@@ -1,6 +1,6 @@
 # Blender in one prompt: let an AI assistant build 3D scenes and render them with Blender, project-level install (Vietnamese edition)
 # One-line installer for Windows (PowerShell). Read it before you run it:
-#   mkdir my-blender; cd my-blender; irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/blender-1-prompt-vi.ps1 -OutFile install-blender-vi.ps1   (download, READ it, then run: powershell -ExecutionPolicy Bypass -File .\install-blender-vi.ps1)
+#   mkdir my-blender; cd my-blender; irm https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/blender-1-prompt-vi.ps1 -OutFile install-blender.ps1   (download, READ it, then run: powershell -ExecutionPolicy Bypass -File .\install-blender.ps1)
 # What it does (NO admin rights, does NOT touch the computer's Python/ffmpeg/Blender, does NOT change PATH or any profile, does NOT write to ~/.gemini ~/.claude ~/.codex):
 #   Run it INSIDE your project folder (make a folder of its own, e.g. my-blender, and cd into it). Everything stays in <project>\.blender-ai:
 #   1. download the skill (zip), check sha256                                   -> .blender-ai\goi\
@@ -24,9 +24,9 @@ $NGON = "vi"
 $SLUG = "blender-1-prompt"
 $PHIEN = "1.0.0"
 $ZIP_URL = "https://github.com/qminhhp/minhdigital-skills/releases/download/blender-1-prompt-vi-v1.0.0/blender-1-prompt-vi-v1.0.0.zip"
-$ZIP_SHA = "4a14c03c04c1ae67d75623e4a7c55cd5c3412a83464096907b959fc90cc9f327"
+$ZIP_SHA = "3453d43315701778933e07cf8adf9d2dc570cd43e6186c3256d40f0435921018"
 $URL_PS1 = "https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/blender-1-prompt-vi.ps1"
-$FILE_PS1 = "install-blender-vi.ps1"
+$FILE_PS1 = "install-blender.ps1"
 $BL_VER = "5.3.1"
 $BL_SHA_URL = "https://download.blender.org/release/Blender5.3/blender-5.3.1.sha256"
 $UV_VER = "0.13.8"

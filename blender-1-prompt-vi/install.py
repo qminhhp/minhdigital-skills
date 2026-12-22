@@ -134,7 +134,7 @@ def main():
     # ---- 1. Blender really is 5.3.1
     print(_("1/4 Kiểm Blender", "1/4 Checking Blender"))
     try:
-        r = subprocess.run([blender, "--version"], capture_output=True, text=True, timeout=120)
+        r = subprocess.run([blender, "--version"], capture_output=True, text=True, timeout=900)
         ver = (r.stdout or "") + (r.stderr or "")
     except Exception as e:
         fail(_("Không chạy được Blender (%s): %s", "Cannot run Blender (%s): %s") % (blender, e))

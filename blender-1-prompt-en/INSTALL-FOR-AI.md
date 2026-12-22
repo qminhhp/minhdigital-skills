@@ -36,6 +36,8 @@ powershell -ExecutionPolicy Bypass -File .\install-blender.ps1
 ```
 Tell the user BEFORE you run it: the installer downloads about 450 MB (Mac) or 550 MB (Windows), takes 1 to 10 minutes depending on the connection, and installs only inside this folder (no admin password, nothing in `~/.claude`, `~/.gemini`, `~/.codex`, no shell settings). Claude Code will ask permission to run the commands: they may say yes.
 Use a long time limit for the command (at least 15 minutes) and wait for it to finish. Do not start other work in the meantime.
+If your command tool has a shorter limit (Claude Code: 10 minutes at most), run it in the background with its output in a file, e.g. `bash install-blender.sh > install.log 2>&1` as a background command, and read `install.log` every minute until it shows `CÀI XONG / INSTALLED` or `NOT INSTALLED YET`. If the installer was cut off half way, simply run the same command again: it continues where it stopped.
+On a Mac the FIRST start of Blender can take several minutes while macOS checks the app; the installer waits for it (up to 25 minutes) and prints a line saying so. Do not kill it and do not try to start Blender yourself in the meantime.
 
 ## 4. If the network breaks
 

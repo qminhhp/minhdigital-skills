@@ -1,7 +1,7 @@
 #!/bin/bash
 # Blender in one prompt: let an AI assistant build 3D scenes and render them with Blender, project-level install (Vietnamese edition)
 # Bộ cài MỘT DÒNG cho Mac / One-line installer for Mac (Apple chip only). Đọc trước khi chạy / read it before you run it.
-#   mkdir my-blender && cd my-blender && curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/blender-1-prompt-vi.sh -o install-blender-vi.sh   (tải về, ĐỌC, rồi chạy: bash install-blender-vi.sh)
+#   mkdir my-blender && cd my-blender && curl -fsSL https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/blender-1-prompt-vi.sh -o install-blender.sh   (tải về, ĐỌC, rồi chạy: bash install-blender.sh)
 # Làm gì / what it does (KHÔNG cần mật khẩu quản trị, KHÔNG đụng Python/ffmpeg/Blender của máy, KHÔNG sửa tệp cấu hình shell hay PATH, KHÔNG ghi vào ~/.gemini ~/.claude ~/.codex):
 #   Chạy TRONG thư mục dự án của bạn (tạo một thư mục riêng, ví dụ my-blender, rồi cd vào). Mọi thứ nằm trong <dự-án>/.blender-ai:
 #   1. tải skill (zip) và kiểm mã sha256                                  -> .blender-ai/goi/
@@ -24,9 +24,9 @@ NGON="vi"
 SLUG="blender-1-prompt"
 PHIEN="1.0.0"
 ZIP_URL="https://github.com/qminhhp/minhdigital-skills/releases/download/blender-1-prompt-vi-v1.0.0/blender-1-prompt-vi-v1.0.0.zip"
-ZIP_SHA="4a14c03c04c1ae67d75623e4a7c55cd5c3412a83464096907b959fc90cc9f327"
+ZIP_SHA="3453d43315701778933e07cf8adf9d2dc570cd43e6186c3256d40f0435921018"
 URL_SH="https://raw.githubusercontent.com/qminhhp/minhdigital-skills/main/install/blender-1-prompt-vi.sh"
-FILE_SH="install-blender-vi.sh"
+FILE_SH="install-blender.sh"
 BL_VER="5.3.1"
 BL_FILE="blender-5.3.1-macos-arm64.dmg"
 BL_URL="https://download.blender.org/release/Blender5.3/$BL_FILE"
@@ -152,11 +152,19 @@ m "  Đã giải nén vào $GOI/$SLUG" "  Unzipped into $GOI/$SLUG"
 buoc 2 "Đang chuẩn bị Blender $BL_VER (bản chính thức, riêng cho dự án này)..." "Preparing Blender $BL_VER (the official build, for this project only)..."
 BLAPP="$NHA/blender/Blender.app"
 BL="$BLAPP/Contents/MacOS/Blender"
-bl_ok() { [ -x "$BL" ] && case "$(con 240 "$BL" --version 2>/dev/null | head -n 3)" in *"Blender $BL_VER"*) true;; *) false;; esac; }
+# Bản Blender đọc từ Info.plist (tức thì, không chạy Blender): lần chạy ĐẦU của Blender.app có thể lâu vài phút vì macOS quét cả gói 1 GB
+bl_plist() { [ -x "$BL" ] && [ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$BLAPP/Contents/Info.plist" 2>/dev/null)" = "$BL_VER" ]; }
+bl_ok() { bl_plist && [ -f "$NHA/blender/.da-chay-$BL_VER" ]; }
+# Chạy thử Blender NỀN (macOS quét trong lúc ta cài uv, Python, ffmpeg); bước 6 chờ kết quả
+bl_khoi_dong() { rm -f "$NHA/tai/blender-version.txt"; ( con 1500 "$BL" --version > "$NHA/tai/blender-version.txt" 2>&1 ) & BL_NEN=$!; }
+BL_NEN=""
 if [ "${BLENDER_1P_BO_BLENDER:-}" = "1" ]; then
   m "  (chế độ thử của người viết bộ cài: bỏ qua Blender)" "  (installer-author test mode: Blender skipped)"
 elif bl_ok; then
   m "  Blender $BL_VER đã có, không tải lại." "  Blender $BL_VER is already here, not downloaded again."
+elif bl_plist; then
+  m "  Blender $BL_VER đã tải, chưa chạy thử xong lần nào: chạy thử lại ở nền." "  Blender $BL_VER is already downloaded but has not finished a test run yet: testing it again in the background."
+  bl_khoi_dong
 else
   m "  Blender nặng khoảng 360 MB, có thể mất vài phút. Đừng tắt cửa sổ này." "  Blender is about 360 MB, this may take a few minutes. Do not close this window."
   OFF=$(curl -fsSL --connect-timeout 15 --max-time 30 "$BL_SHA_URL" 2>/dev/null | awk -v f="$BL_FILE" '{n=$2; sub(/^\*/, "", n); if (n == f) print tolower($1)}' | head -n 1)
@@ -181,9 +189,10 @@ else
   MONTADO=0
   rm -rf "$BLAPP"; mv "$BLAPP.moi" "$BLAPP"
   xattr -dr com.apple.quarantine "$BLAPP" >/dev/null 2>&1 || true
-  m "  Đang chạy thử Blender lần đầu (macOS kiểm chữ ký, có thể chờ vài phút)..." "  Test-running Blender for the first time (macOS checks its signature, this may take a few minutes)..."
-  bl_ok || loi "Blender tải về không chạy được trên máy này hoặc không phải bản $BL_VER." "The downloaded Blender does not run on this computer or is not version $BL_VER."
+  bl_plist || loi "Blender tải về không đúng bản $BL_VER." "The downloaded Blender is not version $BL_VER."
   rm -f "$DMG"
+  m "  macOS đang kiểm Blender lần đầu ở nền (máy chậm hoặc bận có thể mất vài phút); bộ cài làm tiếp các bước sau trong lúc chờ." "  macOS is checking Blender for the first time in the background (a few minutes on a slow or busy computer); the installer goes on with the next steps meanwhile."
+  bl_khoi_dong
   m "  Đã có Blender $BL_VER trong $NHA/blender." "  Blender $BL_VER is ready in $NHA/blender."
 fi
 
@@ -253,8 +262,15 @@ m "  Lần đầu có thể chờ vài phút (macOS kiểm chữ ký thư viện
 if [ "${BLENDER_1P_BO_BLENDER:-}" = "1" ]; then
   m "  (chế độ thử: không kiểm Blender)" "  (test mode: Blender not checked)"
 else
-  BLV=$(con 240 "$BL" --version 2>/dev/null | head -n 1)
-  case "$BLV" in *"Blender $BL_VER"*) printf '  %s\n' "$BLV";; *) loi "Blender không chạy được hoặc sai bản (đọc được: ${BLV:-không có gì})." "Blender does not run or is the wrong version (read: ${BLV:-nothing}).";; esac
+  if [ -n "$BL_NEN" ]; then
+    m "  Đang chờ macOS kiểm xong Blender (lần đầu, tối đa 25 phút; đừng tắt cửa sổ này)..." "  Waiting for macOS to finish checking Blender (first time only, up to 25 minutes; do not close this window)..."
+    wait "$BL_NEN" 2>/dev/null
+    BLV=$(head -n 1 "$NHA/tai/blender-version.txt" 2>/dev/null)
+  else
+    BLV=$(con 600 "$BL" --version 2>/dev/null | head -n 1)
+  fi
+  case "$BLV" in *"Blender $BL_VER"*) printf '  %s\n' "$BLV"; : > "$NHA/blender/.da-chay-$BL_VER";;
+    *) loi "Blender chưa chạy được (đọc được: ${BLV:-không có gì}). Nếu máy đang rất bận, đợi vài phút rồi chạy lại đúng lệnh cài: phần đã tải được giữ lại." "Blender did not start yet (read: ${BLV:-nothing}). If the computer is very busy, wait a few minutes and run the same install command again: everything downloaded is kept.";; esac
 fi
 m "  Cài lại hoặc sửa lỗi: dán lại đúng dòng lệnh này bất cứ lúc nào, thứ đã có không tải lại." "  Reinstall or repair: paste this same command again any time, nothing already here is downloaded again."
 

@@ -36,6 +36,8 @@ powershell -ExecutionPolicy Bypass -File .\install-blender.ps1
 ```
 Báo người dùng TRƯỚC khi chạy: bộ cài tải khoảng 450 MB (Mac) hoặc 550 MB (Windows), mất 1 đến 10 phút tuỳ mạng, chỉ cài trong thư mục này (không cần mật khẩu quản trị, không đụng `~/.claude`, `~/.gemini`, `~/.codex`, không sửa cấu hình shell). Claude Code sẽ hỏi quyền chạy lệnh: người dùng có thể đồng ý.
 Đặt hạn thời gian dài cho lệnh (ít nhất 15 phút) và chờ nó chạy xong. Đừng làm việc khác trong lúc đó.
+Nếu công cụ chạy lệnh của bạn có hạn ngắn hơn (Claude Code: tối đa 10 phút), hãy chạy nền và ghi ra tệp, ví dụ `bash install-blender.sh > install.log 2>&1` dưới dạng lệnh nền, rồi đọc `install.log` mỗi phút cho tới khi thấy `CÀI XONG / INSTALLED` hoặc `CHƯA CÀI XONG`. Nếu bộ cài bị cắt ngang, cứ chạy lại đúng lệnh cũ: nó làm tiếp từ chỗ dừng.
+Trên Mac, lần ĐẦU mở Blender có thể mất vài phút vì macOS kiểm ứng dụng; bộ cài tự chờ (tối đa 25 phút) và in một dòng báo điều đó. Đừng tắt nó và đừng tự mở Blender trong lúc chờ.
 
 ## 4. Nếu đứt mạng
 
