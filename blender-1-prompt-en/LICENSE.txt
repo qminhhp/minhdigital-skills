@@ -1,0 +1,21 @@
+LICENCE FOR THE BLENDER-1-PROMPT SKILL (blender-1-prompt)
+
+Copyright of the code and documents in this folder belongs to the author.
+
+You may:
+- Install and use it for your own work or your company's, including making videos for your channel.
+- Modify it and add scenes of your own.
+
+You may not:
+- Resell, rent out, or put this skill up for sale in any form.
+- Claim to be its author when sharing it.
+
+Blender itself is NOT part of this pack. The installer downloads the official Blender build from download.blender.org to your own computer;
+Blender is free software under the GNU GPL (see blender.org/about/license) and is not redistributed here. The installer also downloads
+Python, uv, numpy, Pillow, OpenCV and ffmpeg from their own official sources, each under its own licence.
+
+The sample pictures in examples/parallax_from_painting/assets are small demo images made for this pack; use them to try the example only.
+The skill adds no watermark and asks for no credit.
+
+The skill is only a helper. The AI may get facts wrong: look at the pictures and read the scripts yourself before publishing. The author is
+not liable for damage from using results that were not checked.

@@ -48,6 +48,8 @@ Release address pattern: `https://github.com/qminhhp/minhdigital-skills/releases
 | `story-cartoon` | [story-cartoon-v1.1.zip](https://github.com/qminhhp/minhdigital-skills/releases/download/story-cartoon-v1.1/story-cartoon-v1.1.zip) | [story-cartoon-pack-en](story-cartoon-pack-en) |
 | `video-styles-vi` | [video-styles-vi-v1.0.0.zip](https://github.com/qminhhp/minhdigital-skills/releases/download/video-styles-vi-v1.0.0/video-styles-vi-v1.0.0.zip) | [video-styles-pack-vi](video-styles-pack-vi) |
 | `video-styles` | [video-styles-v1.0.0.zip](https://github.com/qminhhp/minhdigital-skills/releases/download/video-styles-v1.0.0/video-styles-v1.0.0.zip) | [video-styles-pack-en](video-styles-pack-en) |
+| `blender-1-prompt-vi` | [blender-1-prompt-vi-v1.0.0.zip](https://github.com/qminhhp/minhdigital-skills/releases/download/blender-1-prompt-vi-v1.0.0/blender-1-prompt-vi-v1.0.0.zip) | [blender-1-prompt-vi](blender-1-prompt-vi) |
+| `blender-1-prompt` | [blender-1-prompt-v1.0.0.zip](https://github.com/qminhhp/minhdigital-skills/releases/download/blender-1-prompt-v1.0.0/blender-1-prompt-v1.0.0.zip) | [blender-1-prompt-en](blender-1-prompt-en) |
 | `sample-data` (practice material) | [sample-data-v1.zip](https://github.com/qminhhp/minhdigital-skills/releases/download/sample-data-v1/sample-data-v1.zip) | [practice-docs/sample-data](practice-docs/sample-data) |
 | `guide-sheets` (practice material) | [guide-sheets-v1.zip](https://github.com/qminhhp/minhdigital-skills/releases/download/guide-sheets-v1/guide-sheets-v1.zip) | [practice-docs/guide-sheet](practice-docs/guide-sheet) |
 

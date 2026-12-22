@@ -1,0 +1,22 @@
+GIẤY PHÉP SỬ DỤNG SKILL BLENDER-1-PROMPT (blender-1-prompt)
+
+Bản quyền của mã và tài liệu trong thư mục này thuộc về tác giả.
+
+Bạn được phép:
+- Cài và dùng cho công việc của chính bạn hoặc của công ty bạn, kể cả làm video đăng kênh.
+- Sửa lại, thêm cảnh của riêng bạn.
+
+Bạn không được phép:
+- Bán lại, cho thuê, hay đem skill này ra bán dưới bất kỳ hình thức nào.
+- Nhận mình là tác giả khi chia sẻ lại.
+
+Blender KHÔNG nằm trong gói này. Bộ cài tải bản Blender chính thức từ download.blender.org về máy của bạn; Blender là phần mềm tự do theo GNU GPL
+(xem blender.org/about/license) và không được phân phối lại ở đây. Bộ cài cũng tải Python, uv, numpy, Pillow, OpenCV và ffmpeg từ nguồn chính thức
+của từng cái, theo giấy phép riêng của chúng.
+
+Ba ảnh mẫu trong examples/parallax_from_painting/assets là ảnh minh hoạ nhỏ làm riêng cho gói này; chỉ dùng để thử ví dụ.
+Skill không gắn hình mờ và không đòi ghi nguồn.
+
+Skill chỉ là người trợ giúp. AI có thể sai: hãy xem kỹ ảnh và đọc script trước khi đăng. Tác giả không chịu trách nhiệm về thiệt hại do dùng kết quả chưa kiểm.
+
+--- English: see ../blender-1-prompt-en/LICENSE.txt (same terms).
