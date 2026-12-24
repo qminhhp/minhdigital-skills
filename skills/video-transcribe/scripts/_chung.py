@@ -20,6 +20,9 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from boc_loi import tim_mlx_whisper  # noqa: E402
+
 THU_MUC = Path(__file__).resolve().parent
 CO_BAN = THU_MUC / "boc_loi.py"
 CO_BAN_KHONG_LOC = THU_MUC / "boc_loi_khong_loc.py"   # boc_loi.py chạy với danh sách câu bịa quen thuộc để trống (chỉ dùng khi soát lại)
@@ -159,7 +162,7 @@ def engine_cua(may):
     """mlx hay faster, theo tuỳ chọn --may hoặc theo máy (Mac chip Apple có mlx_whisper thì mlx)."""
     if may in ("mlx", "faster"):
         return may
-    if sys.platform == "darwin" and platform.machine() == "arm64" and shutil.which("mlx_whisper"):
+    if sys.platform == "darwin" and platform.machine() == "arm64" and tim_mlx_whisper():
         return "mlx"
     return "faster"
 

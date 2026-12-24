@@ -355,28 +355,15 @@ def _gon_lai(cum, do_rong, gioi_han):
     return ra
 
 
-def chia_cue(cues, f, gioi_han, max_dong):
-    """Như phu_de.py (chia theo bề rộng chữ, dồn đều, cân hai dòng) nhưng không ngắt dòng giữa số và đơn vị của nó."""
+def chia_cue(cues, f, gioi_han, max_dong, nghi=()):
+    """Như phu_de.py (chọn chỗ ngắt theo dấu câu, khoảng lặng, từ ghép) nhưng thêm: không ngắt giữa số và đơn vị của nó."""
     do_rong = lambda s: f.getlength(s)
     ra = []
     for a, b, t in cues:
         tu = []
         for x in gom_so_don_vi(t.split()):
             tu += _gon_lai(x, do_rong, gioi_han) if " " in x and do_rong(x) > gioi_han else [x]
-        dong = L.chia_dong(tu, do_rong, gioi_han)
-        trang = [dong[i:i + max_dong] for i in range(0, len(dong), max_dong)]
-        if len(trang) > 1:
-            khoi = L.chia_deu(tu, len(trang))
-            moi = [L.chia_dong(k, do_rong, gioi_han) for k in khoi]
-            if all(len(m) <= max_dong for m in moi):
-                trang = moi
-        n_chu = [sum(len(w) for d in tr for w in d) for tr in trang]
-        tong = max(1, sum(n_chu))
-        t0 = a
-        for tr, n in zip(trang, n_chu):
-            t1 = t0 + (b - a) * n / tong
-            ra.append((t0, t1, "\n".join(L.can_bang(tr, do_rong, gioi_han))))
-            t0 = t1
+        ra += [(t0, t1, "\n".join(dong)) for t0, t1, dong in L.ngat_cau(tu, do_rong, gioi_han, max_dong, a, b, nghi)]
     return ra
 
 
@@ -695,7 +682,8 @@ def lenh_ghi(a):
         L.sys.exit("File ra trùng file gốc, dừng.")
     cum = doc_cum_nhan(a.nhan, a.nhan_tep)
     f = ImageFont.truetype(str(font_path), co)
-    nhom = [chia_cue([(c[0], c[1], c[2])], f, gioi_han, a.max_dong) for c in kq["cues"]]
+    nghi = L.tim_khoang_lang(video)
+    nhom = [chia_cue([(c[0], c[1], c[2])], f, gioi_han, a.max_dong, nghi) for c in kq["cues"]]
     cac = [x for g in nhom for x in g]
     n_goc, n_cau_chia = len(kq["cues"]), sum(1 for g in nhom if len(g) > 1)
     if not cac:

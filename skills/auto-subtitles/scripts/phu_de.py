@@ -12,6 +12,7 @@ Không cần ffmpeg có bộ lọc drawtext/subtitles: chữ được vẽ bằn
 """
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -23,7 +24,11 @@ for _luong in (sys.stdout, sys.stderr):  # Windows: in tiếng Việt ra ống/c
     except Exception:
         pass
 import tempfile
+import unicodedata
 import urllib.request
+import wave
+from array import array
+from itertools import combinations
 from pathlib import Path
 
 if sys.version_info < (3, 10):
@@ -101,56 +106,198 @@ def chia_dong(tu, do_rong, gioi_han):
     return dong
 
 
-def chia_deu(tu, n):
-    """Chia danh sách từ thành n khối có số ký tự gần bằng nhau."""
-    tong = sum(len(w) + 1 for w in tu)
-    khoi, hien, dem = [], [], 0
-    for w in tu:
-        hien.append(w)
-        dem += len(w) + 1
-        if len(khoi) < n - 1 and dem >= tong * (len(khoi) + 1) / n:
-            khoi.append(hien)
-            hien = []
-    if hien:
-        khoi.append(hien)
-    return khoi
+# ---------- chọn chỗ ngắt ----------
+# Mức phạt khi ngắt ở một ranh giới từ (số càng lớn càng tránh). Giữ đúng thứ tự:
+# tách từ ghép (1400) > thêm một phụ đề (1000, cộng 600 nếu nó chỉ hiện dưới 0,8 giây) > thêm một dòng (100) > các điểm thưởng.
+PHAT_PHU_DE, PHAT_DONG, PHAT_TU_GHEP, PHAT_LO_LUNG = 1000, 100, 1400, 60
+THUONG_DAU_CAU, THUONG_LIEN_TU = 50, 15
+THUONG_LANG_DONG, THUONG_LANG_PHU_DE = 25, 150   # khoảng lặng quan trọng nhất ở chỗ đổi phụ đề
+DAU_CAU = ",.!?;:…"
+# từ không nên đứng cuối dòng (còn dang dở)
+TU_LO_LUNG = frozenset("cái con chiếc những các một mỗi mọi rất hơi đang sẽ đã vẫn cũng chỉ bị được là và thì mà của cho với ở để vì "
+                       "nếu nhưng hay hoặc khi do tại bởi như hơn về từ đến trong ngoài trên dưới phải từng bằng".split())
+# từ không nên mở đầu dòng (dính vào chữ đứng trước)
+TU_BAM_DUOI = frozenset("được đấy đó này kia nhé nhỉ ạ nha".split())
+# từ nên mở đầu dòng mới
+LIEN_TU = frozenset("mà thì nhưng và để vì nên nếu còn hoặc rồi khi".split())
 
 
-def can_bang(dong, do_rong, gioi_han):
-    """Hai dòng: dời điểm ngắt cho đều, tránh dòng sau chỉ một từ lẻ loi."""
-    if len(dong) != 2:
-        return [" ".join(d) for d in dong]
-    tu = dong[0] + dong[1]
-    tot = None
+def _chuan_tu(w):
+    return unicodedata.normalize("NFC", w).lower().strip(DAU_CAU + "\"'()[]“”‘’-–—")
+
+
+def _nap_tu_ghep():
+    try:
+        dong = (Path(__file__).resolve().parent / "tu-ghep.txt").read_text(encoding="utf-8-sig").splitlines()
+    except OSError:
+        return frozenset()
+    return frozenset(tuple(_chuan_tu(w) for w in d.split()) for d in dong if d.strip() and not d.startswith("#"))
+
+
+TU_GHEP = _nap_tu_ghep()
+
+
+def tach_tu_ghep(tu, i):
+    """Ngắt giữa tu[i-1] và tu[i] có cắt đôi một từ ghép hay cụm cố định không."""
+    if tu[i - 1].rstrip("\"')”’")[-1:] in tuple(DAU_CAU):
+        return False
+    t = [_chuan_tu(w) for w in tu]
+    for n in range(2, 5):
+        for k in range(max(0, i - n + 1), min(i, len(t) - n + 1)):
+            if tuple(t[k:k + n]) in TU_GHEP:
+                return True
+    # kiểu "dặn đi dặn lại", "chạy tới chạy lui": A đi|tới A lại|lui
+    for k in range(max(0, i - 3), min(i, len(t) - 3)):
+        if t[k] == t[k + 2] and (t[k + 1], t[k + 3]) in (("đi", "lại"), ("tới", "lui"), ("qua", "lại")):
+            return True
+    return False
+
+
+def _phat_ngat(tu, i):
+    """Mức phạt (âm là được thưởng) khi ngắt trước tu[i]."""
+    truoc = tu[i - 1]
+    if truoc.rstrip("\"')”’")[-1:] in tuple(DAU_CAU):
+        diem = -THUONG_DAU_CAU
+    elif tach_tu_ghep(tu, i):
+        return PHAT_TU_GHEP
+    elif _chuan_tu(truoc) in TU_LO_LUNG or _chuan_tu(tu[i]) in TU_BAM_DUOI:
+        diem = PHAT_LO_LUNG
+    else:
+        diem = -THUONG_LIEN_TU if _chuan_tu(tu[i]) in LIEN_TU else 0
+    return diem
+
+
+def _vi_tri_lang(tu, a, b, nghi):
+    """Lời chỉ có mốc theo câu: ước mốc mỗi ranh giới từ theo số ký tự, rồi gán từng khoảng lặng (giây) cho ranh giới gần nó.
+    Trả {chỉ số ranh giới: giây của khoảng lặng}."""
+    dai = [len(w) + 1 for w in tu]
+    tong = sum(dai)
+    moc, dem = {}, 0
     for i in range(1, len(tu)):
-        a, b = " ".join(tu[:i]), " ".join(tu[i:])
-        wa, wb = do_rong(a), do_rong(b)
-        if wa <= gioi_han and wb <= gioi_han and (tot is None or max(wa, wb) < tot[0]):
-            tot = (max(wa, wb), a, b)
-    return [tot[1], tot[2]] if tot else [" ".join(d) for d in dong]
-
-
-def chia_cau(cac, do_rong, gioi_han, max_dong):
-    """Mỗi câu thành một hay nhiều phụ đề, mỗi phụ đề tối đa max_dong dòng; chia thời gian theo số chữ."""
-    ra = []
-    for a, b, t in cac:
-        tu = t.split()
-        dong = chia_dong(tu, do_rong, gioi_han)
-        trang = [dong[i:i + max_dong] for i in range(0, len(dong), max_dong)]
-        if len(trang) > 1:
-            # dồn đều chữ cho các phụ đề, tránh phụ đề cuối chỉ có vài chữ
-            khoi = chia_deu(tu, len(trang))
-            moi = [chia_dong(k, do_rong, gioi_han) for k in khoi]
-            if all(len(m) <= max_dong for m in moi):
-                trang = moi
-        n_chu = [sum(len(w) for d in tr for w in d) for tr in trang]
-        tong = max(1, sum(n_chu))
-        t0 = a
-        for tr, n in zip(trang, n_chu):
-            t1 = t0 + (b - a) * n / tong
-            ra.append((t0, t1, "\n".join(can_bang(tr, do_rong, gioi_han))))
-            t0 = t1
+        dem += dai[i - 1]
+        moc[i] = a + (b - a) * dem / tong
+    ra = {}
+    for p in nghi or ():
+        if not a + 0.5 < p < b - 0.5:   # quãng lặng sát đầu, cuối câu không nói gì về chỗ ngắt bên trong
+            continue
+        gan = [i for i in moc if abs(moc[i] - p) <= 0.45]
+        if gan:
+            # ước mốc lệch một hai từ là thường: trong tầm sai số, nhận ranh giới không cắt từ ghép rồi mới tới ranh giới gần nhất
+            ra[min(gan, key=lambda i: (tach_tu_ghep(tu, i), _chuan_tu(tu[i - 1]) in TU_LO_LUNG, abs(moc[i] - p)))] = p
     return ra
+
+
+def ngat_cau(tu, do_rong, gioi_han, max_dong, a, b, nghi=()):
+    """Chia một câu (danh sách từ) thành các phụ đề; mỗi phụ đề tối đa max_dong dòng, mỗi dòng rộng không quá gioi_han
+    (trừ khi một từ đã rộng hơn). Trả [(t0, t1, [dòng, ...])]."""
+    n = len(tu)
+    if not n:
+        return []
+    if do_rong(" ".join(tu)) <= gioi_han:
+        return [(a, b, [" ".join(tu)])]
+    lang = _vi_tri_lang(tu, a, b, nghi)
+    phat = [0] + [_phat_ngat(tu, i) for i in range(1, n)] + [0]
+    rong = {}
+    for i in range(n):
+        for j in range(i + 1, n + 1):
+            w = do_rong(" ".join(tu[i:j]))
+            if w > gioi_han and j > i + 1:
+                break
+            rong[i, j] = w
+    tong_chu = sum(len(w) for w in tu)
+
+    def mot_phu_de(i, j):
+        """Cách chia tu[i:j] thành 1..max_dong dòng rẻ nhất: (điểm, [dòng]) hoặc None."""
+        ra = None
+        for k in range(1, min(max_dong, j - i) + 1):
+            for cat in combinations(range(i + 1, j), k - 1):
+                ds = list(zip((i, *cat), (*cat, j)))
+                if any(x not in rong for x in ds):
+                    continue
+                rr = [rong[x] for x in ds]
+                d = PHAT_DONG * k + sum(phat[y] - (THUONG_LANG_DONG if y in lang else 0) for y in cat)
+                d += sum(50 for x, y in ds if y - x == 1 and j - i > 2)   # dòng một từ lẻ loi
+                if k > 1:
+                    d += 250 * ((max(rr) - min(rr)) / gioi_han) ** 2
+                if ra is None or d < ra[0]:
+                    ra = (d, [" ".join(tu[x:y]) for x, y in ds])
+            if ra is not None and k >= 2:
+                break   # thêm dòng nữa chỉ tốn hơn, trừ khi chưa có cách nào vừa khung
+        return ra
+
+    tot = {0: (0.0, [])}
+    for j in range(1, n + 1):
+        for i in range(j):
+            if i not in tot:
+                continue
+            trang = mot_phu_de(i, j)
+            if trang is None:
+                continue
+            phan = sum(len(w) for w in tu[i:j]) / tong_chu
+            d = tot[i][0] + PHAT_PHU_DE + trang[0] + 600 * phan ** 2
+            if (b - a) * phan < 0.8:
+                d += 600
+            if j < n:
+                d += 1.5 * phat[j] - (THUONG_LANG_PHU_DE if j in lang else 0)
+            if j not in tot or d < tot[j][0]:
+                tot[j] = (d, tot[i][1] + [(i, j, trang[1])])
+    trang = tot[n][1]
+    # mốc chuyển phụ đề: chia theo số chữ; đúng chỗ có khoảng lặng thì đổi ngay ở khoảng lặng
+    moc, dem = [a], 0
+    for i, j, _ in trang[:-1]:
+        dem += sum(len(w) for w in tu[i:j])
+        moc.append(a + (b - a) * dem / tong_chu)
+    moc.append(b)
+    for k, (_, j, _) in enumerate(trang[:-1], 1):
+        if j in lang and lang[j] - moc[k - 1] >= 0.8 and moc[k + 1] - lang[j] >= 0.8:
+            moc[k] = lang[j]
+    return [(moc[k], moc[k + 1], dong) for k, (_, _, dong) in enumerate(trang)]
+
+
+def chia_cau(cac, do_rong, gioi_han, max_dong, nghi=()):
+    """Mỗi câu thành một hay nhiều phụ đề, mỗi phụ đề tối đa max_dong dòng; chia thời gian theo số chữ."""
+    return [(t0, t1, "\n".join(dong)) for a, b, t in cac
+            for t0, t1, dong in ngat_cau(t.split(), do_rong, gioi_han, max_dong, a, b, nghi)]
+
+
+# ---------- khoảng lặng ----------
+def khoang_lang_tu_muc(muc, buoc):
+    """muc: độ lớn (dB) từng cửa sổ dài `buoc` giây. Trả giây giữa mỗi quãng lặng từ 0,16 giây trở lên.
+    Ngưỡng tính theo chính bản thu (giữa nền ồn và mức giọng nói) để quay ngoài trời vẫn bắt được."""
+    if len(muc) < 10:
+        return []
+    s = sorted(muc)
+    nen, noi = s[len(s) // 20], s[len(s) * 9 // 10]
+    if noi - nen < 10:   # không tách được giọng với nền
+        return []
+    nguong = nen + 0.35 * (noi - nen)
+    ra, dau = [], None
+    for i, x in enumerate(list(muc) + [noi]):
+        if x < nguong:
+            dau = i if dau is None else dau
+        elif dau is not None:
+            if (i - dau) * buoc >= 0.16:
+                ra.append((dau + i) * buoc / 2)
+            dau = None
+    return ra
+
+
+def tim_khoang_lang(video):
+    """Một ffmpeg đổi tiếng ra wav tạm rồi đo. Không có tiếng hoặc lỗi thì trả [] (vẫn ngắt theo chữ)."""
+    try:
+        with tempfile.TemporaryDirectory(prefix="phu-de-tieng-") as td:
+            wav = Path(td) / "a.wav"
+            subprocess.run(["ffmpeg", "-hide_banner", "-v", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", "8000",
+                            "-c:a", "pcm_s16le", "-y", str(wav)], capture_output=True, timeout=900, check=True)
+            with wave.open(str(wav), "rb") as w:
+                du_lieu = array("h", w.readframes(w.getnframes()))
+        if sys.byteorder == "big":
+            du_lieu.byteswap()
+        muc = [10 * math.log10(sum(x * x for x in du_lieu[i:i + 160]) / 160 / 32768.0 ** 2 + 1e-12)
+               for i in range(0, len(du_lieu) - 159, 160)]
+        return khoang_lang_tu_muc(muc, 0.02)
+    except (OSError, subprocess.SubprocessError, wave.Error):
+        return []
 
 
 # ---------- font ----------
@@ -241,7 +388,7 @@ def lenh_ghi(a):
     f = ImageFont.truetype(font_f, co)
     do_rong = lambda s: f.getlength(s)
     gioi_han = W * a.rong
-    cac = chia_cau(doc_loi(a.loi), do_rong, gioi_han, a.max_dong)
+    cac = chia_cau(doc_loi(a.loi), do_rong, gioi_han, a.max_dong, tim_khoang_lang(video))
     if not cac:
         sys.exit("Không có câu nào để in.")
     out = Path(a.o) if a.o else video.with_name(video.stem + "-phu-de.mp4")

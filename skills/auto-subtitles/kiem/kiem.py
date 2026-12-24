@@ -431,6 +431,41 @@ def p5l(td):
     can(mo_rong_sai == 0, "phu_de_mo_rong.py vẫn ngắt giữa số và đơn vị %d lần (phu_de.py %d lần)" % (mo_rong_sai, co_ban_sai))
 
 
+@kiem("P7", "Chỗ ngắt: không tách từ ghép, ưu tiên dấu câu và khoảng lặng, giữ đủ chữ, đúng bề ngang, 2 dòng và mốc giây")
+def p7(td):
+    import phu_de as L
+    rong = len
+    cau = [
+        "chắc là bạn nào cũng có những cái công việc mà phải lặp đi lặp lại đúng không",
+        "mà đơn giản skill chính là những cái việc mà bạn phải dặn đi dặn lại ai làm",
+        "tuần nào bạn cũng phải làm báo cáo doanh số cho khách hàng của công ty mình",
+        "Mình quay xong rồi, sau đó mở điện thoại kiểm tra âm thanh trước khi đăng bài.",
+    ]
+    for c in cau:
+        tu = c.split()
+        for gh in range(16, 41):
+            cac = L.chia_cau([(2.0, 10.0, c)], rong, gh, 2)
+            dong = [d for _, _, t in cac for d in t.split("\n")]
+            can(" ".join(dong).split() == tu, "bề ngang %d: mất hoặc đổi chữ" % gh)
+            can(all(len(t.split("\n")) <= 2 for _, _, t in cac), "bề ngang %d: quá 2 dòng" % gh)
+            can(all(len(d) <= gh for d in dong), "bề ngang %d: dòng quá rộng %s" % (gh, dong))
+            can(cac[0][0] == 2.0 and cac[-1][1] == 10.0 and all(x[1] == y[0] and x[1] > x[0] for x, y in zip(cac, cac[1:])), "bề ngang %d: mốc giây sai %s" % (gh, cac))
+            if gh >= 22:
+                i = 0
+                for d in dong[:-1]:
+                    i += len(d.split())
+                    can(not L.tach_tu_ghep(tu, i), "bề ngang %d: tách từ ghép '%s | %s'" % (gh, tu[i - 1], tu[i]))
+    can(L.tach_tu_ghep(cau[0].split(), cau[0].split().index("việc")), "danh sách từ ghép không nạp được")
+    dong = L.chia_cau([(0, 8, cau[3])], rong, 24, 2)
+    can(any(t.split("\n")[-1].endswith("rồi,") or "rồi,\n" in t for _, _, t in dong), "không ngắt ở dấu phẩy: %s" % dong)
+    # khoảng lặng: cùng một câu không dấu, có quãng nghỉ ở giây 5 thì phụ đề đổi đúng ở đó
+    cau_lang = "anh em mình đi chợ mua rau về nấu bữa cơm ngon cho cả nhà ăn cùng nhau"
+    cac = L.chia_cau([(0.0, 10.0, cau_lang)], rong, 24, 2, [5.0])
+    can(5.0 in [x[1] for x in cac], "không đổi phụ đề ở khoảng lặng: %s" % cac)
+    muc = [-60.0] * 50 + [-15.0] * 100 + [-55.0] * 20 + [-15.0] * 100
+    can([round(x, 1) for x in L.khoang_lang_tu_muc(muc, 0.02)] == [0.5, 3.2], "dò khoảng lặng sai: %s" % L.khoang_lang_tu_muc(muc, 0.02))
+
+
 @kiem("P6", "Đường dẫn và thư mục ra: ghi không có -o ra thư mục phu-de-ket-qua riêng (không phải thư mục clip nguồn), video gốc nguyên vẹn; 'Bước tiếp theo' dùng đường dẫn đầy đủ; xem-kieu nói rõ không bắt buộc")
 def p6(td):
     can_may()

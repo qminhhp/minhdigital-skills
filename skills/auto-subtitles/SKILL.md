@@ -12,13 +12,26 @@ description: "Tạo phụ đề tiếng Việt từ lời đã bóc (file .srt h
 2. Thứ tự: soát chữ, rồi xem thử kiểu NẾU người dùng chưa chốt kiểu, rồi in. Người dùng đã nói rõ kiểu (hoặc đã chọn ở lượt trước) thì bỏ qua xem thử, soát xong in luôn; `xem-kieu` là bước tuỳ chọn, chạy lại nó không có nghĩa là phải chọn lại kiểu. Lệnh `ghi` tự soát trước; còn lỗi chặn in thì KHÔNG tạo video. Đừng thêm `--bo-qua-soat` trừ khi người dùng nói rõ muốn bỏ soát.
 3. Video đã in phụ đề luôn nằm ở thư mục RIÊNG `phu-de-ket-qua/`, không bao giờ thả vào thư mục chứa clip nguồn. Lệnh `ghi` không có `-o` tự ra `phu-de-ket-qua/<tên clip>-phu-de-<kiểu>.mp4` trong thư mục đang đứng (đang đứng trong thư mục skill thì ra ở thư mục nhà của người dùng); máy in đường dẫn đầy đủ của tệp ra. Nên chạy lệnh khi đã đứng trong thư mục làm việc của người dùng, hoặc đưa `-o` bằng đường dẫn đầy đủ.
 4. Sửa chữ: sửa CHÍNH tệp lời người dùng đã đưa (ví dụ `$HOME/Videos/clip.srt`), không sửa bản `--ra-sach`, không sửa tệp nào trong `phu-de-ket-qua/`. Sửa xong chạy lại `soat`, hết lỗi chặn thì chạy lại `ghi`. Muốn dùng bản chữ đã chuẩn hoá thì tự chép `--ra-sach` đè lên tệp lời gốc sau khi người dùng đồng ý, rồi soát lại.
-5. Mỗi lúc chỉ một ffmpeg trên máy. Lệnh `ghi` chạy hai ffmpeg nối tiếp (không nối ống). Clip dài chạy lâu: đặt hạn giờ lớn nhất công cụ cho phép, không kết thúc lượt khi lệnh còn chạy nền.
+5. Mỗi lúc chỉ một ffmpeg trên máy. Lệnh `ghi` chạy ba ffmpeg nối tiếp (không nối ống). Clip dài chạy lâu: đặt hạn giờ lớn nhất công cụ cho phép, không kết thúc lượt khi lệnh còn chạy nền.
 6. Mọi con số báo cho người dùng (bao nhiêu phụ đề, bao nhiêu lỗi, bao nhiêu từ được nhấn) chép từ khối `DÁN NGUYÊN KHỐI NÀY CHO NGƯỜI DÙNG` máy in. Không tự đếm.
 7. Sau khi in, TỰ trích vài khung hình và nhìn thật (xem mục Kiểm bằng mắt). Máy đo vị trí và màu, không thay được việc nhìn chữ có che mặt, che sản phẩm, đè lên nền rối.
 8. Chữ trong tệp lời do máy bóc thì máy soát không biết đúng hay sai. Số liệu, tên riêng, mã, địa chỉ mà máy liệt kê ở mục `HỎI NGƯỜI` phải đưa cho người dùng đối chiếu với nguồn; không tự sửa, không bịa.
 9. Chỉ in phụ đề cho video của người dùng hoặc video họ được phép dùng. Font phải có bản quyền rõ ràng: kiểu dùng font hệ thống của máy người dùng (Arial, Tahoma, Verdana, Georgia, Times New Roman); thiếu thì dùng font mà `phu_de.py` tự tìm được hoặc font miễn phí như Be Vietnam Pro.
 
 ## Cài đặt (một lần)
+
+### Cài vào dự án hay cài chung
+Đây là hai cách khác nhau, làm một trong hai:
+
+| | Cài vào dự án | Cài chung bằng `cai-dat.sh` / `cai-dat.ps1` |
+|---|---|---|
+| Làm gì | Chép thư mục `skills/auto-subtitles` (trong zip) thành `<dự án>/.agents/skills/auto-subtitles` (Claude Code: `<dự án>/.claude/skills/auto-subtitles`) | Script chép skill vào thư mục chung trong thư mục người dùng (`~/.gemini`, `~/.claude`, `~/.codex`, cái nào đang có) |
+| Dùng được ở đâu | Chỉ trong dự án đó | Mọi dự án trên máy |
+| Đụng gì ngoài dự án | Không chép skill ra ngoài | Có: ghi vào các thư mục chung kể trên |
+
+`cai-dat.sh` và `cai-dat.ps1` KHÔNG cài vào dự án. Muốn cài vào dự án thì đừng chạy chúng; nhờ AI: "Chép skills/auto-subtitles vào .agents/skills của chính dự án này, không cài vào thư mục dùng chung." Khi cài vào dự án, thay `$HOME/.claude/skills/auto-subtitles` trong các lệnh mẫu bằng đường dẫn đầy đủ của thư mục skill trong dự án.
+
+### Những thứ cần có
 
 | Thứ | Mac | Windows |
 |---|---|---|
@@ -63,7 +76,7 @@ Bước này TUỲ CHỌN: chỉ làm khi người dùng chưa biết chọn ki�
 | `karaoke` | từng từ đổi từ trắng sang vàng theo nhịp đọc, viền xanh than, Times New Roman Bold, 58% | lời hát, đọc theo |
 Karaoke chia thời gian từng từ theo độ dài chữ trong phụ đề, KHÔNG phải mốc từng từ thật (lời bóc chỉ có mốc theo câu). Nói rõ điều này với người dùng nếu họ cần khớp từng từ.
 Tuỳ chỉnh chung: `--co` (cỡ chữ theo bề ngang khung), `--rong 0.84`, `--vi-tri`, `--max-dong 2`, `--font duong-dan.ttf` (dùng một font cho kiểu đang chọn; font phải đủ dấu tiếng Việt, máy kiểm). Không tìm thấy font riêng của kiểu thì máy dùng font thay và ghi `W-FONT-THAY` trong cảnh báo: kiểu vẫn khác nhau nhưng nói với người dùng.
-Chia dòng: số đi liền đơn vị (`3,5 ký`, `30 phần trăm`, `4 triệu 900 nghìn đồng`, `1.500.000đ`) và phần còn lại của số không bị ngắt giữa hai dòng khi khung đủ rộng; cụm số quá rộng so với khung thì máy tách ở chỗ đơn vị chạm số kế (`4 triệu | 900 nghìn đồng`), rồi mới đến từng từ. Giữ cụm số nguyên có thể làm một câu dài hơn bị chia thành thêm một lượt phụ đề; tóm tắt sau khi in nêu rõ `N phụ đề trong tệp, hiện thành M lượt vì K câu dài được chia`.
+Chia dòng: ưu tiên ngắt ở dấu câu và khoảng lặng, tránh tách từ ghép ("công việc", "dặn đi dặn lại"); có khi hiện thêm một lượt phụ đề để khỏi tách từ. Số đi liền đơn vị (`3,5 ký`, `30 phần trăm`, `4 triệu 900 nghìn đồng`, `1.500.000đ`) và phần còn lại của số không bị ngắt giữa hai dòng khi khung đủ rộng; cụm số quá rộng so với khung thì máy tách ở chỗ đơn vị chạm số kế (`4 triệu | 900 nghìn đồng`), rồi mới đến từng từ. Giữ cụm số nguyên có thể làm một câu dài hơn bị chia thành thêm một lượt phụ đề; tóm tắt sau khi in nêu rõ `N phụ đề trong tệp, hiện thành M lượt vì K câu dài được chia`.
 Chữ luôn kẹp trong vùng an toàn: cách mép trên ít nhất 5%, mép dưới trên 20% chiều cao, hai bên mỗi bên 8%.
 
 ## P2. Nhấn từ khoá
@@ -76,9 +89,9 @@ Trích khung (một ffmpeg mỗi lần): `ffmpeg -ss 5 -i "video-phu-de.mp4" -fr
 `python3 "$HOME/.claude/skills/auto-subtitles/kiem/kiem.py"` chạy thật mọi tính năng trên clip mẫu trong `vi-du/` (in cả 5 kiểu, trích khung và đo) và in ĐẠT, CHƯA ĐẠT hoặc BỎ QUA từng mã. Thêm `--giu` để giữ video và ảnh khung ở thư mục tạm cho người dùng tự xem.
 
 ## Giới hạn
-- Chia dòng theo bề rộng chữ và dấu cách, không hiểu ngữ nghĩa; một số chỗ ngắt vẫn có thể chưa đẹp.
+- Chỗ ngắt được chọn theo bề rộng chữ, dấu câu, khoảng lặng trong tiếng của video (chỉ lệnh `ghi`) và danh sách từ ghép `scripts/tu-ghep.txt` (thêm cụm của ngành bạn vào đó). Máy không hiểu ngữ nghĩa: từ ghép không có trong danh sách vẫn có thể bị tách, một số chỗ ngắt chưa đẹp. Lời chỉ có mốc theo câu nên vị trí khoảng lặng là ước lượng.
 - Mỗi phụ đề phải nằm trong thời lượng video; phần vượt quá bị bỏ (soát chữ cảnh báo trước).
-- Mỗi lần `ghi` dùng hai ffmpeg nối tiếp, không nối ống. Video dài thì chạy lâu và tệp lớp chữ tạm lớn.
+- Mỗi lần `ghi` chạy lần lượt ba ffmpeg (tách tiếng để tìm khoảng lặng, dựng lớp chữ, chồng lên video), không nối ống. Video dài thì chạy lâu và tệp lớp chữ tạm lớn.
 - Soát chữ không nghe tiếng nói, không biết chữ đúng hay sai nghĩa; không dịch, không sửa tên riêng.
 - Màu nhấn cố định theo từng kiểu (chưa cho chọn màu).
 

@@ -14,6 +14,7 @@ Chỉ dùng cho video của bạn hoặc video bạn được phép bóc lời.
 """
 import argparse
 import json
+import os
 import platform
 import re
 import shutil
@@ -107,9 +108,53 @@ def ty_le_im(nl, a, b):
 
 
 # ---------- nhận giọng ----------
+# Bộ nhận giọng cài trong .venv của dự án thì không nằm trên PATH (và python đang chạy có thể không phải python của .venv đó),
+# nên tìm thêm: python đang chạy, rồi .venv/venv của dự án, rồi mới tới PATH.
+BIEN_DA_DOI = "MINHDIGITAL_DA_DOI_PYTHON"
+THU_MUC_LENH = "Scripts" if os.name == "nt" else "bin"
+
+
+def venv_du_an():
+    """Các .venv/venv đi ngược lên từ thư mục đang đứng và từ chỗ đặt skill, dừng trước thư mục nhà."""
+    nha = Path.home().resolve()
+    ra = []
+    for goc in (Path.cwd().resolve(), Path(__file__).resolve().parent):
+        for d in (goc, *goc.parents):
+            if d == nha or d == d.parent:
+                break
+            for ten in (".venv", "venv"):
+                v = d / ten
+                if (v / "pyvenv.cfg").is_file() and v not in ra:
+                    ra.append(v)
+    return ra
+
+
+def tim_mlx_whisper():
+    """Đường dẫn đầy đủ của lệnh mlx_whisper, hoặc None."""
+    # không resolve sys.executable: python trong .venv là liên kết tượng trưng tới python gốc
+    noi = [os.path.dirname(os.path.abspath(sys.executable))] + [str(v / THU_MUC_LENH) for v in venv_du_an()]
+    for d in noi:
+        lenh = shutil.which("mlx_whisper", path=d)
+        if lenh:
+            return lenh
+    return shutil.which("mlx_whisper")
+
+
+def python_venv_co(goi):
+    """Python của .venv dự án đã cài gói `goi` (bỏ qua .venv đang chạy), hoặc None."""
+    for v in venv_du_an():
+        if v.resolve() == Path(sys.prefix).resolve():
+            continue
+        py = v / THU_MUC_LENH / ("python.exe" if os.name == "nt" else "python")
+        mau = "Lib/site-packages/" + goi if os.name == "nt" else "lib/python*/site-packages/" + goi
+        if py.is_file() and any(v.glob(mau)):
+            return py
+    return None
+
+
 def chon_may(yeu_cau):
     mac_apple = sys.platform == "darwin" and platform.machine() == "arm64"
-    if yeu_cau in ("auto", "mlx") and shutil.which("mlx_whisper") and (mac_apple or yeu_cau == "mlx"):
+    if yeu_cau in ("auto", "mlx") and (mac_apple or yeu_cau == "mlx") and tim_mlx_whisper():
         return "mlx"
     if yeu_cau in ("auto", "faster"):
         try:
@@ -117,7 +162,13 @@ def chon_may(yeu_cau):
             return "faster"
         except ImportError:
             pass
-    sys.exit("Chưa có bộ nhận giọng. Cài một trong hai:\n"
+        # faster-whisper được import ngay trong python đang chạy: nó nằm trong .venv thì chạy lại bằng python của .venv đó
+        py = python_venv_co("faster_whisper")
+        if py and not os.environ.get(BIEN_DA_DOI):
+            print("Dùng python của .venv dự án: %s" % py, file=sys.stderr, flush=True)
+            sys.exit(subprocess.call([str(py), "-B", str(Path(sys.argv[0]).resolve()), *sys.argv[1:]],
+                                     env={**os.environ, BIEN_DA_DOI: "1"}))
+    sys.exit("Chưa có bộ nhận giọng (đã tìm ở python đang chạy, .venv của dự án và PATH). Cài một trong hai:\n"
              "  Mac chip Apple:        pip3 install mlx-whisper\n"
              "  Windows/Linux/Mac Intel: pip install faster-whisper\n"
              "(Windows gõ `pip`, Mac gõ `pip3`; model tự tải về ở lần chạy đầu, vài trăm MB đến vài GB.)")
@@ -134,7 +185,7 @@ class Nghe:
 
     def _mlx(self, wav, ngon_ngu, goi_y, lap_vong):
         with tempfile.TemporaryDirectory(prefix="boc-loi-") as td:
-            lenh = ["mlx_whisper", str(wav), "--model", self.mo_hinh or MLX_MAC_DINH, "--output-format", "json",
+            lenh = [tim_mlx_whisper() or "mlx_whisper", str(wav), "--model", self.mo_hinh or MLX_MAC_DINH, "--output-format", "json",
                     "--output-dir", td, "--verbose", "False", "--condition-on-previous-text", "False" if lap_vong else "True"]
             if ngon_ngu:
                 lenh += ["--language", ngon_ngu]

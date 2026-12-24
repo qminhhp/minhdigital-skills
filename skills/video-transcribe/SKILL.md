@@ -18,11 +18,26 @@ description: "Bóc lời nói thành chữ có mốc giây cho clip trong thư m
 
 ## Cài đặt (một lần)
 
+### Cài vào dự án hay cài chung
+Đây là hai cách khác nhau, làm một trong hai:
+
+| | Cài vào dự án | Cài chung bằng `cai-dat.sh` / `cai-dat.ps1` |
+|---|---|---|
+| Làm gì | Chép thư mục `skills/video-transcribe` (trong zip) thành `<dự án>/.agents/skills/video-transcribe` (Claude Code: `<dự án>/.claude/skills/video-transcribe`) | Script chép skill vào thư mục chung trong thư mục người dùng (`~/.gemini`, `~/.claude`, `~/.codex`, cái nào đang có) |
+| Dùng được ở đâu | Chỉ trong dự án đó | Mọi dự án trên máy |
+| Đụng gì ngoài dự án | Không chép skill ra ngoài | Có: ghi vào các thư mục chung kể trên |
+
+`cai-dat.sh` và `cai-dat.ps1` KHÔNG cài vào dự án. Muốn cài vào dự án thì đừng chạy chúng; nhờ AI: "Chép skills/video-transcribe vào .agents/skills của chính dự án này, không cài vào thư mục dùng chung." Khi cài vào dự án, thay `$HOME/.claude/skills/video-transcribe` trong các lệnh mẫu bằng đường dẫn đầy đủ của thư mục skill trong dự án.
+
+### Những thứ cần có
+
 | Thứ | Mac | Windows |
 |---|---|---|
 | ffmpeg (có kèm ffprobe) | `brew install ffmpeg` | `winget install Gyan.FFmpeg` rồi mở lại cửa sổ lệnh |
 | Python 3.10+ | `brew install python` | python.org (tick "Add Python to PATH") |
 | Bộ nhận giọng, chọn một | Mac chip Apple: `pip3 install mlx-whisper`. Mac Intel: `pip3 install faster-whisper` | `pip install faster-whisper` |
+
+Cài bộ nhận giọng vào `.venv` của dự án cũng được (`python3 -m venv .venv` rồi `.venv/bin/pip install mlx-whisper`; Windows: `py -3 -m venv .venv` rồi `.venv\Scripts\pip install faster-whisper`). Skill tìm theo thứ tự: python đang chạy lệnh, `.venv`/`venv` của dự án (đi ngược từ thư mục đang đứng và từ chỗ đặt skill, không tính thư mục nhà), rồi PATH; không cần kích hoạt `.venv`.
 
 Tên model (`--mo-hinh`, `--mo-hinh-lon`): gõ đúng tên của bộ nhận giọng đang dùng. Skill nhận cả tên ngắn trên Mac chip Apple, đổi sang tên đầy đủ và in ra tên đã đổi; tên lạ thì máy dừng (mã 2) và in danh sách tên hợp lệ.
 
@@ -96,4 +111,5 @@ Khi nào dùng: người dùng cần lời ở một dạng khác để dùng ng
 - Đã chạy thật trên Mac chip Apple (mlx-whisper): P1, P1E, P1K (clip giọng Piper "Cảm ơn các bạn đã xem. Hẹn gặp lại ở video sau." bị gắn cờ nghi loại nhầm), P1L, P1N, P2, P2C, P2E, P2K (model lớn xác nhận rồi khôi phục theo lệnh), P3, P3E và phần cơ bản, trên clip mẫu giọng máy Piper tiếng Việt, nhạc tổng hợp và clip câm. Cặp model thử: bóc bằng whisper-tiny, soát lại bằng large-v3-turbo và bằng large-v3.
 - Đã chạy thật trên Windows (chỉ CPU, faster-whisper) cùng các tính năng đó: bóc bằng tiny, soát lại bằng small. Riêng clip lời kết (P1K, P2K): model tiny nghe méo câu nên clip không bị gắn cờ, hai mã này ghi BỎ QUA; thử riêng bằng model small thì clip lời kết bị gắn cờ nghi loại nhầm còn clip nhạc thì không. Chưa thử trên Windows bước model lớn xác nhận và khôi phục (chưa có model lớn hơn small khi thử).
 - Chưa thử: model medium trở lên trên máy chỉ có CPU; clip dài hơn 15 giây; giọng người thật có tiếng ồn; link YouTube trong hàng chờ (hàng chờ chỉ nhận tệp, link dùng lệnh cơ bản); Mac Intel; card NVIDIA.
+- Bộ nhận giọng trong `.venv` của dự án: đã chạy thật trên Mac chip Apple (mlx-whisper). Trên Windows chưa thử (đường faster-whisper mới thử bằng gói giả trên Mac).
 - Mẫu xuất `bang-excel` ghi CSV UTF-8 có BOM: đã đọc lại bằng bộ đọc CSV, chưa mở bằng Microsoft Excel thật.

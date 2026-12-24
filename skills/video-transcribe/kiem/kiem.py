@@ -37,6 +37,7 @@ SC = GOC / "scripts"
 VD = GOC / "vi-du"
 sys.path.insert(0, str(SC))
 import _chung as C  # noqa: E402
+import boc_loi as B  # noqa: E402
 
 HE = "Windows" if os.name == "nt" else ("Mac" if sys.platform == "darwin" else sys.platform)
 KET_QUA = []
@@ -80,13 +81,13 @@ def co_ffmpeg():
 
 
 def chon_engine():
-    if sys.platform == "darwin" and platform.machine() == "arm64" and shutil.which("mlx_whisper"):
+    if sys.platform == "darwin" and platform.machine() == "arm64" and B.tim_mlx_whisper():
         return "mlx"
     try:
         import faster_whisper  # noqa: F401
         return "faster"
     except ImportError:
-        return None
+        return "faster" if B.python_venv_co("faster_whisper") else None
 
 
 def danh_sach_tien_trinh():
@@ -635,6 +636,64 @@ def p3e(td):
 
 
 # ---------------------------------------------------------------- H1
+def venv_gia(goc):
+    """.venv giả (không cần mạng): python liên kết tới python đang chạy, thư mục lệnh theo hệ điều hành."""
+    v = goc / ".venv"
+    subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(v)], check=True, capture_output=True, timeout=300)
+    return v
+
+
+def chay_python(py, ma, cwd, path, skill_scripts=SC):
+    env = dict(os.environ)
+    env.update(PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1", PATH=path)
+    env.pop(B.BIEN_DA_DOI, None)
+    dau = "import sys; sys.path.insert(0, %r)\n" % str(skill_scripts)
+    p = subprocess.run([str(py), "-B", "-c", dau + ma], capture_output=True, timeout=300, env=env, cwd=str(cwd))
+    return p.returncode, p.stdout.decode("utf-8", errors="replace") + p.stderr.decode("utf-8", errors="replace")
+
+
+@kiem("V1", "Tìm mlx_whisper trong python đang chạy và .venv của dự án dù PATH không có")
+def v1(td):
+    da = td / "v1" / "du-an"
+    da.mkdir(parents=True)
+    v = venv_gia(da)
+    ten = "mlx_whisper.exe" if os.name == "nt" else "mlx_whisper"
+    lenh = v / B.THU_MUC_LENH / ten
+    lenh.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    lenh.chmod(0o755)
+    trong = str(td / "v1" / "khong-co")
+    ma = "import boc_loi; print(boc_loi.tim_mlx_whisper())"
+    vpy = v / B.THU_MUC_LENH / ("python.exe" if os.name == "nt" else "python")
+    for mo_ta, py, cwd in (("python của .venv, không kích hoạt", vpy, td), ("python khác, đứng trong dự án", sys.executable, da)):
+        rc, out = chay_python(py, ma, cwd, trong)
+        can(rc == 0 and out.strip().lower().endswith(os.path.join(".venv", B.THU_MUC_LENH, ten).lower()), "%s: %s" % (mo_ta, out[-300:]))
+    # skill cài vào dự án (.agents/skills), lệnh chạy từ thư mục ngoài dự án
+    skill = da / ".agents" / "skills" / "video-transcribe" / "scripts"
+    shutil.copytree(SC, skill)
+    # chỉ hỏi danh sách .venv: python đang chạy bộ kiểm có thể có sẵn mlx_whisper và được ưu tiên
+    rc, out = chay_python(sys.executable, "import boc_loi; print(boc_loi.venv_du_an())", td, trong, skill)
+    can(rc == 0 and str(v.resolve()) in out, "skill trong .agents/skills: %s" % out[-300:])
+
+
+@kiem("V2", "faster-whisper nằm trong .venv dự án: lệnh tự chạy lại bằng python của .venv (đường Windows, Linux, Mac Intel)")
+def v2(td):
+    da = td / "v2" / "du-an"
+    da.mkdir(parents=True)
+    v = venv_gia(da)
+    site = next(v.glob("Lib/site-packages" if os.name == "nt" else "lib/python*/site-packages"))
+    (site / "faster_whisper").mkdir()
+    (site / "faster_whisper" / "__init__.py").write_text("", encoding="utf-8")
+    try:
+        import faster_whisper  # noqa: F401
+        raise BoQua("python đang chạy đã có faster-whisper")
+    except ImportError:
+        pass
+    ma = "import boc_loi, sys; sys.argv = [%r, '-c-thu']; print('CHON', boc_loi.chon_may('faster'))" % str(td / "v2" / "in.py")
+    (td / "v2" / "in.py").write_text("import sys; print('DA CHAY BANG', sys.prefix)\n", encoding="utf-8")
+    rc, out = chay_python(sys.executable, ma, da, os.environ.get("PATH", ""))
+    can(rc == 0 and "DA CHAY BANG" in out and str(v.resolve()) in out, "không chạy lại bằng python của .venv: %s" % out[-300:])
+
+
 @kiem("H1", "Chạy xong không để lại __pycache__ trong thư mục skill")
 def h1(td):
     rac = [str(p) for p in GOC.rglob("__pycache__")] + [str(p) for p in GOC.rglob("*.pyc")]
